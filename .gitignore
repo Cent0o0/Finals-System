@@ -1,0 +1,78 @@
+# Visual Studio and .NET
+.vs/
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.userprefs
+
+# Build outputs
+artifacts/
+publish/
+[Ll]og/
+[Ll]ogs/
+*.log
+*.pdb
+*.cache
+*.binlog
+.build-check/
+.dotnet-cli/
+
+# SQL Server local database files
+*.mdf
+*.ldf
+*.ndf
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+# Node.js
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+
+# Temporary and backup files
+~$*
+*~
+*.tmp
+
+# Visual Studio extensions
+_ReSharper*/
+*.DotSettings.user
+_TeamCity*
+.axoCover/
+.coverage
+.coveragexml
+OpenCover/
+*.jmconfig
+
+# Generated files
+Generated_Code/
+Generated\ Files/
+MigrationBackup/
+FakesAssemblies/
+FodyWeavers.xsd
+
+# Other tools
+.ionide/
+.mfractor/
+.localhistory/
+healthchecksdb
+ASALocalRun/
