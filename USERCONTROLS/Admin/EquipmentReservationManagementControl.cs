@@ -17,7 +17,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             LoadEquipment();
         }
 
-
+        // Testing GitHub connection
         private void LoadEquipment()
         {
             try
