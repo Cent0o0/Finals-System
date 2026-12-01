@@ -79,8 +79,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             pnlHeader.Controls.Add(lblSubtitle);
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Margin = new Padding(3, 4, 3, 4);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(871, 80);
+            pnlHeader.Size = new Size(995, 107);
             pnlHeader.TabIndex = 0;
             // 
             // lblTitle
@@ -88,9 +89,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             lblTitle.BackColor = Color.Transparent;
             lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold);
             lblTitle.ForeColor = Color.FromArgb(18, 52, 86);
-            lblTitle.Location = new Point(20, 16);
+            lblTitle.Location = new Point(23, 21);
+            lblTitle.Margin = new Padding(3, 4, 3, 4);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(312, 34);
+            lblTitle.Size = new Size(382, 42);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Certificate for Business";
             // 
@@ -98,9 +100,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // 
             lblSubtitle.BackColor = Color.Transparent;
             lblSubtitle.Font = new Font("Arial", 9.75F);
-            lblSubtitle.Location = new Point(22, 53);
+            lblSubtitle.Location = new Point(25, 71);
+            lblSubtitle.Margin = new Padding(3, 4, 3, 4);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(339, 18);
+            lblSubtitle.Size = new Size(407, 20);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "Review your information and provide your business details.";
             // 
@@ -108,9 +111,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // 
             lblContactNumber.BackColor = Color.Transparent;
             lblContactNumber.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblContactNumber.Location = new Point(437, 139);
+            lblContactNumber.Location = new Point(499, 185);
+            lblContactNumber.Margin = new Padding(3, 4, 3, 4);
             lblContactNumber.Name = "lblContactNumber";
-            lblContactNumber.Size = new Size(110, 17);
+            lblContactNumber.Size = new Size(134, 20);
             lblContactNumber.TabIndex = 9;
             lblContactNumber.Text = "Contact Number";
             // 
@@ -123,14 +127,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtContactNumber.FillColor = Color.FromArgb(245, 245, 245);
             txtContactNumber.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtContactNumber.ForeColor = Color.Black;
-            txtContactNumber.Location = new Point(437, 161);
-            txtContactNumber.Margin = new Padding(3, 2, 3, 2);
+            txtContactNumber.Location = new Point(499, 215);
             txtContactNumber.Name = "txtContactNumber";
             txtContactNumber.PlaceholderText = "";
             txtContactNumber.ReadOnly = true;
             txtContactNumber.SelectedText = "";
             txtContactNumber.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            txtContactNumber.Size = new Size(348, 36);
+            txtContactNumber.Size = new Size(398, 48);
             txtContactNumber.TabIndex = 10;
             txtContactNumber.TabStop = false;
             // 
@@ -139,9 +142,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             lblBusinessInformation.BackColor = Color.Transparent;
             lblBusinessInformation.Font = new Font("Arial Rounded MT Bold", 9.75F);
             lblBusinessInformation.ForeColor = Color.Black;
-            lblBusinessInformation.Location = new Point(30, 100);
+            lblBusinessInformation.Location = new Point(34, 133);
+            lblBusinessInformation.Margin = new Padding(3, 4, 3, 4);
             lblBusinessInformation.Name = "lblBusinessInformation";
-            lblBusinessInformation.Size = new Size(139, 17);
+            lblBusinessInformation.Size = new Size(171, 20);
             lblBusinessInformation.TabIndex = 1;
             lblBusinessInformation.Text = "Business Information";
             // 
@@ -149,9 +153,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // 
             lblBusinessName.BackColor = Color.Transparent;
             lblBusinessName.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblBusinessName.Location = new Point(31, 139);
+            lblBusinessName.Location = new Point(35, 185);
+            lblBusinessName.Margin = new Padding(3, 4, 3, 4);
             lblBusinessName.Name = "lblBusinessName";
-            lblBusinessName.Size = new Size(102, 17);
+            lblBusinessName.Size = new Size(126, 20);
             lblBusinessName.TabIndex = 9;
             lblBusinessName.Text = "Business Name";
             // 
@@ -163,23 +168,23 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtBusinessName.DefaultText = "";
             txtBusinessName.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtBusinessName.ForeColor = Color.Black;
-            txtBusinessName.Location = new Point(31, 161);
-            txtBusinessName.Margin = new Padding(3, 2, 3, 2);
+            txtBusinessName.Location = new Point(35, 215);
             txtBusinessName.MaxLength = 150;
             txtBusinessName.Name = "txtBusinessName";
             txtBusinessName.PlaceholderText = "";
             txtBusinessName.SelectedText = "";
             txtBusinessName.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            txtBusinessName.Size = new Size(380, 36);
+            txtBusinessName.Size = new Size(434, 48);
             txtBusinessName.TabIndex = 0;
             // 
             // lblBusinessOwner
             // 
             lblBusinessOwner.BackColor = Color.Transparent;
             lblBusinessOwner.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblBusinessOwner.Location = new Point(31, 207);
+            lblBusinessOwner.Location = new Point(35, 276);
+            lblBusinessOwner.Margin = new Padding(3, 4, 3, 4);
             lblBusinessOwner.Name = "lblBusinessOwner";
-            lblBusinessOwner.Size = new Size(107, 17);
+            lblBusinessOwner.Size = new Size(133, 20);
             lblBusinessOwner.TabIndex = 10;
             lblBusinessOwner.Text = "Business Owner";
             // 
@@ -193,15 +198,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtBusinessOwner.FillColor = Color.FromArgb(245, 245, 245);
             txtBusinessOwner.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtBusinessOwner.ForeColor = Color.Black;
-            txtBusinessOwner.Location = new Point(31, 229);
-            txtBusinessOwner.Margin = new Padding(3, 2, 3, 2);
+            txtBusinessOwner.Location = new Point(35, 305);
             txtBusinessOwner.MaxLength = 100;
             txtBusinessOwner.Name = "txtBusinessOwner";
             txtBusinessOwner.PlaceholderText = "";
             txtBusinessOwner.ReadOnly = true;
             txtBusinessOwner.SelectedText = "";
             txtBusinessOwner.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            txtBusinessOwner.Size = new Size(380, 36);
+            txtBusinessOwner.Size = new Size(434, 48);
             txtBusinessOwner.TabIndex = 11;
             txtBusinessOwner.TabStop = false;
             // 
@@ -209,9 +213,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // 
             lblBusinessAddress.BackColor = Color.Transparent;
             lblBusinessAddress.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblBusinessAddress.Location = new Point(31, 343);
+            lblBusinessAddress.Location = new Point(35, 457);
+            lblBusinessAddress.Margin = new Padding(3, 4, 3, 4);
             lblBusinessAddress.Name = "lblBusinessAddress";
-            lblBusinessAddress.Size = new Size(117, 17);
+            lblBusinessAddress.Size = new Size(147, 20);
             lblBusinessAddress.TabIndex = 12;
             lblBusinessAddress.Text = "Business Address";
             // 
@@ -224,23 +229,23 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtBusinessAddress.DefaultText = "";
             txtBusinessAddress.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtBusinessAddress.ForeColor = Color.Black;
-            txtBusinessAddress.Location = new Point(40, 365);
-            txtBusinessAddress.Margin = new Padding(3, 2, 3, 2);
+            txtBusinessAddress.Location = new Point(46, 487);
             txtBusinessAddress.MaxLength = 200;
             txtBusinessAddress.Name = "txtBusinessAddress";
             txtBusinessAddress.PlaceholderText = "";
             txtBusinessAddress.SelectedText = "";
             txtBusinessAddress.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            txtBusinessAddress.Size = new Size(721, 36);
+            txtBusinessAddress.Size = new Size(824, 48);
             txtBusinessAddress.TabIndex = 1;
             // 
             // lblNatureOfBusiness
             // 
             lblNatureOfBusiness.BackColor = Color.Transparent;
             lblNatureOfBusiness.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblNatureOfBusiness.Location = new Point(31, 277);
+            lblNatureOfBusiness.Location = new Point(35, 369);
+            lblNatureOfBusiness.Margin = new Padding(3, 4, 3, 4);
             lblNatureOfBusiness.Name = "lblNatureOfBusiness";
-            lblNatureOfBusiness.Size = new Size(124, 17);
+            lblNatureOfBusiness.Size = new Size(154, 20);
             lblNatureOfBusiness.TabIndex = 13;
             lblNatureOfBusiness.Text = "Nature of Business";
             // 
@@ -252,23 +257,23 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtNatureOfBusiness.DefaultText = "";
             txtNatureOfBusiness.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtNatureOfBusiness.ForeColor = Color.Black;
-            txtNatureOfBusiness.Location = new Point(31, 299);
-            txtNatureOfBusiness.Margin = new Padding(3, 2, 3, 2);
+            txtNatureOfBusiness.Location = new Point(35, 399);
             txtNatureOfBusiness.MaxLength = 150;
             txtNatureOfBusiness.Name = "txtNatureOfBusiness";
             txtNatureOfBusiness.PlaceholderText = "";
             txtNatureOfBusiness.SelectedText = "";
             txtNatureOfBusiness.ShadowDecoration.CustomizableEdges = customizableEdges10;
-            txtNatureOfBusiness.Size = new Size(376, 36);
+            txtNatureOfBusiness.Size = new Size(430, 48);
             txtNatureOfBusiness.TabIndex = 2;
             // 
             // lblBusinessType
             // 
             lblBusinessType.BackColor = Color.Transparent;
             lblBusinessType.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblBusinessType.Location = new Point(437, 221);
+            lblBusinessType.Location = new Point(499, 295);
+            lblBusinessType.Margin = new Padding(3, 4, 3, 4);
             lblBusinessType.Name = "lblBusinessType";
-            lblBusinessType.Size = new Size(95, 17);
+            lblBusinessType.Size = new Size(119, 20);
             lblBusinessType.TabIndex = 14;
             lblBusinessType.Text = "Business Type";
             // 
@@ -278,18 +283,20 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             cmbBusinessType.Font = new Font("Arial Rounded MT Bold", 9.75F);
             cmbBusinessType.FormattingEnabled = true;
             cmbBusinessType.Items.AddRange(new object[] { "Sole Proprietorship", "Partnership", "Corporation", "Cooperative" });
-            cmbBusinessType.Location = new Point(437, 243);
+            cmbBusinessType.Location = new Point(499, 324);
+            cmbBusinessType.Margin = new Padding(3, 4, 3, 4);
             cmbBusinessType.Name = "cmbBusinessType";
-            cmbBusinessType.Size = new Size(348, 23);
+            cmbBusinessType.Size = new Size(397, 26);
             cmbBusinessType.TabIndex = 3;
             // 
             // lblDateEstablished
             // 
             lblDateEstablished.BackColor = Color.Transparent;
             lblDateEstablished.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblDateEstablished.Location = new Point(31, 407);
+            lblDateEstablished.Location = new Point(35, 543);
+            lblDateEstablished.Margin = new Padding(3, 4, 3, 4);
             lblDateEstablished.Name = "lblDateEstablished";
-            lblDateEstablished.Size = new Size(113, 17);
+            lblDateEstablished.Size = new Size(138, 20);
             lblDateEstablished.TabIndex = 15;
             lblDateEstablished.Text = "Date Established";
             // 
@@ -298,9 +305,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             dtpDateEstablished.CustomFormat = "MMMM yyyy";
             dtpDateEstablished.Font = new Font("Arial Rounded MT Bold", 9.75F);
             dtpDateEstablished.Format = DateTimePickerFormat.Custom;
-            dtpDateEstablished.Location = new Point(31, 429);
+            dtpDateEstablished.Location = new Point(35, 572);
+            dtpDateEstablished.Margin = new Padding(3, 4, 3, 4);
             dtpDateEstablished.Name = "dtpDateEstablished";
-            dtpDateEstablished.Size = new Size(350, 23);
+            dtpDateEstablished.Size = new Size(399, 26);
             dtpDateEstablished.TabIndex = 4;
             // 
             // btnSubmitRequest
@@ -311,21 +319,23 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             btnSubmitRequest.FillColor = Color.FromArgb(18, 52, 86);
             btnSubmitRequest.Font = new Font("Arial Rounded MT Bold", 9.75F);
             btnSubmitRequest.ForeColor = Color.White;
-            btnSubmitRequest.Location = new Point(586, 577);
+            btnSubmitRequest.Location = new Point(670, 769);
+            btnSubmitRequest.Margin = new Padding(3, 4, 3, 4);
             btnSubmitRequest.Name = "btnSubmitRequest";
             btnSubmitRequest.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            btnSubmitRequest.Size = new Size(225, 42);
+            btnSubmitRequest.Size = new Size(257, 56);
             btnSubmitRequest.TabIndex = 5;
             btnSubmitRequest.Text = "Submit Request";
             btnSubmitRequest.Click += btnSubmitRequest_Click;
             // 
             // CertificateForBusinessControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
             AutoScrollMinSize = new Size(871, 570);
             BackColor = Color.White;
+            BackgroundImage = Properties.Resources._new;
             Controls.Add(lblContactNumber);
             Controls.Add(txtContactNumber);
             Controls.Add(lblBusinessInformation);
@@ -343,8 +353,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             Controls.Add(dtpDateEstablished);
             Controls.Add(btnSubmitRequest);
             Controls.Add(pnlHeader);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "CertificateForBusinessControl";
-            Size = new Size(871, 650);
+            Size = new Size(995, 867);
             Load += CertificateForBusinessControl_Load;
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();

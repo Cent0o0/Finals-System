@@ -60,5 +60,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             MainForm main = (MainForm)this.FindForm();
             main.ShowResidentLoginControl();
         }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

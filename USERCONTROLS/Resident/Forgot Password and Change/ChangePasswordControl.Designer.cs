@@ -51,11 +51,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtConfirmPassword = new Guna.UI2.WinForms.Guna2TextBox();
             btnSavePassword = new Guna.UI2.WinForms.Guna2Button();
             btnBackToLogin = new Guna.UI2.WinForms.Guna2Button();
+            label1 = new Label();
+            label2 = new Label();
+            pictureBox1 = new PictureBox();
+            pnlLeft.SuspendLayout();
             pnlCard.SuspendLayout();
+            ((ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // pnlLeft
             // 
+            pnlLeft.Controls.Add(pictureBox1);
+            pnlLeft.Controls.Add(label2);
+            pnlLeft.Controls.Add(label1);
             pnlLeft.CustomizableEdges = customizableEdges1;
             pnlLeft.Dock = DockStyle.Left;
             pnlLeft.FillColor = Color.FromArgb(18, 52, 86);
@@ -63,9 +71,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlLeft.FillColor3 = Color.FromArgb(18, 52, 86);
             pnlLeft.FillColor4 = Color.FromArgb(18, 52, 86);
             pnlLeft.Location = new Point(0, 0);
+            pnlLeft.Margin = new Padding(3, 4, 3, 4);
             pnlLeft.Name = "pnlLeft";
             pnlLeft.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            pnlLeft.Size = new Size(350, 650);
+            pnlLeft.Size = new Size(407, 867);
             pnlLeft.TabIndex = 0;
             // 
             // pnlCard
@@ -83,10 +92,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlCard.Controls.Add(btnBackToLogin);
             pnlCard.CustomizableEdges = customizableEdges11;
             pnlCard.FillColor2 = SystemColors.ActiveCaption;
-            pnlCard.Location = new Point(471, 50);
+            pnlCard.Location = new Point(538, 67);
+            pnlCard.Margin = new Padding(3, 4, 3, 4);
             pnlCard.Name = "pnlCard";
             pnlCard.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            pnlCard.Size = new Size(516, 546);
+            pnlCard.Size = new Size(590, 728);
             pnlCard.TabIndex = 1;
             // 
             // lblTitle
@@ -94,9 +104,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblTitle.BackColor = Color.Transparent;
             lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold);
             lblTitle.ForeColor = Color.FromArgb(18, 52, 86);
-            lblTitle.Location = new Point(50, 82);
+            lblTitle.Location = new Point(57, 109);
+            lblTitle.Margin = new Padding(3, 4, 3, 4);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(241, 34);
+            lblTitle.Size = new Size(297, 42);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Change Password";
             // 
@@ -104,9 +115,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblSubtitle.BackColor = Color.Transparent;
             lblSubtitle.Font = new Font("Arial", 9.75F);
-            lblSubtitle.Location = new Point(52, 123);
+            lblSubtitle.Location = new Point(59, 164);
+            lblSubtitle.Margin = new Padding(3, 4, 3, 4);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(295, 18);
+            lblSubtitle.Size = new Size(352, 20);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "Choose a new password for your resident account.";
             // 
@@ -114,9 +126,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblNewPassword.BackColor = Color.Transparent;
             lblNewPassword.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblNewPassword.Location = new Point(52, 182);
+            lblNewPassword.Location = new Point(59, 243);
+            lblNewPassword.Margin = new Padding(3, 4, 3, 4);
             lblNewPassword.Name = "lblNewPassword";
-            lblNewPassword.Size = new Size(99, 17);
+            lblNewPassword.Size = new Size(121, 20);
             lblNewPassword.TabIndex = 2;
             lblNewPassword.Text = "New Password";
             // 
@@ -128,22 +141,24 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtNewPassword.DefaultText = "";
             txtNewPassword.Font = new Font("Arial", 9.75F);
             txtNewPassword.ForeColor = Color.Black;
-            txtNewPassword.Location = new Point(52, 207);
+            txtNewPassword.Location = new Point(59, 276);
+            txtNewPassword.Margin = new Padding(3, 5, 3, 5);
             txtNewPassword.Name = "txtNewPassword";
             txtNewPassword.PasswordChar = '●';
             txtNewPassword.PlaceholderText = "Enter a new password";
             txtNewPassword.SelectedText = "";
             txtNewPassword.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            txtNewPassword.Size = new Size(412, 38);
+            txtNewPassword.Size = new Size(471, 51);
             txtNewPassword.TabIndex = 3;
             // 
             // lblConfirmPassword
             // 
             lblConfirmPassword.BackColor = Color.Transparent;
             lblConfirmPassword.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblConfirmPassword.Location = new Point(52, 267);
+            lblConfirmPassword.Location = new Point(59, 356);
+            lblConfirmPassword.Margin = new Padding(3, 4, 3, 4);
             lblConfirmPassword.Name = "lblConfirmPassword";
-            lblConfirmPassword.Size = new Size(122, 17);
+            lblConfirmPassword.Size = new Size(148, 20);
             lblConfirmPassword.TabIndex = 4;
             lblConfirmPassword.Text = "Confirm Password";
             // 
@@ -155,13 +170,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtConfirmPassword.DefaultText = "";
             txtConfirmPassword.Font = new Font("Arial", 9.75F);
             txtConfirmPassword.ForeColor = Color.Black;
-            txtConfirmPassword.Location = new Point(52, 292);
+            txtConfirmPassword.Location = new Point(59, 389);
+            txtConfirmPassword.Margin = new Padding(3, 5, 3, 5);
             txtConfirmPassword.Name = "txtConfirmPassword";
             txtConfirmPassword.PasswordChar = '●';
             txtConfirmPassword.PlaceholderText = "Re-enter your new password";
             txtConfirmPassword.SelectedText = "";
             txtConfirmPassword.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            txtConfirmPassword.Size = new Size(412, 38);
+            txtConfirmPassword.Size = new Size(471, 51);
             txtConfirmPassword.TabIndex = 5;
             // 
             // btnSavePassword
@@ -171,10 +187,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnSavePassword.FillColor = Color.FromArgb(18, 52, 86);
             btnSavePassword.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnSavePassword.ForeColor = Color.White;
-            btnSavePassword.Location = new Point(52, 360);
+            btnSavePassword.Location = new Point(59, 480);
+            btnSavePassword.Margin = new Padding(3, 4, 3, 4);
             btnSavePassword.Name = "btnSavePassword";
             btnSavePassword.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            btnSavePassword.Size = new Size(412, 45);
+            btnSavePassword.Size = new Size(471, 60);
             btnSavePassword.TabIndex = 6;
             btnSavePassword.Text = "Change Password";
             btnSavePassword.Click += btnSavePassword_Click;
@@ -187,29 +204,73 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnBackToLogin.FillColor = Color.Transparent;
             btnBackToLogin.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnBackToLogin.ForeColor = Color.FromArgb(18, 52, 86);
-            btnBackToLogin.Location = new Point(170, 427);
+            btnBackToLogin.Location = new Point(194, 569);
+            btnBackToLogin.Margin = new Padding(3, 4, 3, 4);
             btnBackToLogin.Name = "btnBackToLogin";
             btnBackToLogin.ShadowDecoration.CustomizableEdges = customizableEdges10;
-            btnBackToLogin.Size = new Size(176, 30);
+            btnBackToLogin.Size = new Size(201, 40);
             btnBackToLogin.TabIndex = 7;
             btnBackToLogin.Text = "Back to Login";
             btnBackToLogin.UseTransparentBackground = true;
             btnBackToLogin.Click += btnBackToLogin_Click;
             // 
+            // label1
+            // 
+            label1.BackColor = Color.FromArgb(18, 52, 86);
+            label1.Font = new Font("Tahoma", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.White;
+            label1.Location = new Point(17, 402);
+            label1.Name = "label1";
+            label1.Size = new Size(380, 75);
+            label1.TabIndex = 0;
+            label1.Text = "Secure Your Resident Account Portal";
+            label1.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // label2
+            // 
+            label2.BackColor = Color.FromArgb(18, 52, 86);
+            label2.ForeColor = Color.White;
+            label2.Location = new Point(17, 477);
+            label2.Name = "label2";
+            label2.Size = new Size(380, 30);
+            label2.TabIndex = 1;
+            label2.Text = "Keep your account protected with a strong password.";
+            label2.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.BackColor = Color.FromArgb(18, 52, 86);
+            pictureBox1.BackgroundImageLayout = ImageLayout.Center;
+            pictureBox1.Image = Properties.Resources.lock__1_1;
+            pictureBox1.Location = new Point(104, 246);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(189, 162);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 2;
+            pictureBox1.TabStop = false;
+            // 
             // ChangePasswordControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
             AutoScrollMinSize = new Size(1100, 650);
             BackColor = Color.White;
+            BackgroundImage = Properties.Resources.BG2;
             Controls.Add(pnlLeft);
             Controls.Add(pnlCard);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "ChangePasswordControl";
-            Size = new Size(1100, 650);
+            Size = new Size(1257, 867);
+            pnlLeft.ResumeLayout(false);
             pnlCard.ResumeLayout(false);
             pnlCard.PerformLayout();
+            ((ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
+
+        private PictureBox pictureBox1;
+        private Label label2;
+        private Label label1;
     }
 }

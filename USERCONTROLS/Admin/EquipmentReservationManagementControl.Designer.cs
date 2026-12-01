@@ -80,17 +80,19 @@
             pnlWelcome.Controls.Add(lblSubtitle);
             pnlWelcome.Controls.Add(lblWelcome);
             pnlWelcome.Location = new Point(0, 0);
+            pnlWelcome.Margin = new Padding(3, 4, 3, 4);
             pnlWelcome.Name = "pnlWelcome";
-            pnlWelcome.Size = new Size(871, 80);
+            pnlWelcome.Size = new Size(995, 107);
             pnlWelcome.TabIndex = 14;
             // 
             // lblSubtitle
             // 
             lblSubtitle.BackColor = Color.Transparent;
             lblSubtitle.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSubtitle.Location = new Point(22, 54);
+            lblSubtitle.Location = new Point(25, 72);
+            lblSubtitle.Margin = new Padding(3, 4, 3, 4);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(616, 18);
+            lblSubtitle.Size = new Size(739, 20);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "Manage equipment details, update quantities, and maintain equipment availability for resident reservations.";
             // 
@@ -99,9 +101,10 @@
             lblWelcome.BackColor = Color.Transparent;
             lblWelcome.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblWelcome.ForeColor = Color.FromArgb(18, 52, 86);
-            lblWelcome.Location = new Point(20, 20);
+            lblWelcome.Location = new Point(23, 27);
+            lblWelcome.Margin = new Padding(3, 4, 3, 4);
             lblWelcome.Name = "lblWelcome";
-            lblWelcome.Size = new Size(487, 34);
+            lblWelcome.Size = new Size(599, 42);
             lblWelcome.TabIndex = 0;
             lblWelcome.Text = "Equipment Reservation Management";
             // 
@@ -117,10 +120,11 @@
             btnAddEquipment.FillColor = Color.FromArgb(18, 52, 86);
             btnAddEquipment.Font = new Font("Arial", 9.75F, FontStyle.Bold);
             btnAddEquipment.ForeColor = Color.White;
-            btnAddEquipment.Location = new Point(700, 107);
+            btnAddEquipment.Location = new Point(800, 143);
+            btnAddEquipment.Margin = new Padding(3, 4, 3, 4);
             btnAddEquipment.Name = "btnAddEquipment";
             btnAddEquipment.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            btnAddEquipment.Size = new Size(149, 36);
+            btnAddEquipment.Size = new Size(170, 48);
             btnAddEquipment.TabIndex = 19;
             btnAddEquipment.Text = "Add Equipment";
             btnAddEquipment.Click += btnAddEquipment_Click_1;
@@ -140,14 +144,15 @@
             txtSearchEquipment.Font = new Font("Arial", 10F);
             txtSearchEquipment.ForeColor = Color.Black;
             txtSearchEquipment.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtSearchEquipment.Location = new Point(22, 107);
+            txtSearchEquipment.Location = new Point(25, 143);
+            txtSearchEquipment.Margin = new Padding(3, 5, 3, 5);
             txtSearchEquipment.MaxLength = 200;
             txtSearchEquipment.Name = "txtSearchEquipment";
             txtSearchEquipment.PlaceholderForeColor = SystemColors.ActiveBorder;
             txtSearchEquipment.PlaceholderText = "Search equipment by name...";
             txtSearchEquipment.SelectedText = "";
             txtSearchEquipment.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            txtSearchEquipment.Size = new Size(672, 36);
+            txtSearchEquipment.Size = new Size(768, 48);
             txtSearchEquipment.TabIndex = 18;
             txtSearchEquipment.TextChanged += txtSearchEquipment_TextChanged;
             // 
@@ -181,13 +186,15 @@
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
             dgvEquipment.DefaultCellStyle = dataGridViewCellStyle3;
             dgvEquipment.GridColor = Color.FromArgb(226, 232, 240);
-            dgvEquipment.Location = new Point(20, 167);
+            dgvEquipment.Location = new Point(23, 223);
+            dgvEquipment.Margin = new Padding(3, 4, 3, 4);
             dgvEquipment.MultiSelect = false;
             dgvEquipment.Name = "dgvEquipment";
             dgvEquipment.RowHeadersVisible = false;
+            dgvEquipment.RowHeadersWidth = 51;
             dgvEquipment.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             dgvEquipment.RowTemplate.Height = 30;
-            dgvEquipment.Size = new Size(826, 465);
+            dgvEquipment.Size = new Size(944, 620);
             dgvEquipment.TabIndex = 21;
             dgvEquipment.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
             dgvEquipment.ThemeStyle.GridColor = Color.FromArgb(226, 232, 240);
@@ -206,6 +213,7 @@
             // 
             EquipmentID.DataPropertyName = "EquipmentID";
             EquipmentID.HeaderText = "EquipmentID";
+            EquipmentID.MinimumWidth = 6;
             EquipmentID.Name = "EquipmentID";
             EquipmentID.ReadOnly = true;
             // 
@@ -213,30 +221,35 @@
             // 
             EquipmentName.DataPropertyName = "EquipmentName";
             EquipmentName.HeaderText = "Equipment Name";
+            EquipmentName.MinimumWidth = 6;
             EquipmentName.Name = "EquipmentName";
             // 
             // TotalQuantity
             // 
             TotalQuantity.DataPropertyName = "TotalQuantity";
             TotalQuantity.HeaderText = "Total Quantity";
+            TotalQuantity.MinimumWidth = 6;
             TotalQuantity.Name = "TotalQuantity";
             // 
             // AvailableQuantity
             // 
             AvailableQuantity.DataPropertyName = "AvailableQuantity";
             AvailableQuantity.HeaderText = "Available Quantity";
+            AvailableQuantity.MinimumWidth = 6;
             AvailableQuantity.Name = "AvailableQuantity";
             // 
             // Status
             // 
             Status.DataPropertyName = "Status";
             Status.HeaderText = "Status";
+            Status.MinimumWidth = 6;
             Status.Name = "Status";
             // 
             // btnEdit
             // 
             btnEdit.FlatStyle = FlatStyle.Flat;
             btnEdit.HeaderText = "Edit";
+            btnEdit.MinimumWidth = 6;
             btnEdit.Name = "btnEdit";
             btnEdit.Text = "Edit";
             btnEdit.UseColumnTextForButtonValue = true;
@@ -245,12 +258,14 @@
             // 
             btnDelete.FlatStyle = FlatStyle.Flat;
             btnDelete.HeaderText = "Delete";
+            btnDelete.MinimumWidth = 6;
             btnDelete.Name = "btnDelete";
             btnDelete.Text = "Delete";
             btnDelete.UseColumnTextForButtonValue = true;
             // 
             // pnlEquipmentForm
             // 
+            pnlEquipmentForm.BackgroundImage = Properties.Resources._new;
             pnlEquipmentForm.BorderColor = Color.Black;
             pnlEquipmentForm.BorderRadius = 10;
             pnlEquipmentForm.BorderThickness = 1;
@@ -268,10 +283,11 @@
             pnlEquipmentForm.FillColor2 = Color.Gainsboro;
             pnlEquipmentForm.FillColor3 = Color.Gainsboro;
             pnlEquipmentForm.FillColor4 = Color.Gainsboro;
-            pnlEquipmentForm.Location = new Point(178, 167);
+            pnlEquipmentForm.Location = new Point(203, 223);
+            pnlEquipmentForm.Margin = new Padding(3, 4, 3, 4);
             pnlEquipmentForm.Name = "pnlEquipmentForm";
             pnlEquipmentForm.ShadowDecoration.CustomizableEdges = customizableEdges14;
-            pnlEquipmentForm.Size = new Size(460, 296);
+            pnlEquipmentForm.Size = new Size(526, 395);
             pnlEquipmentForm.TabIndex = 22;
             pnlEquipmentForm.Visible = false;
             // 
@@ -289,10 +305,11 @@
             btnCancel.FillColor = Color.Transparent;
             btnCancel.Font = new Font("Arial", 9.75F, FontStyle.Bold);
             btnCancel.ForeColor = Color.Red;
-            btnCancel.Location = new Point(288, 253);
+            btnCancel.Location = new Point(329, 337);
+            btnCancel.Margin = new Padding(3, 4, 3, 4);
             btnCancel.Name = "btnCancel";
             btnCancel.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            btnCancel.Size = new Size(72, 31);
+            btnCancel.Size = new Size(82, 41);
             btnCancel.TabIndex = 29;
             btnCancel.Text = "Cancel";
             btnCancel.Click += btnCancel_Click;
@@ -309,10 +326,11 @@
             btnSaveEquipment.FillColor = Color.FromArgb(18, 52, 86);
             btnSaveEquipment.Font = new Font("Arial", 9.75F, FontStyle.Bold);
             btnSaveEquipment.ForeColor = Color.White;
-            btnSaveEquipment.Location = new Point(371, 253);
+            btnSaveEquipment.Location = new Point(424, 337);
+            btnSaveEquipment.Margin = new Padding(3, 4, 3, 4);
             btnSaveEquipment.Name = "btnSaveEquipment";
             btnSaveEquipment.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            btnSaveEquipment.Size = new Size(73, 31);
+            btnSaveEquipment.Size = new Size(83, 41);
             btnSaveEquipment.TabIndex = 23;
             btnSaveEquipment.Text = "Save";
             btnSaveEquipment.Click += btnSaveEquipment_Click;
@@ -322,9 +340,10 @@
             guna2HtmlLabel4.BackColor = Color.Transparent;
             guna2HtmlLabel4.Font = new Font("Arial", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             guna2HtmlLabel4.ForeColor = Color.Black;
-            guna2HtmlLabel4.Location = new Point(251, 123);
+            guna2HtmlLabel4.Location = new Point(287, 164);
+            guna2HtmlLabel4.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel4.Name = "guna2HtmlLabel4";
-            guna2HtmlLabel4.Size = new Size(42, 18);
+            guna2HtmlLabel4.Size = new Size(52, 21);
             guna2HtmlLabel4.TabIndex = 28;
             guna2HtmlLabel4.Text = "Status";
             // 
@@ -335,9 +354,10 @@
             cmbStatus.Font = new Font("Arial", 9.75F);
             cmbStatus.FormattingEnabled = true;
             cmbStatus.Items.AddRange(new object[] { "Available", "Not Available" });
-            cmbStatus.Location = new Point(251, 147);
+            cmbStatus.Location = new Point(287, 196);
+            cmbStatus.Margin = new Padding(3, 4, 3, 4);
             cmbStatus.Name = "cmbStatus";
-            cmbStatus.Size = new Size(176, 24);
+            cmbStatus.Size = new Size(201, 26);
             cmbStatus.TabIndex = 27;
             // 
             // guna2HtmlLabel3
@@ -345,9 +365,10 @@
             guna2HtmlLabel3.BackColor = Color.Transparent;
             guna2HtmlLabel3.Font = new Font("Arial", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             guna2HtmlLabel3.ForeColor = Color.Black;
-            guna2HtmlLabel3.Location = new Point(17, 118);
+            guna2HtmlLabel3.Location = new Point(19, 157);
+            guna2HtmlLabel3.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel3.Name = "guna2HtmlLabel3";
-            guna2HtmlLabel3.Size = new Size(92, 18);
+            guna2HtmlLabel3.Size = new Size(109, 21);
             guna2HtmlLabel3.TabIndex = 26;
             guna2HtmlLabel3.Text = "Total Quantity";
             // 
@@ -366,14 +387,15 @@
             txtTotalQuantity.Font = new Font("Arial", 10F);
             txtTotalQuantity.ForeColor = Color.Black;
             txtTotalQuantity.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtTotalQuantity.Location = new Point(17, 142);
+            txtTotalQuantity.Location = new Point(19, 189);
+            txtTotalQuantity.Margin = new Padding(3, 5, 3, 5);
             txtTotalQuantity.MaxLength = 200;
             txtTotalQuantity.Name = "txtTotalQuantity";
             txtTotalQuantity.PlaceholderForeColor = SystemColors.ActiveBorder;
             txtTotalQuantity.PlaceholderText = "Enter total quantity";
             txtTotalQuantity.SelectedText = "";
             txtTotalQuantity.ShadowDecoration.CustomizableEdges = customizableEdges10;
-            txtTotalQuantity.Size = new Size(200, 36);
+            txtTotalQuantity.Size = new Size(229, 48);
             txtTotalQuantity.TabIndex = 25;
             // 
             // guna2HtmlLabel2
@@ -381,9 +403,10 @@
             guna2HtmlLabel2.BackColor = Color.Transparent;
             guna2HtmlLabel2.Font = new Font("Arial", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             guna2HtmlLabel2.ForeColor = Color.Black;
-            guna2HtmlLabel2.Location = new Point(16, 45);
+            guna2HtmlLabel2.Location = new Point(18, 60);
+            guna2HtmlLabel2.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel2.Name = "guna2HtmlLabel2";
-            guna2HtmlLabel2.Size = new Size(112, 18);
+            guna2HtmlLabel2.Size = new Size(134, 21);
             guna2HtmlLabel2.TabIndex = 24;
             guna2HtmlLabel2.Text = "Equipment Name";
             // 
@@ -402,14 +425,15 @@
             txtEquipmentName.Font = new Font("Arial", 10F);
             txtEquipmentName.ForeColor = Color.Black;
             txtEquipmentName.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtEquipmentName.Location = new Point(16, 69);
+            txtEquipmentName.Location = new Point(18, 92);
+            txtEquipmentName.Margin = new Padding(3, 5, 3, 5);
             txtEquipmentName.MaxLength = 200;
             txtEquipmentName.Name = "txtEquipmentName";
             txtEquipmentName.PlaceholderForeColor = SystemColors.ActiveBorder;
             txtEquipmentName.PlaceholderText = "Enter equipment name";
             txtEquipmentName.SelectedText = "";
             txtEquipmentName.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            txtEquipmentName.Size = new Size(430, 36);
+            txtEquipmentName.Size = new Size(491, 48);
             txtEquipmentName.TabIndex = 23;
             // 
             // lblEquipmentFormTitle
@@ -417,23 +441,25 @@
             lblEquipmentFormTitle.BackColor = Color.Transparent;
             lblEquipmentFormTitle.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblEquipmentFormTitle.ForeColor = Color.FromArgb(18, 52, 86);
-            lblEquipmentFormTitle.Location = new Point(13, 6);
+            lblEquipmentFormTitle.Location = new Point(15, 8);
+            lblEquipmentFormTitle.Margin = new Padding(3, 4, 3, 4);
             lblEquipmentFormTitle.Name = "lblEquipmentFormTitle";
-            lblEquipmentFormTitle.Size = new Size(121, 21);
+            lblEquipmentFormTitle.Size = new Size(147, 26);
             lblEquipmentFormTitle.TabIndex = 1;
             lblEquipmentFormTitle.Text = "Add Equipment";
             // 
             // EquipmentReservationManagementControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(pnlEquipmentForm);
             Controls.Add(dgvEquipment);
             Controls.Add(btnAddEquipment);
             Controls.Add(txtSearchEquipment);
             Controls.Add(pnlWelcome);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "EquipmentReservationManagementControl";
-            Size = new Size(871, 650);
+            Size = new Size(995, 867);
             pnlWelcome.ResumeLayout(false);
             pnlWelcome.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvEquipment).EndInit();

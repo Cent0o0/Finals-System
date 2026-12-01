@@ -50,11 +50,14 @@
             btnActivities = new Guna.UI2.WinForms.Guna2Button();
             btnDashboard = new Guna.UI2.WinForms.Guna2Button();
             pnlDashboardContent = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
+            pictureBox1 = new PictureBox();
             pnlSidebar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // pnlSidebar
             // 
+            pnlSidebar.Controls.Add(pictureBox1);
             pnlSidebar.Controls.Add(btnResident);
             pnlSidebar.Controls.Add(guna2HtmlLabel2);
             pnlSidebar.Controls.Add(btnLogout);
@@ -69,9 +72,10 @@
             pnlSidebar.FillColor4 = Color.FromArgb(18, 52, 86);
             pnlSidebar.ForeColor = SystemColors.ControlLight;
             pnlSidebar.Location = new Point(0, 0);
+            pnlSidebar.Margin = new Padding(3, 4, 3, 4);
             pnlSidebar.Name = "pnlSidebar";
             pnlSidebar.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            pnlSidebar.Size = new Size(229, 650);
+            pnlSidebar.Size = new Size(262, 867);
             pnlSidebar.TabIndex = 1;
             pnlSidebar.Paint += pnlSidebar_Paint;
             // 
@@ -86,10 +90,11 @@
             btnResident.FillColor = Color.FromArgb(18, 52, 86);
             btnResident.Font = new Font("Arial Black", 9.75F, FontStyle.Bold);
             btnResident.ForeColor = Color.White;
-            btnResident.Location = new Point(0, 165);
+            btnResident.Location = new Point(0, 220);
+            btnResident.Margin = new Padding(3, 4, 3, 4);
             btnResident.Name = "btnResident";
             btnResident.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            btnResident.Size = new Size(227, 60);
+            btnResident.Size = new Size(259, 80);
             btnResident.TabIndex = 9;
             btnResident.Text = "RESIDENT ACCOUNTS";
             btnResident.TextAlign = HorizontalAlignment.Left;
@@ -102,12 +107,14 @@
             guna2HtmlLabel2.BackColor = Color.Transparent;
             guna2HtmlLabel2.Font = new Font("Arial", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             guna2HtmlLabel2.ForeColor = Color.White;
-            guna2HtmlLabel2.Location = new Point(12, 11);
+            guna2HtmlLabel2.Location = new Point(126, 18);
+            guna2HtmlLabel2.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel2.Name = "guna2HtmlLabel2";
-            guna2HtmlLabel2.Size = new Size(205, 69);
+            guna2HtmlLabel2.Size = new Size(130, 119);
             guna2HtmlLabel2.TabIndex = 1;
             guna2HtmlLabel2.Text = "Barangay E-Service System";
-            guna2HtmlLabel2.TextAlignment = ContentAlignment.MiddleLeft;
+            guna2HtmlLabel2.TextAlignment = ContentAlignment.MiddleCenter;
+            guna2HtmlLabel2.Click += guna2HtmlLabel2_Click;
             // 
             // btnLogout
             // 
@@ -118,12 +125,13 @@
             btnLogout.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
             btnLogout.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnLogout.FillColor = Color.FromArgb(18, 52, 86);
-            btnLogout.Font = new Font("Arial", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnLogout.Font = new Font("Arial Black", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(0, 354);
+            btnLogout.Location = new Point(0, 472);
+            btnLogout.Margin = new Padding(3, 4, 3, 4);
             btnLogout.Name = "btnLogout";
             btnLogout.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            btnLogout.Size = new Size(227, 60);
+            btnLogout.Size = new Size(259, 80);
             btnLogout.TabIndex = 8;
             btnLogout.Text = "LOGOUT";
             btnLogout.TextAlign = HorizontalAlignment.Left;
@@ -140,10 +148,11 @@
             btnReservation.FillColor = Color.FromArgb(18, 52, 86);
             btnReservation.Font = new Font("Arial Black", 9.75F, FontStyle.Bold);
             btnReservation.ForeColor = Color.White;
-            btnReservation.Location = new Point(0, 288);
+            btnReservation.Location = new Point(0, 384);
+            btnReservation.Margin = new Padding(3, 4, 3, 4);
             btnReservation.Name = "btnReservation";
             btnReservation.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            btnReservation.Size = new Size(227, 60);
+            btnReservation.Size = new Size(259, 80);
             btnReservation.TabIndex = 5;
             btnReservation.Text = "EQUIPMENT RESERVE";
             btnReservation.TextAlign = HorizontalAlignment.Left;
@@ -160,10 +169,11 @@
             btnActivities.FillColor = Color.FromArgb(18, 52, 86);
             btnActivities.Font = new Font("Arial Black", 9.75F, FontStyle.Bold);
             btnActivities.ForeColor = Color.White;
-            btnActivities.Location = new Point(0, 228);
+            btnActivities.Location = new Point(0, 304);
+            btnActivities.Margin = new Padding(3, 4, 3, 4);
             btnActivities.Name = "btnActivities";
             btnActivities.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            btnActivities.Size = new Size(227, 60);
+            btnActivities.Size = new Size(259, 80);
             btnActivities.TabIndex = 4;
             btnActivities.Text = "ALL ACTIVITIES";
             btnActivities.TextAlign = HorizontalAlignment.Left;
@@ -180,10 +190,11 @@
             btnDashboard.FillColor = Color.FromArgb(18, 52, 86);
             btnDashboard.Font = new Font("Arial Black", 9.75F, FontStyle.Bold);
             btnDashboard.ForeColor = Color.White;
-            btnDashboard.Location = new Point(1, 99);
+            btnDashboard.Location = new Point(1, 132);
+            btnDashboard.Margin = new Padding(3, 4, 3, 4);
             btnDashboard.Name = "btnDashboard";
             btnDashboard.ShadowDecoration.CustomizableEdges = customizableEdges10;
-            btnDashboard.Size = new Size(227, 60);
+            btnDashboard.Size = new Size(259, 80);
             btnDashboard.TabIndex = 3;
             btnDashboard.Text = "DASHBOARD";
             btnDashboard.TextAlign = HorizontalAlignment.Left;
@@ -193,21 +204,36 @@
             // 
             pnlDashboardContent.CustomizableEdges = customizableEdges13;
             pnlDashboardContent.Dock = DockStyle.Fill;
-            pnlDashboardContent.Location = new Point(229, 0);
+            pnlDashboardContent.Location = new Point(262, 0);
+            pnlDashboardContent.Margin = new Padding(3, 4, 3, 4);
             pnlDashboardContent.Name = "pnlDashboardContent";
             pnlDashboardContent.ShadowDecoration.CustomizableEdges = customizableEdges14;
-            pnlDashboardContent.Size = new Size(871, 650);
+            pnlDashboardContent.Size = new Size(995, 867);
             pnlDashboardContent.TabIndex = 3;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.BackColor = Color.FromArgb(18, 52, 86);
+            pictureBox1.BackgroundImageLayout = ImageLayout.Center;
+            pictureBox1.Image = Properties.Resources.download__5_;
+            pictureBox1.Location = new Point(13, 18);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(113, 95);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 10;
+            pictureBox1.TabStop = false;
             // 
             // AdminDashboardControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(pnlDashboardContent);
             Controls.Add(pnlSidebar);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "AdminDashboardControl";
-            Size = new Size(1100, 650);
+            Size = new Size(1257, 867);
             pnlSidebar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
@@ -221,5 +247,6 @@
         private Guna.UI2.WinForms.Guna2Button btnDashboard;
         private Guna.UI2.WinForms.Guna2CustomGradientPanel pnlDashboardContent;
         private Guna.UI2.WinForms.Guna2Button btnResident;
+        private PictureBox pictureBox1;
     }
 }

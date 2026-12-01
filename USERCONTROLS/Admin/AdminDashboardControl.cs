@@ -88,5 +88,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         {
 
         }
+
+        private void guna2HtmlLabel2_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
