@@ -84,5 +84,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 );
             }
         }
+
+        private void pnlNoObjection_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

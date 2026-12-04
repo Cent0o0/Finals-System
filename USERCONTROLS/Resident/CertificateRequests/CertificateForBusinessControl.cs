@@ -49,7 +49,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                             if (reader.Read())
                             {
                                 txtBusinessOwner.Text = reader["FullName"].ToString();
-                                txtContactNumber.Text = reader["ContactNumber"].ToString();
                                 btnSubmitRequest.Enabled = true;
                                 return;
                             }
