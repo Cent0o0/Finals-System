@@ -75,14 +75,14 @@
             // 
             // pnlWelcome
             // 
-            pnlWelcome.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            pnlWelcome.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlWelcome.BackColor = Color.FromArgb(234, 245, 245);
             pnlWelcome.Controls.Add(lblSubtitle);
             pnlWelcome.Controls.Add(lblWelcome);
             pnlWelcome.Location = new Point(0, 0);
             pnlWelcome.Margin = new Padding(3, 4, 3, 4);
             pnlWelcome.Name = "pnlWelcome";
-            pnlWelcome.Size = new Size(995, 107);
+            pnlWelcome.Size = new Size(1124, 107);
             pnlWelcome.TabIndex = 14;
             // 
             // lblSubtitle
@@ -92,7 +92,7 @@
             lblSubtitle.Location = new Point(25, 72);
             lblSubtitle.Margin = new Padding(3, 4, 3, 4);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(739, 20);
+            lblSubtitle.Size = new Size(616, 18);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "Manage equipment details, update quantities, and maintain equipment availability for resident reservations.";
             // 
@@ -104,7 +104,7 @@
             lblWelcome.Location = new Point(23, 27);
             lblWelcome.Margin = new Padding(3, 4, 3, 4);
             lblWelcome.Name = "lblWelcome";
-            lblWelcome.Size = new Size(599, 42);
+            lblWelcome.Size = new Size(487, 34);
             lblWelcome.TabIndex = 0;
             lblWelcome.Text = "Equipment Reservation Management";
             // 
@@ -120,7 +120,7 @@
             btnAddEquipment.FillColor = Color.FromArgb(18, 52, 86);
             btnAddEquipment.Font = new Font("Arial", 9.75F, FontStyle.Bold);
             btnAddEquipment.ForeColor = Color.White;
-            btnAddEquipment.Location = new Point(800, 143);
+            btnAddEquipment.Location = new Point(929, 143);
             btnAddEquipment.Margin = new Padding(3, 4, 3, 4);
             btnAddEquipment.Name = "btnAddEquipment";
             btnAddEquipment.ShadowDecoration.CustomizableEdges = customizableEdges2;
@@ -152,7 +152,7 @@
             txtSearchEquipment.PlaceholderText = "Search equipment by name...";
             txtSearchEquipment.SelectedText = "";
             txtSearchEquipment.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            txtSearchEquipment.Size = new Size(768, 48);
+            txtSearchEquipment.Size = new Size(950, 48);
             txtSearchEquipment.TabIndex = 18;
             txtSearchEquipment.TextChanged += txtSearchEquipment_TextChanged;
             // 
@@ -186,7 +186,7 @@
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
             dgvEquipment.DefaultCellStyle = dataGridViewCellStyle3;
             dgvEquipment.GridColor = Color.FromArgb(226, 232, 240);
-            dgvEquipment.Location = new Point(23, 223);
+            dgvEquipment.Location = new Point(25, 223);
             dgvEquipment.Margin = new Padding(3, 4, 3, 4);
             dgvEquipment.MultiSelect = false;
             dgvEquipment.Name = "dgvEquipment";
@@ -194,7 +194,7 @@
             dgvEquipment.RowHeadersWidth = 51;
             dgvEquipment.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             dgvEquipment.RowTemplate.Height = 30;
-            dgvEquipment.Size = new Size(944, 620);
+            dgvEquipment.Size = new Size(950, 513);
             dgvEquipment.TabIndex = 21;
             dgvEquipment.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
             dgvEquipment.ThemeStyle.GridColor = Color.FromArgb(226, 232, 240);
@@ -343,7 +343,7 @@
             guna2HtmlLabel4.Location = new Point(287, 164);
             guna2HtmlLabel4.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel4.Name = "guna2HtmlLabel4";
-            guna2HtmlLabel4.Size = new Size(52, 21);
+            guna2HtmlLabel4.Size = new Size(42, 18);
             guna2HtmlLabel4.TabIndex = 28;
             guna2HtmlLabel4.Text = "Status";
             // 
@@ -357,7 +357,7 @@
             cmbStatus.Location = new Point(287, 196);
             cmbStatus.Margin = new Padding(3, 4, 3, 4);
             cmbStatus.Name = "cmbStatus";
-            cmbStatus.Size = new Size(201, 26);
+            cmbStatus.Size = new Size(201, 24);
             cmbStatus.TabIndex = 27;
             // 
             // guna2HtmlLabel3
@@ -368,7 +368,7 @@
             guna2HtmlLabel3.Location = new Point(19, 157);
             guna2HtmlLabel3.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel3.Name = "guna2HtmlLabel3";
-            guna2HtmlLabel3.Size = new Size(109, 21);
+            guna2HtmlLabel3.Size = new Size(92, 18);
             guna2HtmlLabel3.TabIndex = 26;
             guna2HtmlLabel3.Text = "Total Quantity";
             // 
@@ -406,7 +406,7 @@
             guna2HtmlLabel2.Location = new Point(18, 60);
             guna2HtmlLabel2.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel2.Name = "guna2HtmlLabel2";
-            guna2HtmlLabel2.Size = new Size(134, 21);
+            guna2HtmlLabel2.Size = new Size(112, 18);
             guna2HtmlLabel2.TabIndex = 24;
             guna2HtmlLabel2.Text = "Equipment Name";
             // 
@@ -444,13 +444,13 @@
             lblEquipmentFormTitle.Location = new Point(15, 8);
             lblEquipmentFormTitle.Margin = new Padding(3, 4, 3, 4);
             lblEquipmentFormTitle.Name = "lblEquipmentFormTitle";
-            lblEquipmentFormTitle.Size = new Size(147, 26);
+            lblEquipmentFormTitle.Size = new Size(121, 21);
             lblEquipmentFormTitle.TabIndex = 1;
             lblEquipmentFormTitle.Text = "Add Equipment";
             // 
             // EquipmentReservationManagementControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(pnlEquipmentForm);
             Controls.Add(dgvEquipment);
@@ -459,7 +459,7 @@
             Controls.Add(pnlWelcome);
             Margin = new Padding(3, 4, 3, 4);
             Name = "EquipmentReservationManagementControl";
-            Size = new Size(995, 867);
+            Size = new Size(1000, 761);
             pnlWelcome.ResumeLayout(false);
             pnlWelcome.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvEquipment).EndInit();

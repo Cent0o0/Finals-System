@@ -14,12 +14,27 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ChangePasswordControl()
         {
             InitializeComponent();
+            ConfigureCenteredLayout();
         }
 
         public ChangePasswordControl(string residentID)
         {
             InitializeComponent();
             this.residentID = residentID;
+            ConfigureCenteredLayout();
+        }
+
+        private void ConfigureCenteredLayout()
+        {
+            Resize += (_, _) => CenterPasswordCard();
+            CenterPasswordCard();
+        }
+
+        private void CenterPasswordCard()
+        {
+            pnlCard.Left = Math.Max(24, (ClientSize.Width - pnlCard.Width) / 2);
+            pnlCard.Top = pnlLeft.Bottom + Math.Max(24,
+                (ClientSize.Height - pnlLeft.Height - pnlCard.Height) / 2);
         }
 
         private void btnSavePassword_Click(object sender, EventArgs e)

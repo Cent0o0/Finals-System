@@ -1,5 +1,6 @@
 using Barangay_E_Service_System.DATA;
 using Barangay_E_Service_System.DATA.Barangay_E_Service_System.DATA;
+using Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq;
 using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
@@ -21,6 +22,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             ShowDashboardContent();
             lblResidentName.Text = fullName;
             lblResidentUsername.Text = "@" + username;
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            pnlSidebar.Height = 761;
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
@@ -104,13 +111,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
-            DialogResult result = MessageBox.Show(
-                "Are you sure you want to log out?",
-                "Confirm Logout",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question
+            DialogResult result = MessageBox.Show("Are you sure you want to log out?","Confirm Logout",MessageBoxButtons.YesNo,MessageBoxIcon.Question
             );
-
             if (result == DialogResult.Yes)
             {
                 UserSession.ClearSession();
@@ -119,6 +121,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 main.ShowResidentLoginControl();
             }
         }
+        private void ShowTrackRequestControl(TrackRequestControl trackRequestControl)
+        {
+            pnlDashboardContent.Controls.Clear();
 
+            trackRequestControl.Dock = DockStyle.Fill;
+            pnlDashboardContent.Controls.Add(trackRequestControl);
+        }
+
+
+        private void btnTrackRequest_Click(object sender, EventArgs e)
+        {
+            TrackRequestControl trackRequestControl =new TrackRequestControl(residentID);
+            ShowTrackRequestControl(trackRequestControl);
+        }
     }
 }

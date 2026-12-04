@@ -76,7 +76,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Margin = new Padding(3, 4, 3, 4);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(995, 107);
+            pnlHeader.Size = new Size(1000, 107);
             pnlHeader.TabIndex = 0;
             // 
             // lblTitle
@@ -87,7 +87,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             lblTitle.Location = new Point(23, 21);
             lblTitle.Margin = new Padding(3, 4, 3, 4);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(420, 42);
+            lblTitle.Size = new Size(344, 34);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "No Objection Certification";
             // 
@@ -98,7 +98,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             lblSubtitle.Location = new Point(25, 71);
             lblSubtitle.Margin = new Padding(3, 4, 3, 4);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(485, 20);
+            lblSubtitle.Size = new Size(406, 18);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "Review your account details and provide information about the activity.";
             // 
@@ -109,7 +109,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             lblFullName.Location = new Point(62, 144);
             lblFullName.Margin = new Padding(3, 4, 3, 4);
             lblFullName.Name = "lblFullName";
-            lblFullName.Size = new Size(81, 20);
+            lblFullName.Size = new Size(68, 17);
             lblFullName.TabIndex = 1;
             lblFullName.Text = "Full Name";
             // 
@@ -122,14 +122,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtFullName.FillColor = Color.FromArgb(245, 245, 245);
             txtFullName.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtFullName.ForeColor = Color.Black;
-            txtFullName.Location = new Point(65, 173);
+            txtFullName.Location = new Point(25, 173);
             txtFullName.Margin = new Padding(3, 5, 3, 5);
             txtFullName.Name = "txtFullName";
             txtFullName.PlaceholderText = "";
             txtFullName.ReadOnly = true;
             txtFullName.SelectedText = "";
             txtFullName.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            txtFullName.Size = new Size(864, 48);
+            txtFullName.Size = new Size(950, 48);
             txtFullName.TabIndex = 5;
             txtFullName.TabStop = false;
             // 
@@ -140,7 +140,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             lblAddress.Location = new Point(62, 245);
             lblAddress.Margin = new Padding(3, 4, 3, 4);
             lblAddress.Name = "lblAddress";
-            lblAddress.Size = new Size(150, 20);
+            lblAddress.Size = new Size(122, 17);
             lblAddress.TabIndex = 6;
             lblAddress.Text = "Complete Address";
             // 
@@ -160,7 +160,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtAddress.ReadOnly = true;
             txtAddress.SelectedText = "";
             txtAddress.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            txtAddress.Size = new Size(864, 48);
+            txtAddress.Size = new Size(784, 48);
             txtAddress.TabIndex = 7;
             txtAddress.TabStop = false;
             // 
@@ -171,7 +171,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             lblSubjectActivity.Location = new Point(62, 349);
             lblSubjectActivity.Margin = new Padding(3, 4, 3, 4);
             lblSubjectActivity.Name = "lblSubjectActivity";
-            lblSubjectActivity.Size = new Size(136, 20);
+            lblSubjectActivity.Size = new Size(112, 17);
             lblSubjectActivity.TabIndex = 8;
             lblSubjectActivity.Text = "Subject / Activity";
             // 
@@ -200,7 +200,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             lblQuantity.Location = new Point(491, 349);
             lblQuantity.Margin = new Padding(3, 4, 3, 4);
             lblQuantity.Name = "lblQuantity";
-            lblQuantity.Size = new Size(129, 20);
+            lblQuantity.Size = new Size(105, 17);
             lblQuantity.TabIndex = 10;
             lblQuantity.Text = "Quantity (if any)";
             // 
@@ -211,7 +211,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             nudQuantity.Margin = new Padding(3, 4, 3, 4);
             nudQuantity.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             nudQuantity.Name = "nudQuantity";
-            nudQuantity.Size = new Size(400, 26);
+            nudQuantity.Size = new Size(354, 23);
             nudQuantity.TabIndex = 1;
             nudQuantity.ThousandsSeparator = true;
             // 
@@ -222,7 +222,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             lblLocation.Location = new Point(62, 440);
             lblLocation.Margin = new Padding(3, 4, 3, 4);
             lblLocation.Name = "lblLocation";
-            lblLocation.Size = new Size(156, 20);
+            lblLocation.Size = new Size(127, 17);
             lblLocation.TabIndex = 12;
             lblLocation.Text = "Location of Activity";
             // 
@@ -241,7 +241,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtLocation.PlaceholderText = "";
             txtLocation.SelectedText = "";
             txtLocation.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            txtLocation.Size = new Size(864, 48);
+            txtLocation.Size = new Size(784, 48);
             txtLocation.TabIndex = 2;
             // 
             // lblPurpose
@@ -251,7 +251,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             lblPurpose.Location = new Point(62, 531);
             lblPurpose.Margin = new Padding(3, 4, 3, 4);
             lblPurpose.Name = "lblPurpose";
-            lblPurpose.Size = new Size(160, 20);
+            lblPurpose.Size = new Size(128, 17);
             lblPurpose.TabIndex = 14;
             lblPurpose.Text = "Purpose of Request";
             // 
@@ -270,7 +270,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtPurpose.PlaceholderText = "";
             txtPurpose.SelectedText = "";
             txtPurpose.ShadowDecoration.CustomizableEdges = customizableEdges10;
-            txtPurpose.Size = new Size(864, 120);
+            txtPurpose.Size = new Size(784, 120);
             txtPurpose.TabIndex = 3;
             // 
             // btnSubmitRequest
@@ -281,7 +281,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             btnSubmitRequest.FillColor = Color.FromArgb(18, 52, 86);
             btnSubmitRequest.Font = new Font("Arial Rounded MT Bold", 9.75F);
             btnSubmitRequest.ForeColor = Color.White;
-            btnSubmitRequest.Location = new Point(677, 733);
+            btnSubmitRequest.Location = new Point(721, 690);
             btnSubmitRequest.Margin = new Padding(3, 4, 3, 4);
             btnSubmitRequest.Name = "btnSubmitRequest";
             btnSubmitRequest.ShadowDecoration.CustomizableEdges = customizableEdges12;
@@ -292,10 +292,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // 
             // CertificateOfNoObjectionControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoScroll = true;
-            AutoScrollMinSize = new Size(871, 550);
             BackColor = Color.White;
             BackgroundImage = Properties.Resources._new;
             Controls.Add(lblFullName);
@@ -314,7 +312,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             Controls.Add(pnlHeader);
             Margin = new Padding(3, 4, 3, 4);
             Name = "CertificateOfNoObjectionControl";
-            Size = new Size(995, 867);
+            Size = new Size(1000, 761);
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nudQuantity).EndInit();

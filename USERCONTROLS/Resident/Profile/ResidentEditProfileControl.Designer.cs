@@ -39,6 +39,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges31 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges32 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             pnlHeader = new Panel();
+            pictureBox1 = new PictureBox();
             lblTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblSubtitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblUsername = new Guna.UI2.WinForms.Guna2HtmlLabel();
@@ -57,7 +58,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtLastName = new Guna.UI2.WinForms.Guna2TextBox();
             txtFirstName = new Guna.UI2.WinForms.Guna2TextBox();
             btnCancel = new Guna.UI2.WinForms.Guna2Button();
-            pictureBox1 = new PictureBox();
             pnlHeader.SuspendLayout();
             ((ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -72,8 +72,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Margin = new Padding(3, 4, 3, 4);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(995, 107);
+            pnlHeader.Size = new Size(1000, 107);
             pnlHeader.TabIndex = 0;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.BackgroundImageLayout = ImageLayout.Center;
+            pictureBox1.Image = Properties.Resources.download__7_;
+            pictureBox1.Location = new Point(14, 9);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(98, 95);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 2;
+            pictureBox1.TabStop = false;
             // 
             // lblTitle
             // 
@@ -83,7 +94,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblTitle.Location = new Point(129, 22);
             lblTitle.Margin = new Padding(3, 4, 3, 4);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(182, 42);
+            lblTitle.Size = new Size(149, 34);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Edit Profile";
             // 
@@ -94,7 +105,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblSubtitle.Location = new Point(129, 72);
             lblSubtitle.Margin = new Padding(3, 4, 3, 4);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(213, 20);
+            lblSubtitle.Size = new Size(179, 18);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "Edit your personal information. ";
             // 
@@ -105,7 +116,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblUsername.Location = new Point(43, 459);
             lblUsername.Margin = new Padding(3, 4, 3, 4);
             lblUsername.Name = "lblUsername";
-            lblUsername.Size = new Size(85, 20);
+            lblUsername.Size = new Size(70, 17);
             lblUsername.TabIndex = 8;
             lblUsername.Text = "Username";
             // 
@@ -114,10 +125,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblContactNumber.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblContactNumber.BackColor = Color.Transparent;
             lblContactNumber.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblContactNumber.Location = new Point(515, 251);
+            lblContactNumber.Location = new Point(644, 251);
             lblContactNumber.Margin = new Padding(3, 4, 3, 4);
             lblContactNumber.Name = "lblContactNumber";
-            lblContactNumber.Size = new Size(134, 20);
+            lblContactNumber.Size = new Size(110, 17);
             lblContactNumber.TabIndex = 6;
             lblContactNumber.Text = "Contact Number";
             // 
@@ -128,7 +139,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblAddress.Location = new Point(42, 355);
             lblAddress.Margin = new Padding(3, 4, 3, 4);
             lblAddress.Name = "lblAddress";
-            lblAddress.Size = new Size(70, 20);
+            lblAddress.Size = new Size(56, 17);
             lblAddress.TabIndex = 10;
             lblAddress.Text = "Address";
             // 
@@ -139,7 +150,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblMiddleInitial.Location = new Point(45, 251);
             lblMiddleInitial.Margin = new Padding(3, 4, 3, 4);
             lblMiddleInitial.Name = "lblMiddleInitial";
-            lblMiddleInitial.Size = new Size(26, 20);
+            lblMiddleInitial.Size = new Size(22, 17);
             lblMiddleInitial.TabIndex = 4;
             lblMiddleInitial.Text = "M.I";
             // 
@@ -150,7 +161,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblSuffix.Location = new Point(240, 251);
             lblSuffix.Margin = new Padding(3, 4, 3, 4);
             lblSuffix.Name = "lblSuffix";
-            lblSuffix.Size = new Size(46, 20);
+            lblSuffix.Size = new Size(39, 17);
             lblSuffix.TabIndex = 11;
             lblSuffix.Text = "Suffix";
             // 
@@ -159,10 +170,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblLastName.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblLastName.BackColor = Color.Transparent;
             lblLastName.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblLastName.Location = new Point(518, 147);
+            lblLastName.Location = new Point(525, 147);
             lblLastName.Margin = new Padding(3, 4, 3, 4);
             lblLastName.Name = "lblLastName";
-            lblLastName.Size = new Size(88, 20);
+            lblLastName.Size = new Size(72, 17);
             lblLastName.TabIndex = 2;
             lblLastName.Text = "Last Name";
             // 
@@ -170,10 +181,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblFirstName.BackColor = Color.Transparent;
             lblFirstName.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblFirstName.Location = new Point(41, 147);
+            lblFirstName.Location = new Point(25, 147);
             lblFirstName.Margin = new Padding(3, 4, 3, 4);
             lblFirstName.Name = "lblFirstName";
-            lblFirstName.Size = new Size(89, 20);
+            lblFirstName.Size = new Size(74, 17);
             lblFirstName.TabIndex = 0;
             lblFirstName.Text = "First Name";
             // 
@@ -190,7 +201,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnSaveChanges.FillColor = Color.FromArgb(18, 52, 86);
             btnSaveChanges.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnSaveChanges.ForeColor = Color.White;
-            btnSaveChanges.Location = new Point(760, 653);
+            btnSaveChanges.Location = new Point(823, 636);
             btnSaveChanges.Margin = new Padding(3, 4, 3, 4);
             btnSaveChanges.Name = "btnSaveChanges";
             btnSaveChanges.ShadowDecoration.CustomizableEdges = customizableEdges18;
@@ -225,13 +236,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtContactNumber.DefaultText = "";
             txtContactNumber.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtContactNumber.ForeColor = Color.Black;
-            txtContactNumber.Location = new Point(515, 280);
+            txtContactNumber.Location = new Point(644, 280);
             txtContactNumber.Margin = new Padding(3, 5, 3, 5);
             txtContactNumber.Name = "txtContactNumber";
             txtContactNumber.PlaceholderText = "";
             txtContactNumber.SelectedText = "";
             txtContactNumber.ShadowDecoration.CustomizableEdges = customizableEdges22;
-            txtContactNumber.Size = new Size(400, 48);
+            txtContactNumber.Size = new Size(334, 48);
             txtContactNumber.TabIndex = 7;
             // 
             // txtAddress
@@ -250,7 +261,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtAddress.PlaceholderText = "";
             txtAddress.SelectedText = "";
             txtAddress.ShadowDecoration.CustomizableEdges = customizableEdges24;
-            txtAddress.Size = new Size(690, 48);
+            txtAddress.Size = new Size(819, 48);
             txtAddress.TabIndex = 8;
             // 
             // txtMiddleInitial
@@ -281,7 +292,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             cmbSuffix.Location = new Point(240, 288);
             cmbSuffix.Margin = new Padding(3, 4, 3, 4);
             cmbSuffix.Name = "cmbSuffix";
-            cmbSuffix.Size = new Size(182, 27);
+            cmbSuffix.Size = new Size(182, 24);
             cmbSuffix.TabIndex = 6;
             // 
             // txtLastName
@@ -293,13 +304,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtLastName.DefaultText = "";
             txtLastName.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtLastName.ForeColor = Color.Black;
-            txtLastName.Location = new Point(517, 176);
+            txtLastName.Location = new Point(525, 176);
             txtLastName.Margin = new Padding(3, 5, 3, 5);
             txtLastName.Name = "txtLastName";
             txtLastName.PlaceholderText = "";
             txtLastName.SelectedText = "";
             txtLastName.ShadowDecoration.CustomizableEdges = customizableEdges28;
-            txtLastName.Size = new Size(400, 48);
+            txtLastName.Size = new Size(450, 48);
             txtLastName.TabIndex = 3;
             // 
             // txtFirstName
@@ -310,13 +321,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtFirstName.DefaultText = "";
             txtFirstName.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtFirstName.ForeColor = Color.Black;
-            txtFirstName.Location = new Point(39, 176);
+            txtFirstName.Location = new Point(25, 176);
             txtFirstName.Margin = new Padding(3, 5, 3, 5);
             txtFirstName.Name = "txtFirstName";
             txtFirstName.PlaceholderText = "";
             txtFirstName.SelectedText = "";
             txtFirstName.ShadowDecoration.CustomizableEdges = customizableEdges30;
-            txtFirstName.Size = new Size(400, 48);
+            txtFirstName.Size = new Size(450, 48);
             txtFirstName.TabIndex = 1;
             // 
             // btnCancel
@@ -334,7 +345,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnCancel.FillColor = Color.Transparent;
             btnCancel.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnCancel.ForeColor = Color.Red;
-            btnCancel.Location = new Point(574, 653);
+            btnCancel.Location = new Point(644, 636);
             btnCancel.Margin = new Padding(3, 4, 3, 4);
             btnCancel.Name = "btnCancel";
             btnCancel.ShadowDecoration.CustomizableEdges = customizableEdges32;
@@ -343,23 +354,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnCancel.Text = "Cancel";
             btnCancel.Click += btnCancel_Click;
             // 
-            // pictureBox1
-            // 
-            pictureBox1.BackgroundImageLayout = ImageLayout.Center;
-            pictureBox1.Image = Properties.Resources.download__7_;
-            pictureBox1.Location = new Point(14, 9);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(98, 95);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 2;
-            pictureBox1.TabStop = false;
-            // 
             // ResidentEditProfileControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoScroll = true;
-            AutoScrollMinSize = new Size(871, 650);
             BackColor = Color.White;
             BackgroundImage = Properties.Resources._new;
             Controls.Add(btnCancel);
@@ -381,7 +379,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             Controls.Add(txtUsername);
             Margin = new Padding(3, 4, 3, 4);
             Name = "ResidentEditProfileControl";
-            Size = new Size(995, 867);
+            Size = new Size(1000, 761);
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             ((ISupportInitialize)pictureBox1).EndInit();

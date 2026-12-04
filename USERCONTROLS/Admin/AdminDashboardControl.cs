@@ -17,6 +17,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             InitializeComponent();
             ShowDashboardContent();
         }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            pnlSidebar.Height = 761;
+        }
+
         private void btnDashboard_Click(object sender, EventArgs e)
         {
             ShowDashboardContent();

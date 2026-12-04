@@ -91,7 +91,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlWelcome.Location = new Point(0, 0);
             pnlWelcome.Margin = new Padding(3, 4, 3, 4);
             pnlWelcome.Name = "pnlWelcome";
-            pnlWelcome.Size = new Size(995, 107);
+            pnlWelcome.Size = new Size(1003, 107);
             pnlWelcome.TabIndex = 2;
             // 
             // guna2HtmlLabel1
@@ -101,7 +101,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2HtmlLabel1.Location = new Point(25, 72);
             guna2HtmlLabel1.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel1.Name = "guna2HtmlLabel1";
-            guna2HtmlLabel1.Size = new Size(371, 20);
+            guna2HtmlLabel1.Size = new Size(313, 18);
             guna2HtmlLabel1.TabIndex = 1;
             guna2HtmlLabel1.Text = "Select the certificate you need from the options below";
             // 
@@ -113,7 +113,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblWelcome.Location = new Point(23, 27);
             lblWelcome.Margin = new Padding(3, 4, 3, 4);
             lblWelcome.Name = "lblWelcome";
-            lblWelcome.Size = new Size(515, 42);
+            lblWelcome.Size = new Size(421, 34);
             lblWelcome.TabIndex = 0;
             lblWelcome.Text = "Choose a Document to Request";
             // 
@@ -180,7 +180,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlResidency.FillColor2 = Color.Gainsboro;
             pnlResidency.FillColor3 = Color.Gainsboro;
             pnlResidency.FillColor4 = Color.Gainsboro;
-            pnlResidency.Location = new Point(367, 147);
+            pnlResidency.Location = new Point(432, 147);
             pnlResidency.Margin = new Padding(3, 4, 3, 4);
             pnlResidency.Name = "pnlResidency";
             pnlResidency.ShadowDecoration.CustomizableEdges = customizableEdges8;
@@ -233,7 +233,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlIndigency.FillColor2 = Color.Gainsboro;
             pnlIndigency.FillColor3 = Color.Gainsboro;
             pnlIndigency.FillColor4 = Color.Gainsboro;
-            pnlIndigency.Location = new Point(677, 147);
+            pnlIndigency.Location = new Point(715, 147);
             pnlIndigency.Margin = new Padding(3, 4, 3, 4);
             pnlIndigency.Name = "pnlIndigency";
             pnlIndigency.ShadowDecoration.CustomizableEdges = customizableEdges12;
@@ -338,7 +338,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlBusinessCertificate.FillColor2 = Color.Gainsboro;
             pnlBusinessCertificate.FillColor3 = Color.Gainsboro;
             pnlBusinessCertificate.FillColor4 = Color.Gainsboro;
-            pnlBusinessCertificate.Location = new Point(367, 459);
+            pnlBusinessCertificate.Location = new Point(432, 459);
             pnlBusinessCertificate.Margin = new Padding(3, 4, 3, 4);
             pnlBusinessCertificate.Name = "pnlBusinessCertificate";
             pnlBusinessCertificate.ShadowDecoration.CustomizableEdges = customizableEdges20;
@@ -391,7 +391,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlNoObjection.FillColor2 = Color.Gainsboro;
             pnlNoObjection.FillColor3 = Color.Gainsboro;
             pnlNoObjection.FillColor4 = Color.Gainsboro;
-            pnlNoObjection.Location = new Point(677, 459);
+            pnlNoObjection.Location = new Point(715, 459);
             pnlNoObjection.Margin = new Padding(3, 4, 3, 4);
             pnlNoObjection.Name = "pnlNoObjection";
             pnlNoObjection.ShadowDecoration.CustomizableEdges = customizableEdges24;
@@ -435,10 +435,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // ResidentCertificateControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoScroll = true;
-            AutoScrollMinSize = new Size(871, 650);
             BackgroundImage = Properties.Resources.BG;
             Controls.Add(pnlNoObjection);
             Controls.Add(pnlBusinessCertificate);
@@ -449,7 +447,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             Controls.Add(pnlWelcome);
             Margin = new Padding(3, 4, 3, 4);
             Name = "ResidentCertificateControl";
-            Size = new Size(995, 867);
+            Size = new Size(1000, 761);
             pnlWelcome.ResumeLayout(false);
             pnlWelcome.PerformLayout();
             pnlBarangayClearance.ResumeLayout(false);

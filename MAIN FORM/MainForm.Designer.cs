@@ -29,13 +29,15 @@ namespace Barangay_E_Service_System
             pnlContent.Location = new Point(0, 0);
             pnlContent.Name = "pnlContent";
             pnlContent.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            pnlContent.Size = new Size(1100, 650);
+            pnlContent.Size = new Size(1250, 761);
             pnlContent.TabIndex = 0;
             // 
             // MainForm
             // 
-            ClientSize = new Size(1100, 650);
+            ClientSize = new Size(1250, 761);
             Controls.Add(pnlContent);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             ResumeLayout(false);

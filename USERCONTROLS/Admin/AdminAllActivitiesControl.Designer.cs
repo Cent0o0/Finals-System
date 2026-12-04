@@ -28,11 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             pnlWelcome = new Panel();
             lblSubtitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblWelcome = new Guna.UI2.WinForms.Guna2HtmlLabel();
@@ -53,24 +53,22 @@
             // 
             // pnlWelcome
             // 
-            pnlWelcome.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            pnlWelcome.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlWelcome.BackColor = Color.FromArgb(234, 245, 245);
             pnlWelcome.Controls.Add(lblSubtitle);
             pnlWelcome.Controls.Add(lblWelcome);
             pnlWelcome.Location = new Point(0, 0);
-            pnlWelcome.Margin = new Padding(3, 4, 3, 4);
             pnlWelcome.Name = "pnlWelcome";
-            pnlWelcome.Size = new Size(995, 107);
+            pnlWelcome.Size = new Size(1000, 80);
             pnlWelcome.TabIndex = 12;
             // 
             // lblSubtitle
             // 
             lblSubtitle.BackColor = Color.Transparent;
             lblSubtitle.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSubtitle.Location = new Point(25, 72);
-            lblSubtitle.Margin = new Padding(3, 4, 3, 4);
+            lblSubtitle.Location = new Point(25, 54);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(443, 20);
+            lblSubtitle.Size = new Size(371, 18);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "View and manage all resident requests and submitted activities.";
             // 
@@ -79,10 +77,9 @@
             lblWelcome.BackColor = Color.Transparent;
             lblWelcome.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblWelcome.ForeColor = Color.FromArgb(18, 52, 86);
-            lblWelcome.Location = new Point(23, 27);
-            lblWelcome.Margin = new Padding(3, 4, 3, 4);
+            lblWelcome.Location = new Point(23, 20);
             lblWelcome.Name = "lblWelcome";
-            lblWelcome.Size = new Size(201, 42);
+            lblWelcome.Size = new Size(167, 34);
             lblWelcome.TabIndex = 0;
             lblWelcome.Text = "All Activities";
             // 
@@ -91,7 +88,7 @@
             txtSearchActivities.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtSearchActivities.BorderColor = Color.Black;
             txtSearchActivities.BorderRadius = 5;
-            txtSearchActivities.CustomizableEdges = customizableEdges3;
+            txtSearchActivities.CustomizableEdges = customizableEdges1;
             txtSearchActivities.DefaultText = "";
             txtSearchActivities.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtSearchActivities.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -101,15 +98,15 @@
             txtSearchActivities.Font = new Font("Arial", 10F);
             txtSearchActivities.ForeColor = Color.Black;
             txtSearchActivities.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtSearchActivities.Location = new Point(25, 141);
-            txtSearchActivities.Margin = new Padding(3, 5, 3, 5);
+            txtSearchActivities.Location = new Point(25, 106);
+            txtSearchActivities.Margin = new Padding(3, 4, 3, 4);
             txtSearchActivities.MaxLength = 200;
             txtSearchActivities.Name = "txtSearchActivities";
             txtSearchActivities.PlaceholderForeColor = SystemColors.ActiveBorder;
             txtSearchActivities.PlaceholderText = "Search by Reference ID, Request Type, etc.....";
             txtSearchActivities.SelectedText = "";
-            txtSearchActivities.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            txtSearchActivities.Size = new Size(945, 48);
+            txtSearchActivities.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            txtSearchActivities.Size = new Size(950, 36);
             txtSearchActivities.TabIndex = 18;
             // 
             // dgvAllActivities
@@ -118,40 +115,39 @@
             dgvAllActivities.AllowUserToDeleteRows = false;
             dgvAllActivities.AllowUserToResizeColumns = false;
             dgvAllActivities.AllowUserToResizeRows = false;
-            dataGridViewCellStyle4.BackColor = Color.White;
-            dgvAllActivities.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.BackColor = Color.White;
+            dgvAllActivities.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvAllActivities.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             dgvAllActivities.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(18, 52, 86);
-            dataGridViewCellStyle5.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle5.ForeColor = Color.White;
-            dataGridViewCellStyle5.Padding = new Padding(10, 0, 10, 0);
-            dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(18, 52, 86);
-            dataGridViewCellStyle5.SelectionForeColor = Color.White;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
-            dgvAllActivities.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(18, 52, 86);
+            dataGridViewCellStyle2.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.Padding = new Padding(10, 0, 10, 0);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(18, 52, 86);
+            dataGridViewCellStyle2.SelectionForeColor = Color.White;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvAllActivities.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvAllActivities.ColumnHeadersHeight = 45;
             dgvAllActivities.Columns.AddRange(new DataGridViewColumn[] { ReferenceID, RequestType, DateSubmitted, Status, btnView, cmbAction, btnReturn, btnDelete });
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = Color.White;
-            dataGridViewCellStyle6.Font = new Font("Arial", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle6.ForeColor = Color.FromArgb(51, 65, 85);
-            dataGridViewCellStyle6.Padding = new Padding(6, 0, 10, 0);
-            dataGridViewCellStyle6.SelectionBackColor = Color.Teal;
-            dataGridViewCellStyle6.SelectionForeColor = Color.White;
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-            dgvAllActivities.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Arial", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(51, 65, 85);
+            dataGridViewCellStyle3.Padding = new Padding(6, 0, 10, 0);
+            dataGridViewCellStyle3.SelectionBackColor = Color.Teal;
+            dataGridViewCellStyle3.SelectionForeColor = Color.White;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvAllActivities.DefaultCellStyle = dataGridViewCellStyle3;
             dgvAllActivities.GridColor = Color.FromArgb(226, 232, 240);
-            dgvAllActivities.Location = new Point(26, 219);
-            dgvAllActivities.Margin = new Padding(3, 4, 3, 4);
+            dgvAllActivities.Location = new Point(25, 164);
             dgvAllActivities.MultiSelect = false;
             dgvAllActivities.Name = "dgvAllActivities";
             dgvAllActivities.RowHeadersVisible = false;
             dgvAllActivities.RowHeadersWidth = 51;
             dgvAllActivities.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             dgvAllActivities.RowTemplate.Height = 30;
-            dgvAllActivities.Size = new Size(944, 628);
+            dgvAllActivities.Size = new Size(950, 573);
             dgvAllActivities.TabIndex = 20;
             dgvAllActivities.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
             dgvAllActivities.ThemeStyle.GridColor = Color.FromArgb(226, 232, 240);
@@ -172,7 +168,6 @@
             ReferenceID.HeaderText = "Reference ID";
             ReferenceID.MinimumWidth = 6;
             ReferenceID.Name = "ReferenceID";
-            ReferenceID.Width = 115;
             // 
             // RequestType
             // 
@@ -181,7 +176,6 @@
             RequestType.HeaderText = "Request Type";
             RequestType.MinimumWidth = 6;
             RequestType.Name = "RequestType";
-            RequestType.Width = 140;
             // 
             // DateSubmitted
             // 
@@ -190,7 +184,6 @@
             DateSubmitted.HeaderText = "Date Submitted";
             DateSubmitted.MinimumWidth = 6;
             DateSubmitted.Name = "DateSubmitted";
-            DateSubmitted.Width = 135;
             // 
             // Status
             // 
@@ -199,7 +192,6 @@
             Status.HeaderText = "Status";
             Status.MinimumWidth = 6;
             Status.Name = "Status";
-            Status.Width = 95;
             // 
             // btnView
             // 
@@ -210,7 +202,6 @@
             btnView.Name = "btnView";
             btnView.Text = "View";
             btnView.UseColumnTextForButtonValue = true;
-            btnView.Width = 75;
             // 
             // cmbAction
             // 
@@ -222,7 +213,6 @@
             cmbAction.Name = "cmbAction";
             cmbAction.Resizable = DataGridViewTriState.True;
             cmbAction.ToolTipText = "Approve / Reject";
-            cmbAction.Width = 110;
             // 
             // btnReturn
             // 
@@ -233,7 +223,6 @@
             btnReturn.Name = "btnReturn";
             btnReturn.Text = "Return";
             btnReturn.UseColumnTextForButtonValue = true;
-            btnReturn.Width = 85;
             // 
             // btnDelete
             // 
@@ -244,33 +233,30 @@
             btnDelete.Name = "btnDelete";
             btnDelete.Text = "Delete";
             btnDelete.UseColumnTextForButtonValue = true;
-            btnDelete.Width = 85;
             // 
             // lblNoActivitiesFound
             // 
             lblNoActivitiesFound.AutoSize = false;
             lblNoActivitiesFound.BackColor = Color.White;
             lblNoActivitiesFound.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblNoActivitiesFound.Location = new Point(388, 532);
-            lblNoActivitiesFound.Margin = new Padding(3, 4, 3, 4);
+            lblNoActivitiesFound.Location = new Point(340, 399);
             lblNoActivitiesFound.Name = "lblNoActivitiesFound";
-            lblNoActivitiesFound.Size = new Size(162, 47);
+            lblNoActivitiesFound.Size = new Size(142, 35);
             lblNoActivitiesFound.TabIndex = 21;
             lblNoActivitiesFound.Text = "No activities found.";
             lblNoActivitiesFound.TextAlignment = ContentAlignment.MiddleCenter;
             // 
             // AdminAllActivitiesControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImage = Properties.Resources.BG;
             Controls.Add(lblNoActivitiesFound);
             Controls.Add(dgvAllActivities);
             Controls.Add(txtSearchActivities);
             Controls.Add(pnlWelcome);
-            Margin = new Padding(3, 4, 3, 4);
             Name = "AdminAllActivitiesControl";
-            Size = new Size(995, 867);
+            Size = new Size(1000, 761);
             pnlWelcome.ResumeLayout(false);
             pnlWelcome.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvAllActivities).EndInit();

@@ -17,7 +17,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         public ResidentHomeContentControl(string residentID) : this()
         {
-   
+
             this.residentID = residentID;
             LoadResidentRequests(residentID);
         }
@@ -378,5 +378,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             }
         }
 
+        private void ResidentHomeContentControl_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

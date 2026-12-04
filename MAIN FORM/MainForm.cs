@@ -14,7 +14,6 @@ namespace Barangay_E_Service_System //TEST GITHUB //test2
         public MainForm()
         {
             InitializeComponent();
-            Font = new Font("Arial", 9.75F);
             ShowResidentLoginControl();
         }
         public void ShowResidentLogin()

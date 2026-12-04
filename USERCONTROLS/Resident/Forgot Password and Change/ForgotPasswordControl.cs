@@ -11,6 +11,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ForgotPasswordControl()
         {
             InitializeComponent();
+            Resize += (_, _) => CenterRecoveryCard();
+            CenterRecoveryCard();
+        }
+
+        private void CenterRecoveryCard()
+        {
+            pnlCard.Left = Math.Max(24, (ClientSize.Width - pnlCard.Width) / 2);
+            pnlCard.Top = pnlLeft.Bottom + Math.Max(24,
+                (ClientSize.Height - pnlLeft.Height - pnlCard.Height) / 2);
         }
 
         private void btnContinue_Click(object sender, EventArgs e)

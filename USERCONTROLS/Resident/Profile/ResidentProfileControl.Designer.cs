@@ -22,13 +22,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void InitializeComponent()
         {
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges19 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges23 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges24 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges21 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges22 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             pnlHeader = new Panel();
+            pictureBox1 = new PictureBox();
             lblTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblSubtitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblUsername = new Guna.UI2.WinForms.Guna2HtmlLabel();
@@ -50,10 +51,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnDeleteAccount = new Guna.UI2.WinForms.Guna2Button();
             lblDeleteAccountDescription = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblDeleteAccountTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            pictureBox1 = new PictureBox();
             pnlHeader.SuspendLayout();
-            pnlDeleteAccount.SuspendLayout();
             ((ISupportInitialize)pictureBox1).BeginInit();
+            pnlDeleteAccount.SuspendLayout();
             SuspendLayout();
             // 
             // pnlHeader
@@ -66,8 +66,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Margin = new Padding(3, 4, 3, 4);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(995, 107);
+            pnlHeader.Size = new Size(1000, 107);
             pnlHeader.TabIndex = 0;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.BackgroundImageLayout = ImageLayout.Center;
+            pictureBox1.Image = Properties.Resources.download__7_;
+            pictureBox1.Location = new Point(13, 9);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(98, 95);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 3;
+            pictureBox1.TabStop = false;
             // 
             // lblTitle
             // 
@@ -77,7 +88,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblTitle.Location = new Point(126, 22);
             lblTitle.Margin = new Padding(3, 4, 3, 4);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(109, 42);
+            lblTitle.Size = new Size(89, 34);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Profile";
             // 
@@ -88,7 +99,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblSubtitle.Location = new Point(126, 72);
             lblSubtitle.Margin = new Padding(3, 4, 3, 4);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(476, 20);
+            lblSubtitle.Size = new Size(400, 18);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "View your personal information. Select Edit Profile to make changes.";
             // 
@@ -99,7 +110,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblUsername.Location = new Point(41, 459);
             lblUsername.Margin = new Padding(3, 4, 3, 4);
             lblUsername.Name = "lblUsername";
-            lblUsername.Size = new Size(85, 20);
+            lblUsername.Size = new Size(70, 17);
             lblUsername.TabIndex = 8;
             lblUsername.Text = "Username";
             // 
@@ -108,10 +119,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblContactNumber.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblContactNumber.BackColor = Color.Transparent;
             lblContactNumber.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblContactNumber.Location = new Point(506, 251);
+            lblContactNumber.Location = new Point(455, 251);
             lblContactNumber.Margin = new Padding(3, 4, 3, 4);
             lblContactNumber.Name = "lblContactNumber";
-            lblContactNumber.Size = new Size(134, 20);
+            lblContactNumber.Size = new Size(110, 17);
             lblContactNumber.TabIndex = 6;
             lblContactNumber.Text = "Contact Number";
             // 
@@ -122,7 +133,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblAddress.Location = new Point(41, 355);
             lblAddress.Margin = new Padding(3, 4, 3, 4);
             lblAddress.Name = "lblAddress";
-            lblAddress.Size = new Size(70, 20);
+            lblAddress.Size = new Size(56, 17);
             lblAddress.TabIndex = 10;
             lblAddress.Text = "Address";
             // 
@@ -133,7 +144,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblMiddleInitial.Location = new Point(41, 251);
             lblMiddleInitial.Margin = new Padding(3, 4, 3, 4);
             lblMiddleInitial.Name = "lblMiddleInitial";
-            lblMiddleInitial.Size = new Size(26, 20);
+            lblMiddleInitial.Size = new Size(22, 17);
             lblMiddleInitial.TabIndex = 4;
             lblMiddleInitial.Text = "M.I";
             // 
@@ -144,7 +155,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblSuffix.Location = new Point(240, 251);
             lblSuffix.Margin = new Padding(3, 4, 3, 4);
             lblSuffix.Name = "lblSuffix";
-            lblSuffix.Size = new Size(46, 20);
+            lblSuffix.Size = new Size(39, 17);
             lblSuffix.TabIndex = 11;
             lblSuffix.Text = "Suffix";
             // 
@@ -153,10 +164,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblLastName.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblLastName.BackColor = Color.Transparent;
             lblLastName.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblLastName.Location = new Point(506, 147);
+            lblLastName.Location = new Point(525, 147);
             lblLastName.Margin = new Padding(3, 4, 3, 4);
             lblLastName.Name = "lblLastName";
-            lblLastName.Size = new Size(88, 20);
+            lblLastName.Size = new Size(72, 17);
             lblLastName.TabIndex = 2;
             lblLastName.Text = "Last Name";
             // 
@@ -164,10 +175,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblFirstName.BackColor = Color.Transparent;
             lblFirstName.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblFirstName.Location = new Point(41, 147);
+            lblFirstName.Location = new Point(25, 147);
             lblFirstName.Margin = new Padding(3, 4, 3, 4);
             lblFirstName.Name = "lblFirstName";
-            lblFirstName.Size = new Size(89, 20);
+            lblFirstName.Size = new Size(74, 17);
             lblFirstName.TabIndex = 0;
             lblFirstName.Text = "First Name";
             // 
@@ -176,7 +187,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnSaveChanges.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnSaveChanges.BackColor = Color.Transparent;
             btnSaveChanges.BorderRadius = 5;
-            btnSaveChanges.CustomizableEdges = customizableEdges7;
+            btnSaveChanges.CustomizableEdges = customizableEdges19;
             btnSaveChanges.DisabledState.BorderColor = Color.DarkGray;
             btnSaveChanges.DisabledState.CustomBorderColor = Color.DarkGray;
             btnSaveChanges.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -184,10 +195,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnSaveChanges.FillColor = Color.FromArgb(18, 52, 86);
             btnSaveChanges.Font = new Font("Arial Rounded MT Bold", 9.75F);
             btnSaveChanges.ForeColor = Color.White;
-            btnSaveChanges.Location = new Point(645, 567);
+            btnSaveChanges.Location = new Point(541, 648);
             btnSaveChanges.Margin = new Padding(3, 4, 3, 4);
             btnSaveChanges.Name = "btnSaveChanges";
-            btnSaveChanges.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            btnSaveChanges.ShadowDecoration.CustomizableEdges = customizableEdges20;
             btnSaveChanges.Size = new Size(257, 60);
             btnSaveChanges.TabIndex = 10;
             btnSaveChanges.Text = "Edit Profile";
@@ -215,10 +226,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblContactNumberValue.BackColor = Color.Transparent;
             lblContactNumberValue.Font = new Font("Arial Rounded MT Bold", 9.75F);
             lblContactNumberValue.ForeColor = Color.Red;
-            lblContactNumberValue.Location = new Point(506, 280);
+            lblContactNumberValue.Location = new Point(455, 280);
             lblContactNumberValue.Margin = new Padding(3, 4, 3, 4);
             lblContactNumberValue.Name = "lblContactNumberValue";
-            lblContactNumberValue.Size = new Size(400, 48);
+            lblContactNumberValue.Size = new Size(343, 48);
             lblContactNumberValue.TabIndex = 7;
             lblContactNumberValue.Text = null;
             lblContactNumberValue.TextAlignment = ContentAlignment.MiddleLeft;
@@ -233,7 +244,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblAddressValue.Location = new Point(41, 384);
             lblAddressValue.Margin = new Padding(3, 4, 3, 4);
             lblAddressValue.Name = "lblAddressValue";
-            lblAddressValue.Size = new Size(864, 48);
+            lblAddressValue.Size = new Size(757, 48);
             lblAddressValue.TabIndex = 8;
             lblAddressValue.Text = null;
             lblAddressValue.TextAlignment = ContentAlignment.MiddleLeft;
@@ -273,10 +284,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblLastNameValue.BackColor = Color.Transparent;
             lblLastNameValue.Font = new Font("Arial Rounded MT Bold", 9.75F);
             lblLastNameValue.ForeColor = Color.Red;
-            lblLastNameValue.Location = new Point(506, 176);
+            lblLastNameValue.Location = new Point(525, 176);
             lblLastNameValue.Margin = new Padding(3, 4, 3, 4);
             lblLastNameValue.Name = "lblLastNameValue";
-            lblLastNameValue.Size = new Size(400, 48);
+            lblLastNameValue.Size = new Size(450, 48);
             lblLastNameValue.TabIndex = 3;
             lblLastNameValue.Text = null;
             lblLastNameValue.TextAlignment = ContentAlignment.MiddleLeft;
@@ -287,10 +298,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblFirstNameValue.BackColor = Color.Transparent;
             lblFirstNameValue.Font = new Font("Arial Rounded MT Bold", 9.75F);
             lblFirstNameValue.ForeColor = Color.Red;
-            lblFirstNameValue.Location = new Point(41, 176);
+            lblFirstNameValue.Location = new Point(25, 176);
             lblFirstNameValue.Margin = new Padding(3, 4, 3, 4);
             lblFirstNameValue.Name = "lblFirstNameValue";
-            lblFirstNameValue.Size = new Size(400, 48);
+            lblFirstNameValue.Size = new Size(450, 48);
             lblFirstNameValue.TabIndex = 1;
             lblFirstNameValue.Text = null;
             lblFirstNameValue.TextAlignment = ContentAlignment.MiddleLeft;
@@ -303,13 +314,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlDeleteAccount.Controls.Add(btnDeleteAccount);
             pnlDeleteAccount.Controls.Add(lblDeleteAccountDescription);
             pnlDeleteAccount.Controls.Add(lblDeleteAccountTitle);
-            pnlDeleteAccount.CustomizableEdges = customizableEdges11;
+            pnlDeleteAccount.CustomizableEdges = customizableEdges23;
             pnlDeleteAccount.FillColor = Color.White;
-            pnlDeleteAccount.Location = new Point(23, 655);
+            pnlDeleteAccount.Location = new Point(100, 440);
             pnlDeleteAccount.Margin = new Padding(3, 4, 3, 4);
             pnlDeleteAccount.Name = "pnlDeleteAccount";
-            pnlDeleteAccount.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            pnlDeleteAccount.Size = new Size(949, 183);
+            pnlDeleteAccount.ShadowDecoration.CustomizableEdges = customizableEdges24;
+            pnlDeleteAccount.Size = new Size(826, 183);
             pnlDeleteAccount.TabIndex = 12;
             // 
             // btnDeleteAccount
@@ -317,7 +328,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnDeleteAccount.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnDeleteAccount.BackColor = Color.Transparent;
             btnDeleteAccount.BorderRadius = 5;
-            btnDeleteAccount.CustomizableEdges = customizableEdges9;
+            btnDeleteAccount.CustomizableEdges = customizableEdges21;
             btnDeleteAccount.DisabledState.BorderColor = Color.DarkGray;
             btnDeleteAccount.DisabledState.CustomBorderColor = Color.DarkGray;
             btnDeleteAccount.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -325,10 +336,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnDeleteAccount.FillColor = Color.Red;
             btnDeleteAccount.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnDeleteAccount.ForeColor = Color.White;
-            btnDeleteAccount.Location = new Point(625, 109);
+            btnDeleteAccount.Location = new Point(544, 109);
             btnDeleteAccount.Margin = new Padding(3, 4, 3, 4);
             btnDeleteAccount.Name = "btnDeleteAccount";
-            btnDeleteAccount.ShadowDecoration.CustomizableEdges = customizableEdges10;
+            btnDeleteAccount.ShadowDecoration.CustomizableEdges = customizableEdges22;
             btnDeleteAccount.Size = new Size(257, 60);
             btnDeleteAccount.TabIndex = 13;
             btnDeleteAccount.Text = "Delete Account";
@@ -342,7 +353,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblDeleteAccountDescription.Location = new Point(23, 79);
             lblDeleteAccountDescription.Margin = new Padding(3, 4, 3, 4);
             lblDeleteAccountDescription.Name = "lblDeleteAccountDescription";
-            lblDeleteAccountDescription.Size = new Size(994, 23);
+            lblDeleteAccountDescription.Size = new Size(826, 23);
             lblDeleteAccountDescription.TabIndex = 1;
             lblDeleteAccountDescription.Text = "Permanently delete your account and all related records. This action cannot be undone.";
             // 
@@ -353,27 +364,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblDeleteAccountTitle.Location = new Point(23, 24);
             lblDeleteAccountTitle.Margin = new Padding(3, 4, 3, 4);
             lblDeleteAccountTitle.Name = "lblDeleteAccountTitle";
-            lblDeleteAccountTitle.Size = new Size(243, 25);
+            lblDeleteAccountTitle.Size = new Size(202, 20);
             lblDeleteAccountTitle.TabIndex = 0;
             lblDeleteAccountTitle.Text = "Delete Personal Account";
             // 
-            // pictureBox1
-            // 
-            pictureBox1.BackgroundImageLayout = ImageLayout.Center;
-            pictureBox1.Image = Properties.Resources.download__7_;
-            pictureBox1.Location = new Point(13, 9);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(98, 95);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 3;
-            pictureBox1.TabStop = false;
-            // 
             // ResidentProfileControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoScroll = true;
-            AutoScrollMinSize = new Size(871, 650);
             BackColor = Color.White;
             Controls.Add(pnlDeleteAccount);
             Controls.Add(lblFirstNameValue);
@@ -394,12 +392,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             Controls.Add(lblUsernameValue);
             Margin = new Padding(3, 4, 3, 4);
             Name = "ResidentProfileControl";
-            Size = new Size(995, 867);
+            Size = new Size(1000, 761);
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
+            ((ISupportInitialize)pictureBox1).EndInit();
             pnlDeleteAccount.ResumeLayout(false);
             pnlDeleteAccount.PerformLayout();
-            ((ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }

@@ -44,7 +44,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlWelcome.Location = new Point(0, 0);
             pnlWelcome.Margin = new Padding(3, 4, 3, 4);
             pnlWelcome.Name = "pnlWelcome";
-            pnlWelcome.Size = new Size(995, 107);
+            pnlWelcome.Size = new Size(1003, 107);
             pnlWelcome.TabIndex = 9;
             // 
             // guna2HtmlLabel1
@@ -54,7 +54,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2HtmlLabel1.Location = new Point(25, 72);
             guna2HtmlLabel1.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel1.Name = "guna2HtmlLabel1";
-            guna2HtmlLabel1.Size = new Size(373, 20);
+            guna2HtmlLabel1.Size = new Size(311, 18);
             guna2HtmlLabel1.TabIndex = 2;
             guna2HtmlLabel1.Text = "Choose equipment to reserve for your event or activity";
             // 
@@ -66,30 +66,27 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblWelcome.Location = new Point(23, 27);
             lblWelcome.Margin = new Padding(3, 4, 3, 4);
             lblWelcome.Name = "lblWelcome";
-            lblWelcome.Size = new Size(334, 42);
+            lblWelcome.Size = new Size(275, 34);
             lblWelcome.TabIndex = 0;
             lblWelcome.Text = "Available Equipment";
             // 
             // flpEquipmentContainer
             // 
-            flpEquipmentContainer.AutoScroll = true;
-            flpEquipmentContainer.Location = new Point(0, 104);
+            flpEquipmentContainer.Location = new Point(25, 115);
             flpEquipmentContainer.Margin = new Padding(3, 4, 3, 4);
             flpEquipmentContainer.Name = "flpEquipmentContainer";
-            flpEquipmentContainer.Size = new Size(995, 763);
+            flpEquipmentContainer.Size = new Size(950, 642);
             flpEquipmentContainer.TabIndex = 11;
             // 
             // ResidentReservationControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoScroll = true;
-            AutoScrollMinSize = new Size(871, 650);
             Controls.Add(flpEquipmentContainer);
             Controls.Add(pnlWelcome);
             Margin = new Padding(3, 4, 3, 4);
             Name = "ResidentReservationControl";
-            Size = new Size(995, 867);
+            Size = new Size(1000, 761);
             pnlWelcome.ResumeLayout(false);
             pnlWelcome.PerformLayout();
             ResumeLayout(false);

@@ -163,7 +163,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     }
                 }
 
-                MessageBox.Show("Your Certificate for Business request was submitted successfully.\n\n" +"Reference ID: " + referenceID, "Request Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Your Certificate for Business request was submitted successfully.\n\n" + "Reference ID: " + referenceID, "Request Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 Barangay_E_Service_System.MainForm mainForm =
                     FindForm() as Barangay_E_Service_System.MainForm;
@@ -185,5 +185,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
         }
 
+        private void lblDateEstablished_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
