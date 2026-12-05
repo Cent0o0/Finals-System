@@ -1,5 +1,7 @@
 using Barangay_E_Service_System.DATA;
 using Barangay_E_Service_System;
+using System.Drawing;
+using System.IO;
 using Microsoft.Data.SqlClient;
 using System;
 using System.Windows.Forms;
@@ -9,16 +11,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
     public partial class ResidentProfileControl : UserControl
     {
         private string residentID;
+
         private ResidentDashboardControl? dashboardControl;
-
-        public ResidentProfileControl()
-        {
-            InitializeComponent();
-        }
-
         public ResidentProfileControl(string residentID, ResidentDashboardControl dashboardControl)
         {
             InitializeComponent();
+            picProfile.SizeMode = PictureBoxSizeMode.Zoom;
             this.residentID = residentID;
             this.dashboardControl = dashboardControl;
             LoadProfile();
@@ -31,7 +29,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
-                    string query = "SELECT FirstName, LastName, MiddleInitial, Suffix, Address, ContactNumber, Username, FullName FROM dbo.Residents WHERE ResidentID = @ResidentID";
+                    string query = "SELECT FirstName, LastName, MiddleInitial, Suffix, Address, ContactNumber, Username, FullName, ProfilePicture  FROM dbo.Residents WHERE ResidentID = @ResidentID";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -48,6 +46,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 lblAddressValue.Text = reader["Address"].ToString();
                                 lblContactNumberValue.Text = reader["ContactNumber"].ToString();
                                 lblUsernameValue.Text = reader["Username"].ToString();
+                                if (reader["ProfilePicture"] != DBNull.Value)
+                                {
+                                    byte[] imageData = (byte[])reader["ProfilePicture"];
+
+                                    MemoryStream stream = new MemoryStream(imageData);
+                                    picProfile.Image = Image.FromStream(stream);
+                                }
+                                else
+                                {
+                                    picProfile.Image = null;
+                                }
 
                                 if (string.IsNullOrWhiteSpace(lblFirstNameValue.Text) ||
                                     string.IsNullOrWhiteSpace(lblLastNameValue.Text))
@@ -178,6 +187,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             {
                 MessageBox.Show("Could not delete your account: " + ex.Message, "Account Deletion Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void ResidentProfileControl_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

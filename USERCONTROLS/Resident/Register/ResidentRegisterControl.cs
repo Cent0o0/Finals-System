@@ -70,6 +70,26 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 txtUsername.Focus();
                 return;
             }
+            string contactNumber = txtContactNumber.Text.Trim();
+
+            if (contactNumber.Length != 11)
+            {
+                MessageBox.Show("Contact number must contain exactly 11 digits.");
+                txtContactNumber.Focus();
+                return;
+            }
+            else if (!contactNumber.StartsWith("09"))
+            {
+                MessageBox.Show("Contact number must start with 09.");
+                txtContactNumber.Focus();
+                return;
+            }
+            else if (!System.Text.RegularExpressions.Regex.IsMatch(contactNumber, @"^[0-9]+$"))
+            {
+                MessageBox.Show("Contact number must contain numbers only.");
+                txtContactNumber.Focus();
+                return;
+            }
             if (txtPassword.Text.Length < 8)
             {
                 MessageBox.Show("Password must be at least 8 characters.");
@@ -91,18 +111,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             string firstName = txtFirstName.Text.Trim();
             string lastName = txtLastName.Text.Trim();
             string address = txtAddress.Text.Trim();
-            string contactNumber = txtContactNumber.Text.Trim();
             string username = txtUsername.Text.Trim();
 
             if (firstName.Length > 50 || lastName.Length > 50)
             {
                 MessageBox.Show("First name and last name must be 50 characters or fewer.");
-                return;
-            }
-            if (contactNumber.Length > 20)
-            {
-                MessageBox.Show("Contact number must be 20 characters or fewer.");
-                txtContactNumber.Focus();
                 return;
             }
             if (address.Length > 200)
@@ -172,10 +185,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         }
                     }
 
-                    string insertQuery = @"INSERT INTO dbo.Residents
-                                           (FullName, Address, ContactNumber, Username, PasswordHash,
-                                            FirstName, LastName, MiddleInitial, Suffix)
-                                           VALUES
+                    string insertQuery = @"INSERT INTO dbo.Residents (FullName, Address, ContactNumber, Username, PasswordHash, FirstName, LastName, MiddleInitial, Suffix) VALUES
                                            (@FullName, @Address, @ContactNumber, @Username, @PasswordHash,
                                             @FirstName, @LastName, @MiddleInitial, @Suffix);";
 

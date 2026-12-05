@@ -328,3 +328,6 @@ UNION ALL SELECT N'EquipmentReservations', COUNT_BIG(*) FROM dbo.EquipmentReserv
 UNION ALL SELECT N'Residents', COUNT_BIG(*) FROM dbo.Residents
 ORDER BY TableName;
 GO
+
+ALTER TABLE dbo.Residents
+ADD ProfilePicture VARBINARY(MAX) NULL;

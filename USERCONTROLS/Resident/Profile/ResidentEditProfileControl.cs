@@ -2,6 +2,9 @@ using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System;
 using System.Windows.Forms;
+using System.Drawing;
+using System.IO;
+using System.Drawing.Imaging;
 
 namespace Barangay_E_Service_System.USERCONTROLS.Resident
 {
@@ -17,15 +20,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private string originalAddress = "";
         private string originalContactNumber = "";
         private string originalUsername = "";
-
-        public ResidentEditProfileControl()
-        {
-            InitializeComponent();
-        }
-
+        private byte[] selectedProfilePicture = null;
+        private bool profilePictureChanged = false;
         public ResidentEditProfileControl(string residentID, ResidentDashboardControl dashboardControl)
         {
             InitializeComponent();
+            picProfile.SizeMode = PictureBoxSizeMode.Zoom;
             this.residentID = residentID;
             this.dashboardControl = dashboardControl;
             LoadProfile();
@@ -38,7 +38,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
-                    string query = "SELECT FirstName, LastName, MiddleInitial, Suffix, Address, ContactNumber, Username, FullName FROM dbo.Residents WHERE ResidentID = @ResidentID";
+                    string query = "SELECT FirstName, LastName, MiddleInitial, Suffix, Address, ContactNumber, Username, FullName, ProfilePicture FROM dbo.Residents WHERE ResidentID = @ResidentID";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -60,6 +60,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 txtAddress.Text = reader["Address"].ToString();
                                 txtContactNumber.Text = reader["ContactNumber"].ToString();
                                 txtUsername.Text = reader["Username"].ToString();
+                                if (reader["ProfilePicture"] != DBNull.Value)
+                                {
+                                    byte[] imageData = (byte[])reader["ProfilePicture"];
+
+                                    MemoryStream stream = new MemoryStream(imageData);
+                                    picProfile.Image = Image.FromStream(stream);
+                                }
+                                else
+                                {
+                                    picProfile.Image = null;
+                                }
 
                                 if (string.IsNullOrWhiteSpace(txtFirstName.Text) ||
                                     string.IsNullOrWhiteSpace(txtLastName.Text))
@@ -136,7 +147,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return;
             }
 
-            if (!HasProfileChanged())
+            if (!HasProfileChanged() && !profilePictureChanged)
             {
                 MessageBox.Show("No profile changes were made.", "No Changes");
                 return;
@@ -279,7 +290,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         return;
                     }
 
-                    string updateQuery = "UPDATE dbo.Residents SET FirstName = @FirstName, LastName = @LastName, MiddleInitial = @MiddleInitial, Suffix = @Suffix, FullName = @FullName, Address = @Address, ContactNumber = @ContactNumber, Username = @Username WHERE ResidentID = @ResidentID";
+                    string updateQuery = "UPDATE dbo.Residents SET FirstName = @FirstName, LastName = @LastName, MiddleInitial = @MiddleInitial, Suffix = @Suffix, FullName = @FullName, Address = @Address, ContactNumber = @ContactNumber, Username = @Username";
+
+                    if (profilePictureChanged)
+                    {
+                        updateQuery += ", ProfilePicture = @ProfilePicture";
+                    }
+
+                    updateQuery += " WHERE ResidentID = @ResidentID";
                     using (SqlCommand updateCommand = new SqlCommand(updateQuery, connection))
                     {
                         updateCommand.Parameters.AddWithValue("@FirstName", txtFirstName.Text.Trim());
@@ -290,8 +308,20 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         updateCommand.Parameters.AddWithValue("@Address", txtAddress.Text.Trim());
                         updateCommand.Parameters.AddWithValue("@ContactNumber", txtContactNumber.Text.Trim());
                         updateCommand.Parameters.AddWithValue("@Username", txtUsername.Text.Trim());
+                        if (profilePictureChanged)
+                        {
+                            if (selectedProfilePicture == null)
+                            {
+                                updateCommand.Parameters.AddWithValue("@ProfilePicture", DBNull.Value);
+                            }
+                            else
+                            {
+                                updateCommand.Parameters.AddWithValue("@ProfilePicture", selectedProfilePicture);
+                            }
+                        }
                         updateCommand.Parameters.AddWithValue("@ResidentID", residentID);
                         updateCommand.ExecuteNonQuery();
+
                     }
 
                     if (dashboardControl != null)
@@ -314,9 +344,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            if (HasProfileChanged())
+            if (HasProfileChanged() || profilePictureChanged)
             {
-                DialogResult result = MessageBox.Show("Discard your unsaved changes?","Cancel Editing", MessageBoxButtons.YesNo,MessageBoxIcon.Question
+                DialogResult result = MessageBox.Show("Discard your unsaved changes?", "Cancel Editing", MessageBoxButtons.YesNo, MessageBoxIcon.Question
                 );
 
                 if (result != DialogResult.Yes)
@@ -329,6 +359,38 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             {
                 dashboardControl.ShowProfileControl();
             }
+        }
+
+        private void ResidentEditProfileControl_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnChoosePicture_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+
+            openFileDialog.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
+
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                selectedProfilePicture = File.ReadAllBytes(openFileDialog.FileName);
+
+                Image selectedImage = Image.FromFile(openFileDialog.FileName);
+                picProfile.Image = new Bitmap(selectedImage);
+                selectedImage.Dispose();
+
+                profilePictureChanged = true;
+            }
+
+            openFileDialog.Dispose();
+        }
+
+        private void btnRemovePicture_Click(object sender, EventArgs e)
+        {
+            picProfile.Image = null;
+            selectedProfilePicture = null;
+            profilePictureChanged = true;
         }
     }
 }
