@@ -60,19 +60,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlWelcome.Controls.Add(lblComplaintSubtitle);
             pnlWelcome.Controls.Add(lblWelcome);
             pnlWelcome.Location = new Point(0, 0);
-            pnlWelcome.Margin = new Padding(3, 4, 3, 4);
+            pnlWelcome.Margin = new Padding(3, 5, 3, 5);
             pnlWelcome.Name = "pnlWelcome";
-            pnlWelcome.Size = new Size(1003, 107);
+            pnlWelcome.Size = new Size(1146, 143);
             pnlWelcome.TabIndex = 9;
             // 
             // lblComplaintSubtitle
             // 
             lblComplaintSubtitle.BackColor = Color.Transparent;
             lblComplaintSubtitle.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblComplaintSubtitle.Location = new Point(25, 72);
-            lblComplaintSubtitle.Margin = new Padding(3, 4, 3, 4);
+            lblComplaintSubtitle.Location = new Point(29, 96);
+            lblComplaintSubtitle.Margin = new Padding(3, 5, 3, 5);
             lblComplaintSubtitle.Name = "lblComplaintSubtitle";
-            lblComplaintSubtitle.Size = new Size(318, 18);
+            lblComplaintSubtitle.Size = new Size(376, 20);
             lblComplaintSubtitle.TabIndex = 3;
             lblComplaintSubtitle.Text = "Report a community concern to your barangay officials";
             // 
@@ -81,10 +81,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblWelcome.BackColor = Color.Transparent;
             lblWelcome.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblWelcome.ForeColor = Color.Black;
-            lblWelcome.Location = new Point(23, 27);
-            lblWelcome.Margin = new Padding(3, 4, 3, 4);
+            lblWelcome.Location = new Point(26, 36);
+            lblWelcome.Margin = new Padding(3, 5, 3, 5);
             lblWelcome.Name = "lblWelcome";
-            lblWelcome.Size = new Size(266, 34);
+            lblWelcome.Size = new Size(321, 42);
             lblWelcome.TabIndex = 0;
             lblWelcome.Text = "Submit a Complaint";
             // 
@@ -100,11 +100,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnSubmitComplaint.FillColor = Color.FromArgb(18, 52, 86);
             btnSubmitComplaint.Font = new Font("Arial", 9.75F, FontStyle.Bold);
             btnSubmitComplaint.ForeColor = Color.White;
-            btnSubmitComplaint.Location = new Point(721, 663);
-            btnSubmitComplaint.Margin = new Padding(3, 4, 3, 4);
+            btnSubmitComplaint.Location = new Point(824, 884);
+            btnSubmitComplaint.Margin = new Padding(3, 5, 3, 5);
             btnSubmitComplaint.Name = "btnSubmitComplaint";
             btnSubmitComplaint.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            btnSubmitComplaint.Size = new Size(257, 35);
+            btnSubmitComplaint.Size = new Size(294, 47);
             btnSubmitComplaint.TabIndex = 12;
             btnSubmitComplaint.Text = "Submit Complaint";
             btnSubmitComplaint.Click += btnSubmitComplaint_Click;
@@ -118,13 +118,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dtpIncidentDate.FillColor = Color.White;
             dtpIncidentDate.Font = new Font("Arial", 10F);
             dtpIncidentDate.Format = DateTimePickerFormat.Long;
-            dtpIncidentDate.Location = new Point(25, 588);
-            dtpIncidentDate.Margin = new Padding(3, 4, 3, 4);
+            dtpIncidentDate.Location = new Point(29, 784);
+            dtpIncidentDate.Margin = new Padding(3, 5, 3, 5);
             dtpIncidentDate.MaxDate = new DateTime(2026, 12, 1, 0, 0, 0, 0);
             dtpIncidentDate.MinDate = new DateTime(1753, 1, 1, 0, 0, 0, 0);
             dtpIncidentDate.Name = "dtpIncidentDate";
             dtpIncidentDate.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            dtpIncidentDate.Size = new Size(400, 40);
+            dtpIncidentDate.Size = new Size(457, 53);
             dtpIncidentDate.TabIndex = 11;
             dtpIncidentDate.Value = new DateTime(2026, 12, 1, 0, 0, 0, 0);
             // 
@@ -132,10 +132,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblIncidentDate.BackColor = Color.Transparent;
             lblIncidentDate.Font = new Font("Arial", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblIncidentDate.Location = new Point(22, 558);
-            lblIncidentDate.Margin = new Padding(3, 4, 3, 4);
+            lblIncidentDate.Location = new Point(25, 744);
+            lblIncidentDate.Margin = new Padding(3, 5, 3, 5);
             lblIncidentDate.Name = "lblIncidentDate";
-            lblIncidentDate.Size = new Size(103, 18);
+            lblIncidentDate.Size = new Size(122, 21);
             lblIncidentDate.TabIndex = 10;
             lblIncidentDate.Text = "Date of Incident";
             // 
@@ -154,25 +154,25 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtDescription.Font = new Font("Arial", 10F);
             txtDescription.ForeColor = Color.Black;
             txtDescription.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtDescription.Location = new Point(25, 372);
-            txtDescription.Margin = new Padding(3, 5, 3, 5);
+            txtDescription.Location = new Point(29, 496);
+            txtDescription.Margin = new Padding(3, 7, 3, 7);
             txtDescription.MaxLength = 1000;
             txtDescription.Multiline = true;
             txtDescription.Name = "txtDescription";
             txtDescription.PlaceholderText = "";
             txtDescription.SelectedText = "";
             txtDescription.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            txtDescription.Size = new Size(950, 160);
+            txtDescription.Size = new Size(1086, 213);
             txtDescription.TabIndex = 9;
             // 
             // lblDescription
             // 
             lblDescription.BackColor = Color.Transparent;
             lblDescription.Font = new Font("Arial", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDescription.Location = new Point(22, 342);
-            lblDescription.Margin = new Padding(3, 4, 3, 4);
+            lblDescription.Location = new Point(25, 456);
+            lblDescription.Margin = new Padding(3, 5, 3, 5);
             lblDescription.Name = "lblDescription";
-            lblDescription.Size = new Size(139, 18);
+            lblDescription.Size = new Size(168, 21);
             lblDescription.TabIndex = 8;
             lblDescription.Text = "Complain Description";
             // 
@@ -191,24 +191,24 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtIncidentLocation.Font = new Font("Arial", 10F);
             txtIncidentLocation.ForeColor = Color.Black;
             txtIncidentLocation.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtIncidentLocation.Location = new Point(25, 268);
-            txtIncidentLocation.Margin = new Padding(3, 5, 3, 5);
+            txtIncidentLocation.Location = new Point(29, 357);
+            txtIncidentLocation.Margin = new Padding(3, 7, 3, 7);
             txtIncidentLocation.MaxLength = 200;
             txtIncidentLocation.Name = "txtIncidentLocation";
             txtIncidentLocation.PlaceholderText = "";
             txtIncidentLocation.SelectedText = "";
             txtIncidentLocation.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            txtIncidentLocation.Size = new Size(950, 40);
+            txtIncidentLocation.Size = new Size(1086, 53);
             txtIncidentLocation.TabIndex = 7;
             // 
             // lblIncidentLocation
             // 
             lblIncidentLocation.BackColor = Color.Transparent;
             lblIncidentLocation.Font = new Font("Arial", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblIncidentLocation.Location = new Point(22, 238);
-            lblIncidentLocation.Margin = new Padding(3, 4, 3, 4);
+            lblIncidentLocation.Location = new Point(25, 317);
+            lblIncidentLocation.Margin = new Padding(3, 5, 3, 5);
             lblIncidentLocation.Name = "lblIncidentLocation";
-            lblIncidentLocation.Size = new Size(109, 18);
+            lblIncidentLocation.Size = new Size(129, 21);
             lblIncidentLocation.TabIndex = 6;
             lblIncidentLocation.Text = "Incident location";
             // 
@@ -227,29 +227,28 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             cmbCategory.ForeColor = Color.Black;
             cmbCategory.ItemHeight = 30;
             cmbCategory.Items.AddRange(new object[] { "Noise Complaint", "Neighbor Dispute", "Garbage or Sanitation", "Public Disturbance", "Property Damage", "Other" });
-            cmbCategory.Location = new Point(25, 166);
-            cmbCategory.Margin = new Padding(3, 4, 3, 4);
+            cmbCategory.Location = new Point(29, 221);
+            cmbCategory.Margin = new Padding(3, 5, 3, 5);
             cmbCategory.Name = "cmbCategory";
             cmbCategory.ShadowDecoration.CustomizableEdges = customizableEdges10;
-            cmbCategory.Size = new Size(950, 36);
+            cmbCategory.Size = new Size(1085, 36);
             cmbCategory.TabIndex = 5;
             // 
             // lblCategory
             // 
             lblCategory.BackColor = Color.Transparent;
             lblCategory.Font = new Font("Arial", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblCategory.Location = new Point(22, 137);
-            lblCategory.Margin = new Padding(3, 4, 3, 4);
+            lblCategory.Location = new Point(25, 183);
+            lblCategory.Margin = new Padding(3, 5, 3, 5);
             lblCategory.Name = "lblCategory";
-            lblCategory.Size = new Size(129, 18);
+            lblCategory.Size = new Size(155, 21);
             lblCategory.TabIndex = 4;
             lblCategory.Text = "Complaint Category";
             // 
             // ResidentComplaintControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackgroundImage = Properties.Resources._new;
             Controls.Add(btnSubmitComplaint);
             Controls.Add(dtpIncidentDate);
             Controls.Add(lblIncidentDate);
@@ -260,9 +259,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             Controls.Add(cmbCategory);
             Controls.Add(lblCategory);
             Controls.Add(pnlWelcome);
-            Margin = new Padding(3, 4, 3, 4);
+            Margin = new Padding(3, 5, 3, 5);
             Name = "ResidentComplaintControl";
-            Size = new Size(1000, 761);
+            Size = new Size(1143, 1015);
             pnlWelcome.ResumeLayout(false);
             pnlWelcome.PerformLayout();
             ResumeLayout(false);

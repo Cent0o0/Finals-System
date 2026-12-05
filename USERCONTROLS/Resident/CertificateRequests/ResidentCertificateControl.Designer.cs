@@ -89,19 +89,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlWelcome.Controls.Add(guna2HtmlLabel1);
             pnlWelcome.Controls.Add(lblWelcome);
             pnlWelcome.Location = new Point(0, 0);
-            pnlWelcome.Margin = new Padding(3, 4, 3, 4);
+            pnlWelcome.Margin = new Padding(3, 5, 3, 5);
             pnlWelcome.Name = "pnlWelcome";
-            pnlWelcome.Size = new Size(1003, 107);
+            pnlWelcome.Size = new Size(1146, 143);
             pnlWelcome.TabIndex = 2;
             // 
             // guna2HtmlLabel1
             // 
             guna2HtmlLabel1.BackColor = Color.Transparent;
             guna2HtmlLabel1.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            guna2HtmlLabel1.Location = new Point(25, 72);
-            guna2HtmlLabel1.Margin = new Padding(3, 4, 3, 4);
+            guna2HtmlLabel1.Location = new Point(29, 96);
+            guna2HtmlLabel1.Margin = new Padding(3, 5, 3, 5);
             guna2HtmlLabel1.Name = "guna2HtmlLabel1";
-            guna2HtmlLabel1.Size = new Size(313, 18);
+            guna2HtmlLabel1.Size = new Size(371, 20);
             guna2HtmlLabel1.TabIndex = 1;
             guna2HtmlLabel1.Text = "Select the certificate you need from the options below";
             // 
@@ -110,10 +110,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblWelcome.BackColor = Color.Transparent;
             lblWelcome.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblWelcome.ForeColor = Color.FromArgb(18, 52, 86);
-            lblWelcome.Location = new Point(23, 27);
-            lblWelcome.Margin = new Padding(3, 4, 3, 4);
+            lblWelcome.Location = new Point(26, 36);
+            lblWelcome.Margin = new Padding(3, 5, 3, 5);
             lblWelcome.Name = "lblWelcome";
-            lblWelcome.Size = new Size(421, 34);
+            lblWelcome.Size = new Size(515, 42);
             lblWelcome.TabIndex = 0;
             lblWelcome.Text = "Choose a Document to Request";
             // 
@@ -129,11 +129,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlBarangayClearance.FillColor2 = Color.Gainsboro;
             pnlBarangayClearance.FillColor3 = Color.Gainsboro;
             pnlBarangayClearance.FillColor4 = Color.Gainsboro;
-            pnlBarangayClearance.Location = new Point(23, 147);
-            pnlBarangayClearance.Margin = new Padding(3, 4, 3, 4);
+            pnlBarangayClearance.Location = new Point(26, 196);
+            pnlBarangayClearance.Margin = new Padding(3, 5, 3, 5);
             pnlBarangayClearance.Name = "pnlBarangayClearance";
             pnlBarangayClearance.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            pnlBarangayClearance.Size = new Size(300, 230);
+            pnlBarangayClearance.Size = new Size(343, 307);
             pnlBarangayClearance.TabIndex = 3;
             // 
             // btnRequestClearance
@@ -149,11 +149,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnRequestClearance.FillColor = Color.FromArgb(18, 52, 86);
             btnRequestClearance.Font = new Font("Arial", 9.75F);
             btnRequestClearance.ForeColor = Color.White;
-            btnRequestClearance.Location = new Point(58, 145);
-            btnRequestClearance.Margin = new Padding(3, 4, 3, 4);
+            btnRequestClearance.Location = new Point(66, 193);
+            btnRequestClearance.Margin = new Padding(3, 5, 3, 5);
             btnRequestClearance.Name = "btnRequestClearance";
             btnRequestClearance.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            btnRequestClearance.Size = new Size(184, 37);
+            btnRequestClearance.Size = new Size(210, 49);
             btnRequestClearance.TabIndex = 5;
             btnRequestClearance.Text = "Request Certificate";
             btnRequestClearance.Click += btnRequestClearance_Click;
@@ -163,10 +163,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblBarangayClearance.AutoSize = false;
             lblBarangayClearance.BackColor = Color.Transparent;
             lblBarangayClearance.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblBarangayClearance.Location = new Point(19, 31);
-            lblBarangayClearance.Margin = new Padding(3, 4, 3, 4);
+            lblBarangayClearance.Location = new Point(22, 41);
+            lblBarangayClearance.Margin = new Padding(3, 5, 3, 5);
             lblBarangayClearance.Name = "lblBarangayClearance";
-            lblBarangayClearance.Size = new Size(224, 53);
+            lblBarangayClearance.Size = new Size(256, 71);
             lblBarangayClearance.TabIndex = 3;
             lblBarangayClearance.Text = "Barangay Clearance";
             lblBarangayClearance.TextAlignment = ContentAlignment.MiddleLeft;
@@ -184,11 +184,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlResidency.FillColor2 = Color.Gainsboro;
             pnlResidency.FillColor3 = Color.Gainsboro;
             pnlResidency.FillColor4 = Color.Gainsboro;
-            pnlResidency.Location = new Point(350, 147);
-            pnlResidency.Margin = new Padding(3, 4, 3, 4);
+            pnlResidency.Location = new Point(400, 196);
+            pnlResidency.Margin = new Padding(3, 5, 3, 5);
             pnlResidency.Name = "pnlResidency";
             pnlResidency.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            pnlResidency.Size = new Size(300, 230);
+            pnlResidency.Size = new Size(343, 307);
             pnlResidency.TabIndex = 6;
             // 
             // btnRequestResidency
@@ -204,11 +204,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnRequestResidency.FillColor = Color.FromArgb(18, 52, 86);
             btnRequestResidency.Font = new Font("Arial", 9.75F);
             btnRequestResidency.ForeColor = Color.White;
-            btnRequestResidency.Location = new Point(58, 145);
-            btnRequestResidency.Margin = new Padding(3, 4, 3, 4);
+            btnRequestResidency.Location = new Point(66, 193);
+            btnRequestResidency.Margin = new Padding(3, 5, 3, 5);
             btnRequestResidency.Name = "btnRequestResidency";
             btnRequestResidency.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            btnRequestResidency.Size = new Size(184, 37);
+            btnRequestResidency.Size = new Size(210, 49);
             btnRequestResidency.TabIndex = 5;
             btnRequestResidency.Text = "Request Certificate";
             btnRequestResidency.Click += btnRequestResidency_Click;
@@ -218,10 +218,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2HtmlLabel3.AutoSize = false;
             guna2HtmlLabel3.BackColor = Color.Transparent;
             guna2HtmlLabel3.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel3.Location = new Point(19, 31);
-            guna2HtmlLabel3.Margin = new Padding(3, 4, 3, 4);
+            guna2HtmlLabel3.Location = new Point(22, 41);
+            guna2HtmlLabel3.Margin = new Padding(3, 5, 3, 5);
             guna2HtmlLabel3.Name = "guna2HtmlLabel3";
-            guna2HtmlLabel3.Size = new Size(224, 53);
+            guna2HtmlLabel3.Size = new Size(256, 71);
             guna2HtmlLabel3.TabIndex = 3;
             guna2HtmlLabel3.Text = "Certificate of Residency";
             guna2HtmlLabel3.TextAlignment = ContentAlignment.MiddleLeft;
@@ -239,11 +239,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlIndigency.FillColor2 = Color.Gainsboro;
             pnlIndigency.FillColor3 = Color.Gainsboro;
             pnlIndigency.FillColor4 = Color.Gainsboro;
-            pnlIndigency.Location = new Point(677, 147);
-            pnlIndigency.Margin = new Padding(3, 4, 3, 4);
+            pnlIndigency.Location = new Point(774, 196);
+            pnlIndigency.Margin = new Padding(3, 5, 3, 5);
             pnlIndigency.Name = "pnlIndigency";
             pnlIndigency.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            pnlIndigency.Size = new Size(300, 230);
+            pnlIndigency.Size = new Size(343, 307);
             pnlIndigency.TabIndex = 7;
             // 
             // btnRequestIndigency
@@ -259,11 +259,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnRequestIndigency.FillColor = Color.FromArgb(18, 52, 86);
             btnRequestIndigency.Font = new Font("Arial", 9.75F);
             btnRequestIndigency.ForeColor = Color.White;
-            btnRequestIndigency.Location = new Point(58, 145);
-            btnRequestIndigency.Margin = new Padding(3, 4, 3, 4);
+            btnRequestIndigency.Location = new Point(66, 193);
+            btnRequestIndigency.Margin = new Padding(3, 5, 3, 5);
             btnRequestIndigency.Name = "btnRequestIndigency";
             btnRequestIndigency.ShadowDecoration.CustomizableEdges = customizableEdges10;
-            btnRequestIndigency.Size = new Size(184, 37);
+            btnRequestIndigency.Size = new Size(210, 49);
             btnRequestIndigency.TabIndex = 5;
             btnRequestIndigency.Text = "Request Certificate";
             btnRequestIndigency.Click += btnRequestIndigency_Click;
@@ -273,10 +273,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2HtmlLabel4.AutoSize = false;
             guna2HtmlLabel4.BackColor = Color.Transparent;
             guna2HtmlLabel4.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel4.Location = new Point(19, 31);
-            guna2HtmlLabel4.Margin = new Padding(3, 4, 3, 4);
+            guna2HtmlLabel4.Location = new Point(22, 41);
+            guna2HtmlLabel4.Margin = new Padding(3, 5, 3, 5);
             guna2HtmlLabel4.Name = "guna2HtmlLabel4";
-            guna2HtmlLabel4.Size = new Size(224, 53);
+            guna2HtmlLabel4.Size = new Size(256, 71);
             guna2HtmlLabel4.TabIndex = 3;
             guna2HtmlLabel4.Text = "Certificate of Indigency";
             guna2HtmlLabel4.TextAlignment = ContentAlignment.MiddleLeft;
@@ -293,11 +293,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlGoodMoral.FillColor2 = Color.Gainsboro;
             pnlGoodMoral.FillColor3 = Color.Gainsboro;
             pnlGoodMoral.FillColor4 = Color.Gainsboro;
-            pnlGoodMoral.Location = new Point(23, 459);
-            pnlGoodMoral.Margin = new Padding(3, 4, 3, 4);
+            pnlGoodMoral.Location = new Point(26, 612);
+            pnlGoodMoral.Margin = new Padding(3, 5, 3, 5);
             pnlGoodMoral.Name = "pnlGoodMoral";
             pnlGoodMoral.ShadowDecoration.CustomizableEdges = customizableEdges16;
-            pnlGoodMoral.Size = new Size(300, 230);
+            pnlGoodMoral.Size = new Size(343, 307);
             pnlGoodMoral.TabIndex = 6;
             // 
             // btnRequestGoodMoral
@@ -313,11 +313,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnRequestGoodMoral.FillColor = Color.FromArgb(18, 52, 86);
             btnRequestGoodMoral.Font = new Font("Arial", 9.75F);
             btnRequestGoodMoral.ForeColor = Color.White;
-            btnRequestGoodMoral.Location = new Point(58, 145);
-            btnRequestGoodMoral.Margin = new Padding(3, 4, 3, 4);
+            btnRequestGoodMoral.Location = new Point(66, 193);
+            btnRequestGoodMoral.Margin = new Padding(3, 5, 3, 5);
             btnRequestGoodMoral.Name = "btnRequestGoodMoral";
             btnRequestGoodMoral.ShadowDecoration.CustomizableEdges = customizableEdges14;
-            btnRequestGoodMoral.Size = new Size(184, 37);
+            btnRequestGoodMoral.Size = new Size(210, 49);
             btnRequestGoodMoral.TabIndex = 5;
             btnRequestGoodMoral.Text = "Request Certificate";
             btnRequestGoodMoral.Click += btnRequestGoodMoral_Click;
@@ -327,10 +327,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2HtmlLabel5.AutoSize = false;
             guna2HtmlLabel5.BackColor = Color.Transparent;
             guna2HtmlLabel5.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel5.Location = new Point(19, 31);
-            guna2HtmlLabel5.Margin = new Padding(3, 4, 3, 4);
+            guna2HtmlLabel5.Location = new Point(22, 41);
+            guna2HtmlLabel5.Margin = new Padding(3, 5, 3, 5);
             guna2HtmlLabel5.Name = "guna2HtmlLabel5";
-            guna2HtmlLabel5.Size = new Size(224, 53);
+            guna2HtmlLabel5.Size = new Size(256, 71);
             guna2HtmlLabel5.TabIndex = 3;
             guna2HtmlLabel5.Text = "Certificate of Good \r\nMoral Character";
             guna2HtmlLabel5.TextAlignment = ContentAlignment.MiddleLeft;
@@ -348,11 +348,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlBusinessCertificate.FillColor2 = Color.Gainsboro;
             pnlBusinessCertificate.FillColor3 = Color.Gainsboro;
             pnlBusinessCertificate.FillColor4 = Color.Gainsboro;
-            pnlBusinessCertificate.Location = new Point(350, 459);
-            pnlBusinessCertificate.Margin = new Padding(3, 4, 3, 4);
+            pnlBusinessCertificate.Location = new Point(400, 612);
+            pnlBusinessCertificate.Margin = new Padding(3, 5, 3, 5);
             pnlBusinessCertificate.Name = "pnlBusinessCertificate";
             pnlBusinessCertificate.ShadowDecoration.CustomizableEdges = customizableEdges20;
-            pnlBusinessCertificate.Size = new Size(300, 230);
+            pnlBusinessCertificate.Size = new Size(343, 307);
             pnlBusinessCertificate.TabIndex = 7;
             // 
             // btnRequestBusiness
@@ -368,11 +368,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnRequestBusiness.FillColor = Color.FromArgb(18, 52, 86);
             btnRequestBusiness.Font = new Font("Arial", 9.75F);
             btnRequestBusiness.ForeColor = Color.White;
-            btnRequestBusiness.Location = new Point(58, 145);
-            btnRequestBusiness.Margin = new Padding(3, 4, 3, 4);
+            btnRequestBusiness.Location = new Point(66, 193);
+            btnRequestBusiness.Margin = new Padding(3, 5, 3, 5);
             btnRequestBusiness.Name = "btnRequestBusiness";
             btnRequestBusiness.ShadowDecoration.CustomizableEdges = customizableEdges18;
-            btnRequestBusiness.Size = new Size(184, 37);
+            btnRequestBusiness.Size = new Size(210, 49);
             btnRequestBusiness.TabIndex = 5;
             btnRequestBusiness.Text = "Request Certificate";
             btnRequestBusiness.Click += btnRequestBusiness_Click;
@@ -382,10 +382,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2HtmlLabel6.AutoSize = false;
             guna2HtmlLabel6.BackColor = Color.Transparent;
             guna2HtmlLabel6.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel6.Location = new Point(19, 31);
-            guna2HtmlLabel6.Margin = new Padding(3, 4, 3, 4);
+            guna2HtmlLabel6.Location = new Point(22, 41);
+            guna2HtmlLabel6.Margin = new Padding(3, 5, 3, 5);
             guna2HtmlLabel6.Name = "guna2HtmlLabel6";
-            guna2HtmlLabel6.Size = new Size(224, 53);
+            guna2HtmlLabel6.Size = new Size(256, 71);
             guna2HtmlLabel6.TabIndex = 3;
             guna2HtmlLabel6.Text = "Certificate for Business";
             guna2HtmlLabel6.TextAlignment = ContentAlignment.MiddleLeft;
@@ -403,11 +403,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlNoObjection.FillColor2 = Color.Gainsboro;
             pnlNoObjection.FillColor3 = Color.Gainsboro;
             pnlNoObjection.FillColor4 = Color.Gainsboro;
-            pnlNoObjection.Location = new Point(677, 460);
-            pnlNoObjection.Margin = new Padding(3, 4, 3, 4);
+            pnlNoObjection.Location = new Point(774, 613);
+            pnlNoObjection.Margin = new Padding(3, 5, 3, 5);
             pnlNoObjection.Name = "pnlNoObjection";
             pnlNoObjection.ShadowDecoration.CustomizableEdges = customizableEdges24;
-            pnlNoObjection.Size = new Size(300, 230);
+            pnlNoObjection.Size = new Size(343, 307);
             pnlNoObjection.TabIndex = 8;
             pnlNoObjection.Paint += pnlNoObjection_Paint;
             // 
@@ -424,11 +424,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnRequestNoObjection.FillColor = Color.FromArgb(18, 52, 86);
             btnRequestNoObjection.Font = new Font("Arial", 9.75F);
             btnRequestNoObjection.ForeColor = Color.White;
-            btnRequestNoObjection.Location = new Point(58, 145);
-            btnRequestNoObjection.Margin = new Padding(3, 4, 3, 4);
+            btnRequestNoObjection.Location = new Point(66, 193);
+            btnRequestNoObjection.Margin = new Padding(3, 5, 3, 5);
             btnRequestNoObjection.Name = "btnRequestNoObjection";
             btnRequestNoObjection.ShadowDecoration.CustomizableEdges = customizableEdges22;
-            btnRequestNoObjection.Size = new Size(184, 37);
+            btnRequestNoObjection.Size = new Size(210, 49);
             btnRequestNoObjection.TabIndex = 5;
             btnRequestNoObjection.Text = "Request Certificate";
             btnRequestNoObjection.Click += btnRequestNoObjection_Click;
@@ -438,19 +438,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2HtmlLabel7.AutoSize = false;
             guna2HtmlLabel7.BackColor = Color.Transparent;
             guna2HtmlLabel7.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel7.Location = new Point(17, 31);
-            guna2HtmlLabel7.Margin = new Padding(3, 4, 3, 4);
+            guna2HtmlLabel7.Location = new Point(19, 41);
+            guna2HtmlLabel7.Margin = new Padding(3, 5, 3, 5);
             guna2HtmlLabel7.Name = "guna2HtmlLabel7";
-            guna2HtmlLabel7.Size = new Size(224, 53);
+            guna2HtmlLabel7.Size = new Size(256, 71);
             guna2HtmlLabel7.TabIndex = 3;
             guna2HtmlLabel7.Text = "Certificate of No Objection";
             guna2HtmlLabel7.TextAlignment = ContentAlignment.MiddleLeft;
             // 
             // ResidentCertificateControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackgroundImage = Properties.Resources.BG;
             Controls.Add(pnlNoObjection);
             Controls.Add(pnlBusinessCertificate);
             Controls.Add(pnlGoodMoral);
@@ -458,9 +457,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             Controls.Add(pnlResidency);
             Controls.Add(pnlBarangayClearance);
             Controls.Add(pnlWelcome);
-            Margin = new Padding(3, 4, 3, 4);
+            Margin = new Padding(3, 5, 3, 5);
             Name = "ResidentCertificateControl";
-            Size = new Size(1000, 761);
+            Size = new Size(1143, 1015);
             pnlWelcome.ResumeLayout(false);
             pnlWelcome.PerformLayout();
             pnlBarangayClearance.ResumeLayout(false);
