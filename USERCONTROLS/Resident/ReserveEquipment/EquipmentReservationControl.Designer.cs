@@ -68,7 +68,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Margin = new Padding(3, 5, 3, 5);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(1143, 143);
+            pnlHeader.Size = new Size(1000, 107);
             pnlHeader.TabIndex = 0;
             // 
             // lblTitle
@@ -76,10 +76,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblTitle.BackColor = Color.Transparent;
             lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold);
             lblTitle.ForeColor = Color.Black;
-            lblTitle.Location = new Point(26, 28);
+            lblTitle.Location = new Point(23, 21);
             lblTitle.Margin = new Padding(3, 5, 3, 5);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(321, 42);
+            lblTitle.Size = new Size(850, 34);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Reserve Equipment";
             // 
@@ -87,10 +87,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblSubtitle.BackColor = Color.Transparent;
             lblSubtitle.Font = new Font("Arial", 9.75F);
-            lblSubtitle.Location = new Point(29, 95);
+            lblSubtitle.Location = new Point(25, 71);
             lblSubtitle.Margin = new Padding(3, 5, 3, 5);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(441, 20);
+            lblSubtitle.Size = new Size(900, 20);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "Choose the quantity and provide the details for your reservation.";
             // 
@@ -99,9 +99,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblEquipmentName.AutoSize = true;
             lblEquipmentName.Font = new Font("Arial", 15F, FontStyle.Bold);
             lblEquipmentName.ForeColor = Color.FromArgb(18, 52, 86);
-            lblEquipmentName.Location = new Point(23, 177);
+            lblEquipmentName.Location = new Point(20, 133);
             lblEquipmentName.Name = "lblEquipmentName";
-            lblEquipmentName.Size = new Size(211, 30);
+            lblEquipmentName.Size = new Size(185, 30);
             lblEquipmentName.TabIndex = 1;
             lblEquipmentName.Text = "Equipment name";
             // 
@@ -110,9 +110,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblAvailableQuantity.AutoSize = true;
             lblAvailableQuantity.Font = new Font("Arial", 9.75F);
             lblAvailableQuantity.ForeColor = Color.DimGray;
-            lblAvailableQuantity.Location = new Point(25, 235);
+            lblAvailableQuantity.Location = new Point(22, 176);
             lblAvailableQuantity.Name = "lblAvailableQuantity";
-            lblAvailableQuantity.Size = new Size(154, 19);
+            lblAvailableQuantity.Size = new Size(135, 19);
             lblAvailableQuantity.TabIndex = 2;
             lblAvailableQuantity.Text = "Available quantity: 0";
             // 
@@ -120,19 +120,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblQuantity.AutoSize = true;
             lblQuantity.Font = new Font("Arial", 9.75F, FontStyle.Bold);
-            lblQuantity.Location = new Point(561, 308);
+            lblQuantity.Location = new Point(491, 231);
             lblQuantity.Name = "lblQuantity";
-            lblQuantity.Size = new Size(76, 19);
+            lblQuantity.Size = new Size(66, 19);
             lblQuantity.TabIndex = 3;
             lblQuantity.Text = "Quantity";
             // 
             // numQuantity
             // 
             numQuantity.Font = new Font("Arial", 10F);
-            numQuantity.Location = new Point(566, 347);
+            numQuantity.Location = new Point(495, 260);
             numQuantity.Margin = new Padding(3, 5, 3, 5);
             numQuantity.Name = "numQuantity";
-            numQuantity.Size = new Size(405, 27);
+            numQuantity.Size = new Size(354, 27);
             numQuantity.TabIndex = 0;
             numQuantity.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
@@ -140,9 +140,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblEventName.AutoSize = true;
             lblEventName.Font = new Font("Arial", 9.75F, FontStyle.Bold);
-            lblEventName.Location = new Point(23, 308);
+            lblEventName.Location = new Point(20, 231);
             lblEventName.Name = "lblEventName";
-            lblEventName.Size = new Size(103, 19);
+            lblEventName.Size = new Size(90, 19);
             lblEventName.TabIndex = 4;
             lblEventName.Text = "Event Name";
             // 
@@ -155,23 +155,23 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtEventName.DefaultText = "";
             txtEventName.Font = new Font("Arial", 10F);
             txtEventName.ForeColor = Color.Black;
-            txtEventName.Location = new Point(26, 347);
+            txtEventName.Location = new Point(23, 260);
             txtEventName.Margin = new Padding(3, 7, 3, 7);
             txtEventName.MaxLength = 100;
             txtEventName.Name = "txtEventName";
             txtEventName.PlaceholderText = "";
             txtEventName.SelectedText = "";
             txtEventName.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            txtEventName.Size = new Size(456, 53);
+            txtEventName.Size = new Size(399, 40);
             txtEventName.TabIndex = 1;
             // 
             // lblEventDate
             // 
             lblEventDate.AutoSize = true;
             lblEventDate.Font = new Font("Arial", 9.75F, FontStyle.Bold);
-            lblEventDate.Location = new Point(25, 453);
+            lblEventDate.Location = new Point(22, 340);
             lblEventDate.Name = "lblEventDate";
-            lblEventDate.Size = new Size(95, 19);
+            lblEventDate.Size = new Size(83, 19);
             lblEventDate.TabIndex = 6;
             lblEventDate.Text = "Event Date";
             // 
@@ -179,20 +179,20 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             dtpEventDate.Font = new Font("Arial", 10F);
             dtpEventDate.Format = DateTimePickerFormat.Short;
-            dtpEventDate.Location = new Point(29, 492);
+            dtpEventDate.Location = new Point(25, 369);
             dtpEventDate.Margin = new Padding(3, 5, 3, 5);
             dtpEventDate.MinDate = new DateTime(2026, 11, 17, 0, 0, 0, 0);
             dtpEventDate.Name = "dtpEventDate";
-            dtpEventDate.Size = new Size(514, 27);
+            dtpEventDate.Size = new Size(450, 27);
             dtpEventDate.TabIndex = 2;
             // 
             // lblPurpose
             // 
             lblPurpose.AutoSize = true;
             lblPurpose.Font = new Font("Arial", 9.75F, FontStyle.Bold);
-            lblPurpose.Location = new Point(25, 571);
+            lblPurpose.Location = new Point(22, 428);
             lblPurpose.Name = "lblPurpose";
-            lblPurpose.Size = new Size(75, 19);
+            lblPurpose.Size = new Size(66, 19);
             lblPurpose.TabIndex = 10;
             lblPurpose.Text = "Purpose";
             // 
@@ -205,7 +205,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtPurpose.DefaultText = "";
             txtPurpose.Font = new Font("Arial", 10F);
             txtPurpose.ForeColor = Color.Black;
-            txtPurpose.Location = new Point(29, 609);
+            txtPurpose.Location = new Point(25, 457);
             txtPurpose.Margin = new Padding(3, 7, 3, 7);
             txtPurpose.MaxLength = 500;
             txtPurpose.Multiline = true;
@@ -213,7 +213,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtPurpose.PlaceholderText = "";
             txtPurpose.SelectedText = "";
             txtPurpose.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            txtPurpose.Size = new Size(1043, 196);
+            txtPurpose.Size = new Size(913, 147);
             txtPurpose.TabIndex = 4;
             // 
             // btnSubmit
@@ -225,11 +225,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnSubmit.FillColor = Color.FromArgb(18, 52, 86);
             btnSubmit.Font = new Font("Arial", 9.75F, FontStyle.Bold);
             btnSubmit.ForeColor = Color.White;
-            btnSubmit.Location = new Point(824, 884);
+            btnSubmit.Location = new Point(721, 663);
             btnSubmit.Margin = new Padding(3, 5, 3, 5);
             btnSubmit.Name = "btnSubmit";
             btnSubmit.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            btnSubmit.Size = new Size(248, 53);
+            btnSubmit.Size = new Size(217, 40);
             btnSubmit.TabIndex = 5;
             btnSubmit.Text = "Submit Reservation";
             btnSubmit.Click += btnSubmit_Click;
@@ -238,9 +238,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Arial", 9.75F, FontStyle.Bold);
-            label1.Location = new Point(566, 448);
+            label1.Location = new Point(495, 336);
             label1.Name = "label1";
-            label1.Size = new Size(104, 19);
+            label1.Size = new Size(91, 19);
             label1.TabIndex = 12;
             label1.Text = "Return Date";
             // 
@@ -248,11 +248,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             dtpReturnDate.Font = new Font("Arial", 10F);
             dtpReturnDate.Format = DateTimePickerFormat.Short;
-            dtpReturnDate.Location = new Point(600, 487);
+            dtpReturnDate.Location = new Point(525, 365);
             dtpReturnDate.Margin = new Padding(3, 5, 3, 5);
             dtpReturnDate.MinDate = new DateTime(2026, 11, 17, 0, 0, 0, 0);
             dtpReturnDate.Name = "dtpReturnDate";
-            dtpReturnDate.Size = new Size(514, 27);
+            dtpReturnDate.Size = new Size(450, 27);
             dtpReturnDate.TabIndex = 11;
             // 
             // EquipmentReservationControl
@@ -276,7 +276,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             Controls.Add(pnlHeader);
             Margin = new Padding(3, 5, 3, 5);
             Name = "EquipmentReservationControl";
-            Size = new Size(1143, 1015);
+            Size = new Size(1000, 761);
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numQuantity).EndInit();

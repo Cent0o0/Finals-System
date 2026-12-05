@@ -115,6 +115,10 @@ namespace Barangay_E_Service_System //TEST GITHUB //test2
             pnlContent.Controls.Add(adminDashboard);
         }
 
+        private void pnlContent_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
 

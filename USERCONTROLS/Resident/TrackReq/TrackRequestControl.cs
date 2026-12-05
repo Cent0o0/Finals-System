@@ -433,11 +433,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
                                                value + Environment.NewLine;
                                 }
 
-                                MessageBox.Show(
-                                    details,
-                                    "My Request Details - " + referenceID,
-                                    MessageBoxButtons.OK,
-                                    MessageBoxIcon.Information);
+                                MessageBox.Show(details,"My Request Details - " + referenceID, MessageBoxButtons.OK, MessageBoxIcon.Information);
                             }
                             else
                             {
@@ -459,15 +455,56 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
         {
             if (referenceID.StartsWith("CRT-"))
             {
-                MessageBox.Show("Certificate Request selected for editing.");
+                try
+                {
+                    using (SqlConnection connection = DatabaseConnection.GetConnection())
+                    {
+                        connection.Open();
+
+                        string query = @"SELECT CertificateType
+                                 FROM dbo.CertificateRequests
+                                 WHERE ReferenceID = @ReferenceID
+                                 AND ResidentID = @ResidentID
+                                 AND Status = 'Pending'";
+
+                        using (SqlCommand command = new SqlCommand(query, connection))
+                        {
+                            command.Parameters.AddWithValue("@ReferenceID", referenceID);
+                            command.Parameters.AddWithValue("@ResidentID", residentID);
+
+                            string certificateType = command.ExecuteScalar()?.ToString();
+
+                            if (certificateType == "Barangay Clearance")
+                            {
+                                Barangay_E_Service_System.MainForm mainForm =
+                                    FindForm() as Barangay_E_Service_System.MainForm;
+
+                                if (mainForm != null)
+                                {
+                                    mainForm.ShowResidentDashboardContent(
+                                        new Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests.BarangayClearanceControl(
+                                            residentID, referenceID));
+                                }
+                            }
+                            else
+                            {
+                                MessageBox.Show("This certificate type is not connected to editing yet.");
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Unable to open the request for editing: " + ex.Message);
+                }
             }
             else if (referenceID.StartsWith("CMP-"))
             {
-                MessageBox.Show("Complaint Request selected for editing.");
+                MessageBox.Show("Complaint editing will be connected next.");
             }
             else if (referenceID.StartsWith("RSV-"))
             {
-                MessageBox.Show("Equipment Reservation selected for editing.");
+                MessageBox.Show("Equipment reservation editing will be connected next.");
             }
         }
     }

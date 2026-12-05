@@ -68,17 +68,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             pnlWelcome.Location = new Point(0, 0);
             pnlWelcome.Margin = new Padding(3, 5, 3, 5);
             pnlWelcome.Name = "pnlWelcome";
-            pnlWelcome.Size = new Size(1294, 143);
+            pnlWelcome.Size = new Size(1123, 107);
             pnlWelcome.TabIndex = 14;
             // 
             // lblSubtitle
             // 
             lblSubtitle.BackColor = Color.Transparent;
             lblSubtitle.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSubtitle.Location = new Point(29, 96);
+            lblSubtitle.Location = new Point(25, 72);
             lblSubtitle.Margin = new Padding(3, 5, 3, 5);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(345, 20);
+            lblSubtitle.Size = new Size(299, 20);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "View and manage registered barangay residents.";
             // 
@@ -87,10 +87,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             lblWelcome.BackColor = Color.Transparent;
             lblWelcome.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblWelcome.ForeColor = Color.FromArgb(18, 52, 86);
-            lblWelcome.Location = new Point(26, 36);
+            lblWelcome.Location = new Point(23, 27);
             lblWelcome.Margin = new Padding(3, 5, 3, 5);
             lblWelcome.Name = "lblWelcome";
-            lblWelcome.Size = new Size(307, 42);
+            lblWelcome.Size = new Size(266, 42);
             lblWelcome.TabIndex = 0;
             lblWelcome.Text = "Resident Accounts";
             // 
@@ -109,7 +109,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             txtSearchResident.Font = new Font("Arial", 10F);
             txtSearchResident.ForeColor = Color.Black;
             txtSearchResident.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtSearchResident.Location = new Point(29, 188);
+            txtSearchResident.Location = new Point(25, 141);
             txtSearchResident.Margin = new Padding(3, 7, 3, 7);
             txtSearchResident.MaxLength = 200;
             txtSearchResident.Name = "txtSearchResident";
@@ -117,7 +117,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             txtSearchResident.PlaceholderText = "Search by ID, name, username, or contact number...";
             txtSearchResident.SelectedText = "";
             txtSearchResident.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            txtSearchResident.Size = new Size(1095, 64);
+            txtSearchResident.Size = new Size(760, 48);
             txtSearchResident.TabIndex = 16;
             txtSearchResident.TextChanged += txtSearchResident_TextChanged;
             // 
@@ -133,11 +133,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnRefresh.FillColor = Color.FromArgb(18, 52, 86);
             btnRefresh.Font = new Font("Arial", 9.75F, FontStyle.Bold);
             btnRefresh.ForeColor = Color.White;
-            btnRefresh.Location = new Point(955, 188);
+            btnRefresh.Location = new Point(805, 141);
             btnRefresh.Margin = new Padding(3, 5, 3, 5);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            btnRefresh.Size = new Size(194, 64);
+            btnRefresh.Size = new Size(168, 48);
             btnRefresh.TabIndex = 17;
             btnRefresh.Text = "Refresh";
             btnRefresh.Click += btnRefresh_Click;
@@ -172,7 +172,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
             dgvResidents.DefaultCellStyle = dataGridViewCellStyle9;
             dgvResidents.GridColor = Color.FromArgb(226, 232, 240);
-            dgvResidents.Location = new Point(29, 289);
+            dgvResidents.Location = new Point(25, 217);
             dgvResidents.Margin = new Padding(3, 5, 3, 5);
             dgvResidents.MultiSelect = false;
             dgvResidents.Name = "dgvResidents";
@@ -180,7 +180,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvResidents.RowHeadersVisible = false;
             dgvResidents.RowHeadersWidth = 51;
             dgvResidents.RowTemplate.Height = 30;
-            dgvResidents.Size = new Size(1095, 692);
+            dgvResidents.Size = new Size(951, 519);
             dgvResidents.TabIndex = 18;
             dgvResidents.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
             dgvResidents.ThemeStyle.GridColor = Color.FromArgb(226, 232, 240);
@@ -278,10 +278,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             lblNoResults.AutoSize = false;
             lblNoResults.BackColor = Color.Transparent;
             lblNoResults.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblNoResults.Location = new Point(466, 603);
+            lblNoResults.Location = new Point(405, 452);
             lblNoResults.Margin = new Padding(3, 5, 3, 5);
             lblNoResults.Name = "lblNoResults";
-            lblNoResults.Size = new Size(185, 57);
+            lblNoResults.Size = new Size(161, 43);
             lblNoResults.TabIndex = 2;
             lblNoResults.Text = "No resident found.";
             lblNoResults.TextAlignment = ContentAlignment.MiddleCenter;
@@ -297,7 +297,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             Controls.Add(pnlWelcome);
             Margin = new Padding(3, 5, 3, 5);
             Name = "ResidentManagementControl";
-            Size = new Size(1152, 1015);
+            Size = new Size(1000, 761);
             pnlWelcome.ResumeLayout(false);
             pnlWelcome.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvResidents).EndInit();

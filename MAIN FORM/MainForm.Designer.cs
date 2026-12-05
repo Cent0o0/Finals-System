@@ -31,6 +31,7 @@ namespace Barangay_E_Service_System
             pnlContent.ShadowDecoration.CustomizableEdges = customizableEdges2;
             pnlContent.Size = new Size(1250, 761);
             pnlContent.TabIndex = 0;
+            pnlContent.Paint += pnlContent_Paint;
             // 
             // MainForm
             // 
