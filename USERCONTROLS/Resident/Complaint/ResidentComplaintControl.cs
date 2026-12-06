@@ -13,6 +13,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ResidentComplaintControl()
         {
             InitializeComponent();
+            dtpIncidentDate.MaxDate = DateTime.Today;
+            dtpIncidentDate.Value = DateTime.Today;
         }
 
         public ResidentComplaintControl(string resident) : this()

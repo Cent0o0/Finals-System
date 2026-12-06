@@ -120,13 +120,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dtpIncidentDate.Format = DateTimePickerFormat.Long;
             dtpIncidentDate.Location = new Point(25, 588);
             dtpIncidentDate.Margin = new Padding(3, 4, 3, 4);
-            dtpIncidentDate.MaxDate = new DateTime(2026, 12, 1, 0, 0, 0, 0);
             dtpIncidentDate.MinDate = new DateTime(1753, 1, 1, 0, 0, 0, 0);
             dtpIncidentDate.Name = "dtpIncidentDate";
             dtpIncidentDate.ShadowDecoration.CustomizableEdges = customizableEdges4;
             dtpIncidentDate.Size = new Size(400, 40);
             dtpIncidentDate.TabIndex = 11;
-            dtpIncidentDate.Value = new DateTime(2026, 12, 1, 0, 0, 0, 0);
             // 
             // lblIncidentDate
             // 

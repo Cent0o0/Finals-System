@@ -128,61 +128,70 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 {
                     conn.Open();
 
-                    // Generate Reference ID
-                    string referenceQuery = @"SELECT NEXT VALUE FOR dbo.ReservationReferenceSequence";
-
-                    int nextNumber;
-
-                    using (SqlCommand referenceCommand =
-                        new SqlCommand(referenceQuery, conn))
+                    using (SqlTransaction transaction = conn.BeginTransaction())
                     {
-                        nextNumber = Convert.ToInt32(referenceCommand.ExecuteScalar());
-                    }
-
-                    referenceID = "RSV-" + nextNumber.ToString("D3");
-
-                    // Save reservation
-                    string query = @"INSERT INTO dbo.EquipmentReservations (ReferenceID, ResidentID, EquipmentID, Quantity, EventName, EventDate, ReturnDate, Purpose, Status) VALUES (@ReferenceID, @ResidentID, @EquipmentID, @Quantity, @EventName, @EventDate, @ReturnDate, @Purpose, @Status)";
-
-                    using (SqlCommand cmd = new SqlCommand(query, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@ReferenceID", referenceID);
-                        cmd.Parameters.AddWithValue("@ResidentID", residentID);
-                        cmd.Parameters.AddWithValue("@EquipmentID", equipmentID);
-                        cmd.Parameters.AddWithValue("@Quantity", Convert.ToInt32(numQuantity.Value));
-                        cmd.Parameters.AddWithValue("@EventName", eventName);
-                        cmd.Parameters.AddWithValue("@EventDate", dtpEventDate.Value.Date);
-                        cmd.Parameters.AddWithValue("@ReturnDate", dtpReturnDate.Value.Date);
-                        cmd.Parameters.AddWithValue("@Purpose", purpose);
-                        cmd.Parameters.AddWithValue("@Status", "Pending");
-
-                        int rowsAffected = cmd.ExecuteNonQuery();
-
-                        if (rowsAffected > 0)
+                        try
                         {
-                            string dashboardQuery = @"INSERT INTO dbo.AllResidentRequests (ReferenceID, RequestType, DateSubmitted, Status) SELECT ReferenceID, 'Equipment: ' + EventName, DateRequested, Status FROM dbo.EquipmentReservations WHERE ReferenceID = @ReferenceID";
+                            // Generate the reference and save both related rows atomically.
+                            string referenceQuery = "SELECT NEXT VALUE FOR dbo.ReservationReferenceSequence";
+                            int nextNumber;
 
-                            using (SqlCommand dashboardCommand = new SqlCommand(dashboardQuery, conn))
+                            using (SqlCommand referenceCommand = new SqlCommand(referenceQuery, conn, transaction))
+                            {
+                                nextNumber = Convert.ToInt32(referenceCommand.ExecuteScalar());
+                            }
+
+                            referenceID = "RSV-" + nextNumber.ToString("D3");
+                            string query = @"INSERT INTO dbo.EquipmentReservations
+                                (ReferenceID, ResidentID, EquipmentID, Quantity, EventName, EventDate, ReturnDate, Purpose, Status)
+                                VALUES (@ReferenceID, @ResidentID, @EquipmentID, @Quantity, @EventName, @EventDate, @ReturnDate, @Purpose, @Status)";
+
+                            using (SqlCommand cmd = new SqlCommand(query, conn, transaction))
+                            {
+                                cmd.Parameters.AddWithValue("@ReferenceID", referenceID);
+                                cmd.Parameters.AddWithValue("@ResidentID", residentID);
+                                cmd.Parameters.AddWithValue("@EquipmentID", equipmentID);
+                                cmd.Parameters.AddWithValue("@Quantity", Convert.ToInt32(numQuantity.Value));
+                                cmd.Parameters.AddWithValue("@EventName", eventName);
+                                cmd.Parameters.AddWithValue("@EventDate", dtpEventDate.Value.Date);
+                                cmd.Parameters.AddWithValue("@ReturnDate", dtpReturnDate.Value.Date);
+                                cmd.Parameters.AddWithValue("@Purpose", purpose);
+                                cmd.Parameters.AddWithValue("@Status", "Pending");
+
+                                if (cmd.ExecuteNonQuery() != 1)
+                                    throw new InvalidOperationException("The reservation could not be saved.");
+                            }
+
+                            string dashboardQuery = @"INSERT INTO dbo.AllResidentRequests
+                                (ReferenceID, RequestType, DateSubmitted, Status)
+                                SELECT ReferenceID, 'Equipment: ' + EventName, DateRequested, Status
+                                FROM dbo.EquipmentReservations
+                                WHERE ReferenceID = @ReferenceID";
+
+                            using (SqlCommand dashboardCommand = new SqlCommand(dashboardQuery, conn, transaction))
                             {
                                 dashboardCommand.Parameters.AddWithValue("@ReferenceID", referenceID);
-                                dashboardCommand.ExecuteNonQuery();
+                                if (dashboardCommand.ExecuteNonQuery() != 1)
+                                    throw new InvalidOperationException("The reservation was saved, but its tracking row could not be created.");
                             }
 
-                            MessageBox.Show("Your equipment reservation has been submitted successfully.\n\n" + "Reference ID: " + referenceID, "Reservation Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                            MainForm mainForm = FindForm() as MainForm;
-
-                            if (mainForm != null)
-                            {
-                                ResidentReservationControl reservationPage = new ResidentReservationControl(residentID);
-                                mainForm.ShowResidentDashboardContent(reservationPage);
-                            }
+                            transaction.Commit();
                         }
-                        else
+                        catch
                         {
-                            MessageBox.Show("The reservation could not be submitted. Please try again.");
+                            transaction.Rollback();
+                            throw;
                         }
                     }
+                }
+
+                MessageBox.Show("Your equipment reservation has been submitted successfully.\n\nReference ID: " + referenceID, "Reservation Submitted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                MainForm mainForm = FindForm() as MainForm;
+                if (mainForm != null)
+                {
+                    ResidentReservationControl reservationPage = new ResidentReservationControl(residentID);
+                    mainForm.ShowResidentDashboardContent(reservationPage);
                 }
             }
             catch (Exception ex)

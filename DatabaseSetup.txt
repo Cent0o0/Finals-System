@@ -142,6 +142,8 @@ CREATE TABLE dbo.AllResidentRequests
     RequestType  VARCHAR(100) NOT NULL,
     DateSubmitted DATETIME NOT NULL,
     Status       VARCHAR(30) NOT NULL,
+    IsArchived   BIT NOT NULL
+        CONSTRAINT DF_AllResidentRequests_IsArchived DEFAULT (0),
 
     CONSTRAINT PK_AllResidentRequests PRIMARY KEY CLUSTERED (ReferenceID)
 );
@@ -198,7 +200,8 @@ GO
 -- Stores resident requests to borrow/reserve barangay equipment.
 -- ResidentID identifies who made the request; EquipmentID identifies the item.
 -- Quantity is the amount requested; EventName/EventDate/Purpose describe its use.
--- Status tracks approval/return progress; ReturnDate records the expected/actual return date.
+-- Status tracks approval/return progress; ReturnDate is expected, while
+-- ActualReturnDate is filled when the equipment is actually returned.
 -- ReferenceID is the tracking code for this reservation.
 CREATE TABLE dbo.EquipmentReservations
 (
@@ -215,6 +218,7 @@ CREATE TABLE dbo.EquipmentReservations
         CONSTRAINT DF_EquipmentReservations_Status DEFAULT (N'Pending'),
     ReferenceID   VARCHAR(30) NULL,
     ReturnDate    DATE NULL,
+    ActualReturnDate DATE NULL,
 
     CONSTRAINT PK_EquipmentReservations PRIMARY KEY CLUSTERED (ReservationID),
     CONSTRAINT FK_EquipmentReservations_Equipment

@@ -46,6 +46,7 @@
             colStatus = new DataGridViewTextBoxColumn();
             btnView = new DataGridViewButtonColumn();
             btnEdit = new DataGridViewButtonColumn();
+            btnCancel = new DataGridViewButtonColumn();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvTrackRequests).BeginInit();
             SuspendLayout();
@@ -141,7 +142,7 @@
             dgvTrackRequests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvTrackRequests.ColumnHeadersHeight = 35;
             dgvTrackRequests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dgvTrackRequests.Columns.AddRange(new DataGridViewColumn[] { ReferenceID, colRequestType, colDateRequested, colStatus, btnView, btnEdit });
+            dgvTrackRequests.Columns.AddRange(new DataGridViewColumn[] { ReferenceID, colRequestType, colDateRequested, colStatus, btnView, btnEdit, btnCancel });
             dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = Color.White;
             dataGridViewCellStyle4.Font = new Font("Arial", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -233,7 +234,17 @@
             btnEdit.ReadOnly = true;
             btnEdit.Text = "Edit";
             btnEdit.UseColumnTextForButtonValue = true;
+            //
+            // btnCancel
             // 
+            btnCancel.FillWeight = 30F;
+            btnCancel.FlatStyle = FlatStyle.Flat;
+            btnCancel.HeaderText = "Cancel";
+            btnCancel.Name = "btnCancel";
+            btnCancel.ReadOnly = true;
+            btnCancel.Text = "Cancel";
+            btnCancel.UseColumnTextForButtonValue = true;
+            //
             // TrackRequestControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -264,5 +275,6 @@
         private DataGridViewTextBoxColumn colStatus;
         private DataGridViewButtonColumn btnView;
         private DataGridViewButtonColumn btnEdit;
+        private DataGridViewButtonColumn btnCancel;
     }
 }

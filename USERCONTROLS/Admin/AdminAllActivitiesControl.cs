@@ -9,6 +9,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 {
     public partial class AdminAllActivitiesControl : UserControl
     {
+        private string currentFilter = "All";
         public AdminAllActivitiesControl()
         {
             InitializeComponent();
@@ -36,18 +37,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 {
                     connection.Open();
 
-                    string query = @"
-                        SELECT ReferenceID, RequestType, DateSubmitted, Status
-                        FROM dbo.AllResidentRequests
-                        WHERE ReferenceID LIKE @Search
-                           OR RequestType LIKE @Search
-                           OR Status LIKE @Search
-                        ORDER BY DateSubmitted DESC";
+                    string query = @"SELECT ReferenceID, RequestType, DateSubmitted, Status FROM dbo.AllResidentRequests WHERE IsArchived = @IsArchived AND (ReferenceID LIKE @Search OR RequestType LIKE @Search OR Status LIKE @Search)
+                    AND (@Filter = 'All' OR (@Filter = 'Certificate' AND RequestType LIKE '%Certificate%') OR (@Filter = 'Equipment' AND RequestType LIKE '%Equipment%') OR (@Filter = 'Complaint' AND RequestType LIKE '%Complaint%'))
+                    ORDER BY DateSubmitted DESC";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@Search", "%" + searchTerm + "%");
-
+                        command.Parameters.AddWithValue("@IsArchived", chkShowArchived.Checked);
+                        command.Parameters.AddWithValue("@Filter", currentFilter);
                         using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                         {
                             DataTable dt = new DataTable();
@@ -59,6 +57,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                             {
                                 string referenceID = row.Cells["ReferenceID"].Value?.ToString();
                                 string status = row.Cells["Status"].Value?.ToString();
+                                row.Cells["cmbAction"].ReadOnly = status != "Pending";
 
                                 if (referenceID != null && referenceID.StartsWith("RSV-") && status == "Approved")
                                 {
@@ -68,6 +67,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                                 {
                                     row.Cells["btnReturn"].Value = "";
                                 }
+
+                                bool canArchive = status != "Pending" &&
+                                    !(referenceID != null && referenceID.StartsWith("RSV-") && status == "Approved");
+                                row.Cells["btnArchive"].Value = chkShowArchived.Checked
+                                    ? "Restore"
+                                    : (canArchive ? "Archive" : "");
                             }
 
                             lblNoActivitiesFound.Visible = dt.Rows.Count == 0;
@@ -83,6 +88,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
         // SEARCH ACTIVITIES
         private void txtSearchActivities_TextChanged(object sender, EventArgs e)
+        {
+            LoadAllActivities(txtSearchActivities.Text.Trim());
+        }
+
+        private void chkShowArchived_CheckedChanged(object sender, EventArgs e)
         {
             LoadAllActivities(txtSearchActivities.Text.Trim());
         }
@@ -112,18 +122,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 return;
 
             string tableName;
-
-            if (referenceID.StartsWith("CRT-"))
-                tableName = "dbo.CertificateRequests";
-            else if (referenceID.StartsWith("CMP-"))
-                tableName = "dbo.Complaints";
-            else if (referenceID.StartsWith("RSV-"))
-                tableName = "dbo.EquipmentReservations";
-            else
-            {
-                MessageBox.Show("Unknown request type.");
-                return;
-            }
+            if (referenceID.StartsWith("CRT-")) tableName = "dbo.CertificateRequests";
+            else if (referenceID.StartsWith("CMP-")) tableName = "dbo.Complaints";
+            else if (referenceID.StartsWith("RSV-")) tableName = "dbo.EquipmentReservations";
+            else { MessageBox.Show("Unknown request type."); return; }
 
             string newStatus = selectedAction == "Approve" ? "Approved" : "Rejected";
 
@@ -163,94 +165,67 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             using (SqlConnection connection = DatabaseConnection.GetConnection())
             {
                 connection.Open();
-
                 using (SqlTransaction transaction = connection.BeginTransaction())
                 {
                     try
                     {
                         if (referenceID.StartsWith("RSV-"))
                         {
-                            string reservationQuery = @"
-                        SELECT EquipmentID, Quantity, Status
-                        FROM dbo.EquipmentReservations WITH (UPDLOCK, HOLDLOCK)
-                        WHERE ReferenceID = @ReferenceID";
-
-                            int equipmentID;
-                            int requestedQuantity;
+                            int equipmentID, requestedQuantity;
                             string currentStatus;
-
+                            string reservationQuery = @"SELECT EquipmentID, Quantity, Status
+                                FROM dbo.EquipmentReservations WITH (UPDLOCK, HOLDLOCK)
+                                WHERE ReferenceID = @ReferenceID";
                             using (SqlCommand command = new SqlCommand(reservationQuery, connection, transaction))
                             {
                                 command.Parameters.AddWithValue("@ReferenceID", referenceID);
-
                                 using (SqlDataReader reader = command.ExecuteReader())
                                 {
-                                    if (!reader.Read())
-                                        throw new Exception("Reservation not found.");
-
+                                    if (!reader.Read()) throw new Exception("Reservation not found.");
                                     equipmentID = Convert.ToInt32(reader["EquipmentID"]);
                                     requestedQuantity = Convert.ToInt32(reader["Quantity"]);
                                     currentStatus = reader["Status"].ToString();
                                 }
                             }
-
                             if (currentStatus != "Pending")
                                 throw new Exception("This reservation has already been processed. Current status: " + currentStatus);
-
                             if (newStatus == "Approved")
                             {
-                                string quantityQuery = @"
-                            UPDATE dbo.Equipment
-                            SET AvailableQuantity = AvailableQuantity - @Quantity
-                            WHERE EquipmentID = @EquipmentID
-                            AND AvailableQuantity >= @Quantity";
-
+                                string quantityQuery = @"UPDATE dbo.Equipment
+                                    SET AvailableQuantity = AvailableQuantity - @Quantity
+                                    WHERE EquipmentID = @EquipmentID AND AvailableQuantity >= @Quantity";
                                 using (SqlCommand command = new SqlCommand(quantityQuery, connection, transaction))
                                 {
                                     command.Parameters.AddWithValue("@EquipmentID", equipmentID);
                                     command.Parameters.AddWithValue("@Quantity", requestedQuantity);
-
                                     if (command.ExecuteNonQuery() == 0)
                                         throw new Exception("Not enough available equipment to approve this reservation.");
                                 }
                             }
                         }
-
                         string updateQuery = "UPDATE " + tableName +
                             " SET Status = @Status WHERE ReferenceID = @ReferenceID AND Status = 'Pending'";
-
                         using (SqlCommand command = new SqlCommand(updateQuery, connection, transaction))
                         {
                             command.Parameters.AddWithValue("@Status", newStatus);
                             command.Parameters.AddWithValue("@ReferenceID", referenceID);
-
                             if (command.ExecuteNonQuery() == 0)
                                 throw new Exception("The request could not be updated. It may have already been processed.");
                         }
-
-                        string dashboardQuery = @"
-                    UPDATE dbo.AllResidentRequests
-                    SET Status = @Status
-                    WHERE ReferenceID = @ReferenceID";
-
+                        string dashboardQuery = @"UPDATE dbo.AllResidentRequests
+                            SET Status = @Status WHERE ReferenceID = @ReferenceID";
                         using (SqlCommand command = new SqlCommand(dashboardQuery, connection, transaction))
                         {
                             command.Parameters.AddWithValue("@Status", newStatus);
                             command.Parameters.AddWithValue("@ReferenceID", referenceID);
                             command.ExecuteNonQuery();
                         }
-
                         transaction.Commit();
                     }
-                    catch
-                    {
-                        transaction.Rollback();
-                        throw;
-                    }
+                    catch { transaction.Rollback(); throw; }
                 }
             }
         }
-
 
         // VIEW AND DELETE BUTTONS
         private void dgvAllActivities_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -281,27 +256,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 }
             }
 
-            // DELETE REQUEST
-            else if (columnName == "btnDelete")
+            // ARCHIVE OR RESTORE REQUEST
+            else if (columnName == "btnArchive")
             {
-                DialogResult confirmation = MessageBox.Show("Are you sure you want to permanently delete request " + referenceID + "?","Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                bool archive = !chkShowArchived.Checked;
+                string action = archive ? "archive" : "restore";
+                DialogResult confirmation = MessageBox.Show(
+                    "Are you sure you want to " + action + " request " + referenceID + "?",
+                    "Confirm " + (archive ? "Archive" : "Restore"),
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
 
                 if (confirmation != DialogResult.Yes)
                     return;
-
-                string tableName;
-
-                if (referenceID.StartsWith("CRT-"))
-                    tableName = "dbo.CertificateRequests";
-                else if (referenceID.StartsWith("CMP-"))
-                    tableName = "dbo.Complaints";
-                else if (referenceID.StartsWith("RSV-"))
-                    tableName = "dbo.EquipmentReservations";
-                else
-                {
-                    MessageBox.Show("Unknown request type.");
-                    return;
-                }
 
                 try
                 {
@@ -309,36 +276,41 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     {
                         connection.Open();
 
-                        string deleteQuery = "DELETE FROM " + tableName +" WHERE ReferenceID = @ReferenceID";
+                        string archiveQuery = archive
+                            ? @"UPDATE dbo.AllResidentRequests
+                                SET IsArchived = 1
+                                WHERE ReferenceID = @ReferenceID
+                                  AND IsArchived = 0
+                                  AND Status <> 'Pending'
+                                  AND NOT (ReferenceID LIKE 'RSV-%' AND Status = 'Approved')"
+                            : @"UPDATE dbo.AllResidentRequests
+                                SET IsArchived = 0
+                                WHERE ReferenceID = @ReferenceID
+                                  AND IsArchived = 1";
 
-                        using (SqlCommand command = new SqlCommand(deleteQuery, connection))
+                        using (SqlCommand command = new SqlCommand(archiveQuery, connection))
                         {
                             command.Parameters.AddWithValue("@ReferenceID", referenceID);
-
-                            int rowsAffected = command.ExecuteNonQuery();
-
-                            if (rowsAffected == 0)
-                            {
-                                MessageBox.Show("The original request could not be found.");
-                                return;
-                            }
-                        }
-
-                        string dashboardQuery = @"DELETE FROM dbo.AllResidentRequests WHERE ReferenceID = @ReferenceID";
-
-                        using (SqlCommand command = new SqlCommand(dashboardQuery, connection))
-                        {
-                            command.Parameters.AddWithValue("@ReferenceID", referenceID);
-                            command.ExecuteNonQuery();
+                            if (command.ExecuteNonQuery() != 1)
+                                throw new InvalidOperationException(
+                                    archive
+                                        ? "Only completed requests can be archived. Pending requests and approved equipment reservations must stay active."
+                                        : "This request is not currently archived.");
                         }
                     }
 
-                    MessageBox.Show("Request " + referenceID + " has been deleted successfully.","Delete Successful",MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(
+                        "Request " + referenceID + " has been " + (archive ? "archived" : "restored") + ".",
+                        archive ? "Request Archived" : "Request Restored",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
                     LoadAllActivities(txtSearchActivities.Text.Trim());
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Unable to delete request: " + ex.Message,"Delete Request",MessageBoxButtons.OK,MessageBoxIcon.Error);
+                    MessageBoxIcon icon = ex is InvalidOperationException ? MessageBoxIcon.Warning : MessageBoxIcon.Error;
+                    MessageBox.Show("Unable to " + action + " request: " + ex.Message, "Manage Archive", MessageBoxButtons.OK, icon);
+                    LoadAllActivities(txtSearchActivities.Text.Trim());
                 }
             }
         }
@@ -408,13 +380,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                             string updateReservation = @"
                         UPDATE dbo.EquipmentReservations
-                        SET Status = 'Returned'
+                        SET Status = 'Returned',
+                            ActualReturnDate = @ActualReturnDate
                         WHERE ReferenceID = @ReferenceID
                         AND Status = 'Approved'";
 
                             using (SqlCommand command = new SqlCommand(updateReservation, connection, transaction))
                             {
                                 command.Parameters.AddWithValue("@ReferenceID", referenceID);
+                                command.Parameters.AddWithValue("@ActualReturnDate", DateTime.Today);
 
                                 if (command.ExecuteNonQuery() == 0)
                                     throw new Exception("Reservation status could not be updated.");
@@ -490,7 +464,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 query = @"
         SELECT ER.ReferenceID, R.FullName, E.EquipmentName,
                ER.Quantity, ER.EventName, ER.EventDate,
-               ER.ReturnDate, ER.Purpose, ER.DateRequested
+               ER.ReturnDate, ER.ActualReturnDate, ER.Purpose, ER.DateRequested
         FROM dbo.EquipmentReservations ER
         INNER JOIN dbo.Residents R ON ER.ResidentID = R.ResidentID
         INNER JOIN dbo.Equipment E ON ER.EquipmentID = E.EquipmentID
@@ -577,6 +551,30 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 e.PaintBackground(e.CellBounds, true);
                 e.Handled = true;
             }
+        }
+       
+        private void btnAll_Click_1(object sender, EventArgs e)
+        {
+            currentFilter = "All";
+            LoadAllActivities(txtSearchActivities.Text.Trim());
+        }
+
+        private void btnCertificate_Click_1(object sender, EventArgs e)
+        {
+            currentFilter = "Certificate";
+            LoadAllActivities(txtSearchActivities.Text.Trim());
+        }
+
+        private void btnEquipment_Click_1(object sender, EventArgs e)
+        {
+            currentFilter = "Equipment";
+            LoadAllActivities(txtSearchActivities.Text.Trim());
+        }
+
+        private void btnComplaint_Click_1(object sender, EventArgs e)
+        {
+            currentFilter = "Complaint";
+            LoadAllActivities(txtSearchActivities.Text.Trim());
         }
     }
 }

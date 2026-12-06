@@ -97,30 +97,35 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblQuantity.Height = 45;
 
             Label lblDescription = new Label();
-            lblDescription.Text = "Available";
+            lblDescription.Text = available > 0 ? "Available" : "Unavailable";
             lblDescription.Font = new Font("Segoe UI", 10, FontStyle.Regular);
+            lblDescription.ForeColor = available > 0 ? Color.Gray : Color.Firebrick;
             lblDescription.TextAlign = ContentAlignment.MiddleCenter;
             lblDescription.Dock = DockStyle.Top;
             lblDescription.Height = 30;
 
-            Button btnReserve = new Button();
-            btnReserve.Text = "Reserve";
-            btnReserve.BackColor = Color.FromArgb(22, 57, 89);
-            btnReserve.ForeColor = Color.White;
-            btnReserve.FlatStyle = FlatStyle.Flat;
-            btnReserve.FlatAppearance.BorderSize = 0;
-            btnReserve.Font = new Font("Segoe UI", 10, FontStyle.Regular);
-            btnReserve.Width = 160;
-            btnReserve.Height = 30;
-            btnReserve.Left = (card.Width - btnReserve.Width) / 2;
-            btnReserve.Top = 135;
-
-            btnReserve.Click += (sender, e) =>
+            if (available > 0)
             {
-                OpenReservationForm(equipmentID);
-            };
+                Button btnReserve = new Button();
+                btnReserve.Text = "Reserve";
+                btnReserve.BackColor = Color.FromArgb(22, 57, 89);
+                btnReserve.ForeColor = Color.White;
+                btnReserve.FlatStyle = FlatStyle.Flat;
+                btnReserve.FlatAppearance.BorderSize = 0;
+                btnReserve.Font = new Font("Segoe UI", 10, FontStyle.Regular);
+                btnReserve.Width = 160;
+                btnReserve.Height = 30;
+                btnReserve.Left = (card.Width - btnReserve.Width) / 2;
+                btnReserve.Top = 135;
 
-            card.Controls.Add(btnReserve);
+                btnReserve.Click += (sender, e) =>
+                {
+                    OpenReservationForm(equipmentID);
+                };
+
+                card.Controls.Add(btnReserve);
+            }
+
             card.Controls.Add(lblDescription);
             card.Controls.Add(lblQuantity);
             card.Controls.Add(lblName);

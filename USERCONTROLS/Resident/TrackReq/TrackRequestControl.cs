@@ -305,6 +305,121 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
             sortedRequests.Sort = "DateRequested DESC";
 
             dgvTrackRequests.DataSource = sortedRequests.ToTable();
+
+            foreach (DataGridViewRow row in dgvTrackRequests.Rows)
+            {
+                string referenceID = row.Cells["ReferenceID"].Value?.ToString();
+                string status = row.Cells["colStatus"].Value?.ToString();
+
+                row.Cells["btnCancel"].Value =
+                    referenceID != null &&
+                    (referenceID.StartsWith("RSV-") || referenceID.StartsWith("CMP-")) &&
+                    status == "Pending"
+                        ? "Cancel"
+                        : "";
+            }
+        }
+
+        private void CancelRequest(string referenceID)
+        {
+            DialogResult confirmation = MessageBox.Show(
+                "Are you sure you want to cancel request " + referenceID + "?",
+                "Cancel Request",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirmation != DialogResult.Yes)
+                return;
+
+            try
+            {
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
+                {
+                    connection.Open();
+
+                    using (SqlTransaction transaction = connection.BeginTransaction())
+                    {
+                        try
+                        {
+                            string requestQuery;
+
+                            if (referenceID.StartsWith("RSV-"))
+                            {
+                                requestQuery = @"
+                                    UPDATE dbo.EquipmentReservations
+                                    SET Status = 'Cancelled'
+                                    WHERE ReferenceID = @ReferenceID
+                                      AND ResidentID = @ResidentID
+                                      AND Status = 'Pending'";
+                            }
+                            else if (referenceID.StartsWith("CMP-"))
+                            {
+                                requestQuery = @"
+                                    UPDATE dbo.Complaints
+                                    SET Status = 'Cancelled'
+                                    WHERE ReferenceID = @ReferenceID
+                                      AND ResidentID = @ResidentID
+                                      AND Status = 'Pending'";
+                            }
+                            else
+                            {
+                                throw new InvalidOperationException(
+                                    "This type of request cannot be cancelled here.");
+                            }
+
+                            using (SqlCommand command = new SqlCommand(requestQuery, connection, transaction))
+                            {
+                                command.Parameters.AddWithValue("@ReferenceID", referenceID);
+                                command.Parameters.AddWithValue("@ResidentID", residentID);
+
+                                if (command.ExecuteNonQuery() != 1)
+                                    throw new InvalidOperationException(
+                                        "Only a pending request can be cancelled.");
+                            }
+
+                            string trackingQuery = @"
+                                UPDATE dbo.AllResidentRequests
+                                SET Status = 'Cancelled'
+                                WHERE ReferenceID = @ReferenceID
+                                  AND Status = 'Pending'";
+
+                            using (SqlCommand command = new SqlCommand(trackingQuery, connection, transaction))
+                            {
+                                command.Parameters.AddWithValue("@ReferenceID", referenceID);
+
+                                if (command.ExecuteNonQuery() != 1)
+                                    throw new InvalidOperationException(
+                                        "The tracking status could not be updated.");
+                            }
+
+                            transaction.Commit();
+                        }
+                        catch
+                        {
+                            transaction.Rollback();
+                            throw;
+                        }
+                    }
+                }
+
+                MessageBox.Show(
+                    "Request " + referenceID + " has been cancelled.",
+                    "Request Cancelled",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                LoadTrackRequests(residentID);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to cancel the request: " + ex.Message,
+                    "Cancel Request",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                LoadTrackRequests(residentID);
+            }
         }
 
         // SEARCH REQUESTS
@@ -359,6 +474,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
                 return;
             }
 
+            if (columnName == "btnCancel")
+            {
+                string status = selectedRow["Status"].ToString();
+
+                if ((referenceID.StartsWith("RSV-") || referenceID.StartsWith("CMP-")) &&
+                    status == "Pending")
+                {
+                    CancelRequest(referenceID);
+                }
+
+                return;
+            }
+
             // VIEW BUTTON
             if (columnName != "btnView")
                 return;
@@ -387,7 +515,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
             {
                 query = @"
             SELECT ER.ReferenceID, E.EquipmentName, ER.Quantity,
-                   ER.EventName, ER.EventDate, ER.ReturnDate,
+                   ER.EventName, ER.EventDate, ER.ReturnDate, ER.ActualReturnDate,
                    ER.Purpose, ER.DateRequested, ER.Status
             FROM dbo.EquipmentReservations ER
             INNER JOIN dbo.Equipment E ON ER.EquipmentID = E.EquipmentID

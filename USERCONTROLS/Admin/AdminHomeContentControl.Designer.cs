@@ -49,8 +49,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             dgvRecentActivities = new Guna.UI2.WinForms.Guna2DataGridView();
             ReferenceID = new DataGridViewTextBoxColumn();
             RequestType = new DataGridViewTextBoxColumn();
@@ -71,7 +69,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             pnlWelcome = new Panel();
             lblSubtitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblWelcome = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            pnlDashboardContent = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             guna2CustomGradientPanel1 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             lblTotalResidents = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
@@ -128,7 +125,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
             dgvRecentActivities.DefaultCellStyle = dataGridViewCellStyle3;
             dgvRecentActivities.GridColor = Color.FromArgb(226, 232, 240);
-            dgvRecentActivities.Location = new Point(73, 563);
+            dgvRecentActivities.Location = new Point(25, 450);
             dgvRecentActivities.Margin = new Padding(3, 4, 3, 4);
             dgvRecentActivities.MultiSelect = false;
             dgvRecentActivities.Name = "dgvRecentActivities";
@@ -136,7 +133,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvRecentActivities.RowHeadersWidth = 51;
             dgvRecentActivities.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             dgvRecentActivities.RowTemplate.Height = 30;
-            dgvRecentActivities.Size = new Size(931, 501);
+            dgvRecentActivities.Size = new Size(948, 293);
             dgvRecentActivities.TabIndex = 0;
             dgvRecentActivities.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
             dgvRecentActivities.ThemeStyle.BackColor = Color.Gainsboro;
@@ -212,7 +209,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             // pnlPending
             // 
-            pnlPending.BackColor = Color.White;
+            pnlPending.BackColor = Color.Transparent;
+            pnlPending.BorderRadius = 10;
+            pnlPending.BorderThickness = 1;
             pnlPending.Controls.Add(lblPendingCount);
             pnlPending.Controls.Add(lblPending);
             pnlPending.CustomizableEdges = customizableEdges1;
@@ -220,18 +219,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             pnlPending.FillColor2 = Color.Gainsboro;
             pnlPending.FillColor3 = Color.Gainsboro;
             pnlPending.FillColor4 = Color.Gainsboro;
-            pnlPending.Location = new Point(715, 140);
+            pnlPending.Location = new Point(743, 181);
             pnlPending.Margin = new Padding(3, 4, 3, 4);
             pnlPending.Name = "pnlPending";
             pnlPending.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            pnlPending.Size = new Size(185, 157);
+            pnlPending.Size = new Size(230, 100);
             pnlPending.TabIndex = 2;
             // 
             // lblPendingCount
             // 
             lblPendingCount.BackColor = Color.Transparent;
             lblPendingCount.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPendingCount.Location = new Point(89, 63);
+            lblPendingCount.Location = new Point(107, 41);
             lblPendingCount.Margin = new Padding(3, 4, 3, 4);
             lblPendingCount.Name = "lblPendingCount";
             lblPendingCount.Size = new Size(18, 34);
@@ -243,7 +242,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             lblPending.BackColor = Color.Transparent;
             lblPending.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPending.Location = new Point(56, 12);
+            lblPending.Location = new Point(80, 12);
             lblPending.Margin = new Padding(3, 4, 3, 4);
             lblPending.Name = "lblPending";
             lblPending.Size = new Size(67, 21);
@@ -253,7 +252,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // pnlApproved
             // 
             pnlApproved.Anchor = AnchorStyles.Top;
-            pnlApproved.BackColor = Color.White;
+            pnlApproved.BackColor = Color.Transparent;
+            pnlApproved.BorderRadius = 10;
+            pnlApproved.BorderThickness = 1;
             pnlApproved.Controls.Add(lblApprovedCount);
             pnlApproved.Controls.Add(lblApproved);
             pnlApproved.CustomizableEdges = customizableEdges3;
@@ -261,18 +262,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             pnlApproved.FillColor2 = Color.Gainsboro;
             pnlApproved.FillColor3 = Color.Gainsboro;
             pnlApproved.FillColor4 = Color.Gainsboro;
-            pnlApproved.Location = new Point(555, 140);
+            pnlApproved.Location = new Point(503, 181);
             pnlApproved.Margin = new Padding(3, 4, 3, 4);
             pnlApproved.Name = "pnlApproved";
             pnlApproved.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            pnlApproved.Size = new Size(185, 157);
+            pnlApproved.Size = new Size(230, 100);
             pnlApproved.TabIndex = 5;
             // 
             // lblApprovedCount
             // 
             lblApprovedCount.BackColor = Color.Transparent;
             lblApprovedCount.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblApprovedCount.Location = new Point(87, 63);
+            lblApprovedCount.Location = new Point(99, 41);
             lblApprovedCount.Margin = new Padding(3, 4, 3, 4);
             lblApprovedCount.Name = "lblApprovedCount";
             lblApprovedCount.Size = new Size(18, 34);
@@ -284,7 +285,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             lblApproved.BackColor = Color.Transparent;
             lblApproved.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblApproved.Location = new Point(57, 12);
+            lblApproved.Location = new Point(67, 12);
             lblApproved.Margin = new Padding(3, 4, 3, 4);
             lblApproved.Name = "lblApproved";
             lblApproved.Size = new Size(78, 21);
@@ -293,7 +294,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             // pnlTotalRequests
             // 
-            pnlTotalRequests.BackColor = Color.White;
+            pnlTotalRequests.BackColor = Color.Transparent;
+            pnlTotalRequests.BorderRadius = 10;
+            pnlTotalRequests.BorderThickness = 1;
             pnlTotalRequests.Controls.Add(lblTotalCount);
             pnlTotalRequests.Controls.Add(lblTotalRequests);
             pnlTotalRequests.CustomizableEdges = customizableEdges5;
@@ -301,18 +304,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             pnlTotalRequests.FillColor2 = Color.Gainsboro;
             pnlTotalRequests.FillColor3 = Color.Gainsboro;
             pnlTotalRequests.FillColor4 = Color.Gainsboro;
-            pnlTotalRequests.Location = new Point(287, 140);
+            pnlTotalRequests.Location = new Point(263, 181);
             pnlTotalRequests.Margin = new Padding(3, 4, 3, 4);
             pnlTotalRequests.Name = "pnlTotalRequests";
             pnlTotalRequests.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            pnlTotalRequests.Size = new Size(185, 157);
+            pnlTotalRequests.Size = new Size(230, 100);
             pnlTotalRequests.TabIndex = 8;
             // 
             // lblTotalCount
             // 
             lblTotalCount.BackColor = Color.Transparent;
             lblTotalCount.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTotalCount.Location = new Point(79, 63);
+            lblTotalCount.Location = new Point(97, 41);
             lblTotalCount.Margin = new Padding(3, 4, 3, 4);
             lblTotalCount.Name = "lblTotalCount";
             lblTotalCount.Size = new Size(18, 34);
@@ -324,7 +327,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             lblTotalRequests.BackColor = Color.Transparent;
             lblTotalRequests.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTotalRequests.Location = new Point(26, 12);
+            lblTotalRequests.Location = new Point(48, 12);
             lblTotalRequests.Margin = new Padding(3, 4, 3, 4);
             lblTotalRequests.Name = "lblTotalRequests";
             lblTotalRequests.Size = new Size(118, 21);
@@ -334,17 +337,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // pnlWelcome
             // 
             pnlWelcome.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlWelcome.AutoScroll = true;
             pnlWelcome.AutoScrollMinSize = new Size(0, 900);
             pnlWelcome.BackColor = Color.FromArgb(234, 245, 245);
             pnlWelcome.Controls.Add(lblSubtitle);
             pnlWelcome.Controls.Add(lblWelcome);
             pnlWelcome.Controls.Add(lblRecentRequests);
-            pnlWelcome.Controls.Add(pnlDashboardContent);
-            pnlWelcome.Location = new Point(48, 0);
+            pnlWelcome.Location = new Point(0, 0);
             pnlWelcome.Margin = new Padding(3, 4, 3, 4);
             pnlWelcome.Name = "pnlWelcome";
-            pnlWelcome.Size = new Size(981, 132);
+            pnlWelcome.Size = new Size(1000, 132);
             pnlWelcome.TabIndex = 11;
             // 
             // lblSubtitle
@@ -370,40 +371,30 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             lblWelcome.TabIndex = 0;
             lblWelcome.Text = "Admin Dashboard";
             // 
-            // pnlDashboardContent
-            // 
-            pnlDashboardContent.AutoScroll = true;
-            pnlDashboardContent.CustomizableEdges = customizableEdges7;
-            pnlDashboardContent.Dock = DockStyle.Fill;
-            pnlDashboardContent.Location = new Point(0, 0);
-            pnlDashboardContent.Margin = new Padding(3, 4, 3, 4);
-            pnlDashboardContent.Name = "pnlDashboardContent";
-            pnlDashboardContent.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            pnlDashboardContent.Size = new Size(964, 900);
-            pnlDashboardContent.TabIndex = 12;
-            // 
             // guna2CustomGradientPanel1
             // 
-            guna2CustomGradientPanel1.BackColor = Color.White;
+            guna2CustomGradientPanel1.BackColor = Color.Transparent;
+            guna2CustomGradientPanel1.BorderRadius = 10;
+            guna2CustomGradientPanel1.BorderThickness = 1;
             guna2CustomGradientPanel1.Controls.Add(lblTotalResidents);
             guna2CustomGradientPanel1.Controls.Add(guna2HtmlLabel2);
-            guna2CustomGradientPanel1.CustomizableEdges = customizableEdges9;
+            guna2CustomGradientPanel1.CustomizableEdges = customizableEdges7;
             guna2CustomGradientPanel1.FillColor = Color.Gainsboro;
             guna2CustomGradientPanel1.FillColor2 = Color.Gainsboro;
             guna2CustomGradientPanel1.FillColor3 = Color.Gainsboro;
             guna2CustomGradientPanel1.FillColor4 = Color.Gainsboro;
-            guna2CustomGradientPanel1.Location = new Point(73, 140);
+            guna2CustomGradientPanel1.Location = new Point(25, 181);
             guna2CustomGradientPanel1.Margin = new Padding(3, 4, 3, 4);
             guna2CustomGradientPanel1.Name = "guna2CustomGradientPanel1";
-            guna2CustomGradientPanel1.ShadowDecoration.CustomizableEdges = customizableEdges10;
-            guna2CustomGradientPanel1.Size = new Size(185, 157);
+            guna2CustomGradientPanel1.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            guna2CustomGradientPanel1.Size = new Size(230, 100);
             guna2CustomGradientPanel1.TabIndex = 11;
             // 
             // lblTotalResidents
             // 
             lblTotalResidents.BackColor = Color.Transparent;
             lblTotalResidents.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTotalResidents.Location = new Point(80, 63);
+            lblTotalResidents.Location = new Point(101, 41);
             lblTotalResidents.Margin = new Padding(3, 4, 3, 4);
             lblTotalResidents.Name = "lblTotalResidents";
             lblTotalResidents.Size = new Size(18, 34);
@@ -415,7 +406,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             guna2HtmlLabel2.BackColor = Color.Transparent;
             guna2HtmlLabel2.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel2.Location = new Point(21, 12);
+            guna2HtmlLabel2.Location = new Point(49, 12);
             guna2HtmlLabel2.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel2.Name = "guna2HtmlLabel2";
             guna2HtmlLabel2.Size = new Size(122, 21);
@@ -426,7 +417,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             guna2HtmlLabel3.BackColor = Color.Transparent;
             guna2HtmlLabel3.Font = new Font("Arial", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel3.Location = new Point(73, 520);
+            guna2HtmlLabel3.Location = new Point(25, 416);
             guna2HtmlLabel3.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel3.Name = "guna2HtmlLabel3";
             guna2HtmlLabel3.Size = new Size(161, 26);
@@ -436,26 +427,28 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // guna2CustomGradientPanel2
             // 
             guna2CustomGradientPanel2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            guna2CustomGradientPanel2.BackColor = Color.White;
+            guna2CustomGradientPanel2.BackColor = Color.Transparent;
+            guna2CustomGradientPanel2.BorderRadius = 10;
+            guna2CustomGradientPanel2.BorderThickness = 1;
             guna2CustomGradientPanel2.Controls.Add(lblTotalCert);
             guna2CustomGradientPanel2.Controls.Add(guna2HtmlLabel5);
-            guna2CustomGradientPanel2.CustomizableEdges = customizableEdges11;
+            guna2CustomGradientPanel2.CustomizableEdges = customizableEdges9;
             guna2CustomGradientPanel2.FillColor = Color.Gainsboro;
             guna2CustomGradientPanel2.FillColor2 = Color.Gainsboro;
             guna2CustomGradientPanel2.FillColor3 = Color.Gainsboro;
             guna2CustomGradientPanel2.FillColor4 = Color.Gainsboro;
-            guna2CustomGradientPanel2.Location = new Point(179, 360);
+            guna2CustomGradientPanel2.Location = new Point(25, 298);
             guna2CustomGradientPanel2.Margin = new Padding(3, 4, 3, 4);
             guna2CustomGradientPanel2.Name = "guna2CustomGradientPanel2";
-            guna2CustomGradientPanel2.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            guna2CustomGradientPanel2.Size = new Size(241, 139);
+            guna2CustomGradientPanel2.ShadowDecoration.CustomizableEdges = customizableEdges10;
+            guna2CustomGradientPanel2.Size = new Size(300, 100);
             guna2CustomGradientPanel2.TabIndex = 5;
             // 
             // lblTotalCert
             // 
             lblTotalCert.BackColor = Color.Transparent;
             lblTotalCert.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTotalCert.Location = new Point(99, 64);
+            lblTotalCert.Location = new Point(124, 41);
             lblTotalCert.Margin = new Padding(3, 4, 3, 4);
             lblTotalCert.Name = "lblTotalCert";
             lblTotalCert.Size = new Size(18, 34);
@@ -467,7 +460,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             guna2HtmlLabel5.BackColor = Color.Transparent;
             guna2HtmlLabel5.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel5.Location = new Point(80, 12);
+            guna2HtmlLabel5.Location = new Point(101, 12);
             guna2HtmlLabel5.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel5.Name = "guna2HtmlLabel5";
             guna2HtmlLabel5.Size = new Size(80, 21);
@@ -476,26 +469,28 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             // guna2CustomGradientPanel3
             // 
-            guna2CustomGradientPanel3.BackColor = Color.White;
+            guna2CustomGradientPanel3.BackColor = Color.Transparent;
+            guna2CustomGradientPanel3.BorderRadius = 10;
+            guna2CustomGradientPanel3.BorderThickness = 1;
             guna2CustomGradientPanel3.Controls.Add(lblTotalReserve);
             guna2CustomGradientPanel3.Controls.Add(guna2HtmlLabel7);
-            guna2CustomGradientPanel3.CustomizableEdges = customizableEdges13;
+            guna2CustomGradientPanel3.CustomizableEdges = customizableEdges11;
             guna2CustomGradientPanel3.FillColor = Color.Gainsboro;
             guna2CustomGradientPanel3.FillColor2 = Color.Gainsboro;
             guna2CustomGradientPanel3.FillColor3 = Color.Gainsboro;
             guna2CustomGradientPanel3.FillColor4 = Color.Gainsboro;
-            guna2CustomGradientPanel3.Location = new Point(364, 360);
+            guna2CustomGradientPanel3.Location = new Point(348, 298);
             guna2CustomGradientPanel3.Margin = new Padding(3, 4, 3, 4);
             guna2CustomGradientPanel3.Name = "guna2CustomGradientPanel3";
-            guna2CustomGradientPanel3.ShadowDecoration.CustomizableEdges = customizableEdges14;
-            guna2CustomGradientPanel3.Size = new Size(241, 139);
+            guna2CustomGradientPanel3.ShadowDecoration.CustomizableEdges = customizableEdges12;
+            guna2CustomGradientPanel3.Size = new Size(300, 100);
             guna2CustomGradientPanel3.TabIndex = 6;
             // 
             // lblTotalReserve
             // 
             lblTotalReserve.BackColor = Color.Transparent;
             lblTotalReserve.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTotalReserve.Location = new Point(105, 48);
+            lblTotalReserve.Location = new Point(139, 48);
             lblTotalReserve.Margin = new Padding(3, 4, 3, 4);
             lblTotalReserve.Name = "lblTotalReserve";
             lblTotalReserve.Size = new Size(18, 34);
@@ -507,7 +502,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             guna2HtmlLabel7.BackColor = Color.Transparent;
             guna2HtmlLabel7.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel7.Location = new Point(59, 12);
+            guna2HtmlLabel7.Location = new Point(94, 12);
             guna2HtmlLabel7.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel7.Name = "guna2HtmlLabel7";
             guna2HtmlLabel7.Size = new Size(104, 21);
@@ -516,26 +511,28 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             // guna2CustomGradientPanel4
             // 
-            guna2CustomGradientPanel4.BackColor = Color.White;
+            guna2CustomGradientPanel4.BackColor = Color.Transparent;
+            guna2CustomGradientPanel4.BorderRadius = 10;
+            guna2CustomGradientPanel4.BorderThickness = 1;
             guna2CustomGradientPanel4.Controls.Add(lblTotalComplaint);
             guna2CustomGradientPanel4.Controls.Add(guna2HtmlLabel9);
-            guna2CustomGradientPanel4.CustomizableEdges = customizableEdges15;
+            guna2CustomGradientPanel4.CustomizableEdges = customizableEdges13;
             guna2CustomGradientPanel4.FillColor = Color.Gainsboro;
             guna2CustomGradientPanel4.FillColor2 = Color.Gainsboro;
             guna2CustomGradientPanel4.FillColor3 = Color.Gainsboro;
             guna2CustomGradientPanel4.FillColor4 = Color.Gainsboro;
-            guna2CustomGradientPanel4.Location = new Point(656, 360);
+            guna2CustomGradientPanel4.Location = new Point(673, 298);
             guna2CustomGradientPanel4.Margin = new Padding(3, 4, 3, 4);
             guna2CustomGradientPanel4.Name = "guna2CustomGradientPanel4";
-            guna2CustomGradientPanel4.ShadowDecoration.CustomizableEdges = customizableEdges16;
-            guna2CustomGradientPanel4.Size = new Size(241, 139);
+            guna2CustomGradientPanel4.ShadowDecoration.CustomizableEdges = customizableEdges14;
+            guna2CustomGradientPanel4.Size = new Size(300, 100);
             guna2CustomGradientPanel4.TabIndex = 7;
             // 
             // lblTotalComplaint
             // 
             lblTotalComplaint.BackColor = Color.Transparent;
             lblTotalComplaint.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTotalComplaint.Location = new Point(110, 48);
+            lblTotalComplaint.Location = new Point(141, 48);
             lblTotalComplaint.Margin = new Padding(3, 4, 3, 4);
             lblTotalComplaint.Name = "lblTotalComplaint";
             lblTotalComplaint.Size = new Size(18, 34);
@@ -547,7 +544,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             guna2HtmlLabel9.BackColor = Color.Transparent;
             guna2HtmlLabel9.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel9.Location = new Point(74, 12);
+            guna2HtmlLabel9.Location = new Point(105, 12);
             guna2HtmlLabel9.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel9.Name = "guna2HtmlLabel9";
             guna2HtmlLabel9.Size = new Size(90, 21);
@@ -558,12 +555,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             guna2HtmlLabel10.BackColor = Color.Transparent;
             guna2HtmlLabel10.Font = new Font("Arial", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel10.Location = new Point(72, 312);
+            guna2HtmlLabel10.Location = new Point(25, 147);
             guna2HtmlLabel10.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel10.Name = "guna2HtmlLabel10";
-            guna2HtmlLabel10.Size = new Size(167, 26);
+            guna2HtmlLabel10.Size = new Size(91, 26);
             guna2HtmlLabel10.TabIndex = 13;
-            guna2HtmlLabel10.Text = "Service Overview";
+            guna2HtmlLabel10.Text = "Overview";
             // 
             // AdminHomeContentControl
             // 
@@ -571,18 +568,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(guna2HtmlLabel10);
             Controls.Add(guna2CustomGradientPanel4);
+            Controls.Add(pnlPending);
             Controls.Add(guna2CustomGradientPanel3);
             Controls.Add(guna2CustomGradientPanel2);
             Controls.Add(guna2HtmlLabel3);
             Controls.Add(guna2CustomGradientPanel1);
-            Controls.Add(pnlPending);
             Controls.Add(pnlApproved);
             Controls.Add(pnlTotalRequests);
             Controls.Add(pnlWelcome);
             Controls.Add(dgvRecentActivities);
             Margin = new Padding(3, 4, 3, 4);
             Name = "AdminHomeContentControl";
-            Size = new Size(983, 761);
+            Size = new Size(1000, 761);
             ((System.ComponentModel.ISupportInitialize)dgvRecentActivities).EndInit();
             pnlPending.ResumeLayout(false);
             pnlPending.PerformLayout();

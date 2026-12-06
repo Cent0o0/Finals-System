@@ -25,13 +25,22 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 {
                     connection.Open();
 
-                    string query = "SELECT ReferenceID, RequestType, DateSubmitted, Status FROM dbo.AllResidentRequests ORDER BY DateSubmitted DESC";
+                    string query = @"SELECT ReferenceID, RequestType, DateSubmitted, Status
+                                     FROM dbo.AllResidentRequests
+                                     WHERE IsArchived = 0
+                                     ORDER BY DateSubmitted DESC";
 
                     using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
                     {
                         DataTable dt = new DataTable();
                         adapter.Fill(dt);
                         dgvRecentActivities.DataSource = dt;
+
+                        foreach (DataGridViewRow row in dgvRecentActivities.Rows)
+                        {
+                            string status = row.Cells["Status"].Value?.ToString();
+                            row.Cells["cmbAction"].ReadOnly = status != "Pending";
+                        }
                     }
                 }
             }
@@ -100,37 +109,29 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             using (SqlConnection connection = DatabaseConnection.GetConnection())
             {
                 connection.Open();
-
                 using (SqlTransaction transaction = connection.BeginTransaction())
                 {
                     try
                     {
                         if (referenceID.StartsWith("RSV-"))
                         {
-                            string reservationQuery = @"SELECT EquipmentID, Quantity, Status FROM dbo.EquipmentReservations WITH (UPDLOCK, HOLDLOCK)WHERE ReferenceID = @ReferenceID";
-
                             int equipmentID;
                             int requestedQuantity;
                             string currentStatus;
-
+                            string reservationQuery = @"SELECT EquipmentID, Quantity, Status FROM dbo.EquipmentReservations WITH (UPDLOCK, HOLDLOCK) WHERE ReferenceID = @ReferenceID";
                             using (SqlCommand command = new SqlCommand(reservationQuery, connection, transaction))
                             {
                                 command.Parameters.AddWithValue("@ReferenceID", referenceID);
-
                                 using (SqlDataReader reader = command.ExecuteReader())
                                 {
-                                    if (!reader.Read())
-                                        throw new Exception("Reservation not found.");
-
+                                    if (!reader.Read()) throw new Exception("Reservation not found.");
                                     equipmentID = Convert.ToInt32(reader["EquipmentID"]);
                                     requestedQuantity = Convert.ToInt32(reader["Quantity"]);
                                     currentStatus = reader["Status"].ToString();
                                 }
                             }
-
                             if (currentStatus != "Pending")
                                 throw new Exception("This reservation has already been processed. Current status: " + currentStatus);
-
                             if (newStatus == "Approved")
                             {
                                 string quantityQuery = @"UPDATE dbo.Equipment SET AvailableQuantity = AvailableQuantity - @Quantity WHERE EquipmentID = @EquipmentID AND AvailableQuantity >= @Quantity";
@@ -138,33 +139,26 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                                 {
                                     command.Parameters.AddWithValue("@EquipmentID", equipmentID);
                                     command.Parameters.AddWithValue("@Quantity", requestedQuantity);
-
                                     if (command.ExecuteNonQuery() == 0)
                                         throw new Exception("Not enough available equipment to approve this reservation.");
                                 }
                             }
                         }
-
-                        string updateQuery = "UPDATE " + tableName +" SET Status = @Status WHERE ReferenceID = @ReferenceID AND Status = 'Pending'";
-
+                        string updateQuery = "UPDATE " + tableName + " SET Status = @Status WHERE ReferenceID = @ReferenceID AND Status = 'Pending'";
                         using (SqlCommand command = new SqlCommand(updateQuery, connection, transaction))
                         {
                             command.Parameters.AddWithValue("@Status", newStatus);
                             command.Parameters.AddWithValue("@ReferenceID", referenceID);
-
                             if (command.ExecuteNonQuery() == 0)
                                 throw new Exception("The request could not be updated. It may have already been processed.");
                         }
-
                         string dashboardQuery = @"UPDATE dbo.AllResidentRequests SET Status = @Status WHERE ReferenceID = @ReferenceID";
-
                         using (SqlCommand command = new SqlCommand(dashboardQuery, connection, transaction))
                         {
                             command.Parameters.AddWithValue("@Status", newStatus);
                             command.Parameters.AddWithValue("@ReferenceID", referenceID);
                             command.ExecuteNonQuery();
                         }
-
                         transaction.Commit();
                     }
                     catch
