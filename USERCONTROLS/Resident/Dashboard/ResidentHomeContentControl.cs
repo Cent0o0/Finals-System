@@ -1,3 +1,4 @@
+using Barangay_E_Service_System.FORMS.Admin;
 using Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests;
 using System;
 using System.Data;
@@ -13,6 +14,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ResidentHomeContentControl()
         {
             InitializeComponent();
+
+            dgvRecentRequests.DataBindingComplete += dgvRecentRequests_DataBindingComplete;
         }
 
         public ResidentHomeContentControl(string residentID) : this()
@@ -20,6 +23,25 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             this.residentID = residentID;
             LoadResidentRequests(residentID);
+        }
+        private void dgvRecentRequests_DataBindingComplete( object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            foreach (DataGridViewRow row in dgvRecentRequests.Rows)
+            {
+                string status = Convert.ToString(
+                    row.Cells["colStatus"].Value);
+
+                if (status == "Pending")
+                {
+                    row.Cells["btnEdit"].Value = "Edit";
+                    row.Cells["btnCancel"].Value = "Cancel";
+                }
+                else
+                {
+                    row.Cells["btnEdit"].Value = "";
+                    row.Cells["btnCancel"].Value = "";
+                }
+            }
         }
 
         private void LoadResidentRequests(string residentID)
@@ -268,35 +290,53 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         {
             DataView sortedRequests = new DataView(requestTable);
 
-            sortedRequests.RowFilter = "Status = 'Pending'";
+            sortedRequests.RowFilter ="Status IN ('Pending', 'Approved', 'Borrowed', 'In Progress')";
+
             sortedRequests.Sort = "DateRequested DESC";
 
             dgvRecentRequests.AutoGenerateColumns = false;
             dgvRecentRequests.DataSource = sortedRequests.ToTable();
         }
-        private void dgvRecentRequests_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvRecentRequests_CellContentClick(
+     object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0)
             {
                 return;
             }
 
-            string columnName = dgvRecentRequests.Columns[e.ColumnIndex].Name;
+            string columnName =
+                dgvRecentRequests.Columns[e.ColumnIndex].Name;
 
-            if (columnName != "btnEdit" && columnName != "btnCancel")
+            string referenceID = Convert.ToString(
+                dgvRecentRequests.Rows[e.RowIndex]
+                .Cells["ReferenceID"].Value);
+
+            string status = Convert.ToString(
+                dgvRecentRequests.Rows[e.RowIndex]
+                .Cells["colStatus"].Value);
+
+            if (string.IsNullOrEmpty(referenceID))
             {
                 return;
             }
 
-            string referenceID = dgvRecentRequests.Rows[e.RowIndex]
-                .Cells["ReferenceID"].Value.ToString();
+            if (columnName == "btnView")
+            {
+                ViewRequest(referenceID);
+                return;
+            }
 
-            string status = dgvRecentRequests.Rows[e.RowIndex]
-                .Cells["colStatus"].Value.ToString();
+            if (columnName != "btnEdit" &&
+                columnName != "btnCancel")
+            {
+                return;
+            }
 
             if (status != "Pending")
             {
-                MessageBox.Show("Only pending requests can be edited or cancelled.");
+                MessageBox.Show(
+                    "Only pending requests can be edited or cancelled.");
                 return;
             }
 
@@ -361,6 +401,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 new CertificateOfIndigencyControl(
                                     Convert.ToInt32(residentID), referenceID));
                         }
+                        else if (certificateType == "Certificate of Good Moral Character")
+                        {
+                            mainForm.ShowResidentDashboardContent(
+                                new CertificateOfGoodMoralCharacterControl(
+                                    Convert.ToInt32(residentID), referenceID));
+                        }
                         else if (certificateType == "Barangay Business Clearance")
                         {
                             mainForm.ShowResidentDashboardContent(
@@ -373,10 +419,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 new CertificateOfFirstTimeJobSeekerControl(
                                     Convert.ToInt32(residentID), referenceID));
                         }
-                        else
-                        {
-                            MessageBox.Show("Editing is not yet available for this request.");
-                        }
+
                     }
                 }
                 catch (Exception ex)
@@ -386,11 +429,23 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             }
             else if (referenceID.StartsWith("RSV-"))
             {
-                MessageBox.Show("Equipment reservation editing is not yet available.");
+                MainForm mainForm = FindForm() as MainForm;
+
+                if (mainForm != null)
+                {
+                    mainForm.ShowResidentDashboardContent(
+                        new ResidentReservationControl(residentID, referenceID));
+                }
             }
             else if (referenceID.StartsWith("CMP-"))
             {
-                MessageBox.Show("Complaint editing is not yet available.");
+                MainForm mainForm = FindForm() as MainForm;
+
+                if (mainForm != null)
+                {
+                    mainForm.ShowResidentDashboardContent(
+                        new ResidentComplaintControl(residentID, referenceID));
+                }
             }
         }
 
@@ -492,7 +547,67 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 MessageBox.Show("Unable to cancel request: " + ex.Message);
             }
         }
+        private void ViewRequest(string referenceID)
+        {
+            try
+            {
+                string tableName;
 
+                if (referenceID.StartsWith("CRT-"))
+                {
+                    tableName = "dbo.CertificateRequests";
+                }
+                else if (referenceID.StartsWith("RSV-"))
+                {
+                    tableName = "dbo.EquipmentReservations";
+                }
+                else if (referenceID.StartsWith("CMP-"))
+                {
+                    tableName = "dbo.Complaints";
+                }
+                else
+                {
+                    return;
+                }
+
+                using (SqlConnection connection =
+                    DatabaseConnection.GetConnection())
+                {
+                    connection.Open();
+
+                    string query = "SELECT COUNT(*) FROM " + tableName + @"
+                WHERE ReferenceID = @ReferenceID
+                AND ResidentID = @ResidentID";
+
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue(
+                            "@ReferenceID", referenceID);
+
+                        command.Parameters.AddWithValue(
+                            "@ResidentID", residentID);
+
+                        if (Convert.ToInt32(command.ExecuteScalar()) == 0)
+                        {
+                            MessageBox.Show("Request not found.");
+                            return;
+                        }
+                    }
+                }
+
+                using (AdminRequestDetailsForm form =
+                    new AdminRequestDetailsForm(referenceID))
+                {
+                    form.ShowDialog(this);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to view request: " + ex.Message);
+            }
+        }
         private void ResidentHomeContentControl_Load(object sender, EventArgs e)
         {
 

@@ -47,19 +47,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             txtSearchActivities = new Guna.UI2.WinForms.Guna2TextBox();
             chkShowArchived = new CheckBox();
             dgvAllActivities = new Guna.UI2.WinForms.Guna2DataGridView();
-            ReferenceID = new DataGridViewTextBoxColumn();
-            RequestType = new DataGridViewTextBoxColumn();
-            DateSubmitted = new DataGridViewTextBoxColumn();
-            Status = new DataGridViewTextBoxColumn();
-            btnView = new DataGridViewButtonColumn();
-            cmbAction = new DataGridViewComboBoxColumn();
-            btnReturn = new DataGridViewButtonColumn();
-            btnArchive = new DataGridViewButtonColumn();
             lblNoActivitiesFound = new Guna.UI2.WinForms.Guna2HtmlLabel();
             btnAll = new Guna.UI2.WinForms.Guna2Button();
             btnEquipment = new Guna.UI2.WinForms.Guna2Button();
             btnCertificate = new Guna.UI2.WinForms.Guna2Button();
             btnComplaint = new Guna.UI2.WinForms.Guna2Button();
+            ReferenceID = new DataGridViewTextBoxColumn();
+            RequestType = new DataGridViewTextBoxColumn();
+            DateSubmitted = new DataGridViewTextBoxColumn();
+            Status = new DataGridViewTextBoxColumn();
+            btnView = new DataGridViewButtonColumn();
+            btnArchive = new DataGridViewButtonColumn();
             pnlWelcome.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvAllActivities).BeginInit();
             SuspendLayout();
@@ -156,7 +154,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvAllActivities.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvAllActivities.ColumnHeadersHeight = 45;
-            dgvAllActivities.Columns.AddRange(new DataGridViewColumn[] { ReferenceID, RequestType, DateSubmitted, Status, btnView, cmbAction, btnReturn, btnArchive });
+            dgvAllActivities.Columns.AddRange(new DataGridViewColumn[] { ReferenceID, RequestType, DateSubmitted, Status, btnView, btnArchive });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = Color.White;
             dataGridViewCellStyle3.Font = new Font("Arial", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -174,7 +172,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvAllActivities.RowHeadersWidth = 51;
             dgvAllActivities.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             dgvAllActivities.RowTemplate.Height = 30;
-            dgvAllActivities.ScrollBars = ScrollBars.Both;
             dgvAllActivities.Size = new Size(831, 343);
             dgvAllActivities.TabIndex = 20;
             dgvAllActivities.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
@@ -188,87 +185,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvAllActivities.ThemeStyle.RowsStyle.Height = 30;
             dgvAllActivities.ThemeStyle.RowsStyle.SelectionBackColor = Color.Teal;
             dgvAllActivities.ThemeStyle.RowsStyle.SelectionForeColor = Color.White;
-            // 
-            // ReferenceID
-            // 
-            ReferenceID.DataPropertyName = "ReferenceID";
-            ReferenceID.FillWeight = 67.87527F;
-            ReferenceID.HeaderText = "Reference ID";
-            ReferenceID.MinimumWidth = 6;
-            ReferenceID.Name = "ReferenceID";
-            ReferenceID.Width = 115;
-            // 
-            // RequestType
-            // 
-            RequestType.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            RequestType.DataPropertyName = "RequestType";
-            RequestType.FillWeight = 67.87527F;
-            RequestType.HeaderText = "Request Type";
-            RequestType.MinimumWidth = 165;
-            RequestType.Name = "RequestType";
-            // 
-            // DateSubmitted
-            // 
-            DateSubmitted.DataPropertyName = "DateSubmitted";
-            DateSubmitted.FillWeight = 67.87527F;
-            DateSubmitted.HeaderText = "Date Submitted";
-            DateSubmitted.MinimumWidth = 6;
-            DateSubmitted.Name = "DateSubmitted";
-            DateSubmitted.Width = 110;
-            // 
-            // Status
-            // 
-            Status.DataPropertyName = "Status";
-            Status.FillWeight = 67.87527F;
-            Status.HeaderText = "Status";
-            Status.MinimumWidth = 6;
-            Status.Name = "Status";
-            Status.Width = 100;
-            // 
-            // btnView
-            // 
-            btnView.FillWeight = 67.87527F;
-            btnView.FlatStyle = FlatStyle.Flat;
-            btnView.HeaderText = "View";
-            btnView.MinimumWidth = 6;
-            btnView.Name = "btnView";
-            btnView.Text = "View";
-            btnView.UseColumnTextForButtonValue = true;
-            btnView.Width = 65;
-            // 
-            // cmbAction
-            // 
-            cmbAction.FillWeight = 67.87527F;
-            cmbAction.FlatStyle = FlatStyle.Flat;
-            cmbAction.HeaderText = "Action";
-            cmbAction.Items.AddRange(new object[] { "Approve", "Reject" });
-            cmbAction.MinimumWidth = 6;
-            cmbAction.Name = "cmbAction";
-            cmbAction.Resizable = DataGridViewTriState.True;
-            cmbAction.ToolTipText = "Approve / Reject";
-            cmbAction.Width = 95;
-            // 
-            // btnReturn
-            // 
-            btnReturn.FillWeight = 324.8731F;
-            btnReturn.FlatStyle = FlatStyle.Flat;
-            btnReturn.HeaderText = "Return";
-            btnReturn.MinimumWidth = 6;
-            btnReturn.Name = "btnReturn";
-            btnReturn.Text = "Return";
-            btnReturn.UseColumnTextForButtonValue = true;
-            btnReturn.Width = 70;
-            // 
-            // btnArchive
-            // 
-            btnArchive.FillWeight = 67.87527F;
-            btnArchive.FlatStyle = FlatStyle.Flat;
-            btnArchive.HeaderText = "Archive";
-            btnArchive.MinimumWidth = 6;
-            btnArchive.Name = "btnArchive";
-            btnArchive.Text = "Archive";
-            btnArchive.UseColumnTextForButtonValue = true;
-            btnArchive.Width = 80;
             // 
             // lblNoActivitiesFound
             // 
@@ -362,6 +278,63 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnComplaint.Text = "Complaint";
             btnComplaint.Click += btnComplaint_Click_1;
             // 
+            // ReferenceID
+            // 
+            ReferenceID.DataPropertyName = "ReferenceID";
+            ReferenceID.FillWeight = 67.87527F;
+            ReferenceID.HeaderText = "Reference ID";
+            ReferenceID.MinimumWidth = 6;
+            ReferenceID.Name = "ReferenceID";
+            ReferenceID.Width = 115;
+            // 
+            // RequestType
+            // 
+            RequestType.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            RequestType.DataPropertyName = "RequestType";
+            RequestType.FillWeight = 67.87527F;
+            RequestType.HeaderText = "Request Type";
+            RequestType.MinimumWidth = 165;
+            RequestType.Name = "RequestType";
+            // 
+            // DateSubmitted
+            // 
+            DateSubmitted.DataPropertyName = "DateSubmitted";
+            DateSubmitted.FillWeight = 67.87527F;
+            DateSubmitted.HeaderText = "Date Submitted";
+            DateSubmitted.MinimumWidth = 6;
+            DateSubmitted.Name = "DateSubmitted";
+            DateSubmitted.Width = 110;
+            // 
+            // Status
+            // 
+            Status.DataPropertyName = "Status";
+            Status.FillWeight = 67.87527F;
+            Status.HeaderText = "Status";
+            Status.MinimumWidth = 6;
+            Status.Name = "Status";
+            // 
+            // btnView
+            // 
+            btnView.FillWeight = 67.87527F;
+            btnView.FlatStyle = FlatStyle.Flat;
+            btnView.HeaderText = "View";
+            btnView.MinimumWidth = 6;
+            btnView.Name = "btnView";
+            btnView.Text = "View";
+            btnView.UseColumnTextForButtonValue = true;
+            btnView.Width = 65;
+            // 
+            // btnArchive
+            // 
+            btnArchive.FillWeight = 67.87527F;
+            btnArchive.FlatStyle = FlatStyle.Flat;
+            btnArchive.HeaderText = "Archive";
+            btnArchive.MinimumWidth = 6;
+            btnArchive.Name = "btnArchive";
+            btnArchive.Text = "Archive";
+            btnArchive.UseColumnTextForButtonValue = true;
+            btnArchive.Width = 80;
+            // 
             // AdminAllActivitiesControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -392,17 +365,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         private CheckBox chkShowArchived;
         private Guna.UI2.WinForms.Guna2DataGridView dgvAllActivities;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblNoActivitiesFound;
+        private Guna.UI2.WinForms.Guna2Button btnAll;
+        private Guna.UI2.WinForms.Guna2Button btnEquipment;
+        private Guna.UI2.WinForms.Guna2Button btnCertificate;
+        private Guna.UI2.WinForms.Guna2Button btnComplaint;
         private DataGridViewTextBoxColumn ReferenceID;
         private DataGridViewTextBoxColumn RequestType;
         private DataGridViewTextBoxColumn DateSubmitted;
         private DataGridViewTextBoxColumn Status;
         private DataGridViewButtonColumn btnView;
-        private DataGridViewComboBoxColumn cmbAction;
-        private DataGridViewButtonColumn btnReturn;
         private DataGridViewButtonColumn btnArchive;
-        private Guna.UI2.WinForms.Guna2Button btnAll;
-        private Guna.UI2.WinForms.Guna2Button btnEquipment;
-        private Guna.UI2.WinForms.Guna2Button btnCertificate;
-        private Guna.UI2.WinForms.Guna2Button btnComplaint;
     }
 }

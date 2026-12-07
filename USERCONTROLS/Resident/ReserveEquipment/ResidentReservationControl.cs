@@ -1,7 +1,6 @@
 
 using System;
 using System.Data;
-using System.Drawing;
 using System.Windows.Forms;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
@@ -11,157 +10,898 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
     public partial class ResidentReservationControl : UserControl
     {
         private string residentID;
+        private string editReferenceID = "";
 
-        public ResidentReservationControl(string residentID)
+        public ResidentReservationControl()
         {
             InitializeComponent();
+        }
+        public ResidentReservationControl(string residentID, string referenceID) : this(residentID)
+        {
+            editReferenceID = referenceID;
 
-            this.residentID = residentID;
+            lblWelcome.Text = "Edit Equipment Reservation";
+            btnSubmit.Text = "Save Changes";
 
-            LoadEquipment();
+            LoadExistingReservation();
         }
 
-        // LOAD EQUIPMENT FROM DATABASE
-        private void LoadEquipment()
+        public ResidentReservationControl(string residentID) : this()
+        {
+            this.residentID = residentID;
+
+            dtpBorrowingDate.MinDate = DateTime.Today;
+            dtpReturnDate.MinDate = DateTime.Today;
+
+            LoadResidentInformation();
+            LoadEquipment();
+        }
+        private void LoadExistingReservation()
         {
             try
             {
-                flpEquipmentContainer.Controls.Clear();
-
-                using (SqlConnection conn = DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
-                    conn.Open();
+                    connection.Open();
 
-                    string query = @"SELECT EquipmentID, EquipmentName, AvailableQuantity
-                 FROM dbo.Equipment
-                 WHERE IsActive = 1
-                 ORDER BY EquipmentName";
+                    int reservationID;
 
-                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    DateTime borrowingDate;
+                    DateTime returnDate;
+
+                    string query = @"SELECT ReservationID, EventName,
+                                    EventLocation, EventDate,
+                                    ReturnDate, AdditionalRemarks
+                             FROM dbo.EquipmentReservations
+                             WHERE ReferenceID = @ReferenceID
+                             AND ResidentID = @ResidentID
+                             AND Status = 'Pending'";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        command.Parameters.AddWithValue(
+                            "@ReferenceID", editReferenceID);
+
+                        command.Parameters.AddWithValue(
+                            "@ResidentID", Convert.ToInt32(residentID));
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (!reader.Read())
+                            {
+                                btnSubmit.Enabled = false;
+
+                                MessageBox.Show(
+                                    "Only pending reservations can be edited.");
+
+                                return;
+                            }
+
+                            reservationID =
+                                Convert.ToInt32(reader["ReservationID"]);
+
+                            txtEventName.Text =
+                                reader["EventName"].ToString();
+
+                            txtEventLocation.Text =
+                                reader["EventLocation"].ToString();
+
+                            borrowingDate =
+                                Convert.ToDateTime(reader["EventDate"]).Date;
+
+                            returnDate = borrowingDate;
+
+                            if (reader["ReturnDate"] != DBNull.Value)
+                            {
+                                returnDate =
+                                    Convert.ToDateTime(reader["ReturnDate"]).Date;
+                            }
+
+                            txtRemarks.Text =
+                                reader["AdditionalRemarks"].ToString();
+                        }
+                    }
+
+                    // Prevent past reservation dates
+                    if (borrowingDate < DateTime.Today)
+                    {
+                        borrowingDate = DateTime.Today;
+
+                        MessageBox.Show(
+                            "The previous borrowing date has passed. Please select new dates.");
+                    }
+
+                    if (returnDate < borrowingDate)
+                    {
+                        returnDate = borrowingDate;
+                    }
+
+                    dtpBorrowingDate.Value = borrowingDate;
+                    dtpReturnDate.Value = returnDate;
+
+                    LoadEquipment();
+
+                    // Load previously requested quantities
+                    string itemQuery = @"SELECT EquipmentID, Quantity
+                                 FROM dbo.EquipmentReservationItems
+                                 WHERE ReservationID = @ReservationID";
+
+                    using (SqlCommand command =
+                        new SqlCommand(itemQuery, connection))
+                    {
+                        command.Parameters.AddWithValue(
+                            "@ReservationID", reservationID);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
                             {
-                                int id = Convert.ToInt32(reader["EquipmentID"]);
-                                string name = reader["EquipmentName"].ToString();
-                                int available = Convert.ToInt32(reader["AvailableQuantity"]);
+                                int equipmentID =
+                                    Convert.ToInt32(reader["EquipmentID"]);
 
-                                AddEquipmentCard(id, name, available);
+                                int quantity =
+                                    Convert.ToInt32(reader["Quantity"]);
+
+                                foreach (DataGridViewRow row in dgvEquipment.Rows)
+                                {
+                                    int rowEquipmentID = Convert.ToInt32(
+                                        row.Cells["colEquipmentID"].Value);
+
+                                    if (rowEquipmentID == equipmentID)
+                                    {
+                                        row.Cells["colRequestedQuantity"].Value =
+                                            quantity;
+                                    }
+                                }
                             }
                         }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                btnSubmit.Enabled = false;
 
-                if (flpEquipmentContainer.Controls.Count == 0)
+                MessageBox.Show(
+                    "Unable to load reservation: " + ex.Message);
+            }
+        }
+
+        private void LoadResidentInformation()
+        {
+            try
+            {
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
-                    Label lblEmpty = new Label();
-                    lblEmpty.Text = "No equipment is currently available.";
-                    lblEmpty.AutoSize = true;
-                    lblEmpty.Font = new Font("Segoe UI", 11, FontStyle.Regular);
-                    lblEmpty.ForeColor = Color.Gray;
-                    lblEmpty.Padding = new Padding(10);
+                    connection.Open();
 
-                    flpEquipmentContainer.Controls.Add(lblEmpty);
+                    string query = @"SELECT FullName, Address, ContactNumber
+                                     FROM dbo.Residents
+                                     WHERE ResidentID = @ResidentID
+                                     AND IsProfileComplete = 1";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@ResidentID", residentID);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                txtFullName.Text =
+                                    reader["FullName"].ToString();
+
+                                txtAddress.Text =
+                                    reader["Address"].ToString();
+
+                                txtContactNumber.Text =
+                                    reader["ContactNumber"].ToString();
+                            }
+                        }
+                    }
                 }
             }
             catch (Exception ex)
             {
+                MessageBox.Show("Unable to load resident information: "
+                                + ex.Message);
+            }
+        }
+
+        private void LoadEquipment()
+        {
+            try
+            {
+                dgvEquipment.Rows.Clear();
+
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
+                {
+                    connection.Open();
+
+                    DataTable reservations = new DataTable();
+
+                    string reservationQuery = @"
+                SELECT i.EquipmentID, i.Quantity,
+                       r.EventDate, r.ReturnDate, r.Status
+                FROM dbo.EquipmentReservationItems AS i
+                INNER JOIN dbo.EquipmentReservations AS r
+                ON i.ReservationID = r.ReservationID
+                WHERE r.Status IN ('Approved', 'Borrowed')";
+
+                    using (SqlDataAdapter adapter =
+                        new SqlDataAdapter(reservationQuery, connection))
+                    {
+                        adapter.Fill(reservations);
+                    }
+
+                    string query = @"SELECT EquipmentID,
+                                    EquipmentName,
+                                    TotalQuantity
+                             FROM dbo.Equipment
+                             ORDER BY EquipmentName";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                int equipmentID =
+                                    Convert.ToInt32(reader["EquipmentID"]);
+
+                                int totalQuantity =
+                                    Convert.ToInt32(reader["TotalQuantity"]);
+
+                                int availableQuantity = GetAvailableQuantity(
+                                    reservations, equipmentID, totalQuantity);
+
+                                int index = dgvEquipment.Rows.Add();
+
+                                dgvEquipment.Rows[index]
+                                    .Cells["colEquipmentID"].Value = equipmentID;
+
+                                dgvEquipment.Rows[index]
+                                    .Cells["colEquipmentName"].Value =
+                                    reader["EquipmentName"];
+
+                                dgvEquipment.Rows[index]
+                                    .Cells["colAvailableQuantity"].Value =
+                                    availableQuantity;
+
+                                dgvEquipment.Rows[index]
+                                    .Cells["colRequestedQuantity"].Value = 0;
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                dgvEquipment.Rows.Clear();
+
                 MessageBox.Show("Unable to load equipment: " + ex.Message);
             }
         }
-
-        // CREATE EQUIPMENT CARD
-        private void AddEquipmentCard(int equipmentID, string equipmentName, int available)
+        private int GetAvailableQuantity(DataTable reservations, int equipmentID, int totalQuantity)
         {
-            Panel card = new Panel();
+            DateTime borrowingDate = dtpBorrowingDate.Value.Date;
+            DateTime returnDate = dtpReturnDate.Value.Date;
 
-            card.Width = 230;
-            card.Height = 190;
-            card.BackColor = Color.Gainsboro;
-            card.Margin = new Padding(15);
-            card.Padding = new Padding(5);
+            int highestReserved = 0;
 
-            Label lblName = new Label();
-            lblName.Text = equipmentName;
-            lblName.Font = new Font("Segoe UI", 11, FontStyle.Bold);
-            lblName.TextAlign = ContentAlignment.MiddleCenter;
-            lblName.Dock = DockStyle.Top;
-            lblName.Height = 40;
-
-            Label lblQuantity = new Label();
-            lblQuantity.Text = available.ToString();
-            lblQuantity.Font = new Font("Segoe UI", 20, FontStyle.Bold);
-            lblQuantity.TextAlign = ContentAlignment.MiddleCenter;
-            lblQuantity.Dock = DockStyle.Top;
-            lblQuantity.Height = 45;
-
-            Label lblDescription = new Label();
-            lblDescription.Text = available > 0 ? "Available" : "Unavailable";
-            lblDescription.Font = new Font("Segoe UI", 10, FontStyle.Regular);
-            lblDescription.ForeColor = available > 0 ? Color.Gray : Color.Firebrick;
-            lblDescription.TextAlign = ContentAlignment.MiddleCenter;
-            lblDescription.Dock = DockStyle.Top;
-            lblDescription.Height = 30;
-
-            if (available > 0)
+            for (DateTime date = borrowingDate;
+                 date <= returnDate;
+                 date = date.AddDays(1))
             {
-                Button btnReserve = new Button();
-                btnReserve.Text = "Reserve";
-                btnReserve.BackColor = Color.FromArgb(22, 57, 89);
-                btnReserve.ForeColor = Color.White;
-                btnReserve.FlatStyle = FlatStyle.Flat;
-                btnReserve.FlatAppearance.BorderSize = 0;
-                btnReserve.Font = new Font("Segoe UI", 10, FontStyle.Regular);
-                btnReserve.Width = 160;
-                btnReserve.Height = 30;
-                btnReserve.Left = (card.Width - btnReserve.Width) / 2;
-                btnReserve.Top = 135;
+                int reservedQuantity = 0;
 
-                btnReserve.Tag = equipmentID;
-                btnReserve.Click += btnReserve_Click;
+                foreach (DataRow row in reservations.Rows)
+                {
+                    if (Convert.ToInt32(row["EquipmentID"]) == equipmentID)
+                    {
+                        DateTime startDate =
+                            Convert.ToDateTime(row["EventDate"]).Date;
 
-                card.Controls.Add(btnReserve);
+                        DateTime endDate = startDate;
+
+                        if (row["ReturnDate"] != DBNull.Value)
+                        {
+                            endDate =
+                                Convert.ToDateTime(row["ReturnDate"]).Date;
+                        }
+
+                        if (row["Status"].ToString() == "Borrowed"
+                            && endDate < DateTime.Today)
+                        {
+                            endDate = returnDate;
+                        }
+
+                        if (date >= startDate && date <= endDate)
+                        {
+                            reservedQuantity +=
+                                Convert.ToInt32(row["Quantity"]);
+                        }
+                    }
+                }
+
+                if (reservedQuantity > highestReserved)
+                {
+                    highestReserved = reservedQuantity;
+                }
             }
 
-            card.Controls.Add(lblDescription);
-            card.Controls.Add(lblQuantity);
-            card.Controls.Add(lblName);
+            int availableQuantity = totalQuantity - highestReserved;
 
-            flpEquipmentContainer.Controls.Add(card);
+            if (availableQuantity < 0)
+            {
+                availableQuantity = 0;
+            }
+
+            return availableQuantity;
+        }
+        private void ReservationDate_ValueChanged(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(residentID))
+            {
+                return;
+            }
+
+            if (dtpReturnDate.Value.Date < dtpBorrowingDate.Value.Date)
+            {
+                dtpReturnDate.Value = dtpBorrowingDate.Value.Date;
+                return;
+            }
+
+            LoadEquipment();
+        }
+        private bool ValidateReservation()
+        {
+            if (string.IsNullOrWhiteSpace(txtEventName.Text))
+            {
+                MessageBox.Show("Please enter the event name or purpose.");
+                txtEventName.Focus();
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtEventLocation.Text))
+            {
+                MessageBox.Show("Please enter the event location.");
+                txtEventLocation.Focus();
+                return false;
+            }
+
+            if (dtpBorrowingDate.Value.Date < DateTime.Today)
+            {
+                MessageBox.Show("Invalid borrowing date.");
+                return false;
+            }
+
+            if (dtpReturnDate.Value.Date < dtpBorrowingDate.Value.Date)
+            {
+                MessageBox.Show("Invalid return date.");
+                return false;
+            }
+
+            if (txtEventName.Text.Trim().Length > 150 ||
+                txtEventLocation.Text.Trim().Length > 255 ||
+                txtRemarks.Text.Trim().Length > 1000)
+            {
+                MessageBox.Show("One of the inputs exceeds the allowed length.");
+                return false;
+            }
+
+            bool hasSelectedEquipment = false;
+
+            dgvEquipment.EndEdit();
+
+            foreach (DataGridViewRow row in dgvEquipment.Rows)
+            {
+                string input = Convert.ToString(
+                    row.Cells["colRequestedQuantity"].Value);
+
+                int requestedQuantity = 0;
+
+                if (!string.IsNullOrWhiteSpace(input))
+                {
+                    if (!int.TryParse(input, out requestedQuantity))
+                    {
+                        MessageBox.Show("Please enter a valid quantity.");
+                        return false;
+                    }
+                }
+
+                int availableQuantity = Convert.ToInt32(
+                    row.Cells["colAvailableQuantity"].Value);
+
+                if (requestedQuantity < 0)
+                {
+                    MessageBox.Show("Quantity cannot be negative.");
+                    return false;
+                }
+
+                if (requestedQuantity > availableQuantity)
+                {
+                    MessageBox.Show("Requested quantity exceeds available quantity.");
+                    return false;
+                }
+
+                row.Cells["colRequestedQuantity"].Value = requestedQuantity;
+
+                if (requestedQuantity > 0)
+                {
+                    hasSelectedEquipment = true;
+                }
+            }
+
+            if (!hasSelectedEquipment)
+            {
+                MessageBox.Show("Please select at least one equipment.");
+                return false;
+            }
+
+            return true;
+        }
+        private bool CheckAvailability(
+    SqlConnection connection, SqlTransaction transaction)
+        {
+            DataTable reservations = new DataTable();
+
+            string query = @"
+        SELECT i.EquipmentID, i.Quantity,
+               r.EventDate, r.ReturnDate, r.Status
+        FROM dbo.EquipmentReservationItems AS i
+        INNER JOIN dbo.EquipmentReservations AS r
+        ON i.ReservationID = r.ReservationID
+        WHERE r.Status IN ('Approved', 'Borrowed')";
+
+            using (SqlCommand command =
+                new SqlCommand(query, connection, transaction))
+            {
+                using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                {
+                    adapter.Fill(reservations);
+                }
+            }
+
+            foreach (DataGridViewRow row in dgvEquipment.Rows)
+            {
+                int quantity = Convert.ToInt32(
+                    row.Cells["colRequestedQuantity"].Value);
+
+                if (quantity > 0)
+                {
+                    int equipmentID = Convert.ToInt32(
+                        row.Cells["colEquipmentID"].Value);
+
+                    string equipmentQuery = @"SELECT TotalQuantity
+                                      FROM dbo.Equipment
+                                      WHERE EquipmentID = @EquipmentID";
+
+                    using (SqlCommand command =
+                        new SqlCommand(equipmentQuery, connection, transaction))
+                    {
+                        command.Parameters.AddWithValue(
+                            "@EquipmentID", equipmentID);
+
+                        object result = command.ExecuteScalar();
+
+                        if (result == null || result == DBNull.Value)
+                        {
+                            return false;
+                        }
+
+                        int totalQuantity = Convert.ToInt32(result);
+
+                        int availableQuantity = GetAvailableQuantity(
+                            reservations, equipmentID, totalQuantity);
+
+                        if (quantity > availableQuantity)
+                        {
+                            return false;
+                        }
+                    }
+                }
+            }
+
+            return true;
         }
 
-        private void btnReserve_Click(object? sender, EventArgs e)
+        private void UpdateReservation()
         {
-            Button? button = sender as Button;
-            if (button != null && button.Tag != null)
+            try
             {
-                OpenReservationForm((int)button.Tag);
+                using (SqlConnection connection =
+                    DatabaseConnection.GetConnection())
+                {
+                    connection.Open();
+
+                    using (SqlTransaction transaction =
+                        connection.BeginTransaction())
+                    {
+                        // Check equipment availability
+                        if (!CheckAvailability(connection, transaction))
+                        {
+                            transaction.Rollback();
+
+                            MessageBox.Show(
+                                "Equipment availability has changed. Please select your quantities again.");
+
+                            LoadEquipment();
+                            return;
+                        }
+
+                        int reservationID;
+
+                        // Update reservation information
+                        string query = @"
+                    UPDATE dbo.EquipmentReservations
+                    SET EventName = @EventName,
+                        EventLocation = @EventLocation,
+                        EventDate = @EventDate,
+                        ReturnDate = @ReturnDate,
+                        Purpose = @Purpose,
+                        AdditionalRemarks = @AdditionalRemarks
+                    OUTPUT INSERTED.ReservationID
+                    WHERE ReferenceID = @ReferenceID
+                    AND ResidentID = @ResidentID
+                    AND Status = 'Pending'";
+
+                        using (SqlCommand command =
+                            new SqlCommand(query, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue(
+                                "@EventName", txtEventName.Text.Trim());
+
+                            command.Parameters.AddWithValue(
+                                "@EventLocation", txtEventLocation.Text.Trim());
+
+                            command.Parameters.AddWithValue(
+                                "@EventDate", dtpBorrowingDate.Value.Date);
+
+                            command.Parameters.AddWithValue(
+                                "@ReturnDate", dtpReturnDate.Value.Date);
+
+                            command.Parameters.AddWithValue(
+                                "@Purpose", txtEventName.Text.Trim());
+
+                            command.Parameters.AddWithValue(
+                                "@AdditionalRemarks", txtRemarks.Text.Trim());
+
+                            command.Parameters.AddWithValue(
+                                "@ReferenceID", editReferenceID);
+
+                            command.Parameters.AddWithValue(
+                                "@ResidentID", Convert.ToInt32(residentID));
+
+                            object result = command.ExecuteScalar();
+
+                            if (result == null || result == DBNull.Value)
+                            {
+                                transaction.Rollback();
+
+                                MessageBox.Show(
+                                    "Only pending reservations can be edited.");
+
+                                return;
+                            }
+
+                            reservationID = Convert.ToInt32(result);
+                        }
+
+                        // Remove previous equipment selections
+                        string deleteQuery = @"
+                    DELETE FROM dbo.EquipmentReservationItems
+                    WHERE ReservationID = @ReservationID";
+
+                        using (SqlCommand command =
+                            new SqlCommand(deleteQuery, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue(
+                                "@ReservationID", reservationID);
+
+                            command.ExecuteNonQuery();
+                        }
+
+                        // Save updated equipment selections
+                        foreach (DataGridViewRow row in dgvEquipment.Rows)
+                        {
+                            int equipmentID = Convert.ToInt32(
+                                row.Cells["colEquipmentID"].Value);
+
+                            int quantity = Convert.ToInt32(
+                                row.Cells["colRequestedQuantity"].Value);
+
+                            if (quantity > 0)
+                            {
+                                string itemQuery = @"
+                            INSERT INTO dbo.EquipmentReservationItems
+                            (ReservationID, EquipmentID, Quantity)
+                            VALUES
+                            (@ReservationID, @EquipmentID, @Quantity)";
+
+                                using (SqlCommand command =
+                                    new SqlCommand(itemQuery, connection, transaction))
+                                {
+                                    command.Parameters.AddWithValue(
+                                        "@ReservationID", reservationID);
+
+                                    command.Parameters.AddWithValue(
+                                        "@EquipmentID", equipmentID);
+
+                                    command.Parameters.AddWithValue(
+                                        "@Quantity", quantity);
+
+                                    command.ExecuteNonQuery();
+                                }
+                            }
+                        }
+
+                        transaction.Commit();
+                    }
+                }
+
+                btnSubmit.Enabled = false;
+
+                MessageBox.Show("Reservation updated successfully.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to update reservation: " + ex.Message);
             }
         }
-
-        // OPEN RESERVATION FORM
-        private void OpenReservationForm(int equipmentID)
+        private void dtpBorrowingDate_ValueChanged(object sender, EventArgs e)
         {
-            EquipmentReservationControl reservationForm =
-                new EquipmentReservationControl(residentID, equipmentID);
+            ReservationDate_ValueChanged(sender, e);
+        }
 
+        private void dtpReturnDate_ValueChanged(object sender, EventArgs e)
+        {
+            ReservationDate_ValueChanged(sender, e);
+        }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
             MainForm mainForm = FindForm() as MainForm;
 
             if (mainForm != null)
             {
-                mainForm.ShowResidentDashboardContent(reservationForm);
-            }
-            else if (Parent != null)
-            {
-                reservationForm.Dock = DockStyle.Fill;
-                Parent.Controls.Clear();
-                Parent.Controls.Add(reservationForm);
-            }
-            else
-            {
-                MessageBox.Show("Unable to open the equipment reservation form.");
+                mainForm.ShowResidentDashboardContent(
+                    new ResidentHomeContentControl(residentID));
             }
         }
-    }
+
+        private void btnSubmit_Click_1(object sender, EventArgs e)
+        {
+            if (!ValidateReservation())
+            {
+                return;
+            }
+
+            DialogResult confirmation = MessageBox.Show(
+                "Are you sure you want to submit this reservation?",
+                "Confirm Reservation",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirmation != DialogResult.Yes)
+            {
+                return;
+            }
+            if (editReferenceID != "")
+            {
+                UpdateReservation();
+                return;
+            }
+
+            string referenceID = "";
+
+            try
+            {
+                using (SqlConnection connection =
+                    DatabaseConnection.GetConnection())
+                {
+                    connection.Open();
+
+                    using (SqlTransaction transaction =
+                        connection.BeginTransaction())
+                    {
+                        // Check resident profile
+                        string residentQuery = @"SELECT COUNT(*)
+                    FROM dbo.Residents
+                    WHERE ResidentID = @ResidentID
+                    AND IsProfileComplete = 1";
+
+                        using (SqlCommand command =
+                            new SqlCommand(residentQuery, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue(
+                                "@ResidentID", Convert.ToInt32(residentID));
+
+                            if (Convert.ToInt32(command.ExecuteScalar()) == 0)
+                            {
+                                transaction.Rollback();
+
+                                MessageBox.Show("Please complete your resident profile.");
+                                return;
+                            }
+                        }
+
+                        // Check latest equipment availability
+                        if (!CheckAvailability(connection, transaction))
+                        {
+                            transaction.Rollback();
+
+                            MessageBox.Show(
+                                "Equipment availability has changed. Please select your quantities again.");
+
+                            LoadEquipment();
+                            return;
+                        }
+
+                        int reservationID;
+
+                        // Save reservation details
+                        string query = @"
+                    INSERT INTO dbo.EquipmentReservations
+                    (
+                        ResidentID,
+                        EventName,
+                        EventLocation,
+                        EventDate,
+                        ReturnDate,
+                        Purpose,
+                        AdditionalRemarks,
+                        Status
+                    )
+                    OUTPUT INSERTED.ReservationID
+                    VALUES
+                    (
+                        @ResidentID,
+                        @EventName,
+                        @EventLocation,
+                        @EventDate,
+                        @ReturnDate,
+                        @Purpose,
+                        @AdditionalRemarks,
+                        'Pending'
+                    )";
+
+                        using (SqlCommand command =
+                            new SqlCommand(query, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue(
+                                "@ResidentID", Convert.ToInt32(residentID));
+
+                            command.Parameters.AddWithValue(
+                                "@EventName", txtEventName.Text.Trim());
+
+                            command.Parameters.AddWithValue(
+                                "@EventLocation", txtEventLocation.Text.Trim());
+
+                            command.Parameters.AddWithValue(
+                                "@EventDate", dtpBorrowingDate.Value.Date);
+
+                            command.Parameters.AddWithValue(
+                                "@ReturnDate", dtpReturnDate.Value.Date);
+
+                            command.Parameters.AddWithValue(
+                                "@Purpose", txtEventName.Text.Trim());
+
+                            command.Parameters.AddWithValue(
+                                "@AdditionalRemarks", txtRemarks.Text.Trim());
+
+                            reservationID =
+                                Convert.ToInt32(command.ExecuteScalar());
+                        }
+
+                        // Generate reference ID
+                        referenceID = "RSV-" + reservationID.ToString("D5");
+
+                        string referenceQuery = @"
+                    UPDATE dbo.EquipmentReservations
+                    SET ReferenceID = @ReferenceID
+                    WHERE ReservationID = @ReservationID";
+
+                        using (SqlCommand command =
+                            new SqlCommand(referenceQuery, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue(
+                                "@ReferenceID", referenceID);
+
+                            command.Parameters.AddWithValue(
+                                "@ReservationID", reservationID);
+
+                            command.ExecuteNonQuery();
+                        }
+
+                        // Save selected equipment
+                        foreach (DataGridViewRow row in dgvEquipment.Rows)
+                        {
+                            int equipmentID = Convert.ToInt32(
+                                row.Cells["colEquipmentID"].Value);
+
+                            int quantity = Convert.ToInt32(
+                                row.Cells["colRequestedQuantity"].Value);
+
+                            if (quantity > 0)
+                            {
+                                string itemQuery = @"
+                            INSERT INTO dbo.EquipmentReservationItems
+                            (
+                                ReservationID,
+                                EquipmentID,
+                                Quantity
+                            )
+                            VALUES
+                            (
+                                @ReservationID,
+                                @EquipmentID,
+                                @Quantity
+                            )";
+
+                                using (SqlCommand command =
+                                    new SqlCommand(itemQuery, connection, transaction))
+                                {
+                                    command.Parameters.AddWithValue(
+                                        "@ReservationID", reservationID);
+
+                                    command.Parameters.AddWithValue(
+                                        "@EquipmentID", equipmentID);
+
+                                    command.Parameters.AddWithValue(
+                                        "@Quantity", quantity);
+
+                                    command.ExecuteNonQuery();
+                                }
+                            }
+                        }
+
+                        // Save request for tracking
+                        string trackingQuery = @"
+                    INSERT INTO dbo.AllResidentRequests
+                    (
+                        ReferenceID,
+                        RequestType,
+                        DateSubmitted,
+                        Status
+                    )
+                    VALUES
+                    (
+                        @ReferenceID,
+                        'Equipment Reservation',
+                        SYSDATETIME(),
+                        'Pending'
+                    )";
+
+                        using (SqlCommand command =
+                            new SqlCommand(trackingQuery, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue(
+                                "@ReferenceID", referenceID);
+
+                            command.ExecuteNonQuery();
+                        }
+
+                        transaction.Commit();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Unable to submit reservation: " + ex.Message);
+                return;
+            }
+
+            MessageBox.Show(
+                "Reservation submitted successfully!\nReference ID: "
+                + referenceID);
+
+            txtEventName.Clear();
+            txtEventLocation.Clear();
+            txtRemarks.Clear();
+
+            LoadEquipment();
+        }
+    }  
 }

@@ -10,6 +10,42 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Update="FORMS\Admin\AdminResidentDetailsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FORMS\Admin\AdminResidentDetailsForm.Designer.cs">
+      <DependentUpon>AdminResidentDetailsForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="FORMS\Admin\AdminResidentDetailsForm.resx">
+      <DependentUpon>AdminResidentDetailsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="FORMS\Admin\AdminRequestDetailsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FORMS\Admin\AdminRequestDetailsForm.Designer.cs">
+      <DependentUpon>AdminRequestDetailsForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="FORMS\Admin\AdminRequestDetailsForm.resx">
+      <DependentUpon>AdminRequestDetailsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="FORMS\Admin\ViewSupportingDocumentsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FORMS\Admin\ViewSupportingDocumentsForm.Designer.cs">
+      <DependentUpon>ViewSupportingDocumentsForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="FORMS\Admin\ViewSupportingDocumentsForm.resx">
+      <DependentUpon>ViewSupportingDocumentsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="FORMS\Admin\AddEquipmentForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FORMS\Admin\AddEquipmentForm.Designer.cs">
+      <DependentUpon>AddEquipmentForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="FORMS\Admin\AddEquipmentForm.resx">
+      <DependentUpon>AddEquipmentForm.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>

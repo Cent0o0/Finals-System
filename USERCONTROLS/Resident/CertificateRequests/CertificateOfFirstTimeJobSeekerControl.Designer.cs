@@ -125,7 +125,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // 
             // pnlHeader
             // 
-            pnlHeader.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlHeader.Dock = DockStyle.Top;
             pnlHeader.BackColor = Color.FromArgb(234, 245, 245);
             pnlHeader.Controls.Add(lblRequiredInstruction);
             pnlHeader.Controls.Add(lblSubtitle);
@@ -172,9 +172,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // 
             // pnlContent
             // 
-            pnlContent.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlContent.AutoScroll = true;
-            pnlContent.AutoScrollMinSize = new Size(0, 862);
+            pnlContent.AutoScrollMargin = new Size(0, 28);
             pnlContent.Controls.Add(lblPersonalInformation);
             pnlContent.Controls.Add(lblFullName);
             pnlContent.Controls.Add(lblAge);
@@ -208,9 +207,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             pnlContent.Controls.Add(lstSupportingDocuments);
             pnlContent.Controls.Add(btnRemoveDocument);
             pnlContent.Controls.Add(txtRemarks);
+            pnlContent.Controls.Add(btnBack);
+            pnlContent.Controls.Add(btnSubmit);
+            pnlContent.Dock = DockStyle.Fill;
             pnlContent.Location = new Point(0, 84);
             pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(1000, 592);
+            pnlContent.Size = new Size(1000, 677);
             pnlContent.TabIndex = 1;
             // 
             // lblPersonalInformation
@@ -659,7 +661,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // 
             // btnBack
             // 
-            btnBack.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             btnBack.BackColor = Color.Transparent;
             btnBack.BorderRadius = 5;
             btnBack.BorderThickness = 1;
@@ -671,17 +672,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             btnBack.FillColor = Color.Transparent;
             btnBack.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnBack.ForeColor = Color.Black;
-            btnBack.Location = new Point(34, 691);
+            btnBack.Location = new Point(34, 860);
             btnBack.Name = "btnBack";
             btnBack.ShadowDecoration.CustomizableEdges = customizableEdges32;
             btnBack.Size = new Size(128, 42);
-            btnBack.TabIndex = 2;
+            btnBack.TabIndex = 20;
             btnBack.Text = "Back";
             btnBack.Click += btnBack_Click;
             // 
             // btnSubmit
             // 
-            btnSubmit.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnSubmit.BackColor = Color.Transparent;
             btnSubmit.BorderRadius = 5;
             btnSubmit.CustomizableEdges = customizableEdges33;
@@ -692,11 +692,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             btnSubmit.FillColor = Color.FromArgb(18, 52, 86);
             btnSubmit.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnSubmit.ForeColor = Color.White;
-            btnSubmit.Location = new Point(796, 691);
+            btnSubmit.Location = new Point(796, 860);
             btnSubmit.Name = "btnSubmit";
             btnSubmit.ShadowDecoration.CustomizableEdges = customizableEdges34;
             btnSubmit.Size = new Size(170, 42);
-            btnSubmit.TabIndex = 3;
+            btnSubmit.TabIndex = 21;
             btnSubmit.Text = "Submit Request";
             btnSubmit.Click += btnSubmit_Click;
             // 
@@ -704,17 +704,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(pnlHeader);
             Controls.Add(pnlContent);
-            Controls.Add(btnBack);
-            Controls.Add(btnSubmit);
+            Controls.Add(pnlHeader);
             Name = "CertificateOfFirstTimeJobSeekerControl";
             Size = new Size(1000, 761);
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             pnlContent.ResumeLayout(false);
             pnlContent.PerformLayout();
-            ResumeLayout(false);
+            ResumeLayout(true);
         }
     }
 }

@@ -346,7 +346,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnEdit.Name = "btnEdit";
             btnEdit.ReadOnly = true;
             btnEdit.Text = "Edit";
-            btnEdit.UseColumnTextForButtonValue = true;
+            btnEdit.UseColumnTextForButtonValue = false;
             // 
             // btnCancel
             // 
@@ -356,7 +356,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnCancel.Name = "btnCancel";
             btnCancel.ReadOnly = true;
             btnCancel.Text = "Cancel";
-            btnCancel.UseColumnTextForButtonValue = true;
+            btnCancel.UseColumnTextForButtonValue = false;
             // 
             // btnView
             // 

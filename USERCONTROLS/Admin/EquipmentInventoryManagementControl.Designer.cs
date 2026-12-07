@@ -1,0 +1,234 @@
+using System.ComponentModel;
+using System.Drawing;
+using System.Windows.Forms;
+using Guna.UI2.WinForms;
+
+namespace Barangay_E_Service_System.USERCONTROLS.Admin
+{
+    partial class EquipmentInventoryManagementControl
+    {
+        private void InitializeComponent()
+        {
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            pnlHeader = new Panel();
+            lblTitle = new Guna2HtmlLabel();
+            lblSubtitle = new Guna2HtmlLabel();
+            txtSearch = new Guna2TextBox();
+            btnAddEquipment = new Guna2Button();
+            dgvEquipment = new Guna2DataGridView();
+            colEquipmentID = new DataGridViewTextBoxColumn();
+            colEquipmentName = new DataGridViewTextBoxColumn();
+            colTotalQuantity = new DataGridViewTextBoxColumn();
+            colAvailableQuantity = new DataGridViewTextBoxColumn();
+            btnEdit = new DataGridViewButtonColumn();
+            pnlHeader.SuspendLayout();
+            ((ISupportInitialize)dgvEquipment).BeginInit();
+            SuspendLayout();
+            // 
+            // pnlHeader
+            // 
+            pnlHeader.BackColor = Color.FromArgb(234, 245, 245);
+            pnlHeader.Controls.Add(lblTitle);
+            pnlHeader.Controls.Add(lblSubtitle);
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(1000, 107);
+            pnlHeader.TabIndex = 0;
+            // 
+            // lblTitle
+            // 
+            lblTitle.BackColor = Color.Transparent;
+            lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold);
+            lblTitle.ForeColor = Color.FromArgb(18, 52, 86);
+            lblTitle.Location = new Point(23, 27);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(279, 34);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "Equipment Inventory";
+            // 
+            // lblSubtitle
+            // 
+            lblSubtitle.BackColor = Color.Transparent;
+            lblSubtitle.Font = new Font("Arial", 9.75F);
+            lblSubtitle.ForeColor = Color.FromArgb(18, 52, 86);
+            lblSubtitle.Location = new Point(25, 72);
+            lblSubtitle.Name = "lblSubtitle";
+            lblSubtitle.Size = new Size(254, 18);
+            lblSubtitle.TabIndex = 1;
+            lblSubtitle.Text = "Manage barangay equipment and inventory.";
+            // 
+            // txtSearch
+            // 
+            txtSearch.AccessibleName = "Search equipment";
+            txtSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtSearch.BorderColor = Color.Black;
+            txtSearch.BorderRadius = 5;
+            txtSearch.CustomizableEdges = customizableEdges1;
+            txtSearch.DefaultText = "";
+            txtSearch.FocusedState.BorderColor = Color.FromArgb(18, 52, 86);
+            txtSearch.Font = new Font("Arial", 10F);
+            txtSearch.ForeColor = Color.FromArgb(18, 52, 86);
+            txtSearch.Location = new Point(45, 151);
+            txtSearch.Name = "txtSearch";
+            txtSearch.PlaceholderForeColor = Color.FromArgb(100, 116, 139);
+            txtSearch.PlaceholderText = "Search equipment";
+            txtSearch.SelectedText = "";
+            txtSearch.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            txtSearch.Size = new Size(722, 42);
+            txtSearch.TabIndex = 0;
+            txtSearch.TextChanged += txtSearch_TextChanged;
+            // 
+            // btnAddEquipment
+            // 
+            btnAddEquipment.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnAddEquipment.BorderRadius = 5;
+            btnAddEquipment.CustomizableEdges = customizableEdges3;
+            btnAddEquipment.FillColor = Color.FromArgb(18, 52, 86);
+            btnAddEquipment.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            btnAddEquipment.ForeColor = Color.White;
+            btnAddEquipment.Location = new Point(783, 151);
+            btnAddEquipment.Name = "btnAddEquipment";
+            btnAddEquipment.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            btnAddEquipment.Size = new Size(172, 42);
+            btnAddEquipment.TabIndex = 1;
+            btnAddEquipment.Text = "Add Equipment";
+            btnAddEquipment.Click += btnAddEquipment_Click;
+            // 
+            // dgvEquipment
+            // 
+            dgvEquipment.AllowUserToAddRows = false;
+            dgvEquipment.AllowUserToDeleteRows = false;
+            dgvEquipment.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = Color.White;
+            dgvEquipment.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dgvEquipment.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(18, 52, 86);
+            dataGridViewCellStyle2.Font = new Font("Arial", 9F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.Padding = new Padding(8, 0, 4, 0);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(18, 52, 86);
+            dataGridViewCellStyle2.SelectionForeColor = Color.White;
+            dgvEquipment.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvEquipment.ColumnHeadersHeight = 42;
+            dgvEquipment.Columns.AddRange(new DataGridViewColumn[] { colEquipmentID, colEquipmentName, colTotalQuantity, colAvailableQuantity, btnEdit });
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = Color.White;
+            dataGridViewCellStyle5.Font = new Font("Arial", 9F);
+            dataGridViewCellStyle5.ForeColor = Color.FromArgb(51, 65, 85);
+            dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(234, 245, 245);
+            dataGridViewCellStyle5.SelectionForeColor = Color.FromArgb(18, 52, 86);
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
+            dgvEquipment.DefaultCellStyle = dataGridViewCellStyle5;
+            dgvEquipment.GridColor = Color.FromArgb(226, 232, 240);
+            dgvEquipment.Location = new Point(45, 211);
+            dgvEquipment.MultiSelect = false;
+            dgvEquipment.Name = "dgvEquipment";
+            dgvEquipment.ReadOnly = true;
+            dgvEquipment.RowHeadersVisible = false;
+            dgvEquipment.RowTemplate.Height = 36;
+            dgvEquipment.Size = new Size(910, 505);
+            dgvEquipment.TabIndex = 2;
+            dgvEquipment.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
+            dgvEquipment.ThemeStyle.GridColor = Color.FromArgb(226, 232, 240);
+            dgvEquipment.ThemeStyle.HeaderStyle.BackColor = Color.FromArgb(18, 52, 86);
+            dgvEquipment.ThemeStyle.HeaderStyle.Font = new Font("Arial", 9F, FontStyle.Bold);
+            dgvEquipment.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvEquipment.ThemeStyle.HeaderStyle.Height = 42;
+            dgvEquipment.ThemeStyle.ReadOnly = true;
+            dgvEquipment.ThemeStyle.RowsStyle.Font = new Font("Arial", 9F);
+            dgvEquipment.ThemeStyle.RowsStyle.ForeColor = Color.FromArgb(51, 65, 85);
+            dgvEquipment.ThemeStyle.RowsStyle.Height = 36;
+            dgvEquipment.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(234, 245, 245);
+            dgvEquipment.ThemeStyle.RowsStyle.SelectionForeColor = Color.FromArgb(18, 52, 86);
+            dgvEquipment.CellContentClick += dgvEquipment_CellContentClick;
+            // 
+            // colEquipmentID
+            // 
+            colEquipmentID.DataPropertyName = "EquipmentID";
+            colEquipmentID.HeaderText = "Equipment ID";
+            colEquipmentID.Name = "colEquipmentID";
+            colEquipmentID.ReadOnly = true;
+            colEquipmentID.Visible = false;
+            // 
+            // colEquipmentName
+            // 
+            colEquipmentName.DataPropertyName = "EquipmentName";
+            colEquipmentName.FillWeight = 24F;
+            colEquipmentName.HeaderText = "Equipment Name";
+            colEquipmentName.MinimumWidth = 140;
+            colEquipmentName.Name = "colEquipmentName";
+            colEquipmentName.ReadOnly = true;
+            // 
+            // colTotalQuantity
+            // 
+            colTotalQuantity.DataPropertyName = "TotalQuantity";
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colTotalQuantity.DefaultCellStyle = dataGridViewCellStyle3;
+            colTotalQuantity.FillWeight = 14F;
+            colTotalQuantity.HeaderText = "Total Quantity";
+            colTotalQuantity.MinimumWidth = 112;
+            colTotalQuantity.Name = "colTotalQuantity";
+            colTotalQuantity.ReadOnly = true;
+            // 
+            // colAvailableQuantity
+            // 
+            colAvailableQuantity.DataPropertyName = "AvailableQuantity";
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colAvailableQuantity.DefaultCellStyle = dataGridViewCellStyle4;
+            colAvailableQuantity.FillWeight = 17F;
+            colAvailableQuantity.HeaderText = "Available Quantity";
+            colAvailableQuantity.MinimumWidth = 130;
+            colAvailableQuantity.Name = "colAvailableQuantity";
+            colAvailableQuantity.ReadOnly = true;
+            // 
+            // btnEdit
+            // 
+            btnEdit.FillWeight = 8F;
+            btnEdit.FlatStyle = FlatStyle.Flat;
+            btnEdit.HeaderText = "Edit";
+            btnEdit.MinimumWidth = 60;
+            btnEdit.Name = "btnEdit";
+            btnEdit.ReadOnly = true;
+            btnEdit.Text = "Edit";
+            btnEdit.UseColumnTextForButtonValue = true;
+            // 
+            // EquipmentInventoryManagementControl
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(246, 248, 250);
+            Controls.Add(txtSearch);
+            Controls.Add(btnAddEquipment);
+            Controls.Add(dgvEquipment);
+            Controls.Add(pnlHeader);
+            Name = "EquipmentInventoryManagementControl";
+            Size = new Size(1000, 761);
+            pnlHeader.ResumeLayout(false);
+            pnlHeader.PerformLayout();
+            ((ISupportInitialize)dgvEquipment).EndInit();
+            ResumeLayout(false);
+        }
+
+        private Panel pnlHeader;
+        private Guna2HtmlLabel lblTitle;
+        private Guna2HtmlLabel lblSubtitle;
+        private Guna2TextBox txtSearch;
+        private Guna2Button btnAddEquipment;
+        private Guna2DataGridView dgvEquipment;
+        private DataGridViewTextBoxColumn colEquipmentID;
+        private DataGridViewTextBoxColumn colEquipmentName;
+        private DataGridViewTextBoxColumn colTotalQuantity;
+        private DataGridViewTextBoxColumn colAvailableQuantity;
+        private DataGridViewButtonColumn btnEdit;
+    }
+}

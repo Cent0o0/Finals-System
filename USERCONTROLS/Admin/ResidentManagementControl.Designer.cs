@@ -53,6 +53,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             ContactNumber = new DataGridViewTextBoxColumn();
             Address = new DataGridViewTextBoxColumn();
             RegistrationDate = new DataGridViewTextBoxColumn();
+            colAccountStatus = new DataGridViewTextBoxColumn();
             btnView = new DataGridViewButtonColumn();
             lblNoResults = new Guna.UI2.WinForms.Guna2HtmlLabel();
             pnlWelcome.SuspendLayout();
@@ -116,7 +117,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             txtSearchResident.MaxLength = 200;
             txtSearchResident.Name = "txtSearchResident";
             txtSearchResident.PlaceholderForeColor = SystemColors.ActiveBorder;
-            txtSearchResident.PlaceholderText = "Search by ID, name, email, or contact number...";
+            txtSearchResident.PlaceholderText = "Search by ID, name, email, contact number, or address...";
             txtSearchResident.SelectedText = "";
             txtSearchResident.ShadowDecoration.CustomizableEdges = customizableEdges2;
             txtSearchResident.Size = new Size(760, 48);
@@ -152,6 +153,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dataGridViewCellStyle1.BackColor = Color.White;
             dgvResidents.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvResidents.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvResidents.AutoGenerateColumns = false;
             dgvResidents.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(18, 52, 86);
@@ -163,7 +165,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvResidents.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvResidents.ColumnHeadersHeight = 44;
-            dgvResidents.Columns.AddRange(new DataGridViewColumn[] { ResidentID, FullName, Email, ContactNumber, Address, RegistrationDate, btnView });
+            dgvResidents.Columns.AddRange(new DataGridViewColumn[] { ResidentID, FullName, Email, ContactNumber, Address, RegistrationDate, colAccountStatus, btnView });
             dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle9.BackColor = Color.White;
             dataGridViewCellStyle9.Font = new Font("Arial", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -207,7 +209,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             ResidentID.MinimumWidth = 6;
             ResidentID.Name = "ResidentID";
             ResidentID.ReadOnly = true;
-            ResidentID.Width = 105;
+            ResidentID.Width = 82;
             // 
             // FullName
             // 
@@ -218,7 +220,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             FullName.MinimumWidth = 6;
             FullName.Name = "FullName";
             FullName.ReadOnly = true;
-            FullName.Width = 155;
+            FullName.Width = 132;
             // 
             // Email
             // 
@@ -229,7 +231,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             Email.MinimumWidth = 6;
             Email.Name = "Email";
             Email.ReadOnly = true;
-            Email.Width = 150;
+            Email.Width = 140;
             // 
             // ContactNumber
             // 
@@ -240,7 +242,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             ContactNumber.MinimumWidth = 6;
             ContactNumber.Name = "ContactNumber";
             ContactNumber.ReadOnly = true;
-            ContactNumber.Width = 140;
+            ContactNumber.Width = 115;
             // 
             // Address
             // 
@@ -262,7 +264,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             RegistrationDate.MinimumWidth = 6;
             RegistrationDate.Name = "RegistrationDate";
             RegistrationDate.ReadOnly = true;
-            RegistrationDate.Width = 150;
+            RegistrationDate.Width = 125;
+            //
+            // colAccountStatus
+            //
+            colAccountStatus.DataPropertyName = "AccountStatus";
+            colAccountStatus.HeaderText = "Account Status";
+            colAccountStatus.Name = "colAccountStatus";
+            colAccountStatus.ReadOnly = true;
+            colAccountStatus.Width = 108;
             // 
             // btnView
             // 
@@ -273,7 +283,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnView.ReadOnly = true;
             btnView.Text = "View";
             btnView.UseColumnTextForButtonValue = true;
-            btnView.Width = 80;
+            btnView.Width = 65;
             // 
             // lblNoResults
             // 
@@ -321,6 +331,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         private DataGridViewTextBoxColumn ContactNumber;
         private DataGridViewTextBoxColumn Address;
         private DataGridViewTextBoxColumn RegistrationDate;
+        private DataGridViewTextBoxColumn colAccountStatus;
         private DataGridViewButtonColumn btnView;
     }
 }

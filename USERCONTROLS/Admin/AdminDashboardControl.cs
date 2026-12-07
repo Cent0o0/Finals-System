@@ -81,14 +81,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
         private void btnReservation_Click(object sender, EventArgs e)
         {
-            ShowReservationManagementControl();
+            ShowEquipmentInventoryManagementControl();
         }
-        private void ShowReservationManagementControl()
+        private void ShowEquipmentInventoryManagementControl()
         {
             pnlDashboardContent.Controls.Clear();
-            EquipmentReservationManagementControl reservationManagement = new EquipmentReservationManagementControl();
-            reservationManagement.Dock = DockStyle.Fill;
-            pnlDashboardContent.Controls.Add(reservationManagement);
+            EquipmentInventoryManagementControl equipmentInventory = new EquipmentInventoryManagementControl();
+            equipmentInventory.Dock = DockStyle.Fill;
+            pnlDashboardContent.Controls.Add(equipmentInventory);
         }
 
         private void pnlSidebar_Paint(object sender, PaintEventArgs e)

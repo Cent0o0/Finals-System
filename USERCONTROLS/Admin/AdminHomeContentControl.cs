@@ -3,257 +3,321 @@ using System.Data;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System.Windows.Forms;
+using Barangay_E_Service_System.FORMS.Admin;
 
 namespace Barangay_E_Service_System.USERCONTROLS.Admin
 {
     public partial class AdminHomeContentControl : UserControl
     {
+        private bool isLoadingActivities = false;
+        private bool isProcessingAction = false;
         public AdminHomeContentControl()
         {
             InitializeComponent();
+
             dgvRecentActivities.AutoGenerateColumns = false;
+
             dgvRecentActivities.CurrentCellDirtyStateChanged += dgvRecentActivities_CurrentCellDirtyStateChanged;
+
             dgvRecentActivities.CellValueChanged += dgvRecentActivities_CellValueChanged;
+
+            this.Load += AdminHomeContentControl_Load;
+        }
+        private void AdminHomeContentControl_Load(object sender, EventArgs e)
+        {
             LoadRecentActivities();
             LoadDashboardStatistics();
         }
         private void LoadRecentActivities()
         {
+            isLoadingActivities = true;
+
             try
             {
-                using (SqlConnection connection = DatabaseConnection.GetConnection())
+                using (SqlConnection connection =
+                    DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
-                    string query = @"SELECT ReferenceID, RequestType, DateSubmitted, Status
-                                     FROM dbo.AllResidentRequests
-                                     WHERE IsArchived = 0
-                                     ORDER BY DateSubmitted DESC";
+                    string query = @"SELECT ReferenceID, RequestType,DateSubmitted, Status FROM dbo.AllResidentRequests WHERE IsArchived = 0 AND Status IN ('Pending',
+                    'Approved',
+                    'Borrowed',
+                    'In Progress') ORDER BY DateSubmitted DESC";
 
                     using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
                     {
                         DataTable dt = new DataTable();
+
                         adapter.Fill(dt);
+
                         dgvRecentActivities.DataSource = dt;
 
-                        foreach (DataGridViewRow row in dgvRecentActivities.Rows)
-                        {
-                            string status = row.Cells["Status"].Value?.ToString();
-                            row.Cells["cmbAction"].ReadOnly = status != "Pending";
-                        }
+                        ConfigureActionDropdown();
                     }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Could not load recent activities: " + ex.Message, "Admin Dashboard");
+                MessageBox.Show("Unable to load activities: " + ex.Message);
+            }
+            finally
+            {
+                isLoadingActivities = false;
             }
         }
         private void dgvRecentActivities_CurrentCellDirtyStateChanged(object sender, EventArgs e)
         {
-            if (dgvRecentActivities.IsCurrentCellDirty)
+            if (dgvRecentActivities.IsCurrentCellDirty &&
+                dgvRecentActivities.CurrentCell is DataGridViewComboBoxCell)
             {
-                dgvRecentActivities.CommitEdit(DataGridViewDataErrorContexts.Commit);
+                dgvRecentActivities.CommitEdit(
+                    DataGridViewDataErrorContexts.Commit);
             }
         }
-        private void dgvRecentActivities_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        private string[] GetAvailableActions(string referenceID, string status)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0 ||
-                dgvRecentActivities.Columns[e.ColumnIndex].Name != "cmbAction")
-                return;
-
-            string referenceID = dgvRecentActivities.Rows[e.RowIndex].Cells["ReferenceID"].Value?.ToString();
-            string selectedAction = dgvRecentActivities.Rows[e.RowIndex].Cells["cmbAction"].Value?.ToString();
-
-            if (string.IsNullOrEmpty(referenceID) ||
-                (selectedAction != "Approve" && selectedAction != "Reject"))
-                return;
-
-            string tableName;
-
             if (referenceID.StartsWith("CRT-"))
-                tableName = "dbo.CertificateRequests";
-            else if (referenceID.StartsWith("CMP-"))
-                tableName = "dbo.Complaints";
+            {
+                if (status == "Pending")
+                    return new string[] { "Approve", "Reject" };
+
+                if (status == "Approved")
+                    return new string[] { "Release" };
+            }
             else if (referenceID.StartsWith("RSV-"))
-                tableName = "dbo.EquipmentReservations";
-            else
             {
-                MessageBox.Show("Unknown request type.");
-                return;
-            }
-            string newStatus = selectedAction == "Approve" ? "Approved" : "Rejected";
+                if (status == "Pending")
+                    return new string[] { "Approve", "Reject" };
 
-            DialogResult confirmation = MessageBox.Show("Are you sure you want to " + selectedAction.ToLower() + " request " + referenceID + "?","Confirm Action", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (status == "Approved")
+                    return new string[] { "Release" };
 
-            if (confirmation != DialogResult.Yes)
-            {
-                LoadRecentActivities();
-                return;
+                if (status == "Borrowed")
+                    return new string[] { "Return" };
             }
-            try
+            else if (referenceID.StartsWith("CMP-"))
             {
-                UpdateRequestStatus(referenceID, tableName, newStatus);
-                MessageBox.Show("Request " + referenceID + " has been " + newStatus.ToLower() + " successfully.","Request Updated",MessageBoxButtons.OK,MessageBoxIcon.Information);
-                LoadRecentActivities();
-                LoadDashboardStatistics();
+                if (status == "Pending")
+                    return new string[] { "In Progress", "Reject" };
+
+                if (status == "In Progress")
+                    return new string[] { "Resolve" };
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Unable to update request: " + ex.Message, "Admin Request Management");
-                LoadRecentActivities();
-            }
+
+            return new string[0];
         }
-        private void UpdateRequestStatus(string referenceID, string tableName, string newStatus)
+        private void ConfigureActionDropdown()
         {
-            using (SqlConnection connection = DatabaseConnection.GetConnection())
+            foreach (DataGridViewRow row in dgvRecentActivities.Rows)
             {
-                connection.Open();
-                using (SqlTransaction transaction = connection.BeginTransaction())
+                string referenceID = Convert.ToString(
+                    row.Cells["ReferenceID"].Value);
+
+                string status = Convert.ToString(
+                    row.Cells["Status"].Value);
+
+                DataGridViewComboBoxCell actionCell =
+                    (DataGridViewComboBoxCell)row.Cells["cmbAction"];
+
+                actionCell.Value = null;
+                actionCell.Items.Clear();
+
+                string[] actions =
+                    GetAvailableActions(referenceID, status);
+
+                foreach (string action in actions)
                 {
-                    try
-                    {
-                        if (referenceID.StartsWith("RSV-"))
-                        {
-                            int equipmentID;
-                            int requestedQuantity;
-                            string currentStatus;
-                            string reservationQuery = @"SELECT EquipmentID, Quantity, Status FROM dbo.EquipmentReservations WITH (UPDLOCK, HOLDLOCK) WHERE ReferenceID = @ReferenceID";
-                            using (SqlCommand command = new SqlCommand(reservationQuery, connection, transaction))
-                            {
-                                command.Parameters.AddWithValue("@ReferenceID", referenceID);
-                                using (SqlDataReader reader = command.ExecuteReader())
-                                {
-                                    if (!reader.Read()) throw new Exception("Reservation not found.");
-                                    equipmentID = Convert.ToInt32(reader["EquipmentID"]);
-                                    requestedQuantity = Convert.ToInt32(reader["Quantity"]);
-                                    currentStatus = reader["Status"].ToString();
-                                }
-                            }
-                            if (currentStatus != "Pending")
-                                throw new Exception("This reservation has already been processed. Current status: " + currentStatus);
-                            if (newStatus == "Approved")
-                            {
-                                string quantityQuery = @"UPDATE dbo.Equipment SET AvailableQuantity = AvailableQuantity - @Quantity WHERE EquipmentID = @EquipmentID AND AvailableQuantity >= @Quantity";
-                                using (SqlCommand command = new SqlCommand(quantityQuery, connection, transaction))
-                                {
-                                    command.Parameters.AddWithValue("@EquipmentID", equipmentID);
-                                    command.Parameters.AddWithValue("@Quantity", requestedQuantity);
-                                    if (command.ExecuteNonQuery() == 0)
-                                        throw new Exception("Not enough available equipment to approve this reservation.");
-                                }
-                            }
-                        }
-                        string updateQuery = "UPDATE " + tableName + " SET Status = @Status WHERE ReferenceID = @ReferenceID AND Status = 'Pending'";
-                        using (SqlCommand command = new SqlCommand(updateQuery, connection, transaction))
-                        {
-                            command.Parameters.AddWithValue("@Status", newStatus);
-                            command.Parameters.AddWithValue("@ReferenceID", referenceID);
-                            if (command.ExecuteNonQuery() == 0)
-                                throw new Exception("The request could not be updated. It may have already been processed.");
-                        }
-                        string dashboardQuery = @"UPDATE dbo.AllResidentRequests SET Status = @Status WHERE ReferenceID = @ReferenceID";
-                        using (SqlCommand command = new SqlCommand(dashboardQuery, connection, transaction))
-                        {
-                            command.Parameters.AddWithValue("@Status", newStatus);
-                            command.Parameters.AddWithValue("@ReferenceID", referenceID);
-                            command.ExecuteNonQuery();
-                        }
-                        transaction.Commit();
-                    }
-                    catch
-                    {
-                        transaction.Rollback();
-                        throw;
-                    }
+                    actionCell.Items.Add(action);
+                }
+
+                if (actionCell.Items.Count == 0)
+                {
+                    actionCell.ReadOnly = true;
+
+                    actionCell.DisplayStyle =
+                        DataGridViewComboBoxDisplayStyle.Nothing;
+                }
+                else
+                {
+                    actionCell.ReadOnly = false;
+
+                    actionCell.DisplayStyle =
+                        DataGridViewComboBoxDisplayStyle.DropDownButton;
                 }
             }
         }
+        private void dgvRecentActivities_CellValueChanged(
+    object sender, DataGridViewCellEventArgs e)
+        {
+            if (isLoadingActivities || isProcessingAction)
+            {
+                return;
+            }
+
+            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+            {
+                return;
+            }
+
+            if (dgvRecentActivities.Columns[e.ColumnIndex].Name
+                != "cmbAction")
+            {
+                return;
+            }
+
+            DataGridViewRow row =
+                dgvRecentActivities.Rows[e.RowIndex];
+
+            string referenceID = Convert.ToString(
+                row.Cells["ReferenceID"].Value);
+
+            string currentStatus = Convert.ToString(
+                row.Cells["Status"].Value);
+
+            string selectedAction = Convert.ToString(
+                row.Cells["cmbAction"].Value);
+
+            if (string.IsNullOrEmpty(referenceID) ||
+                string.IsNullOrEmpty(selectedAction))
+            {
+                return;
+            }
+
+            isProcessingAction = true;
+
+            BeginInvoke(new Action(() =>
+            {
+                ProcessDashboardAction(
+                    referenceID,
+                    currentStatus,
+                    selectedAction);
+            }));
+        }
+        private void ProcessDashboardAction(
+     string referenceID,
+     string currentStatus,
+     string selectedAction)
+        {
+            try
+            {
+                dgvRecentActivities.EndEdit();
+
+                bool validAction = false;
+
+                foreach (string action in
+                    GetAvailableActions(referenceID, currentStatus))
+                {
+                    if (action == selectedAction)
+                    {
+                        validAction = true;
+                        break;
+                    }
+                }
+
+                if (!validAction)
+                {
+                    MessageBox.Show("Invalid request action.");
+                    return;
+                }
+
+                // EQUIPMENT RESERVATIONS
+                if (referenceID.StartsWith("RSV-"))
+                {
+                    ProcessEquipmentAction(
+                        referenceID,
+                        currentStatus,
+                        selectedAction);
+
+                    return;
+                }
+
+                string newStatus = "";
+
+                if (selectedAction == "Approve")
+                {
+                    newStatus = "Approved";
+                }
+                else if (selectedAction == "Reject")
+                {
+                    newStatus = "Rejected";
+                }
+                else if (selectedAction == "Release")
+                {
+                    newStatus = "Released";
+                }
+                else if (selectedAction == "In Progress")
+                {
+                    newStatus = "In Progress";
+                }
+                else if (selectedAction == "Resolve")
+                {
+                    newStatus = "Resolved";
+                }
+
+                if (newStatus == "")
+                {
+                    return;
+                }
+
+                DialogResult confirmation = MessageBox.Show(
+                    "Change the status of " + referenceID +
+                    " to " + newStatus + "?",
+                    "Confirm Action",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (confirmation != DialogResult.Yes)
+                {
+                    return;
+                }
+
+                UpdateRequestStatus(
+                    referenceID,
+                    currentStatus,
+                    newStatus);
+
+                MessageBox.Show(
+                    "Request status updated successfully.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to update request: " + ex.Message);
+            }
+            finally
+            {
+                LoadRecentActivities();
+                LoadDashboardStatistics();
+
+                isProcessingAction = false;
+            }
+        }
+
         private void dgvRecentActivities_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0)
+            {
                 return;
+            }
 
             if (dgvRecentActivities.Columns[e.ColumnIndex].Name != "btnView")
+            {
                 return;
+            }
 
-            string referenceID = dgvRecentActivities.Rows[e.RowIndex].Cells["ReferenceID"].Value?.ToString();
+            string referenceID = Convert.ToString(
+                dgvRecentActivities.Rows[e.RowIndex]
+                .Cells["ReferenceID"].Value);
 
             if (string.IsNullOrEmpty(referenceID))
-                return;
-
-            string query;
-
-            if (referenceID.StartsWith("CRT-"))
             {
-                query = @"SELECT C.ReferenceID, R.FullName, C.CertificateType, C.Purpose, C.DateRequested, C.AdditionalRemarks
-                  FROM dbo.CertificateRequests C
-                  INNER JOIN dbo.Residents R ON C.ResidentID = R.ResidentID
-                  WHERE C.ReferenceID = @ReferenceID";
-            }
-            else if (referenceID.StartsWith("CMP-"))
-            {
-                query = @"SELECT C.ReferenceID, R.FullName, C.Category, C.IncidentLocation, C.Description, C.IncidentDate, C.DateSubmitted
-                  FROM dbo.Complaints C
-                  INNER JOIN dbo.Residents R ON C.ResidentID = R.ResidentID
-                  WHERE C.ReferenceID = @ReferenceID";
-            }
-
-            else if (referenceID.StartsWith("RSV-"))
-            {
-                query = @"SELECT ER.ReferenceID, R.FullName, E.EquipmentName,
-              ER.Quantity, ER.EventName, ER.EventDate,
-              ER.ReturnDate, ER.Purpose, ER.DateRequested
-      FROM dbo.EquipmentReservations ER
-      INNER JOIN dbo.Residents R ON ER.ResidentID = R.ResidentID
-      INNER JOIN dbo.Equipment E ON ER.EquipmentID = E.EquipmentID
-      WHERE ER.ReferenceID = @ReferenceID";
-            }
-
-            else
-            {
-                MessageBox.Show("Unknown request type.");
                 return;
             }
-            try
+
+            using (AdminRequestDetailsForm form =
+                new AdminRequestDetailsForm(referenceID))
             {
-                using (SqlConnection connection = DatabaseConnection.GetConnection())
-                {
-                    connection.Open();
-
-                    using (SqlCommand command = new SqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@ReferenceID", referenceID);
-
-                        using (SqlDataReader reader = command.ExecuteReader())
-                        {
-                            if (reader.Read())
-                            {
-                                string details = "";
-
-                                for (int i = 0; i < reader.FieldCount; i++)
-                                {
-                                    string value = reader.IsDBNull(i) ? "N/A" : reader[i].ToString();
-
-                                    if (reader.GetName(i).Contains("Date"))
-                                        value = reader.IsDBNull(i) ? "N/A" : Convert.ToDateTime(reader[i]).ToString("dd/MM/yyyy hh:mm tt");
-
-                                    details += reader.GetName(i) + ": " + value + Environment.NewLine;
-                                }
-
-                                MessageBox.Show(details, "Request Details - " + referenceID, MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            }
-                            else
-                            {
-                                MessageBox.Show("Request details not found.");
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Unable to load request details: " + ex.Message, "Request Details");
+                form.ShowDialog(this);
             }
         }
         private void LoadDashboardStatistics()
@@ -292,6 +356,535 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             catch (Exception ex)
             {
                 MessageBox.Show("Unable to load dashboard statistics: " + ex.Message, "Admin Dashboard");
+            }
+        }        
+        
+            // UPDATE CERTIFICATE AND COMPLAINT STATUS
+            private void UpdateRequestStatus(
+            string referenceID,
+            string currentStatus,
+            string newStatus)
+            {
+            string tableName;
+
+            if (referenceID.StartsWith("CRT-"))
+            {
+                tableName = "dbo.CertificateRequests";
+            }
+            else if (referenceID.StartsWith("CMP-"))
+            {
+                tableName = "dbo.Complaints";
+            }
+            else
+            {
+                throw new Exception("Invalid request type.");
+            }
+
+            using (SqlConnection connection =
+                DatabaseConnection.GetConnection())
+            {
+                connection.Open();
+
+                using (SqlTransaction transaction =
+                    connection.BeginTransaction())
+                {
+                    string query = "UPDATE " + tableName + @"
+                SET Status = @NewStatus
+                WHERE ReferenceID = @ReferenceID
+                AND Status = @CurrentStatus";
+
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection, transaction))
+                    {
+                        command.Parameters.AddWithValue(
+                            "@NewStatus", newStatus);
+
+                        command.Parameters.AddWithValue(
+                            "@ReferenceID", referenceID);
+
+                        command.Parameters.AddWithValue(
+                            "@CurrentStatus", currentStatus);
+
+                        if (command.ExecuteNonQuery() != 1)
+                        {
+                            throw new Exception(
+                                "Request status has already changed.");
+                        }
+                    }
+
+                    UpdateTrackingStatus(
+                        connection, transaction,
+                        referenceID, currentStatus, newStatus);
+
+                    transaction.Commit();
+                }
+            }
+        }
+
+        // PROCESS EQUIPMENT ACTION
+        private void ProcessEquipmentAction(
+            string referenceID,
+            string currentStatus,
+            string selectedAction)
+        {
+            string newStatus;
+
+            if (selectedAction == "Approve" &&
+                currentStatus == "Pending")
+            {
+                newStatus = "Approved";
+            }
+            else if (selectedAction == "Reject" &&
+                     currentStatus == "Pending")
+            {
+                newStatus = "Rejected";
+            }
+            else if (selectedAction == "Release" &&
+                     currentStatus == "Approved")
+            {
+                newStatus = "Borrowed";
+            }
+            else if (selectedAction == "Return" &&
+                     currentStatus == "Borrowed")
+            {
+                newStatus = "Returned";
+            }
+            else
+            {
+                throw new Exception("Invalid equipment action.");
+            }
+
+            DialogResult confirmation = MessageBox.Show(
+                selectedAction + " reservation " + referenceID + "?",
+                "Confirm Equipment Action",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirmation != DialogResult.Yes)
+            {
+                return;
+            }
+
+            using (SqlConnection connection =
+                DatabaseConnection.GetConnection())
+            {
+                connection.Open();
+
+                using (SqlTransaction transaction =
+                    connection.BeginTransaction(
+                        IsolationLevel.Serializable))
+                {
+                    string lockQuery = @"
+                SELECT COUNT(*)
+                FROM dbo.Equipment
+                WITH (TABLOCKX, HOLDLOCK)";
+
+                    using (SqlCommand command =
+                        new SqlCommand(
+                            lockQuery, connection, transaction))
+                    {
+                        command.ExecuteScalar();
+                    }
+
+                    int reservationID;
+                    DateTime borrowingDate;
+                    DateTime returnDate;
+                    DateTime today = DateTime.Today;
+
+                    string query = @"
+                SELECT ReservationID,
+                       EventDate,
+                       ReturnDate
+                FROM dbo.EquipmentReservations
+                WITH (UPDLOCK, HOLDLOCK)
+                WHERE ReferenceID = @ReferenceID
+                AND Status = @CurrentStatus";
+
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection, transaction))
+                    {
+                        command.Parameters.AddWithValue(
+                            "@ReferenceID", referenceID);
+
+                        command.Parameters.AddWithValue(
+                            "@CurrentStatus", currentStatus);
+
+                        using (SqlDataReader reader =
+                            command.ExecuteReader())
+                        {
+                            if (!reader.Read())
+                            {
+                                throw new Exception(
+                                    "Reservation status has already changed.");
+                            }
+
+                            reservationID =
+                                Convert.ToInt32(reader["ReservationID"]);
+
+                            borrowingDate =
+                                Convert.ToDateTime(reader["EventDate"]).Date;
+
+                            returnDate =
+                                reader["ReturnDate"] == DBNull.Value
+                                ? borrowingDate
+                                : Convert.ToDateTime(reader["ReturnDate"]).Date;
+                        }
+                    }
+
+                    // APPROVE
+                    if (selectedAction == "Approve")
+                    {
+                        if (borrowingDate < today)
+                        {
+                            throw new Exception(
+                                "The borrowing date has already passed.");
+                        }
+
+                        CheckEquipmentApproval(
+                            connection,
+                            transaction,
+                            reservationID,
+                            borrowingDate,
+                            returnDate);
+                    }
+
+                    // RELEASE
+                    else if (selectedAction == "Release")
+                    {
+                        if (today < borrowingDate ||
+                            today > returnDate)
+                        {
+                            throw new Exception(
+                                "Equipment can only be released " +
+                                "within the reserved dates.");
+                        }
+
+                        UpdateEquipmentStock(
+                            connection,
+                            transaction,
+                            reservationID,
+                            false);
+                    }
+
+                    // RETURN
+                    else if (selectedAction == "Return")
+                    {
+                        UpdateEquipmentStock(
+                            connection,
+                            transaction,
+                            reservationID,
+                            true);
+                    }
+
+                    string updateQuery = @"
+                UPDATE dbo.EquipmentReservations
+                SET Status = @NewStatus,
+                    ActualReturnDate =
+                        CASE
+                            WHEN @NewStatus = 'Returned'
+                            THEN @Today
+                            ELSE ActualReturnDate
+                        END
+
+                WHERE ReservationID = @ReservationID
+                AND Status = @CurrentStatus";
+
+                    using (SqlCommand command =
+                        new SqlCommand(
+                            updateQuery, connection, transaction))
+                    {
+                        command.Parameters.AddWithValue(
+                            "@NewStatus", newStatus);
+
+                        command.Parameters.AddWithValue(
+                            "@Today", today);
+
+                        command.Parameters.AddWithValue(
+                            "@ReservationID", reservationID);
+
+                        command.Parameters.AddWithValue(
+                            "@CurrentStatus", currentStatus);
+
+                        if (command.ExecuteNonQuery() != 1)
+                        {
+                            throw new Exception(
+                                "Unable to update reservation status.");
+                        }
+                    }
+
+                    UpdateTrackingStatus(
+                        connection, transaction,
+                        referenceID, currentStatus, newStatus);
+
+                    transaction.Commit();
+                }
+            }
+
+            MessageBox.Show(
+                "Reservation successfully updated to " + newStatus + ".");
+        }
+
+        // GET REQUESTED EQUIPMENT
+        private DataTable GetReservedEquipment(
+            SqlConnection connection,
+            SqlTransaction transaction,
+            int reservationID)
+        {
+            DataTable equipment = new DataTable();
+
+            string query = @"
+        SELECT I.EquipmentID,
+               I.Quantity,
+               E.EquipmentName,
+               E.TotalQuantity,
+               E.AvailableQuantity
+
+        FROM dbo.EquipmentReservationItems I
+
+        INNER JOIN dbo.Equipment E
+        ON I.EquipmentID = E.EquipmentID
+
+        WHERE I.ReservationID = @ReservationID";
+
+            using (SqlCommand command =
+                new SqlCommand(query, connection, transaction))
+            {
+                command.Parameters.AddWithValue(
+                    "@ReservationID", reservationID);
+
+                using (SqlDataAdapter adapter =
+                    new SqlDataAdapter(command))
+                {
+                    adapter.Fill(equipment);
+                }
+            }
+
+            if (equipment.Rows.Count == 0)
+            {
+                throw new Exception(
+                    "No equipment items found.");
+            }
+
+            return equipment;
+        }
+
+        // CHECK EQUIPMENT AVAILABILITY
+        private void CheckEquipmentApproval(
+            SqlConnection connection,
+            SqlTransaction transaction,
+            int reservationID,
+            DateTime borrowingDate,
+            DateTime returnDate)
+        {
+            if (returnDate < borrowingDate)
+            {
+                throw new Exception("Invalid reservation dates.");
+            }
+
+            DataTable requestedItems = GetReservedEquipment(
+                connection, transaction, reservationID);
+
+            DataTable existingReservations = new DataTable();
+
+            string query = @"
+        SELECT I.EquipmentID,
+               I.Quantity,
+               R.EventDate,
+               R.ReturnDate,
+               R.Status
+
+        FROM dbo.EquipmentReservationItems I
+
+        INNER JOIN dbo.EquipmentReservations R
+        ON I.ReservationID = R.ReservationID
+
+        WHERE R.Status IN ('Approved', 'Borrowed')
+        AND R.ReservationID != @ReservationID";
+
+            using (SqlCommand command =
+                new SqlCommand(query, connection, transaction))
+            {
+                command.Parameters.AddWithValue(
+                    "@ReservationID", reservationID);
+
+                using (SqlDataAdapter adapter =
+                    new SqlDataAdapter(command))
+                {
+                    adapter.Fill(existingReservations);
+                }
+            }
+
+            foreach (DataRow item in requestedItems.Rows)
+            {
+                int equipmentID =
+                    Convert.ToInt32(item["EquipmentID"]);
+
+                int requestedQuantity =
+                    Convert.ToInt32(item["Quantity"]);
+
+                int totalQuantity =
+                    Convert.ToInt32(item["TotalQuantity"]);
+
+                string equipmentName =
+                    item["EquipmentName"].ToString();
+
+                DateTime date = borrowingDate.Date;
+
+                while (date <= returnDate.Date)
+                {
+                    long reservedQuantity = 0;
+
+                    foreach (DataRow reservation
+                        in existingReservations.Rows)
+                    {
+                        if (Convert.ToInt32(
+                            reservation["EquipmentID"]) != equipmentID)
+                        {
+                            continue;
+                        }
+
+                        DateTime existingStart =
+                            Convert.ToDateTime(
+                                reservation["EventDate"]).Date;
+
+                        DateTime existingEnd =
+                            reservation["ReturnDate"] == DBNull.Value
+                            ? existingStart
+                            : Convert.ToDateTime(
+                                reservation["ReturnDate"]).Date;
+
+                        string status =
+                            reservation["Status"].ToString();
+
+                        // OVERDUE BORROWED EQUIPMENT
+                        if (status == "Borrowed" &&
+                            existingEnd < DateTime.Today)
+                        {
+                            existingEnd = returnDate.Date;
+                        }
+
+                        if (date >= existingStart &&
+                            date <= existingEnd)
+                        {
+                            reservedQuantity +=
+                                Convert.ToInt32(
+                                    reservation["Quantity"]);
+                        }
+                    }
+
+                    if (reservedQuantity + requestedQuantity
+                        > totalQuantity)
+                    {
+                        throw new Exception(
+                            "Insufficient " + equipmentName +
+                            " on " + date.ToString("MMMM d, yyyy") + ".");
+                    }
+
+                    if (date == returnDate.Date)
+                    {
+                        break;
+                    }
+
+                    date = date.AddDays(1);
+                }
+            }
+        }
+
+        // UPDATE EQUIPMENT INVENTORY
+        private void UpdateEquipmentStock(
+            SqlConnection connection,
+            SqlTransaction transaction,
+            int reservationID,
+            bool isReturning)
+        {
+            DataTable equipment = GetReservedEquipment(
+                connection, transaction, reservationID);
+
+            foreach (DataRow item in equipment.Rows)
+            {
+                int equipmentID =
+                    Convert.ToInt32(item["EquipmentID"]);
+
+                int quantity =
+                    Convert.ToInt32(item["Quantity"]);
+
+                string equipmentName =
+                    item["EquipmentName"].ToString();
+
+                int quantityChange;
+
+                if (isReturning)
+                {
+                    quantityChange = quantity;
+                }
+                else
+                {
+                    quantityChange = -quantity;
+                }
+
+                string query = @"
+            UPDATE dbo.Equipment
+            SET AvailableQuantity =
+                AvailableQuantity + @QuantityChange
+
+            WHERE EquipmentID = @EquipmentID
+
+            AND AvailableQuantity + @QuantityChange >= 0
+
+            AND AvailableQuantity + @QuantityChange
+                <= TotalQuantity";
+
+                using (SqlCommand command =
+                    new SqlCommand(query, connection, transaction))
+                {
+                    command.Parameters.AddWithValue(
+                        "@QuantityChange", quantityChange);
+
+                    command.Parameters.AddWithValue(
+                        "@EquipmentID", equipmentID);
+
+                    if (command.ExecuteNonQuery() != 1)
+                    {
+                        throw new Exception(
+                            "Unable to update inventory for "
+                            + equipmentName + ".");
+                    }
+                }
+            }
+        }
+
+        // UPDATE REQUEST TRACKING
+        private void UpdateTrackingStatus(
+            SqlConnection connection,
+            SqlTransaction transaction,
+            string referenceID,
+            string currentStatus,
+            string newStatus)
+        {
+            string query = @"
+        UPDATE dbo.AllResidentRequests
+        SET Status = @NewStatus
+        WHERE ReferenceID = @ReferenceID
+        AND Status = @CurrentStatus
+        AND IsArchived = 0";
+
+            using (SqlCommand command =
+                new SqlCommand(query, connection, transaction))
+            {
+                command.Parameters.AddWithValue(
+                    "@NewStatus", newStatus);
+
+                command.Parameters.AddWithValue(
+                    "@ReferenceID", referenceID);
+
+                command.Parameters.AddWithValue(
+                    "@CurrentStatus", currentStatus);
+
+                if (command.ExecuteNonQuery() != 1)
+                {
+                    throw new Exception(
+                        "Unable to update request tracking.");
+                }
             }
         }
     }

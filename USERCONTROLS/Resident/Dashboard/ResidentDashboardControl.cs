@@ -197,7 +197,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
-            DialogResult result = MessageBox.Show("Are you sure you want to log out?","Confirm Logout",MessageBoxButtons.YesNo,MessageBoxIcon.Question
+            DialogResult result = MessageBox.Show("Are you sure you want to log out?", "Confirm Logout", MessageBoxButtons.YesNo, MessageBoxIcon.Question
             );
             if (result == DialogResult.Yes)
             {
@@ -218,8 +218,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnTrackRequest_Click(object sender, EventArgs e)
         {
-            TrackRequestControl trackRequestControl =new TrackRequestControl(residentID);
+            TrackRequestControl trackRequestControl = new TrackRequestControl(residentID);
             ShowTrackRequestControl(trackRequestControl);
+        }
+
+        private void pnlSidebar_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
