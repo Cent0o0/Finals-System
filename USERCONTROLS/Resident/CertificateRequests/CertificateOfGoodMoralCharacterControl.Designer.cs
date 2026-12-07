@@ -5,7 +5,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
         private Panel pnlHeader;
         private Panel pnlContent;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblTitle;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblSubtitle;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblRequiredInstruction;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblPersonalInformation;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblFullName;
@@ -54,7 +53,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             pnlHeader = new Panel();
             pnlContent = new Panel();
             lblRequiredInstruction = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblSubtitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblPersonalInformation = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblFullName = new Guna.UI2.WinForms.Guna2HtmlLabel();
@@ -86,7 +84,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.BackColor = Color.FromArgb(234, 245, 245);
             pnlHeader.Controls.Add(lblRequiredInstruction);
-            pnlHeader.Controls.Add(lblSubtitle);
             pnlHeader.Controls.Add(lblTitle);
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Margin = new Padding(3, 4, 3, 4);
@@ -98,30 +95,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // 
             lblRequiredInstruction.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblRequiredInstruction.BackColor = Color.Transparent;
-            lblRequiredInstruction.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblRequiredInstruction.Location = new Point(760, 53);
+            lblRequiredInstruction.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblRequiredInstruction.Location = new Point(760, 33);
             lblRequiredInstruction.Name = "lblRequiredInstruction";
             lblRequiredInstruction.Size = new Size(197, 18);
             lblRequiredInstruction.TabIndex = 0;
             lblRequiredInstruction.Text = "Fields marked with * are required.";
             // 
-            // lblSubtitle
-            // 
-            lblSubtitle.BackColor = Color.Transparent;
-            lblSubtitle.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSubtitle.Location = new Point(34, 53);
-            lblSubtitle.Margin = new Padding(3, 4, 3, 4);
-            lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(468, 18);
-            lblSubtitle.TabIndex = 1;
-            lblSubtitle.Text = "Complete the information below to request a Certificate of Good Moral Character.";
-            // 
             // lblTitle
             // 
             lblTitle.BackColor = Color.Transparent;
-            lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitle.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = Color.FromArgb(18, 52, 86);
-            lblTitle.Location = new Point(34, 18);
+            lblTitle.Location = new Point(34, 25);
             lblTitle.Margin = new Padding(3, 4, 3, 4);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(467, 34);
@@ -131,7 +117,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // lblPersonalInformation
             // 
             lblPersonalInformation.BackColor = Color.Transparent;
-            lblPersonalInformation.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblPersonalInformation.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular);
             lblPersonalInformation.Location = new Point(34, 15);
             lblPersonalInformation.Name = "lblPersonalInformation";
             lblPersonalInformation.Size = new Size(162, 21);
@@ -168,7 +154,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // lblRequestInformation
             // 
             lblRequestInformation.BackColor = Color.Transparent;
-            lblRequestInformation.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblRequestInformation.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular);
             lblRequestInformation.Location = new Point(34, 182);
             lblRequestInformation.Name = "lblRequestInformation";
             lblRequestInformation.Size = new Size(158, 21);
@@ -197,7 +183,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // lblSupportingDocuments
             // 
             lblSupportingDocuments.BackColor = Color.Transparent;
-            lblSupportingDocuments.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblSupportingDocuments.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular);
             lblSupportingDocuments.Location = new Point(34, 293);
             lblSupportingDocuments.Name = "lblSupportingDocuments";
             lblSupportingDocuments.Size = new Size(259, 21);
@@ -216,7 +202,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // lblRemarks
             // 
             lblRemarks.BackColor = Color.Transparent;
-            lblRemarks.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblRemarks.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular);
             lblRemarks.Location = new Point(34, 464);
             lblRemarks.Name = "lblRemarks";
             lblRemarks.Size = new Size(230, 21);
@@ -229,7 +215,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtFullName.BorderRadius = 5;
             txtFullName.CustomizableEdges = customizableEdges1;
             txtFullName.DefaultText = "";
-            txtFullName.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtFullName.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtFullName.ForeColor = Color.Black;
             txtFullName.Location = new Point(34, 65);
             txtFullName.Name = "txtFullName";
@@ -246,7 +232,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtAddress.BorderRadius = 5;
             txtAddress.CustomizableEdges = customizableEdges3;
             txtAddress.DefaultText = "";
-            txtAddress.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtAddress.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtAddress.ForeColor = Color.Black;
             txtAddress.Location = new Point(34, 131);
             txtAddress.Name = "txtAddress";
@@ -263,7 +249,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtContactNumber.BorderRadius = 5;
             txtContactNumber.CustomizableEdges = customizableEdges5;
             txtContactNumber.DefaultText = "";
-            txtContactNumber.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtContactNumber.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtContactNumber.ForeColor = Color.Black;
             txtContactNumber.Location = new Point(675, 65);
             txtContactNumber.Name = "txtContactNumber";
@@ -281,7 +267,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             cmbPurpose.DrawMode = DrawMode.OwnerDrawFixed;
             cmbPurpose.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbPurpose.FocusedColor = Color.Empty;
-            cmbPurpose.Font = new Font("Segoe UI", 10F);
+            cmbPurpose.Font = new Font("Arial Rounded MT Bold", 10F);
             cmbPurpose.ForeColor = Color.FromArgb(68, 88, 112);
             cmbPurpose.ItemHeight = 30;
             cmbPurpose.Items.AddRange(new object[] { "Employment", "Educational Requirement", "Scholarship Application", "Licensure Examination", "Government Requirement", "Other" });
@@ -298,7 +284,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtOtherPurpose.BorderRadius = 5;
             txtOtherPurpose.CustomizableEdges = customizableEdges9;
             txtOtherPurpose.DefaultText = "";
-            txtOtherPurpose.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtOtherPurpose.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtOtherPurpose.ForeColor = Color.Black;
             txtOtherPurpose.Location = new Point(516, 235);
             txtOtherPurpose.Name = "txtOtherPurpose";
@@ -332,7 +318,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // 
             // lstSupportingDocuments
             // 
-            lstSupportingDocuments.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lstSupportingDocuments.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lstSupportingDocuments.ForeColor = Color.Black;
             lstSupportingDocuments.FormattingEnabled = true;
             lstSupportingDocuments.HorizontalScrollbar = true;
@@ -369,7 +355,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtRemarks.BorderRadius = 5;
             txtRemarks.CustomizableEdges = customizableEdges15;
             txtRemarks.DefaultText = "";
-            txtRemarks.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtRemarks.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtRemarks.ForeColor = Color.Black;
             txtRemarks.Location = new Point(34, 491);
             txtRemarks.MaxLength = 500;
@@ -425,7 +411,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // 
             // CertificateOfGoodMoralCharacterControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             pnlContent.AutoScroll = true;
             pnlContent.AutoScrollMargin = new Size(0, 28);

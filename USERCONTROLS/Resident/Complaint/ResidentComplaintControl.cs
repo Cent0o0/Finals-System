@@ -31,7 +31,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             editReferenceID = referenceID;
 
             lblWelcome.Text = "Edit Complaint";
-            lblComplaintSubtitle.Text = "Update your complaint information.";
             btnSubmitComplaint.Text = "Save Changes";
 
             LoadExistingComplaint();

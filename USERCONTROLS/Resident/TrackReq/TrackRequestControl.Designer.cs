@@ -36,7 +36,6 @@
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             pnlHeader = new Panel();
             lblTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblSubtitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             txtSearchRequest = new Guna.UI2.WinForms.Guna2TextBox();
             lblNoResults = new Guna.UI2.WinForms.Guna2HtmlLabel();
             dgvTrackRequests = new Guna.UI2.WinForms.Guna2DataGridView();
@@ -53,7 +52,6 @@
             // 
             pnlHeader.BackColor = Color.FromArgb(234, 245, 245);
             pnlHeader.Controls.Add(lblTitle);
-            pnlHeader.Controls.Add(lblSubtitle);
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Name = "pnlHeader";
@@ -63,23 +61,13 @@
             // lblTitle
             // 
             lblTitle.BackColor = Color.Transparent;
-            lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold);
+            lblTitle.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular);
             lblTitle.ForeColor = Color.Black;
-            lblTitle.Location = new Point(23, 27);
+            lblTitle.Location = new Point(23, 36);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(193, 34);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Track Request";
-            // 
-            // lblSubtitle
-            // 
-            lblSubtitle.BackColor = Color.Transparent;
-            lblSubtitle.Font = new Font("Arial", 9.75F);
-            lblSubtitle.Location = new Point(25, 72);
-            lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(514, 18);
-            lblSubtitle.TabIndex = 1;
-            lblSubtitle.Text = "Monitor and manage the status of your submitted barangay service requests in real time.";
             // 
             // txtSearchRequest
             // 
@@ -93,7 +81,7 @@
             txtSearchRequest.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
             txtSearchRequest.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
             txtSearchRequest.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtSearchRequest.Font = new Font("Arial", 10F);
+            txtSearchRequest.Font = new Font("Arial Rounded MT Bold", 10F);
             txtSearchRequest.ForeColor = Color.Black;
             txtSearchRequest.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txtSearchRequest.Location = new Point(25, 133);
@@ -112,7 +100,7 @@
             // 
             lblNoResults.AutoSize = false;
             lblNoResults.BackColor = Color.White;
-            lblNoResults.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblNoResults.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblNoResults.Location = new Point(349, 454);
             lblNoResults.Name = "lblNoResults";
             lblNoResults.Size = new Size(266, 51);
@@ -126,12 +114,12 @@
             dgvTrackRequests.AllowUserToDeleteRows = false;
             dgvTrackRequests.AllowUserToResizeColumns = false;
             dgvTrackRequests.AllowUserToResizeRows = false;
-            dataGridViewCellStyle1.BackColor = Color.White;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(240, 245, 250);
             dgvTrackRequests.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvTrackRequests.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(18, 52, 86);
-            dataGridViewCellStyle2.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle2.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dataGridViewCellStyle2.ForeColor = Color.White;
             dataGridViewCellStyle2.Padding = new Padding(10, 0, 10, 0);
             dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(18, 52, 86);
@@ -139,20 +127,24 @@
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvTrackRequests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvTrackRequests.ColumnHeadersHeight = 35;
-            dgvTrackRequests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
+            dgvTrackRequests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvTrackRequests.Columns.AddRange(new DataGridViewColumn[] { ReferenceID, colRequestType, colDateRequested, colStatus, btnView });
             dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = Color.White;
-            dataGridViewCellStyle4.Font = new Font("Arial", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle4.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dataGridViewCellStyle4.ForeColor = Color.FromArgb(51, 65, 85);
             dataGridViewCellStyle4.Padding = new Padding(10, 0, 10, 0);
-            dataGridViewCellStyle4.SelectionBackColor = Color.Teal;
-            dataGridViewCellStyle4.SelectionForeColor = Color.White;
+            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(201, 221, 240);
+            dataGridViewCellStyle4.SelectionForeColor = Color.FromArgb(18, 52, 86);
             dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
             dgvTrackRequests.DefaultCellStyle = dataGridViewCellStyle4;
-            dgvTrackRequests.GridColor = Color.FromArgb(226, 232, 240);
+            dgvTrackRequests.GridColor = Color.FromArgb(223, 231, 239);
             dgvTrackRequests.Location = new Point(25, 189);
             dgvTrackRequests.MultiSelect = false;
+            dgvTrackRequests.BackgroundColor = Color.Gainsboro;
+            dgvTrackRequests.AllowUserToOrderColumns = false;
+            dgvTrackRequests.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvTrackRequests.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
             dgvTrackRequests.Name = "dgvTrackRequests";
             dgvTrackRequests.ReadOnly = true;
             dgvTrackRequests.RowHeadersVisible = false;
@@ -160,34 +152,41 @@
             dgvTrackRequests.RowTemplate.Height = 30;
             dgvTrackRequests.Size = new Size(950, 511);
             dgvTrackRequests.TabIndex = 20;
-            dgvTrackRequests.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
-            dgvTrackRequests.ThemeStyle.GridColor = Color.FromArgb(226, 232, 240);
+            dgvTrackRequests.ThemeStyle.AlternatingRowsStyle.BackColor = Color.FromArgb(240, 245, 250);
+            dgvTrackRequests.ThemeStyle.BackColor = Color.Gainsboro;
+            dgvTrackRequests.ThemeStyle.GridColor = Color.FromArgb(223, 231, 239);
             dgvTrackRequests.ThemeStyle.HeaderStyle.BackColor = Color.FromArgb(18, 52, 86);
-            dgvTrackRequests.ThemeStyle.HeaderStyle.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dgvTrackRequests.ThemeStyle.HeaderStyle.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dgvTrackRequests.ThemeStyle.HeaderStyle.Height = 35;
             dgvTrackRequests.ThemeStyle.ReadOnly = true;
-            dgvTrackRequests.ThemeStyle.RowsStyle.Font = new Font("Arial", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dgvTrackRequests.ThemeStyle.RowsStyle.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dgvTrackRequests.ThemeStyle.RowsStyle.ForeColor = Color.FromArgb(51, 65, 85);
             dgvTrackRequests.ThemeStyle.RowsStyle.Height = 30;
-            dgvTrackRequests.ThemeStyle.RowsStyle.SelectionBackColor = Color.Teal;
-            dgvTrackRequests.ThemeStyle.RowsStyle.SelectionForeColor = Color.White;
+            dgvTrackRequests.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(201, 221, 240);
+            dgvTrackRequests.ThemeStyle.RowsStyle.SelectionForeColor = Color.FromArgb(18, 52, 86);
             dgvTrackRequests.CellContentClick += dgvTrackRequests_CellContentClick;
             // 
             // ReferenceID
             // 
             ReferenceID.DataPropertyName = "ReferenceID";
-            ReferenceID.FillWeight = 50F;
+            ReferenceID.Width = 120;
             ReferenceID.HeaderText = "Reference ID";
-            ReferenceID.MinimumWidth = 6;
+            ReferenceID.Resizable = DataGridViewTriState.False;
+            ReferenceID.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            ReferenceID.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
             ReferenceID.Name = "ReferenceID";
             ReferenceID.ReadOnly = true;
             // 
             // colRequestType
             // 
             colRequestType.DataPropertyName = "RequestType";
-            colRequestType.FillWeight = 50F;
+            colRequestType.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colRequestType.FillWeight = 100F;
+            colRequestType.MinimumWidth = 180;
             colRequestType.HeaderText = "Request Type";
-            colRequestType.MinimumWidth = 6;
+            colRequestType.Resizable = DataGridViewTriState.False;
+            colRequestType.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            colRequestType.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
             colRequestType.Name = "colRequestType";
             colRequestType.ReadOnly = true;
             // 
@@ -197,27 +196,33 @@
             dataGridViewCellStyle3.Format = "MMM d, yyyy h:mm tt";
             dataGridViewCellStyle3.NullValue = "Not recorded";
             colDateRequested.DefaultCellStyle = dataGridViewCellStyle3;
-            colDateRequested.FillWeight = 50F;
+            colDateRequested.Width = 168;
             colDateRequested.HeaderText = "Date Requested";
-            colDateRequested.MinimumWidth = 6;
+            colDateRequested.Resizable = DataGridViewTriState.False;
+            colDateRequested.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colDateRequested.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             colDateRequested.Name = "colDateRequested";
             colDateRequested.ReadOnly = true;
             // 
             // colStatus
             // 
             colStatus.DataPropertyName = "Status";
-            colStatus.FillWeight = 30F;
+            colStatus.Width = 112;
             colStatus.HeaderText = "Status";
-            colStatus.MinimumWidth = 6;
+            colStatus.Resizable = DataGridViewTriState.False;
+            colStatus.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colStatus.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             colStatus.Name = "colStatus";
             colStatus.ReadOnly = true;
             // 
             // btnView
             // 
-            btnView.FillWeight = 30F;
             btnView.FlatStyle = FlatStyle.Flat;
+            btnView.Width = 68;
             btnView.HeaderText = "View";
-            btnView.MinimumWidth = 6;
+            btnView.Resizable = DataGridViewTriState.False;
+            btnView.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            btnView.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             btnView.Name = "btnView";
             btnView.ReadOnly = true;
             btnView.Text = "View";
@@ -225,7 +230,7 @@
             // 
             // TrackRequestControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(lblNoResults);
             Controls.Add(txtSearchRequest);
@@ -243,7 +248,6 @@
 
         private Panel pnlHeader;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblTitle;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblSubtitle;
         private Guna.UI2.WinForms.Guna2TextBox txtSearchRequest;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblNoResults;
         private Guna.UI2.WinForms.Guna2DataGridView dgvTrackRequests;

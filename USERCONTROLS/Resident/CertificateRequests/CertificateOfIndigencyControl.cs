@@ -189,8 +189,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                         if (command.ExecuteNonQuery() == 1)
                         {
-                            MessageBox.Show("Request updated successfully.");
                             btnSubmit.Enabled = false;
+                            MessageBox.Show("Request updated successfully.");
+
+                            ReturnAfterSuccess();
                         }
                         else
                         {
@@ -236,6 +238,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
         }
 
         private void btnBack_Click(object sender, EventArgs e)
+        {
+            ReturnAfterSuccess();
+        }
+
+        private void ReturnAfterSuccess()
         {
             MainForm mainForm = FindForm() as MainForm;
 
@@ -395,6 +402,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                         MessageBox.Show("Request submitted successfully!\nReference ID: "
                                         + referenceID);
+
+                        ReturnAfterSuccess();
                     }
                 }
             }

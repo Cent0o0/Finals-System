@@ -21,7 +21,6 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             Text = "Edit Equipment";
             lblTitle.Text = "Edit Equipment";
-            lblSubtitle.Text = "Update the equipment information.";
             btnSave.Text = "Save Changes";
 
             LoadEquipmentDetails();

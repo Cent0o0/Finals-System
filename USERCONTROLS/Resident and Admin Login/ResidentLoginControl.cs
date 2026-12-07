@@ -1,4 +1,5 @@
 using Barangay_E_Service_System;
+using System.Text.RegularExpressions;
 using Barangay_E_Service_System.DATA;
 using Barangay_E_Service_System.DATA.Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
@@ -19,10 +20,20 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             string identifier = txtEmail.Text.Trim();
             string password = txtPassword.Text;
 
+
             if (string.IsNullOrWhiteSpace(identifier) ||
-                string.IsNullOrWhiteSpace(password))
+        string.IsNullOrWhiteSpace(password))
             {
-                MessageBox.Show("Enter your username or email and password.");
+                MessageBox.Show("Enter your email and password.");
+                return;
+            }
+
+            string pattern = @"^[a-zA-Z0-9]+(\.[a-zA-Z0-9]+)*@gmail\.com$";
+
+            if (!Regex.IsMatch(identifier, pattern, RegexOptions.IgnoreCase))
+            {
+                MessageBox.Show("Please enter a valid Gmail address.", "Invalid Email",MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
                 return;
             }
 
@@ -32,9 +43,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 {
                     connection.Open();
 
-                    string query = @"SELECT u.UserID, u.LoginIdentifier,
-                u.PasswordHash, u.Role, r.ResidentID, r.FullName
-                FROM dbo.Users AS u
+                    string query = @"SELECT u.UserID, u.LoginIdentifier, u.PasswordHash, u.Role, r.ResidentID, r.FullName FROM dbo.Users AS u
                 LEFT JOIN dbo.Residents AS r ON r.UserID = u.UserID
                 WHERE u.LoginIdentifier = @LoginIdentifier
                 AND u.IsActive = 1";
@@ -99,7 +108,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             MainForm main = (MainForm)this.FindForm();
             main.ShowResidentRegisterControl();
         }
- 
+
         private void btnForgot_Click(object sender, EventArgs e)
         {
             MainForm main = (MainForm)this.FindForm();
@@ -116,6 +125,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             {
                 txtPassword.PasswordChar = '●';
             }
+        }
+
+        private void txtEmail_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

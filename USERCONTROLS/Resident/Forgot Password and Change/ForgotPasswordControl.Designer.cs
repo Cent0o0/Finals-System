@@ -9,11 +9,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private IContainer components = null!;
         private Guna.UI2.WinForms.Guna2CustomGradientPanel pnlCard = null!;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblTitle = null!;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblSubtitle = null!;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblEmail = null!;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblContactNumber = null!;
-        private Guna.UI2.WinForms.Guna2TextBox txtEmail = null!;
-        private Guna.UI2.WinForms.Guna2TextBox txtContactNumber = null!;
+        private Guna.UI2.WinForms.Guna2TextBox txtEmailOrContactNumber = null!;
+
+        // Preserve the textbox reference used by the existing verification handler.
+        private Guna.UI2.WinForms.Guna2TextBox txtEmail
+        {
+            get { return txtEmailOrContactNumber; }
+        }
         private Guna.UI2.WinForms.Guna2Button btnContinue = null!;
         private Guna.UI2.WinForms.Guna2Button btnBackToLogin = null!;
 
@@ -28,23 +31,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void InitializeComponent()
         {
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges19 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             pnlCard = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             lblTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblSubtitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblEmail = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            txtEmail = new Guna.UI2.WinForms.Guna2TextBox();
-            lblContactNumber = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            txtContactNumber = new Guna.UI2.WinForms.Guna2TextBox();
+            txtEmailOrContactNumber = new Guna.UI2.WinForms.Guna2TextBox();
             btnContinue = new Guna.UI2.WinForms.Guna2Button();
             btnBackToLogin = new Guna.UI2.WinForms.Guna2Button();
             pnlCard.SuspendLayout();
@@ -56,112 +54,76 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlCard.BorderRadius = 10;
             pnlCard.BorderThickness = 1;
             pnlCard.Controls.Add(lblTitle);
-            pnlCard.Controls.Add(lblSubtitle);
             pnlCard.Controls.Add(lblEmail);
-            pnlCard.Controls.Add(txtEmail);
-            pnlCard.Controls.Add(lblContactNumber);
-            pnlCard.Controls.Add(txtContactNumber);
+            pnlCard.Controls.Add(txtEmailOrContactNumber);
             pnlCard.Controls.Add(btnContinue);
             pnlCard.Controls.Add(btnBackToLogin);
-            pnlCard.CustomizableEdges = customizableEdges19;
-            pnlCard.FillColor2 = SystemColors.ActiveCaption;
+            pnlCard.CustomizableEdges = customizableEdges7;
+            pnlCard.FillColor = Color.Gainsboro;
+            pnlCard.FillColor2 = Color.Gainsboro;
+            pnlCard.FillColor3 = Color.Gainsboro;
+            pnlCard.FillColor4 = Color.Gainsboro;
             pnlCard.Location = new Point(342, 100);
             pnlCard.Margin = new Padding(3, 4, 3, 4);
             pnlCard.Name = "pnlCard";
-            pnlCard.ShadowDecoration.CustomizableEdges = customizableEdges20;
+            pnlCard.ShadowDecoration.CustomizableEdges = customizableEdges8;
             pnlCard.Size = new Size(550, 600);
             pnlCard.TabIndex = 1;
             // 
             // lblTitle
             // 
             lblTitle.BackColor = Color.Transparent;
-            lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold);
+            lblTitle.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular);
             lblTitle.ForeColor = Color.FromArgb(18, 52, 86);
-            lblTitle.Location = new Point(50, 45);
+            lblTitle.Location = new Point(0, 0);
             lblTitle.Margin = new Padding(3, 4, 3, 4);
+            lblTitle.Dock = DockStyle.Top;
+            lblTitle.AutoSize = false;
+            lblTitle.TextAlignment = ContentAlignment.MiddleCenter;
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(228, 34);
+            lblTitle.Size = new Size(550, 144);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Forgot Password";
-            // 
-            // lblSubtitle
-            // 
-            lblSubtitle.BackColor = Color.Transparent;
-            lblSubtitle.Font = new Font("Arial", 9.75F);
-            lblSubtitle.Location = new Point(50, 92);
-            lblSubtitle.Margin = new Padding(3, 4, 3, 4);
-            lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(315, 18);
-            lblSubtitle.TabIndex = 1;
-            lblSubtitle.Text = "Enter your email and contact number to continue.";
             // 
             // lblEmail
             // 
             lblEmail.BackColor = Color.Transparent;
             lblEmail.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblEmail.Location = new Point(50, 160);
+            lblEmail.Location = new Point(50, 211);
             lblEmail.Margin = new Padding(3, 4, 3, 4);
             lblEmail.Name = "lblEmail";
-            lblEmail.Size = new Size(70, 17);
+            lblEmail.Size = new Size(191, 17);
             lblEmail.TabIndex = 2;
-            lblEmail.Text = "Email";
+            lblEmail.Text = "Email or Contact Number";
             // 
-            // txtEmail
+            // txtEmailOrContactNumber
             // 
-            txtEmail.BorderColor = Color.Black;
-            txtEmail.BorderRadius = 5;
-            txtEmail.CustomizableEdges = customizableEdges11;
-            txtEmail.DefaultText = "";
-            txtEmail.Font = new Font("Arial", 9.75F);
-            txtEmail.ForeColor = Color.Black;
-            txtEmail.Location = new Point(50, 184);
-            txtEmail.Margin = new Padding(3, 5, 3, 5);
-            txtEmail.Name = "txtEmail";
-            txtEmail.PlaceholderText = "Enter your email";
-            txtEmail.SelectedText = "";
-            txtEmail.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            txtEmail.Size = new Size(450, 38);
-            txtEmail.TabIndex = 3;
-            // 
-            // lblContactNumber
-            // 
-            lblContactNumber.BackColor = Color.Transparent;
-            lblContactNumber.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblContactNumber.Location = new Point(50, 245);
-            lblContactNumber.Margin = new Padding(3, 4, 3, 4);
-            lblContactNumber.Name = "lblContactNumber";
-            lblContactNumber.Size = new Size(110, 17);
-            lblContactNumber.TabIndex = 4;
-            lblContactNumber.Text = "Contact Number";
-            // 
-            // txtContactNumber
-            // 
-            txtContactNumber.BorderColor = Color.Black;
-            txtContactNumber.BorderRadius = 5;
-            txtContactNumber.CustomizableEdges = customizableEdges13;
-            txtContactNumber.DefaultText = "";
-            txtContactNumber.Font = new Font("Arial", 9.75F);
-            txtContactNumber.ForeColor = Color.Black;
-            txtContactNumber.Location = new Point(50, 269);
-            txtContactNumber.Margin = new Padding(3, 5, 3, 5);
-            txtContactNumber.Name = "txtContactNumber";
-            txtContactNumber.PlaceholderText = "Enter your registered contact number";
-            txtContactNumber.SelectedText = "";
-            txtContactNumber.ShadowDecoration.CustomizableEdges = customizableEdges14;
-            txtContactNumber.Size = new Size(450, 38);
-            txtContactNumber.TabIndex = 5;
+            txtEmailOrContactNumber.BorderColor = Color.Black;
+            txtEmailOrContactNumber.BorderRadius = 5;
+            txtEmailOrContactNumber.CustomizableEdges = customizableEdges1;
+            txtEmailOrContactNumber.DefaultText = "";
+            txtEmailOrContactNumber.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            txtEmailOrContactNumber.ForeColor = Color.Black;
+            txtEmailOrContactNumber.Location = new Point(50, 235);
+            txtEmailOrContactNumber.Margin = new Padding(3, 5, 3, 5);
+            txtEmailOrContactNumber.Name = "txtEmailOrContactNumber";
+            txtEmailOrContactNumber.PlaceholderText = "Enter email or contact number";
+            txtEmailOrContactNumber.SelectedText = "";
+            txtEmailOrContactNumber.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            txtEmailOrContactNumber.Size = new Size(450, 38);
+            txtEmailOrContactNumber.TabIndex = 3;
             // 
             // btnContinue
             // 
             btnContinue.BorderRadius = 5;
-            btnContinue.CustomizableEdges = customizableEdges15;
+            btnContinue.CustomizableEdges = customizableEdges3;
             btnContinue.FillColor = Color.FromArgb(18, 52, 86);
             btnContinue.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnContinue.ForeColor = Color.White;
             btnContinue.Location = new Point(50, 340);
             btnContinue.Margin = new Padding(3, 4, 3, 4);
             btnContinue.Name = "btnContinue";
-            btnContinue.ShadowDecoration.CustomizableEdges = customizableEdges16;
+            btnContinue.ShadowDecoration.CustomizableEdges = customizableEdges4;
             btnContinue.Size = new Size(450, 45);
             btnContinue.TabIndex = 6;
             btnContinue.Text = "Continue";
@@ -171,14 +133,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             btnBackToLogin.BackColor = Color.Transparent;
             btnBackToLogin.BorderRadius = 5;
-            btnBackToLogin.CustomizableEdges = customizableEdges17;
+            btnBackToLogin.CustomizableEdges = customizableEdges5;
             btnBackToLogin.FillColor = Color.Transparent;
             btnBackToLogin.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnBackToLogin.ForeColor = Color.FromArgb(18, 52, 86);
             btnBackToLogin.Location = new Point(174, 410);
             btnBackToLogin.Margin = new Padding(3, 4, 3, 4);
             btnBackToLogin.Name = "btnBackToLogin";
-            btnBackToLogin.ShadowDecoration.CustomizableEdges = customizableEdges18;
+            btnBackToLogin.ShadowDecoration.CustomizableEdges = customizableEdges6;
             btnBackToLogin.Size = new Size(202, 38);
             btnBackToLogin.TabIndex = 7;
             btnBackToLogin.Text = "Back to Login";
@@ -187,7 +149,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // ForgotPasswordControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             Controls.Add(pnlCard);

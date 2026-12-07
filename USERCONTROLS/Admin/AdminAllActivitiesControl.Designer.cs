@@ -42,7 +42,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             pnlWelcome = new Panel();
-            lblSubtitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblWelcome = new Guna.UI2.WinForms.Guna2HtmlLabel();
             txtSearchActivities = new Guna.UI2.WinForms.Guna2TextBox();
             chkShowArchived = new CheckBox();
@@ -66,29 +65,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             pnlWelcome.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlWelcome.BackColor = Color.FromArgb(234, 245, 245);
-            pnlWelcome.Controls.Add(lblSubtitle);
             pnlWelcome.Controls.Add(lblWelcome);
             pnlWelcome.Location = new Point(0, 0);
             pnlWelcome.Name = "pnlWelcome";
             pnlWelcome.Size = new Size(875, 107);
             pnlWelcome.TabIndex = 12;
             // 
-            // lblSubtitle
-            // 
-            lblSubtitle.BackColor = Color.Transparent;
-            lblSubtitle.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSubtitle.Location = new Point(25, 72);
-            lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(371, 18);
-            lblSubtitle.TabIndex = 1;
-            lblSubtitle.Text = "View and manage all resident requests and submitted activities.";
-            // 
             // lblWelcome
             // 
             lblWelcome.BackColor = Color.Transparent;
-            lblWelcome.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblWelcome.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblWelcome.ForeColor = Color.FromArgb(18, 52, 86);
-            lblWelcome.Location = new Point(23, 27);
+            lblWelcome.Location = new Point(23, 36);
             lblWelcome.Name = "lblWelcome";
             lblWelcome.Size = new Size(167, 34);
             lblWelcome.TabIndex = 0;
@@ -106,7 +94,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             txtSearchActivities.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
             txtSearchActivities.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
             txtSearchActivities.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtSearchActivities.Font = new Font("Arial", 10F);
+            txtSearchActivities.Font = new Font("Arial Rounded MT Bold", 10F);
             txtSearchActivities.ForeColor = Color.Black;
             txtSearchActivities.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txtSearchActivities.Location = new Point(20, 121);
@@ -124,7 +112,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             chkShowArchived.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             chkShowArchived.BackColor = Color.Transparent;
-            chkShowArchived.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            chkShowArchived.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             chkShowArchived.Location = new Point(740, 170);
             chkShowArchived.Margin = new Padding(3, 2, 3, 2);
             chkShowArchived.Name = "chkShowArchived";
@@ -140,13 +128,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvAllActivities.AllowUserToDeleteRows = false;
             dgvAllActivities.AllowUserToResizeColumns = false;
             dgvAllActivities.AllowUserToResizeRows = false;
-            dataGridViewCellStyle1.BackColor = Color.White;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(240, 245, 250);
             dgvAllActivities.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvAllActivities.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvAllActivities.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(18, 52, 86);
-            dataGridViewCellStyle2.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle2.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dataGridViewCellStyle2.ForeColor = Color.White;
             dataGridViewCellStyle2.Padding = new Padding(10, 0, 10, 0);
             dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(18, 52, 86);
@@ -157,16 +145,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvAllActivities.Columns.AddRange(new DataGridViewColumn[] { ReferenceID, RequestType, DateSubmitted, Status, btnView, btnArchive });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Arial", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle3.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dataGridViewCellStyle3.ForeColor = Color.FromArgb(51, 65, 85);
             dataGridViewCellStyle3.Padding = new Padding(6, 0, 10, 0);
-            dataGridViewCellStyle3.SelectionBackColor = Color.Teal;
-            dataGridViewCellStyle3.SelectionForeColor = Color.White;
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(201, 221, 240);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(18, 52, 86);
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
             dgvAllActivities.DefaultCellStyle = dataGridViewCellStyle3;
-            dgvAllActivities.GridColor = Color.FromArgb(226, 232, 240);
+            dgvAllActivities.GridColor = Color.FromArgb(223, 231, 239);
             dgvAllActivities.Location = new Point(22, 212);
             dgvAllActivities.MultiSelect = false;
+            dgvAllActivities.BackgroundColor = Color.Gainsboro;
+            dgvAllActivities.AllowUserToOrderColumns = false;
+            dgvAllActivities.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvAllActivities.Name = "dgvAllActivities";
             dgvAllActivities.RowHeadersVisible = false;
             dgvAllActivities.RowHeadersWidth = 51;
@@ -174,23 +165,24 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvAllActivities.RowTemplate.Height = 30;
             dgvAllActivities.Size = new Size(831, 343);
             dgvAllActivities.TabIndex = 20;
-            dgvAllActivities.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
-            dgvAllActivities.ThemeStyle.GridColor = Color.FromArgb(226, 232, 240);
+            dgvAllActivities.ThemeStyle.AlternatingRowsStyle.BackColor = Color.FromArgb(240, 245, 250);
+            dgvAllActivities.ThemeStyle.BackColor = Color.Gainsboro;
+            dgvAllActivities.ThemeStyle.GridColor = Color.FromArgb(223, 231, 239);
             dgvAllActivities.ThemeStyle.HeaderStyle.BackColor = Color.FromArgb(18, 52, 86);
-            dgvAllActivities.ThemeStyle.HeaderStyle.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dgvAllActivities.ThemeStyle.HeaderStyle.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dgvAllActivities.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvAllActivities.ThemeStyle.HeaderStyle.Height = 45;
-            dgvAllActivities.ThemeStyle.RowsStyle.Font = new Font("Arial", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dgvAllActivities.ThemeStyle.RowsStyle.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dgvAllActivities.ThemeStyle.RowsStyle.ForeColor = Color.FromArgb(51, 65, 85);
             dgvAllActivities.ThemeStyle.RowsStyle.Height = 30;
-            dgvAllActivities.ThemeStyle.RowsStyle.SelectionBackColor = Color.Teal;
-            dgvAllActivities.ThemeStyle.RowsStyle.SelectionForeColor = Color.White;
+            dgvAllActivities.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(201, 221, 240);
+            dgvAllActivities.ThemeStyle.RowsStyle.SelectionForeColor = Color.FromArgb(18, 52, 86);
             // 
             // lblNoActivitiesFound
             // 
             lblNoActivitiesFound.AutoSize = false;
             lblNoActivitiesFound.BackColor = Color.Transparent;
-            lblNoActivitiesFound.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblNoActivitiesFound.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblNoActivitiesFound.Location = new Point(366, 368);
             lblNoActivitiesFound.Name = "lblNoActivitiesFound";
             lblNoActivitiesFound.Size = new Size(124, 30);
@@ -281,63 +273,72 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // ReferenceID
             // 
             ReferenceID.DataPropertyName = "ReferenceID";
-            ReferenceID.FillWeight = 67.87527F;
-            ReferenceID.HeaderText = "Reference ID";
-            ReferenceID.MinimumWidth = 6;
-            ReferenceID.Name = "ReferenceID";
             ReferenceID.Width = 115;
+            ReferenceID.HeaderText = "Reference ID";
+            ReferenceID.Resizable = DataGridViewTriState.False;
+            ReferenceID.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            ReferenceID.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            ReferenceID.Name = "ReferenceID";
             // 
             // RequestType
             // 
-            RequestType.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             RequestType.DataPropertyName = "RequestType";
-            RequestType.FillWeight = 67.87527F;
+            RequestType.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            RequestType.FillWeight = 100F;
+            RequestType.MinimumWidth = 180;
             RequestType.HeaderText = "Request Type";
-            RequestType.MinimumWidth = 165;
+            RequestType.Resizable = DataGridViewTriState.False;
+            RequestType.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            RequestType.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
             RequestType.Name = "RequestType";
             // 
             // DateSubmitted
             // 
             DateSubmitted.DataPropertyName = "DateSubmitted";
-            DateSubmitted.FillWeight = 67.87527F;
+            DateSubmitted.Width = 156;
             DateSubmitted.HeaderText = "Date Submitted";
-            DateSubmitted.MinimumWidth = 6;
+            DateSubmitted.Resizable = DataGridViewTriState.False;
+            DateSubmitted.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            DateSubmitted.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             DateSubmitted.Name = "DateSubmitted";
-            DateSubmitted.Width = 110;
             // 
             // Status
             // 
             Status.DataPropertyName = "Status";
-            Status.FillWeight = 67.87527F;
+            Status.Width = 118;
             Status.HeaderText = "Status";
-            Status.MinimumWidth = 6;
+            Status.Resizable = DataGridViewTriState.False;
+            Status.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            Status.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             Status.Name = "Status";
             // 
             // btnView
             // 
-            btnView.FillWeight = 67.87527F;
             btnView.FlatStyle = FlatStyle.Flat;
+            btnView.Width = 65;
             btnView.HeaderText = "View";
-            btnView.MinimumWidth = 6;
+            btnView.Resizable = DataGridViewTriState.False;
+            btnView.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            btnView.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             btnView.Name = "btnView";
             btnView.Text = "View";
             btnView.UseColumnTextForButtonValue = true;
-            btnView.Width = 65;
             // 
             // btnArchive
             // 
-            btnArchive.FillWeight = 67.87527F;
             btnArchive.FlatStyle = FlatStyle.Flat;
+            btnArchive.Width = 84;
             btnArchive.HeaderText = "Archive";
-            btnArchive.MinimumWidth = 6;
+            btnArchive.Resizable = DataGridViewTriState.False;
+            btnArchive.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            btnArchive.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             btnArchive.Name = "btnArchive";
             btnArchive.Text = "Archive";
             btnArchive.UseColumnTextForButtonValue = true;
-            btnArchive.Width = 80;
             // 
             // AdminAllActivitiesControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(btnComplaint);
             Controls.Add(btnCertificate);
@@ -359,7 +360,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         #endregion
 
         private Panel pnlWelcome;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblSubtitle;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblWelcome;
         private Guna.UI2.WinForms.Guna2TextBox txtSearchActivities;
         private CheckBox chkShowArchived;

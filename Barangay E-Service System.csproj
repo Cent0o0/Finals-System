@@ -6,10 +6,17 @@
     <RootNamespace>Barangay_E_Service_System</RootNamespace>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationDefaultFont>Arial Rounded MT Bold, 9.5pt</ApplicationDefaultFont>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Update="FORMS\Admin\RequestStatusPopupForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FORMS\Admin\RequestStatusPopupForm.Designer.cs">
+      <DependentUpon>RequestStatusPopupForm.cs</DependentUpon>
+    </Compile>
     <Compile Update="FORMS\Admin\AdminResidentDetailsForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -60,6 +67,15 @@
     <EmbeddedResource Update="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Update="USERCONTROLS\Resident\Dashboard\ResidentDashboardControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="USERCONTROLS\Resident\Dashboard\ResidentDashboardControl.Designer.cs">
+      <DependentUpon>ResidentDashboardControl.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="USERCONTROLS\Resident\Dashboard\ResidentDashboardControl.resx">
+      <DependentUpon>ResidentDashboardControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="USERCONTROLS\Admin\AdminHomeContentControl.resx">
       <DependentUpon>AdminHomeContentControl.cs</DependentUpon>

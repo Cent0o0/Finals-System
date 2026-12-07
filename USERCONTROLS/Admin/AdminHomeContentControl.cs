@@ -146,8 +146,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 }
             }
         }
-        private void dgvRecentActivities_CellValueChanged(
-    object sender, DataGridViewCellEventArgs e)
+        private void dgvRecentActivities_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
             if (isLoadingActivities || isProcessingAction)
             {
@@ -193,10 +192,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     selectedAction);
             }));
         }
-        private void ProcessDashboardAction(
-     string referenceID,
-     string currentStatus,
-     string selectedAction)
+        private void ProcessDashboardAction( string referenceID,string currentStatus, string selectedAction)
         {
             try
             {
@@ -360,10 +356,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         }        
         
             // UPDATE CERTIFICATE AND COMPLAINT STATUS
-            private void UpdateRequestStatus(
-            string referenceID,
-            string currentStatus,
-            string newStatus)
+            private void UpdateRequestStatus( string referenceID, string currentStatus, string newStatus)
             {
             string tableName;
 
@@ -388,10 +381,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 using (SqlTransaction transaction =
                     connection.BeginTransaction())
                 {
-                    string query = "UPDATE " + tableName + @"
-                SET Status = @NewStatus
-                WHERE ReferenceID = @ReferenceID
-                AND Status = @CurrentStatus";
+                    string query = @"UPDATE dbo.AllResidentRequests SET Status = @NewStatus, LastUpdated = SYSDATETIME(), IsAcknowledged = 0 WHERE ReferenceID = @ReferenceID AND Status = @CurrentStatus AND IsArchived = 0";
 
                     using (SqlCommand command =
                         new SqlCommand(query, connection, transaction))

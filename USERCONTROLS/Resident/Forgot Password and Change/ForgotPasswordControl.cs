@@ -15,58 +15,69 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnContinue_Click(object sender, EventArgs e)
         {
-            string email = txtEmail.Text.Trim();
-            string contactNumber = txtContactNumber.Text.Trim();
+            string identifier = txtEmailOrContactNumber.Text.Trim();
 
-            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(contactNumber))
+            if (string.IsNullOrWhiteSpace(identifier))
             {
-                MessageBox.Show("Enter your email and contact number.", "Missing Information");
+                MessageBox.Show( "Enter your registered email or contact number.");
                 return;
             }
 
             try
             {
+                string residentID = "";
+
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
-                    const string query = @"SELECT r.ResidentID FROM dbo.Residents AS r
-                        JOIN dbo.Users AS u ON u.UserID = r.UserID
-                        WHERE u.LoginIdentifier = @Email AND r.ContactNumber = @ContactNumber
-                        AND u.Role = 'resident' AND u.IsActive = 1";
+
+                    string query = @"SELECT r.ResidentID FROM dbo.Residents AS r INNER JOIN dbo.Users AS u ON u.UserID = r.UserID  WHERE ( u.LoginIdentifier = @Identifier OR r.ContactNumber = @Identifier ) AND u.Role = 'Resident' AND u.IsActive = 1";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@Email", email);
-                        command.Parameters.AddWithValue("@ContactNumber", contactNumber);
+                        command.Parameters.AddWithValue("@Identifier", identifier);
 
-                        object residentIDValue = command.ExecuteScalar();
-                        if (residentIDValue == null || residentIDValue == DBNull.Value)
+                        using (SqlDataReader reader =
+                            command.ExecuteReader())
                         {
-                            MessageBox.Show("The email or contact number does not match our records.", "Account Not Found");
-                            return;
-                        }
+                            if (!reader.Read())
+                            {
+                                MessageBox.Show( "No matching account found.");
+                                return;
+                            }
 
-                        string residentID = Convert.ToInt32(residentIDValue).ToString();
-                        MainForm main = (MainForm)this.FindForm();
-                        main.ShowResidentChangePasswordControl(residentID);
+                            residentID = reader["ResidentID"].ToString();
+
+                            if (reader.Read())
+                            {
+                                MessageBox.Show( "Multiple accounts matched. " + "Please use your registered email.");
+                                return;
+                            }
+                        }
                     }
+                }
+
+                MainForm main = FindForm() as MainForm;
+
+                if (main != null)
+                {
+                    main.ShowResidentChangePasswordControl(residentID);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Could not verify your account. " + ex.Message, "Password Recovery");
+                MessageBox.Show( "Unable to find your account: " + ex.Message);
             }
         }
 
-        private void btnBackToLogin_Click(object sender, EventArgs e)
+        private void btnBackToLogin_Click( object sender, EventArgs e)
         {
-            MainForm main = (MainForm)this.FindForm();
-            main.ShowResidentLoginControl();
-        }
+            MainForm main = FindForm() as MainForm;
 
-        private void label2_Click(object sender, EventArgs e)
-        {
-
+            if (main != null)
+            {
+                main.ShowResidentLoginControl();
+            }
         }
     }
 }

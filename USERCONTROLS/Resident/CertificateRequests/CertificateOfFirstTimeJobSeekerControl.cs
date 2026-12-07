@@ -316,6 +316,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         btnRemoveDocument.Enabled = false;
 
                         MessageBox.Show("Request updated successfully.");
+
+                        ReturnAfterSuccess();
                     }
                 }
             }
@@ -598,6 +600,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                         MessageBox.Show("Request submitted successfully!\nReference ID: "
                                         + referenceID);
+
+                        ReturnAfterSuccess();
                     }
                 }
             }
@@ -609,6 +613,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
 
         private void btnBack_Click(object sender, EventArgs e)
+        {
+            ReturnAfterSuccess();
+        }
+
+        private void ReturnAfterSuccess()
         {
             MainForm mainForm = FindForm() as MainForm;
 

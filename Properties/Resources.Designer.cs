@@ -159,5 +159,54 @@ namespace Barangay_E_Service_System.Properties {
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
+        internal static System.Drawing.Bitmap SidebarDashboard {
+            get {
+                object obj = ResourceManager.GetObject("SidebarDashboard", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        internal static System.Drawing.Bitmap SidebarCertificate {
+            get {
+                object obj = ResourceManager.GetObject("SidebarCertificate", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        internal static System.Drawing.Bitmap SidebarEquipment {
+            get {
+                object obj = ResourceManager.GetObject("SidebarEquipment", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        internal static System.Drawing.Bitmap SidebarComplaints {
+            get {
+                object obj = ResourceManager.GetObject("SidebarComplaints", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        internal static System.Drawing.Bitmap SidebarTracking {
+            get {
+                object obj = ResourceManager.GetObject("SidebarTracking", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        internal static System.Drawing.Bitmap SidebarProfile {
+            get {
+                object obj = ResourceManager.GetObject("SidebarProfile", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+        internal static System.Drawing.Bitmap SidebarLogout {
+            get {
+                object obj = ResourceManager.GetObject("SidebarLogout", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
     }
 }

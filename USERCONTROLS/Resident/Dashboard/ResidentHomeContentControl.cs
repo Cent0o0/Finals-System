@@ -1,4 +1,5 @@
 using Barangay_E_Service_System.FORMS.Admin;
+using Barangay_E_Service_System.FORMS;
 using Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests;
 using System;
 using System.Data;
@@ -608,9 +609,146 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     "Unable to view request: " + ex.Message);
             }
         }
+        private void ShowRequestStatusUpdates()
+        {
+            try
+            {
+                DataTable updates = new DataTable();
+
+                using (SqlConnection connection =
+                    DatabaseConnection.GetConnection())
+                {
+                    connection.Open();
+
+                    string query = @"
+                SELECT ReferenceID,
+                       RequestType,
+                       Status,
+                       LastUpdated
+
+                FROM dbo.AllResidentRequests
+
+                WHERE IsAcknowledged = 0
+                AND LastUpdated IS NOT NULL
+                AND Status != 'Pending'
+
+                AND ReferenceID IN
+                (
+                    SELECT ReferenceID
+                    FROM dbo.CertificateRequests
+                    WHERE ResidentID = @ResidentID
+
+                    UNION
+
+                    SELECT ReferenceID
+                    FROM dbo.EquipmentReservations
+                    WHERE ResidentID = @ResidentID
+
+                    UNION
+
+                    SELECT ReferenceID
+                    FROM dbo.Complaints
+                    WHERE ResidentID = @ResidentID
+                )
+
+                ORDER BY LastUpdated DESC";
+
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue(
+                            "@ResidentID", Convert.ToInt32(residentID));
+
+                        using (SqlDataAdapter adapter =
+                            new SqlDataAdapter(command))
+                        {
+                            adapter.Fill(updates);
+                        }
+                    }
+                }
+
+                foreach (DataRow row in updates.Rows)
+                {
+                    string referenceID =
+                        row["ReferenceID"].ToString();
+
+                    string requestType =
+                        row["RequestType"].ToString();
+
+                    string status =
+                        row["Status"].ToString();
+
+                    DateTime lastUpdated =
+                        Convert.ToDateTime(row["LastUpdated"]);
+
+                    using (RequestStatusPopupForm form =
+                        new RequestStatusPopupForm(
+                            referenceID, requestType, status))
+                    {
+                        if (form.ShowDialog(this) == DialogResult.OK)
+                        {
+                            AcknowledgeRequestUpdate(
+                                referenceID, status, lastUpdated);
+                        }
+                        else
+                        {
+                            break;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to load request status updates: " +
+                    ex.Message);
+            }
+        }
+        private void AcknowledgeRequestUpdate(string referenceID,string status,DateTime lastUpdated)
+        {
+            using (SqlConnection connection = DatabaseConnection.GetConnection())
+            {
+                connection.Open();
+
+                string query = @"
+            UPDATE dbo.AllResidentRequests
+
+            SET IsAcknowledged = 1
+
+            WHERE ReferenceID = @ReferenceID
+            AND Status = @Status
+            AND LastUpdated = @LastUpdated
+            AND IsAcknowledged = 0";
+
+                using (SqlCommand command =
+                    new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue(
+                        "@ReferenceID", referenceID);
+
+                    command.Parameters.AddWithValue(
+                        "@Status", status);
+
+                    command.Parameters.Add(
+                        "@LastUpdated", SqlDbType.DateTime2).Value =
+                        lastUpdated;
+
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
         private void ResidentHomeContentControl_Load(object sender, EventArgs e)
         {
-
+            if (!string.IsNullOrWhiteSpace(residentID))
+            {
+                BeginInvoke(new Action(() =>
+                {
+                    if (!IsDisposed)
+                    {
+                        ShowRequestStatusUpdates();
+                    }
+                }));
+            }
         }
     }
 }

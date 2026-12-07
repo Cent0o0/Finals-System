@@ -14,6 +14,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ChangePasswordControl()
         {
             InitializeComponent();
+            txtConfirmPassword.PasswordChar = '●';
         }
 
         public ChangePasswordControl(string residentID)
@@ -96,6 +97,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private void ChangePasswordControl_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
+        {
+            if (chkShowPassword.Checked == true)
+            {
+                txtConfirmPassword.PasswordChar = '\0';
+            }
+            else
+            {
+                txtConfirmPassword.PasswordChar = '●';
+            }
         }
     }
 }

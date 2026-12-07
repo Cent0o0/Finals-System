@@ -12,6 +12,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ResidentRegisterControl()
         {
             InitializeComponent();
+            txtConfirmPassword.PasswordChar = '●';
         }
         private void btnBack_Click(object sender, EventArgs e)
         {
@@ -250,6 +251,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             catch (Exception ex)
             {
                 MessageBox.Show("Registration failed: " + ex.Message);
+            }
+        }
+
+        private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
+        {
+            if (chkShowPassword.Checked == true)
+            {
+                txtConfirmPassword.PasswordChar = '\0';
+            }
+            else
+            {
+                txtConfirmPassword.PasswordChar = '●';
             }
         }
     }

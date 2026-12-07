@@ -19,7 +19,6 @@ namespace Barangay_E_Service_System.FORMS.Admin
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             pnlHeader = new Panel();
             lblTitle = new Guna2HtmlLabel();
-            lblSubtitle = new Guna2HtmlLabel();
             lblEquipmentName = new Label();
             txtEquipmentName = new Guna2TextBox();
             lblTotalQuantity = new Label();
@@ -34,7 +33,6 @@ namespace Barangay_E_Service_System.FORMS.Admin
             // 
             pnlHeader.BackColor = Color.FromArgb(234, 245, 245);
             pnlHeader.Controls.Add(lblTitle);
-            pnlHeader.Controls.Add(lblSubtitle);
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Name = "pnlHeader";
@@ -44,29 +42,18 @@ namespace Barangay_E_Service_System.FORMS.Admin
             // lblTitle
             // 
             lblTitle.BackColor = Color.Transparent;
-            lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold);
+            lblTitle.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular);
             lblTitle.ForeColor = Color.FromArgb(18, 52, 86);
-            lblTitle.Location = new Point(28, 16);
+            lblTitle.Location = new Point(28, 25);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(208, 34);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Add Equipment";
             // 
-            // lblSubtitle
-            // 
-            lblSubtitle.BackColor = Color.Transparent;
-            lblSubtitle.Font = new Font("Arial", 9.75F);
-            lblSubtitle.ForeColor = Color.FromArgb(18, 52, 86);
-            lblSubtitle.Location = new Point(28, 53);
-            lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(229, 18);
-            lblSubtitle.TabIndex = 1;
-            lblSubtitle.Text = "Enter the details of the new equipment.";
-            // 
             // lblEquipmentName
             // 
             lblEquipmentName.AutoSize = true;
-            lblEquipmentName.Font = new Font("Arial", 9.75F);
+            lblEquipmentName.Font = new Font("Arial Rounded MT Bold", 9.75F);
             lblEquipmentName.ForeColor = Color.FromArgb(18, 52, 86);
             lblEquipmentName.Location = new Point(28, 103);
             lblEquipmentName.Name = "lblEquipmentName";
@@ -83,7 +70,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             txtEquipmentName.CustomizableEdges = customizableEdges1;
             txtEquipmentName.DefaultText = "";
             txtEquipmentName.FocusedState.BorderColor = Color.FromArgb(18, 52, 86);
-            txtEquipmentName.Font = new Font("Arial", 10F);
+            txtEquipmentName.Font = new Font("Arial Rounded MT Bold", 10F);
             txtEquipmentName.ForeColor = Color.FromArgb(18, 52, 86);
             txtEquipmentName.Location = new Point(28, 127);
             txtEquipmentName.Name = "txtEquipmentName";
@@ -96,7 +83,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             // lblTotalQuantity
             // 
             lblTotalQuantity.AutoSize = true;
-            lblTotalQuantity.Font = new Font("Arial", 9.75F);
+            lblTotalQuantity.Font = new Font("Arial Rounded MT Bold", 9.75F);
             lblTotalQuantity.ForeColor = Color.FromArgb(18, 52, 86);
             lblTotalQuantity.Location = new Point(28, 190);
             lblTotalQuantity.Name = "lblTotalQuantity";
@@ -111,7 +98,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             nudTotalQuantity.BorderColor = Color.Black;
             nudTotalQuantity.BorderRadius = 5;
             nudTotalQuantity.CustomizableEdges = customizableEdges3;
-            nudTotalQuantity.Font = new Font("Arial", 10F);
+            nudTotalQuantity.Font = new Font("Arial Rounded MT Bold", 10F);
             nudTotalQuantity.ForeColor = Color.FromArgb(18, 52, 86);
             nudTotalQuantity.Location = new Point(28, 214);
             nudTotalQuantity.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
@@ -161,7 +148,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             // 
             // AddEquipmentForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             CancelButton = btnCancel;
@@ -190,7 +177,6 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
         private Panel pnlHeader;
         private Guna2HtmlLabel lblTitle;
-        private Guna2HtmlLabel lblSubtitle;
         private Label lblEquipmentName;
         private Guna2TextBox txtEquipmentName;
         private Label lblTotalQuantity;

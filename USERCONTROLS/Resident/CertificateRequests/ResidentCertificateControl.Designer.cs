@@ -53,7 +53,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges21 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges22 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             pnlWelcome = new Panel();
-            guna2HtmlLabel1 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblWelcome = new Guna.UI2.WinForms.Guna2HtmlLabel();
             pnlBarangayClearance = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             btnRequestClearance = new Guna.UI2.WinForms.Guna2Button();
@@ -86,7 +85,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             pnlWelcome.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlWelcome.BackColor = Color.FromArgb(234, 245, 245);
-            pnlWelcome.Controls.Add(guna2HtmlLabel1);
             pnlWelcome.Controls.Add(lblWelcome);
             pnlWelcome.Location = new Point(0, 0);
             pnlWelcome.Margin = new Padding(3, 4, 3, 4);
@@ -94,23 +92,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlWelcome.Size = new Size(1000, 107);
             pnlWelcome.TabIndex = 2;
             // 
-            // guna2HtmlLabel1
-            // 
-            guna2HtmlLabel1.BackColor = Color.Transparent;
-            guna2HtmlLabel1.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            guna2HtmlLabel1.Location = new Point(25, 72);
-            guna2HtmlLabel1.Margin = new Padding(3, 4, 3, 4);
-            guna2HtmlLabel1.Name = "guna2HtmlLabel1";
-            guna2HtmlLabel1.Size = new Size(313, 18);
-            guna2HtmlLabel1.TabIndex = 1;
-            guna2HtmlLabel1.Text = "Select the certificate you need from the options below";
-            // 
             // lblWelcome
             // 
             lblWelcome.BackColor = Color.Transparent;
-            lblWelcome.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblWelcome.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblWelcome.ForeColor = Color.FromArgb(18, 52, 86);
-            lblWelcome.Location = new Point(23, 27);
+            lblWelcome.Location = new Point(23, 36);
             lblWelcome.Margin = new Padding(3, 4, 3, 4);
             lblWelcome.Name = "lblWelcome";
             lblWelcome.Size = new Size(421, 34);
@@ -147,7 +134,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnRequestClearance.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
             btnRequestClearance.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnRequestClearance.FillColor = Color.FromArgb(18, 52, 86);
-            btnRequestClearance.Font = new Font("Arial", 9.75F);
+            btnRequestClearance.Font = new Font("Arial Rounded MT Bold", 9.75F);
             btnRequestClearance.ForeColor = Color.White;
             btnRequestClearance.Location = new Point(58, 145);
             btnRequestClearance.Margin = new Padding(3, 4, 3, 4);
@@ -162,14 +149,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblBarangayClearance.AutoSize = false;
             lblBarangayClearance.BackColor = Color.Transparent;
-            lblBarangayClearance.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblBarangayClearance.Location = new Point(19, 31);
+            lblBarangayClearance.Font = new Font("Arial Rounded MT Bold", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblBarangayClearance.Location = new Point(18, 39);
             lblBarangayClearance.Margin = new Padding(3, 4, 3, 4);
             lblBarangayClearance.Name = "lblBarangayClearance";
-            lblBarangayClearance.Size = new Size(224, 53);
+            lblBarangayClearance.Size = new Size(264, 64);
             lblBarangayClearance.TabIndex = 3;
             lblBarangayClearance.Text = "Barangay Clearance";
-            lblBarangayClearance.TextAlignment = ContentAlignment.MiddleLeft;
+            lblBarangayClearance.TextAlignment = ContentAlignment.MiddleCenter;
             // 
             // pnlResidency
             // 
@@ -202,7 +189,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnRequestResidency.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
             btnRequestResidency.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnRequestResidency.FillColor = Color.FromArgb(18, 52, 86);
-            btnRequestResidency.Font = new Font("Arial", 9.75F);
+            btnRequestResidency.Font = new Font("Arial Rounded MT Bold", 9.75F);
             btnRequestResidency.ForeColor = Color.White;
             btnRequestResidency.Location = new Point(58, 145);
             btnRequestResidency.Margin = new Padding(3, 4, 3, 4);
@@ -217,14 +204,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             guna2HtmlLabel3.AutoSize = false;
             guna2HtmlLabel3.BackColor = Color.Transparent;
-            guna2HtmlLabel3.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel3.Location = new Point(19, 31);
+            guna2HtmlLabel3.Font = new Font("Arial Rounded MT Bold", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            guna2HtmlLabel3.Location = new Point(18, 39);
             guna2HtmlLabel3.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel3.Name = "guna2HtmlLabel3";
-            guna2HtmlLabel3.Size = new Size(224, 53);
+            guna2HtmlLabel3.Size = new Size(264, 64);
             guna2HtmlLabel3.TabIndex = 3;
             guna2HtmlLabel3.Text = "Certificate of Residency";
-            guna2HtmlLabel3.TextAlignment = ContentAlignment.MiddleLeft;
+            guna2HtmlLabel3.TextAlignment = ContentAlignment.MiddleCenter;
             // 
             // pnlIndigency
             // 
@@ -257,7 +244,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnRequestIndigency.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
             btnRequestIndigency.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnRequestIndigency.FillColor = Color.FromArgb(18, 52, 86);
-            btnRequestIndigency.Font = new Font("Arial", 9.75F);
+            btnRequestIndigency.Font = new Font("Arial Rounded MT Bold", 9.75F);
             btnRequestIndigency.ForeColor = Color.White;
             btnRequestIndigency.Location = new Point(58, 145);
             btnRequestIndigency.Margin = new Padding(3, 4, 3, 4);
@@ -272,14 +259,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             guna2HtmlLabel4.AutoSize = false;
             guna2HtmlLabel4.BackColor = Color.Transparent;
-            guna2HtmlLabel4.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel4.Location = new Point(19, 31);
+            guna2HtmlLabel4.Font = new Font("Arial Rounded MT Bold", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            guna2HtmlLabel4.Location = new Point(18, 39);
             guna2HtmlLabel4.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel4.Name = "guna2HtmlLabel4";
-            guna2HtmlLabel4.Size = new Size(224, 53);
+            guna2HtmlLabel4.Size = new Size(264, 64);
             guna2HtmlLabel4.TabIndex = 3;
             guna2HtmlLabel4.Text = "Certificate of Indigency";
-            guna2HtmlLabel4.TextAlignment = ContentAlignment.MiddleLeft;
+            guna2HtmlLabel4.TextAlignment = ContentAlignment.MiddleCenter;
             // 
             // pnlGoodMoral
             // 
@@ -311,7 +298,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnRequestGoodMoral.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
             btnRequestGoodMoral.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnRequestGoodMoral.FillColor = Color.FromArgb(18, 52, 86);
-            btnRequestGoodMoral.Font = new Font("Arial", 9.75F);
+            btnRequestGoodMoral.Font = new Font("Arial Rounded MT Bold", 9.75F);
             btnRequestGoodMoral.ForeColor = Color.White;
             btnRequestGoodMoral.Location = new Point(58, 145);
             btnRequestGoodMoral.Margin = new Padding(3, 4, 3, 4);
@@ -326,14 +313,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             guna2HtmlLabel5.AutoSize = false;
             guna2HtmlLabel5.BackColor = Color.Transparent;
-            guna2HtmlLabel5.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel5.Location = new Point(19, 31);
+            guna2HtmlLabel5.Font = new Font("Arial Rounded MT Bold", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            guna2HtmlLabel5.Location = new Point(18, 39);
             guna2HtmlLabel5.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel5.Name = "guna2HtmlLabel5";
-            guna2HtmlLabel5.Size = new Size(224, 53);
+            guna2HtmlLabel5.Size = new Size(264, 64);
             guna2HtmlLabel5.TabIndex = 3;
             guna2HtmlLabel5.Text = "Certificate of Good \r\nMoral Character";
-            guna2HtmlLabel5.TextAlignment = ContentAlignment.MiddleLeft;
+            guna2HtmlLabel5.TextAlignment = ContentAlignment.MiddleCenter;
             // 
             // pnlBusinessCertificate
             // 
@@ -366,7 +353,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnRequestBusiness.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
             btnRequestBusiness.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnRequestBusiness.FillColor = Color.FromArgb(18, 52, 86);
-            btnRequestBusiness.Font = new Font("Arial", 9.75F);
+            btnRequestBusiness.Font = new Font("Arial Rounded MT Bold", 9.75F);
             btnRequestBusiness.ForeColor = Color.White;
             btnRequestBusiness.Location = new Point(58, 145);
             btnRequestBusiness.Margin = new Padding(3, 4, 3, 4);
@@ -381,17 +368,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             guna2HtmlLabel6.AutoSize = false;
             guna2HtmlLabel6.BackColor = Color.Transparent;
-            guna2HtmlLabel6.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel6.Location = new Point(19, 31);
+            guna2HtmlLabel6.Font = new Font("Arial Rounded MT Bold", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            guna2HtmlLabel6.Location = new Point(18, 39);
             guna2HtmlLabel6.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel6.Name = "guna2HtmlLabel6";
-            guna2HtmlLabel6.Size = new Size(224, 53);
+            guna2HtmlLabel6.Size = new Size(264, 64);
             guna2HtmlLabel6.TabIndex = 3;
             guna2HtmlLabel6.Text = "Certificate for Business";
-            guna2HtmlLabel6.TextAlignment = ContentAlignment.MiddleLeft;
+            guna2HtmlLabel6.TextAlignment = ContentAlignment.MiddleCenter;
             // 
             // pnlFirstTimeJobSeeker
-            //
+            // 
             pnlFirstTimeJobSeeker.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             pnlFirstTimeJobSeeker.BackColor = Color.White;
             pnlFirstTimeJobSeeker.BorderRadius = 10;
@@ -403,16 +390,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlFirstTimeJobSeeker.FillColor2 = Color.Gainsboro;
             pnlFirstTimeJobSeeker.FillColor3 = Color.Gainsboro;
             pnlFirstTimeJobSeeker.FillColor4 = Color.Gainsboro;
-            pnlFirstTimeJobSeeker.Location = new Point(677, 460);
+            pnlFirstTimeJobSeeker.Location = new Point(677, 459);
             pnlFirstTimeJobSeeker.Margin = new Padding(3, 4, 3, 4);
             pnlFirstTimeJobSeeker.Name = "pnlFirstTimeJobSeeker";
             pnlFirstTimeJobSeeker.ShadowDecoration.CustomizableEdges = customizableEdges24;
             pnlFirstTimeJobSeeker.Size = new Size(300, 230);
             pnlFirstTimeJobSeeker.TabIndex = 8;
             pnlFirstTimeJobSeeker.Paint += pnlFirstTimeJobSeeker_Paint;
-            //
+            // 
             // btnRequestFirstTimeJobSeeker
-            //
+            // 
             btnRequestFirstTimeJobSeeker.Anchor = AnchorStyles.None;
             btnRequestFirstTimeJobSeeker.BackColor = Color.Transparent;
             btnRequestFirstTimeJobSeeker.BorderRadius = 5;
@@ -422,7 +409,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnRequestFirstTimeJobSeeker.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
             btnRequestFirstTimeJobSeeker.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnRequestFirstTimeJobSeeker.FillColor = Color.FromArgb(18, 52, 86);
-            btnRequestFirstTimeJobSeeker.Font = new Font("Arial", 9.75F);
+            btnRequestFirstTimeJobSeeker.Font = new Font("Arial Rounded MT Bold", 9.75F);
             btnRequestFirstTimeJobSeeker.ForeColor = Color.White;
             btnRequestFirstTimeJobSeeker.Location = new Point(58, 145);
             btnRequestFirstTimeJobSeeker.Margin = new Padding(3, 4, 3, 4);
@@ -432,23 +419,23 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnRequestFirstTimeJobSeeker.TabIndex = 5;
             btnRequestFirstTimeJobSeeker.Text = "Request Certificate";
             btnRequestFirstTimeJobSeeker.Click += btnRequestFirstTimeJobSeeker_Click;
-            //
+            // 
             // lblFirstTimeJobSeeker
-            //
+            // 
             lblFirstTimeJobSeeker.AutoSize = false;
             lblFirstTimeJobSeeker.BackColor = Color.Transparent;
-            lblFirstTimeJobSeeker.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblFirstTimeJobSeeker.Location = new Point(17, 31);
+            lblFirstTimeJobSeeker.Font = new Font("Arial Rounded MT Bold", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblFirstTimeJobSeeker.Location = new Point(18, 39);
             lblFirstTimeJobSeeker.Margin = new Padding(3, 4, 3, 4);
             lblFirstTimeJobSeeker.Name = "lblFirstTimeJobSeeker";
-            lblFirstTimeJobSeeker.Size = new Size(266, 53);
+            lblFirstTimeJobSeeker.Size = new Size(264, 64);
             lblFirstTimeJobSeeker.TabIndex = 3;
             lblFirstTimeJobSeeker.Text = "Certificate of First-Time Job Seeker";
-            lblFirstTimeJobSeeker.TextAlignment = ContentAlignment.MiddleLeft;
+            lblFirstTimeJobSeeker.TextAlignment = ContentAlignment.MiddleCenter;
             // 
             // ResidentCertificateControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(pnlFirstTimeJobSeeker);
             Controls.Add(pnlBusinessCertificate);
@@ -473,7 +460,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         #endregion
         private Panel pnlWelcome;
-        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel1;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblWelcome;
         private Guna.UI2.WinForms.Guna2CustomGradientPanel pnlBarangayClearance;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblBarangayClearance;

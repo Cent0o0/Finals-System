@@ -57,21 +57,21 @@ namespace Barangay_E_Service_System.FORMS.Admin
             pnlHeader.Size = new Size(834, 99);
 
             lblTitle.BackColor = Color.Transparent;
-            lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold);
+            lblTitle.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular);
             lblTitle.ForeColor = Color.FromArgb(18, 52, 86);
             lblTitle.Location = new Point(28, 18);
             lblTitle.Name = "lblTitle";
             lblTitle.Text = "Request Details";
 
             lblReferenceID.AutoSize = true;
-            lblReferenceID.Font = new Font("Arial", 9.75F);
+            lblReferenceID.Font = new Font("Arial Rounded MT Bold", 9.75F);
             lblReferenceID.ForeColor = Color.FromArgb(18, 52, 86);
             lblReferenceID.Location = new Point(28, 62);
             lblReferenceID.Name = "lblReferenceID";
             lblReferenceID.Text = "Reference ID";
 
             lblStatus.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblStatus.Font = new Font("Arial", 9.75F);
+            lblStatus.Font = new Font("Arial Rounded MT Bold", 9.75F);
             lblStatus.ForeColor = Color.FromArgb(18, 52, 86);
             lblStatus.Location = new Point(514, 62);
             lblStatus.Name = "lblStatus";
@@ -94,7 +94,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             txtRequestDetails.AccessibleName = "Request details";
             txtRequestDetails.BackColor = Color.White;
             txtRequestDetails.BorderStyle = BorderStyle.FixedSingle;
-            txtRequestDetails.Font = new Font("Arial", 10F);
+            txtRequestDetails.Font = new Font("Arial Rounded MT Bold", 10F);
             txtRequestDetails.ForeColor = Color.FromArgb(18, 52, 86);
             txtRequestDetails.Multiline = true;
             txtRequestDetails.Name = "txtRequestDetails";
@@ -117,7 +117,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             lblResidentInformation.BackColor = Color.FromArgb(234, 245, 245);
             lblResidentInformation.Dock = DockStyle.Top;
-            lblResidentInformation.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblResidentInformation.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular);
             lblResidentInformation.ForeColor = Color.FromArgb(18, 52, 86);
             lblResidentInformation.Height = 32;
             lblResidentInformation.Margin = Padding.Empty;
@@ -132,7 +132,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             tlpResidentInformation.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35F));
             tlpResidentInformation.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 65F));
             tlpResidentInformation.Dock = DockStyle.Top;
-            tlpResidentInformation.Font = new Font("Arial", 10F);
+            tlpResidentInformation.Font = new Font("Arial Rounded MT Bold", 10F);
             tlpResidentInformation.ForeColor = Color.FromArgb(18, 52, 86);
             tlpResidentInformation.Margin = new Padding(0, 4, 0, 16);
             tlpResidentInformation.Name = "tlpResidentInformation";
@@ -152,7 +152,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             lblResidentNameValue.AutoSize = true;
             lblResidentNameValue.Dock = DockStyle.Fill;
-            lblResidentNameValue.Font = new Font("Arial", 10F, FontStyle.Bold);
+            lblResidentNameValue.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular);
             lblResidentNameValue.Margin = new Padding(0, 0, 10, 0);
             lblResidentNameValue.MinimumSize = new Size(0, 28);
             lblResidentNameValue.Name = "lblResidentNameValue";
@@ -168,7 +168,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             lblResidentAddressValue.AutoSize = true;
             lblResidentAddressValue.Dock = DockStyle.Fill;
-            lblResidentAddressValue.Font = new Font("Arial", 10F, FontStyle.Bold);
+            lblResidentAddressValue.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular);
             lblResidentAddressValue.Margin = new Padding(0, 0, 10, 0);
             lblResidentAddressValue.MinimumSize = new Size(0, 28);
             lblResidentAddressValue.Name = "lblResidentAddressValue";
@@ -184,7 +184,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             lblResidentContactNumberValue.AutoSize = true;
             lblResidentContactNumberValue.Dock = DockStyle.Fill;
-            lblResidentContactNumberValue.Font = new Font("Arial", 10F, FontStyle.Bold);
+            lblResidentContactNumberValue.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular);
             lblResidentContactNumberValue.Margin = new Padding(0, 0, 10, 0);
             lblResidentContactNumberValue.MinimumSize = new Size(0, 28);
             lblResidentContactNumberValue.Name = "lblResidentContactNumberValue";
@@ -199,7 +199,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             lblRequestInformation.BackColor = Color.FromArgb(234, 245, 245);
             lblRequestInformation.Dock = DockStyle.Top;
-            lblRequestInformation.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblRequestInformation.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular);
             lblRequestInformation.ForeColor = Color.FromArgb(18, 52, 86);
             lblRequestInformation.Height = 32;
             lblRequestInformation.Margin = Padding.Empty;
@@ -214,7 +214,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             tlpRequestInformation.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35F));
             tlpRequestInformation.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 65F));
             tlpRequestInformation.Dock = DockStyle.Top;
-            tlpRequestInformation.Font = new Font("Arial", 10F);
+            tlpRequestInformation.Font = new Font("Arial Rounded MT Bold", 10F);
             tlpRequestInformation.ForeColor = Color.FromArgb(18, 52, 86);
             tlpRequestInformation.GrowStyle = TableLayoutPanelGrowStyle.AddRows;
             tlpRequestInformation.Margin = new Padding(0, 4, 0, 16);
@@ -232,7 +232,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             lblRequestValue.AutoSize = true;
             lblRequestValue.Dock = DockStyle.Fill;
-            lblRequestValue.Font = new Font("Arial", 10F, FontStyle.Bold);
+            lblRequestValue.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular);
             lblRequestValue.Margin = new Padding(0, 0, 10, 0);
             lblRequestValue.MinimumSize = new Size(0, 28);
             lblRequestValue.Name = "lblRequestValue";
@@ -249,7 +249,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             lblRequestedEquipment.BackColor = Color.FromArgb(234, 245, 245);
             lblRequestedEquipment.Dock = DockStyle.Top;
-            lblRequestedEquipment.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblRequestedEquipment.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular);
             lblRequestedEquipment.ForeColor = Color.FromArgb(18, 52, 86);
             lblRequestedEquipment.Height = 32;
             lblRequestedEquipment.Name = "lblRequestedEquipment";
@@ -261,40 +261,55 @@ namespace Barangay_E_Service_System.FORMS.Admin
             dgvRequestedEquipment.AllowUserToDeleteRows = false;
             dgvRequestedEquipment.AllowUserToResizeRows = false;
             dgvRequestedEquipment.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            dgvRequestedEquipment.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvRequestedEquipment.BackgroundColor = Color.White;
+            dgvRequestedEquipment.BackgroundColor = Color.Gainsboro;
             dgvRequestedEquipment.BorderStyle = BorderStyle.FixedSingle;
             dgvRequestedEquipment.ColumnHeadersHeight = 32;
             dgvRequestedEquipment.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvRequestedEquipment.EnableHeadersVisualStyles = false;
             dgvRequestedEquipment.Location = new Point(0, 40);
             dgvRequestedEquipment.MultiSelect = false;
+            dgvRequestedEquipment.AllowUserToOrderColumns = false;
+            dgvRequestedEquipment.AllowUserToResizeColumns = false;
+            dgvRequestedEquipment.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
             dgvRequestedEquipment.Name = "dgvRequestedEquipment";
             dgvRequestedEquipment.ReadOnly = true;
             dgvRequestedEquipment.RowHeadersVisible = false;
             dgvRequestedEquipment.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvRequestedEquipment.Size = new Size(778, 110);
             dgvRequestedEquipment.TabIndex = 0;
-            dgvRequestedEquipment.ThemeStyle.GridColor = Color.FromArgb(226, 232, 240);
+            dgvRequestedEquipment.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 245, 250);
+            dgvRequestedEquipment.DefaultCellStyle.SelectionBackColor = Color.FromArgb(201, 221, 240);
+            dgvRequestedEquipment.DefaultCellStyle.SelectionForeColor = Color.FromArgb(18, 52, 86);
+            dgvRequestedEquipment.GridColor = Color.FromArgb(223, 231, 239);
+            dgvRequestedEquipment.ThemeStyle.AlternatingRowsStyle.BackColor = Color.FromArgb(240, 245, 250);
+            dgvRequestedEquipment.ThemeStyle.BackColor = Color.Gainsboro;
+            dgvRequestedEquipment.ThemeStyle.GridColor = Color.FromArgb(223, 231, 239);
             dgvRequestedEquipment.ThemeStyle.HeaderStyle.BackColor = Color.FromArgb(18, 52, 86);
-            dgvRequestedEquipment.ThemeStyle.HeaderStyle.Font = new Font("Arial", 9.75F, FontStyle.Bold);
+            dgvRequestedEquipment.ThemeStyle.HeaderStyle.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular);
             dgvRequestedEquipment.ThemeStyle.HeaderStyle.ForeColor = Color.White;
             dgvRequestedEquipment.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvRequestedEquipment.ThemeStyle.HeaderStyle.Height = 32;
             dgvRequestedEquipment.ThemeStyle.ReadOnly = true;
-            dgvRequestedEquipment.ThemeStyle.RowsStyle.Font = new Font("Arial", 10F);
+            dgvRequestedEquipment.ThemeStyle.RowsStyle.Font = new Font("Arial Rounded MT Bold", 10F);
             dgvRequestedEquipment.ThemeStyle.RowsStyle.ForeColor = Color.FromArgb(18, 52, 86);
-            dgvRequestedEquipment.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(234, 245, 245);
+            dgvRequestedEquipment.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(201, 221, 240);
             dgvRequestedEquipment.ThemeStyle.RowsStyle.SelectionForeColor = Color.FromArgb(18, 52, 86);
 
-            colEquipmentName.FillWeight = 75F;
+            colEquipmentName.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colEquipmentName.FillWeight = 100F;
+            colEquipmentName.MinimumWidth = 180;
             colEquipmentName.HeaderText = "Equipment";
+            colEquipmentName.Resizable = DataGridViewTriState.False;
+            colEquipmentName.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            colEquipmentName.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
             colEquipmentName.Name = "colEquipmentName";
             colEquipmentName.ReadOnly = true;
 
             colQuantity.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-            colQuantity.FillWeight = 25F;
+            colQuantity.Width = 105;
             colQuantity.HeaderText = "Quantity";
+            colQuantity.Resizable = DataGridViewTriState.False;
+            colQuantity.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
             colQuantity.Name = "colQuantity";
             colQuantity.ReadOnly = true;
 
@@ -310,7 +325,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             lblSupportingDocuments.BackColor = Color.FromArgb(234, 245, 245);
             lblSupportingDocuments.Dock = DockStyle.Top;
-            lblSupportingDocuments.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblSupportingDocuments.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular);
             lblSupportingDocuments.ForeColor = Color.FromArgb(18, 52, 86);
             lblSupportingDocuments.Height = 32;
             lblSupportingDocuments.Name = "lblSupportingDocuments";
@@ -321,7 +336,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             lstDocuments.AccessibleName = "Supporting documents";
             lstDocuments.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lstDocuments.BorderStyle = BorderStyle.FixedSingle;
-            lstDocuments.Font = new Font("Arial", 10F);
+            lstDocuments.Font = new Font("Arial Rounded MT Bold", 10F);
             lstDocuments.ForeColor = Color.FromArgb(18, 52, 86);
             lstDocuments.HorizontalScrollbar = true;
             lstDocuments.IntegralHeight = false;
@@ -331,7 +346,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             lstDocuments.TabIndex = 0;
 
             lblNoDocuments.AutoSize = true;
-            lblNoDocuments.Font = new Font("Arial", 9.75F);
+            lblNoDocuments.Font = new Font("Arial Rounded MT Bold", 9.75F);
             lblNoDocuments.ForeColor = Color.FromArgb(71, 85, 105);
             lblNoDocuments.Location = new Point(0, 151);
             lblNoDocuments.Name = "lblNoDocuments";
@@ -343,7 +358,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             btnOpenDocument.DisabledState.ForeColor = Color.FromArgb(71, 85, 105);
             btnOpenDocument.Enabled = false;
             btnOpenDocument.FillColor = Color.FromArgb(18, 52, 86);
-            btnOpenDocument.Font = new Font("Arial", 9.75F, FontStyle.Bold);
+            btnOpenDocument.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular);
             btnOpenDocument.ForeColor = Color.White;
             btnOpenDocument.Location = new Point(618, 139);
             btnOpenDocument.Name = "btnOpenDocument";
@@ -376,7 +391,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             btnClose.BorderThickness = 1;
             btnClose.DialogResult = DialogResult.Cancel;
             btnClose.FillColor = Color.White;
-            btnClose.Font = new Font("Arial", 9.75F, FontStyle.Bold);
+            btnClose.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular);
             btnClose.ForeColor = Color.FromArgb(18, 52, 86);
             btnClose.Location = new Point(702, 11);
             btnClose.Name = "btnClose";
@@ -389,7 +404,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.White;
             CancelButton = btnClose;
-            Font = new Font("Arial", 9.75F);
+            Font = new Font("Arial Rounded MT Bold", 9.75F);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;

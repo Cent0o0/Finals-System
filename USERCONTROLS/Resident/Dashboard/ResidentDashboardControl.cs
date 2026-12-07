@@ -14,10 +14,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 {
     public partial class ResidentDashboardControl : UserControl
     {
-        private string residentID;
-        public ResidentDashboardControl(string residentID, string fullName, string email)
+        private readonly string residentID = string.Empty;
+
+        public ResidentDashboardControl()
         {
             InitializeComponent();
+        }
+
+        public ResidentDashboardControl(string residentID, string fullName, string email) : this()
+        {
             this.residentID = residentID;
             ShowDashboardContent();
             lblResidentName.Text = fullName;

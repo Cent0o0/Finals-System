@@ -48,7 +48,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblpassword = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2CustomGradientPanel2 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             pictureBox1 = new PictureBox();
-            lblSubtitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             btnForgot = new Guna.UI2.WinForms.Guna2Button();
             guna2HtmlLabel6 = new Guna.UI2.WinForms.Guna2HtmlLabel();
@@ -69,7 +68,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtPassword.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
             txtPassword.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
             txtPassword.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtPassword.Font = new Font("Arial", 9.75F);
+            txtPassword.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtPassword.ForeColor = Color.Black;
             txtPassword.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txtPassword.Location = new Point(111, 299);
@@ -94,18 +93,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtEmail.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
             txtEmail.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
             txtEmail.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtEmail.Font = new Font("Arial", 9.75F);
+            txtEmail.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtEmail.ForeColor = Color.Black;
             txtEmail.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txtEmail.Location = new Point(111, 222);
             txtEmail.Margin = new Padding(3, 4, 3, 4);
             txtEmail.Name = "txtEmail";
             txtEmail.PlaceholderForeColor = Color.DimGray;
-            txtEmail.PlaceholderText = "Admin username or resident email";
+            txtEmail.PlaceholderText = "juan@gmail.com";
             txtEmail.SelectedText = "";
             txtEmail.ShadowDecoration.CustomizableEdges = customizableEdges4;
             txtEmail.Size = new Size(346, 40);
             txtEmail.TabIndex = 0;
+            txtEmail.TextChanged += txtEmail_TextChanged;
             // 
             // btnLogin
             // 
@@ -156,9 +156,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblemail.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblemail.Location = new Point(111, 200);
             lblemail.Name = "lblemail";
-            lblemail.Size = new Size(220, 17);
+            lblemail.Size = new Size(95, 17);
             lblemail.TabIndex = 6;
-            lblemail.Text = "Username or email address";
+            lblemail.Text = "Email address";
             // 
             // lblpassword
             // 
@@ -178,7 +178,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2CustomGradientPanel2.BorderRadius = 10;
             guna2CustomGradientPanel2.BorderThickness = 1;
             guna2CustomGradientPanel2.Controls.Add(pictureBox1);
-            guna2CustomGradientPanel2.Controls.Add(lblSubtitle);
             guna2CustomGradientPanel2.Controls.Add(lblTitle);
             guna2CustomGradientPanel2.Controls.Add(btnForgot);
             guna2CustomGradientPanel2.Controls.Add(txtPassword);
@@ -190,7 +189,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2CustomGradientPanel2.Controls.Add(guna2HtmlLabel6);
             guna2CustomGradientPanel2.Controls.Add(chkShowPassword);
             guna2CustomGradientPanel2.CustomizableEdges = customizableEdges11;
-            guna2CustomGradientPanel2.FillColor2 = SystemColors.ActiveCaption;
+            guna2CustomGradientPanel2.FillColor = Color.Gainsboro;
+            guna2CustomGradientPanel2.FillColor2 = Color.Gainsboro;
+            guna2CustomGradientPanel2.FillColor3 = Color.Gainsboro;
+            guna2CustomGradientPanel2.FillColor4 = Color.Gainsboro;
             guna2CustomGradientPanel2.Location = new Point(353, 29);
             guna2CustomGradientPanel2.Name = "guna2CustomGradientPanel2";
             guna2CustomGradientPanel2.ShadowDecoration.CustomizableEdges = customizableEdges12;
@@ -209,24 +211,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pictureBox1.TabIndex = 23;
             pictureBox1.TabStop = false;
             // 
-            // lblSubtitle
-            // 
-            lblSubtitle.BackColor = Color.Transparent;
-            lblSubtitle.Font = new Font("Arial", 9.75F);
-            lblSubtitle.Location = new Point(120, 78);
-            lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(141, 18);
-            lblSubtitle.TabIndex = 22;
-            lblSubtitle.Text = "Sign in to your account.";
-            // 
             // lblTitle
             // 
             lblTitle.BackColor = Color.Transparent;
-            lblTitle.Font = new Font("Arial", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitle.Font = new Font("Arial Rounded MT Bold", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = Color.Black;
-            lblTitle.Location = new Point(120, 44);
+            lblTitle.Location = new Point(120, 52);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(381, 31);
+            lblTitle.Size = new Size(418, 30);
             lblTitle.TabIndex = 20;
             lblTitle.Text = "Welcome to Barangay E-Services";
             // 
@@ -260,7 +252,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2HtmlLabel6.ForeColor = SystemColors.ControlDarkDark;
             guna2HtmlLabel6.Location = new Point(207, 515);
             guna2HtmlLabel6.Name = "guna2HtmlLabel6";
-            guna2HtmlLabel6.Size = new Size(150, 17);
+            guna2HtmlLabel6.Size = new Size(153, 17);
             guna2HtmlLabel6.TabIndex = 19;
             guna2HtmlLabel6.Text = "Don't have an account?";
             guna2HtmlLabel6.TextAlignment = ContentAlignment.BottomCenter;
@@ -288,7 +280,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // ResidentLoginControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(guna2CustomGradientPanel2);
             Name = "ResidentLoginControl";
@@ -313,6 +305,5 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private Guna.UI2.WinForms.Guna2CheckBox chkShowPassword;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblTitle;
         private PictureBox pictureBox1;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblSubtitle;
     }
 }

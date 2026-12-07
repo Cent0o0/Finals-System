@@ -28,26 +28,26 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         /// </summary>
         private void InitializeComponent()
         {
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges21 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges22 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges23 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges24 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges25 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges26 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges27 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges28 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges29 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges30 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges31 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges32 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges33 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges34 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges35 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges36 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges37 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges38 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges39 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges40 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges19 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             txtFirstName = new Guna.UI2.WinForms.Guna2TextBox();
             txtLastName = new Guna.UI2.WinForms.Guna2TextBox();
             txtMiddleName = new Guna.UI2.WinForms.Guna2TextBox();
@@ -67,10 +67,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtEmail = new Guna.UI2.WinForms.Guna2TextBox();
             guna2HtmlLabel5 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2CustomGradientPanel1 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
-            guna2HtmlLabel6 = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblWelcome = new Guna.UI2.WinForms.Guna2HtmlLabel();
             cmbPurokStreet = new ComboBox();
             guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            guna2HtmlLabel6 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblWelcome = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            chkShowPassword = new Guna.UI2.WinForms.Guna2CheckBox();
             guna2CustomGradientPanel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -80,14 +81,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtFirstName.BackColor = Color.White;
             txtFirstName.BorderColor = Color.Black;
             txtFirstName.BorderRadius = 5;
-            txtFirstName.CustomizableEdges = customizableEdges21;
+            txtFirstName.CustomizableEdges = customizableEdges1;
             txtFirstName.DefaultText = "";
             txtFirstName.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtFirstName.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
             txtFirstName.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
             txtFirstName.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
             txtFirstName.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtFirstName.Font = new Font("Arial", 9.75F);
+            txtFirstName.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtFirstName.ForeColor = Color.Black;
             txtFirstName.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txtFirstName.Location = new Point(28, 126);
@@ -96,7 +97,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtFirstName.PlaceholderForeColor = Color.DimGray;
             txtFirstName.PlaceholderText = "Enter your first name";
             txtFirstName.SelectedText = "";
-            txtFirstName.ShadowDecoration.CustomizableEdges = customizableEdges22;
+            txtFirstName.ShadowDecoration.CustomizableEdges = customizableEdges2;
             txtFirstName.Size = new Size(300, 40);
             txtFirstName.TabIndex = 2;
             // 
@@ -106,16 +107,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtLastName.BackColor = Color.White;
             txtLastName.BorderColor = Color.Black;
             txtLastName.BorderRadius = 5;
-            txtLastName.CustomizableEdges = customizableEdges23;
+            txtLastName.CustomizableEdges = customizableEdges3;
             txtLastName.DefaultText = "";
-            txtLastName.Font = new Font("Arial", 9.75F);
+            txtLastName.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtLastName.ForeColor = Color.Black;
             txtLastName.Location = new Point(371, 126);
             txtLastName.Margin = new Padding(3, 5, 3, 5);
             txtLastName.Name = "txtLastName";
             txtLastName.PlaceholderText = "";
             txtLastName.SelectedText = "";
-            txtLastName.ShadowDecoration.CustomizableEdges = customizableEdges24;
+            txtLastName.ShadowDecoration.CustomizableEdges = customizableEdges4;
             txtLastName.Size = new Size(300, 40);
             txtLastName.TabIndex = 3;
             // 
@@ -125,9 +126,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtMiddleName.BackColor = Color.White;
             txtMiddleName.BorderColor = Color.Black;
             txtMiddleName.BorderRadius = 5;
-            txtMiddleName.CustomizableEdges = customizableEdges25;
+            txtMiddleName.CustomizableEdges = customizableEdges5;
             txtMiddleName.DefaultText = "";
-            txtMiddleName.Font = new Font("Arial", 9.75F);
+            txtMiddleName.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtMiddleName.ForeColor = Color.Black;
             txtMiddleName.Location = new Point(371, 206);
             txtMiddleName.Margin = new Padding(3, 5, 3, 5);
@@ -135,7 +136,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtMiddleName.Name = "txtMiddleName";
             txtMiddleName.PlaceholderText = "";
             txtMiddleName.SelectedText = "";
-            txtMiddleName.ShadowDecoration.CustomizableEdges = customizableEdges26;
+            txtMiddleName.ShadowDecoration.CustomizableEdges = customizableEdges6;
             txtMiddleName.Size = new Size(131, 40);
             txtMiddleName.TabIndex = 4;
             // 
@@ -144,13 +145,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             cmbSuffix.Anchor = AnchorStyles.None;
             cmbSuffix.BackColor = Color.White;
             cmbSuffix.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbSuffix.Font = new Font("Arial", 9.75F);
+            cmbSuffix.Font = new Font("Arial Rounded MT Bold", 9.75F);
             cmbSuffix.FormattingEnabled = true;
             cmbSuffix.Items.AddRange(new object[] { "", "Jr.", "Sr.", "II", "III", "IV" });
             cmbSuffix.Location = new Point(550, 206);
             cmbSuffix.Margin = new Padding(3, 4, 3, 4);
             cmbSuffix.Name = "cmbSuffix";
-            cmbSuffix.Size = new Size(121, 24);
+            cmbSuffix.Size = new Size(121, 23);
             cmbSuffix.TabIndex = 5;
             // 
             // txtContactNumber
@@ -159,16 +160,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtContactNumber.BackColor = Color.White;
             txtContactNumber.BorderColor = Color.Black;
             txtContactNumber.BorderRadius = 5;
-            txtContactNumber.CustomizableEdges = customizableEdges27;
+            txtContactNumber.CustomizableEdges = customizableEdges7;
             txtContactNumber.DefaultText = "";
-            txtContactNumber.Font = new Font("Arial", 9.75F);
+            txtContactNumber.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtContactNumber.ForeColor = Color.Black;
             txtContactNumber.Location = new Point(28, 206);
             txtContactNumber.Margin = new Padding(3, 5, 3, 5);
             txtContactNumber.Name = "txtContactNumber";
             txtContactNumber.PlaceholderText = "";
             txtContactNumber.SelectedText = "";
-            txtContactNumber.ShadowDecoration.CustomizableEdges = customizableEdges28;
+            txtContactNumber.ShadowDecoration.CustomizableEdges = customizableEdges8;
             txtContactNumber.Size = new Size(300, 40);
             txtContactNumber.TabIndex = 6;
             // 
@@ -178,14 +179,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtPassword.BackColor = Color.White;
             txtPassword.BorderColor = Color.Black;
             txtPassword.BorderRadius = 5;
-            txtPassword.CustomizableEdges = customizableEdges29;
+            txtPassword.CustomizableEdges = customizableEdges9;
             txtPassword.DefaultText = "";
             txtPassword.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtPassword.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
             txtPassword.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
             txtPassword.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
             txtPassword.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtPassword.Font = new Font("Arial", 9.75F);
+            txtPassword.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtPassword.ForeColor = Color.Black;
             txtPassword.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txtPassword.Location = new Point(28, 456);
@@ -194,7 +195,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtPassword.PlaceholderForeColor = Color.Transparent;
             txtPassword.PlaceholderText = "";
             txtPassword.SelectedText = "";
-            txtPassword.ShadowDecoration.CustomizableEdges = customizableEdges30;
+            txtPassword.ShadowDecoration.CustomizableEdges = customizableEdges10;
             txtPassword.Size = new Size(300, 40);
             txtPassword.TabIndex = 9;
             // 
@@ -204,14 +205,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtConfirmPassword.BackColor = Color.White;
             txtConfirmPassword.BorderColor = Color.Black;
             txtConfirmPassword.BorderRadius = 5;
-            txtConfirmPassword.CustomizableEdges = customizableEdges31;
+            txtConfirmPassword.CustomizableEdges = customizableEdges11;
             txtConfirmPassword.DefaultText = "";
             txtConfirmPassword.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtConfirmPassword.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
             txtConfirmPassword.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
             txtConfirmPassword.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
             txtConfirmPassword.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtConfirmPassword.Font = new Font("Arial", 9.75F);
+            txtConfirmPassword.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtConfirmPassword.ForeColor = Color.Black;
             txtConfirmPassword.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txtConfirmPassword.Location = new Point(371, 456);
@@ -220,7 +221,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtConfirmPassword.PlaceholderForeColor = Color.Transparent;
             txtConfirmPassword.PlaceholderText = "";
             txtConfirmPassword.SelectedText = "";
-            txtConfirmPassword.ShadowDecoration.CustomizableEdges = customizableEdges32;
+            txtConfirmPassword.ShadowDecoration.CustomizableEdges = customizableEdges12;
             txtConfirmPassword.Size = new Size(296, 40);
             txtConfirmPassword.TabIndex = 10;
             // 
@@ -231,7 +232,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnRegister.BorderColor = Color.White;
             btnRegister.BorderRadius = 5;
             btnRegister.BorderThickness = 1;
-            btnRegister.CustomizableEdges = customizableEdges33;
+            btnRegister.CustomizableEdges = customizableEdges13;
             btnRegister.DisabledState.BorderColor = Color.DarkGray;
             btnRegister.DisabledState.CustomBorderColor = Color.DarkGray;
             btnRegister.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -242,7 +243,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnRegister.Location = new Point(28, 561);
             btnRegister.Margin = new Padding(3, 4, 3, 4);
             btnRegister.Name = "btnRegister";
-            btnRegister.ShadowDecoration.CustomizableEdges = customizableEdges34;
+            btnRegister.ShadowDecoration.CustomizableEdges = customizableEdges14;
             btnRegister.Size = new Size(639, 45);
             btnRegister.TabIndex = 11;
             btnRegister.Text = "Create Account";
@@ -254,7 +255,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnBack.BackColor = Color.White;
             btnBack.BorderColor = Color.Transparent;
             btnBack.BorderRadius = 5;
-            btnBack.CustomizableEdges = customizableEdges35;
+            btnBack.CustomizableEdges = customizableEdges15;
             btnBack.DisabledState.BorderColor = Color.DarkGray;
             btnBack.DisabledState.CustomBorderColor = Color.DarkGray;
             btnBack.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -265,7 +266,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnBack.Location = new Point(252, 653);
             btnBack.Margin = new Padding(3, 4, 3, 4);
             btnBack.Name = "btnBack";
-            btnBack.ShadowDecoration.CustomizableEdges = customizableEdges36;
+            btnBack.ShadowDecoration.CustomizableEdges = customizableEdges16;
             btnBack.Size = new Size(206, 31);
             btnBack.TabIndex = 12;
             btnBack.Text = "Log in";
@@ -368,14 +369,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtEmail.BackColor = Color.White;
             txtEmail.BorderColor = Color.Black;
             txtEmail.BorderRadius = 5;
-            txtEmail.CustomizableEdges = customizableEdges37;
+            txtEmail.CustomizableEdges = customizableEdges17;
             txtEmail.DefaultText = "";
             txtEmail.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtEmail.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
             txtEmail.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
             txtEmail.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
             txtEmail.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtEmail.Font = new Font("Arial", 9.75F);
+            txtEmail.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtEmail.ForeColor = Color.Black;
             txtEmail.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txtEmail.Location = new Point(28, 290);
@@ -384,7 +385,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtEmail.PlaceholderForeColor = Color.DimGray;
             txtEmail.PlaceholderText = "you@example.com";
             txtEmail.SelectedText = "";
-            txtEmail.ShadowDecoration.CustomizableEdges = customizableEdges38;
+            txtEmail.ShadowDecoration.CustomizableEdges = customizableEdges18;
             txtEmail.Size = new Size(643, 40);
             txtEmail.TabIndex = 8;
             // 
@@ -407,6 +408,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2CustomGradientPanel1.BorderColor = Color.White;
             guna2CustomGradientPanel1.BorderRadius = 10;
             guna2CustomGradientPanel1.BorderThickness = 1;
+            guna2CustomGradientPanel1.Controls.Add(chkShowPassword);
             guna2CustomGradientPanel1.Controls.Add(cmbPurokStreet);
             guna2CustomGradientPanel1.Controls.Add(guna2HtmlLabel2);
             guna2CustomGradientPanel1.Controls.Add(txtConfirmPassword);
@@ -429,13 +431,44 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2CustomGradientPanel1.Controls.Add(lblContactNumber);
             guna2CustomGradientPanel1.Controls.Add(lblEmail);
             guna2CustomGradientPanel1.Controls.Add(guna2HtmlLabel1);
-            guna2CustomGradientPanel1.CustomizableEdges = customizableEdges39;
+            guna2CustomGradientPanel1.CustomizableEdges = customizableEdges19;
+            guna2CustomGradientPanel1.FillColor = Color.Gainsboro;
+            guna2CustomGradientPanel1.FillColor2 = Color.Gainsboro;
+            guna2CustomGradientPanel1.FillColor3 = Color.Gainsboro;
+            guna2CustomGradientPanel1.FillColor4 = Color.Gainsboro;
             guna2CustomGradientPanel1.Location = new Point(519, 25);
             guna2CustomGradientPanel1.Margin = new Padding(3, 4, 3, 4);
             guna2CustomGradientPanel1.Name = "guna2CustomGradientPanel1";
-            guna2CustomGradientPanel1.ShadowDecoration.CustomizableEdges = customizableEdges40;
+            guna2CustomGradientPanel1.ShadowDecoration.CustomizableEdges = customizableEdges20;
             guna2CustomGradientPanel1.Size = new Size(700, 700);
             guna2CustomGradientPanel1.TabIndex = 16;
+            // 
+            // cmbPurokStreet
+            // 
+            cmbPurokStreet.Anchor = AnchorStyles.None;
+            cmbPurokStreet.BackColor = Color.White;
+            cmbPurokStreet.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbPurokStreet.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            cmbPurokStreet.FormattingEnabled = true;
+            cmbPurokStreet.Items.AddRange(new object[] { "Purok 1", "Purok 2", "Purok 3", "Purok 4", "Purok 5" });
+            cmbPurokStreet.Location = new Point(28, 379);
+            cmbPurokStreet.Margin = new Padding(3, 4, 3, 4);
+            cmbPurokStreet.Name = "cmbPurokStreet";
+            cmbPurokStreet.Size = new Size(300, 23);
+            cmbPurokStreet.TabIndex = 21;
+            // 
+            // guna2HtmlLabel2
+            // 
+            guna2HtmlLabel2.Anchor = AnchorStyles.None;
+            guna2HtmlLabel2.BackColor = Color.Transparent;
+            guna2HtmlLabel2.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            guna2HtmlLabel2.Location = new Point(28, 349);
+            guna2HtmlLabel2.Margin = new Padding(3, 4, 3, 4);
+            guna2HtmlLabel2.Name = "guna2HtmlLabel2";
+            guna2HtmlLabel2.Size = new Size(92, 17);
+            guna2HtmlLabel2.TabIndex = 22;
+            guna2HtmlLabel2.Text = "Purok / Street";
+            guna2HtmlLabel2.TextAlignment = ContentAlignment.MiddleLeft;
             // 
             // guna2HtmlLabel6
             // 
@@ -465,36 +498,32 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblWelcome.Text = "Create an Account";
             lblWelcome.TextAlignment = ContentAlignment.TopCenter;
             // 
-            // cmbPurokStreet
+            // chkShowPassword
             // 
-            cmbPurokStreet.Anchor = AnchorStyles.None;
-            cmbPurokStreet.BackColor = Color.White;
-            cmbPurokStreet.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbPurokStreet.Font = new Font("Arial", 9.75F);
-            cmbPurokStreet.FormattingEnabled = true;
-            cmbPurokStreet.Items.AddRange(new object[] { "Purok 1", "Purok 2", "Purok 3", "Purok 4", "Purok 5" });
-            cmbPurokStreet.Location = new Point(28, 379);
-            cmbPurokStreet.Margin = new Padding(3, 4, 3, 4);
-            cmbPurokStreet.Name = "cmbPurokStreet";
-            cmbPurokStreet.Size = new Size(300, 24);
-            cmbPurokStreet.TabIndex = 21;
-            // 
-            // guna2HtmlLabel2
-            // 
-            guna2HtmlLabel2.Anchor = AnchorStyles.None;
-            guna2HtmlLabel2.BackColor = Color.Transparent;
-            guna2HtmlLabel2.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            guna2HtmlLabel2.Location = new Point(28, 349);
-            guna2HtmlLabel2.Margin = new Padding(3, 4, 3, 4);
-            guna2HtmlLabel2.Name = "guna2HtmlLabel2";
-            guna2HtmlLabel2.Size = new Size(92, 17);
-            guna2HtmlLabel2.TabIndex = 22;
-            guna2HtmlLabel2.Text = "Purok / Street";
-            guna2HtmlLabel2.TextAlignment = ContentAlignment.MiddleLeft;
+            chkShowPassword.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            chkShowPassword.AutoSize = true;
+            chkShowPassword.BackColor = Color.White;
+            chkShowPassword.CheckedState.BorderColor = Color.FromArgb(94, 148, 255);
+            chkShowPassword.CheckedState.BorderRadius = 0;
+            chkShowPassword.CheckedState.BorderThickness = 0;
+            chkShowPassword.CheckedState.FillColor = Color.FromArgb(94, 148, 255);
+            chkShowPassword.Font = new Font("Arial Rounded MT Bold", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            chkShowPassword.ForeColor = Color.FromArgb(18, 52, 86);
+            chkShowPassword.Location = new Point(371, 504);
+            chkShowPassword.Name = "chkShowPassword";
+            chkShowPassword.Size = new Size(111, 16);
+            chkShowPassword.TabIndex = 23;
+            chkShowPassword.Text = "Show Password";
+            chkShowPassword.UncheckedState.BorderColor = Color.FromArgb(125, 137, 149);
+            chkShowPassword.UncheckedState.BorderRadius = 0;
+            chkShowPassword.UncheckedState.BorderThickness = 0;
+            chkShowPassword.UncheckedState.FillColor = Color.FromArgb(125, 137, 149);
+            chkShowPassword.UseVisualStyleBackColor = false;
+            chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
             // 
             // ResidentRegisterControl
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(18, 52, 86);
             Controls.Add(guna2CustomGradientPanel1);
@@ -531,5 +560,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private Guna.UI2.WinForms.Guna2HtmlLabel lblWelcome;
         private ComboBox cmbPurokStreet;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel2;
+        private Guna.UI2.WinForms.Guna2CheckBox chkShowPassword;
     }
 }

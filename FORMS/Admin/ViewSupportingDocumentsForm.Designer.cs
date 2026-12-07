@@ -25,14 +25,14 @@ namespace Barangay_E_Service_System.FORMS.Admin
             pnlHeader.Size = new Size(634, 94);
 
             lblTitle.BackColor = Color.Transparent;
-            lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold);
+            lblTitle.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular);
             lblTitle.ForeColor = Color.FromArgb(18, 52, 86);
             lblTitle.Location = new Point(28, 18);
             lblTitle.Name = "lblTitle";
             lblTitle.Text = "Supporting Documents";
 
             lblReferenceID.AutoSize = true;
-            lblReferenceID.Font = new Font("Arial", 9.75F);
+            lblReferenceID.Font = new Font("Arial Rounded MT Bold", 9.75F);
             lblReferenceID.ForeColor = Color.FromArgb(18, 52, 86);
             lblReferenceID.Location = new Point(28, 59);
             lblReferenceID.Name = "lblReferenceID";
@@ -45,7 +45,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             lstDocuments.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             lstDocuments.BackColor = Color.White;
             lstDocuments.BorderStyle = BorderStyle.FixedSingle;
-            lstDocuments.Font = new Font("Arial", 10F);
+            lstDocuments.Font = new Font("Arial Rounded MT Bold", 10F);
             lstDocuments.ForeColor = Color.FromArgb(18, 52, 86);
             lstDocuments.HorizontalScrollbar = true;
             lstDocuments.IntegralHeight = false;
@@ -56,7 +56,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             lblNoDocuments.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblNoDocuments.AutoSize = true;
-            lblNoDocuments.Font = new Font("Arial", 9.75F);
+            lblNoDocuments.Font = new Font("Arial Rounded MT Bold", 9.75F);
             lblNoDocuments.ForeColor = Color.FromArgb(71, 85, 105);
             lblNoDocuments.Location = new Point(28, 288);
             lblNoDocuments.Name = "lblNoDocuments";
@@ -68,7 +68,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             btnOpenDocument.DisabledState.ForeColor = Color.FromArgb(71, 85, 105);
             btnOpenDocument.Enabled = false;
             btnOpenDocument.FillColor = Color.FromArgb(18, 52, 86);
-            btnOpenDocument.Font = new Font("Arial", 9.75F, FontStyle.Bold);
+            btnOpenDocument.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular);
             btnOpenDocument.ForeColor = Color.White;
             btnOpenDocument.Location = new Point(446, 322);
             btnOpenDocument.Name = "btnOpenDocument";
@@ -82,7 +82,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             btnClose.BorderThickness = 1;
             btnClose.DialogResult = DialogResult.Cancel;
             btnClose.FillColor = Color.White;
-            btnClose.Font = new Font("Arial", 9.75F, FontStyle.Bold);
+            btnClose.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular);
             btnClose.ForeColor = Color.FromArgb(18, 52, 86);
             btnClose.Location = new Point(330, 322);
             btnClose.Name = "btnClose";
@@ -94,7 +94,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.White;
             CancelButton = btnClose;
-            Font = new Font("Arial", 9.75F);
+            Font = new Font("Arial Rounded MT Bold", 9.75F);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;

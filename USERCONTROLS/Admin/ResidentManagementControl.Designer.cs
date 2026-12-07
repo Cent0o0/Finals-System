@@ -42,7 +42,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
             pnlWelcome = new Panel();
-            lblSubtitle = new Label();
             lblWelcome = new Label();
             txtSearchResident = new Guna.UI2.WinForms.Guna2TextBox();
             btnRefresh = new Guna.UI2.WinForms.Guna2Button();
@@ -64,7 +63,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             pnlWelcome.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlWelcome.BackColor = Color.FromArgb(234, 245, 245);
-            pnlWelcome.Controls.Add(lblSubtitle);
             pnlWelcome.Controls.Add(lblWelcome);
             pnlWelcome.Location = new Point(0, 0);
             pnlWelcome.Margin = new Padding(3, 5, 3, 5);
@@ -72,25 +70,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             pnlWelcome.Size = new Size(1000, 107);
             pnlWelcome.TabIndex = 14;
             // 
-            // lblSubtitle
-            // 
-            lblSubtitle.AutoSize = true;
-            lblSubtitle.BackColor = Color.Transparent;
-            lblSubtitle.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSubtitle.Location = new Point(25, 72);
-            lblSubtitle.Margin = new Padding(3, 5, 3, 5);
-            lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(299, 20);
-            lblSubtitle.TabIndex = 1;
-            lblSubtitle.Text = "View and manage registered barangay residents.";
-            // 
             // lblWelcome
             // 
             lblWelcome.AutoSize = true;
             lblWelcome.BackColor = Color.Transparent;
-            lblWelcome.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblWelcome.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblWelcome.ForeColor = Color.FromArgb(18, 52, 86);
-            lblWelcome.Location = new Point(23, 27);
+            lblWelcome.Location = new Point(23, 36);
             lblWelcome.Margin = new Padding(3, 5, 3, 5);
             lblWelcome.Name = "lblWelcome";
             lblWelcome.Size = new Size(266, 42);
@@ -109,7 +95,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             txtSearchResident.DisabledState.ForeColor = Color.FromArgb(138, 138, 138);
             txtSearchResident.DisabledState.PlaceholderForeColor = Color.FromArgb(138, 138, 138);
             txtSearchResident.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtSearchResident.Font = new Font("Arial", 10F);
+            txtSearchResident.Font = new Font("Arial Rounded MT Bold", 10F);
             txtSearchResident.ForeColor = Color.Black;
             txtSearchResident.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txtSearchResident.Location = new Point(25, 141);
@@ -134,7 +120,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnRefresh.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
             btnRefresh.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnRefresh.FillColor = Color.FromArgb(18, 52, 86);
-            btnRefresh.Font = new Font("Arial", 9.75F, FontStyle.Bold);
+            btnRefresh.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular);
             btnRefresh.ForeColor = Color.White;
             btnRefresh.Location = new Point(805, 141);
             btnRefresh.Margin = new Padding(3, 5, 3, 5);
@@ -150,14 +136,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvResidents.AllowUserToAddRows = false;
             dgvResidents.AllowUserToResizeColumns = false;
             dgvResidents.AllowUserToResizeRows = false;
-            dataGridViewCellStyle1.BackColor = Color.White;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(240, 245, 250);
             dgvResidents.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvResidents.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvResidents.AutoGenerateColumns = false;
             dgvResidents.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(18, 52, 86);
-            dataGridViewCellStyle2.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle2.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dataGridViewCellStyle2.ForeColor = Color.White;
             dataGridViewCellStyle2.Padding = new Padding(6, 0, 6, 0);
             dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(18, 52, 86);
@@ -168,17 +154,20 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvResidents.Columns.AddRange(new DataGridViewColumn[] { ResidentID, FullName, Email, ContactNumber, Address, RegistrationDate, colAccountStatus, btnView });
             dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle9.BackColor = Color.White;
-            dataGridViewCellStyle9.Font = new Font("Arial", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle9.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dataGridViewCellStyle9.ForeColor = Color.FromArgb(51, 65, 85);
             dataGridViewCellStyle9.Padding = new Padding(6, 0, 0, 0);
-            dataGridViewCellStyle9.SelectionBackColor = Color.FromArgb(22, 138, 145);
-            dataGridViewCellStyle9.SelectionForeColor = Color.White;
+            dataGridViewCellStyle9.SelectionBackColor = Color.FromArgb(201, 221, 240);
+            dataGridViewCellStyle9.SelectionForeColor = Color.FromArgb(18, 52, 86);
             dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
             dgvResidents.DefaultCellStyle = dataGridViewCellStyle9;
-            dgvResidents.GridColor = Color.FromArgb(226, 232, 240);
+            dgvResidents.GridColor = Color.FromArgb(223, 231, 239);
             dgvResidents.Location = new Point(25, 217);
             dgvResidents.Margin = new Padding(3, 5, 3, 5);
             dgvResidents.MultiSelect = false;
+            dgvResidents.BackgroundColor = Color.Gainsboro;
+            dgvResidents.AllowUserToOrderColumns = false;
+            dgvResidents.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvResidents.Name = "dgvResidents";
             dgvResidents.ReadOnly = true;
             dgvResidents.RowHeadersVisible = false;
@@ -186,18 +175,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvResidents.RowTemplate.Height = 30;
             dgvResidents.Size = new Size(951, 519);
             dgvResidents.TabIndex = 18;
-            dgvResidents.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
-            dgvResidents.ThemeStyle.GridColor = Color.FromArgb(226, 232, 240);
+            dgvResidents.ThemeStyle.AlternatingRowsStyle.BackColor = Color.FromArgb(240, 245, 250);
+            dgvResidents.ThemeStyle.BackColor = Color.Gainsboro;
+            dgvResidents.ThemeStyle.GridColor = Color.FromArgb(223, 231, 239);
             dgvResidents.ThemeStyle.HeaderStyle.BackColor = Color.FromArgb(18, 52, 86);
-            dgvResidents.ThemeStyle.HeaderStyle.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dgvResidents.ThemeStyle.HeaderStyle.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dgvResidents.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvResidents.ThemeStyle.HeaderStyle.Height = 44;
             dgvResidents.ThemeStyle.ReadOnly = true;
-            dgvResidents.ThemeStyle.RowsStyle.Font = new Font("Arial", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dgvResidents.ThemeStyle.RowsStyle.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dgvResidents.ThemeStyle.RowsStyle.ForeColor = Color.FromArgb(51, 65, 85);
             dgvResidents.ThemeStyle.RowsStyle.Height = 30;
-            dgvResidents.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(22, 138, 145);
-            dgvResidents.ThemeStyle.RowsStyle.SelectionForeColor = Color.White;
+            dgvResidents.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(201, 221, 240);
+            dgvResidents.ThemeStyle.RowsStyle.SelectionForeColor = Color.FromArgb(18, 52, 86);
             dgvResidents.CellContentClick += dgvResidents_CellContentClick;
             // 
             // ResidentID
@@ -205,91 +195,108 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             ResidentID.DataPropertyName = "ResidentID";
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             ResidentID.DefaultCellStyle = dataGridViewCellStyle3;
+            ResidentID.Width = 88;
             ResidentID.HeaderText = "Resident ID";
-            ResidentID.MinimumWidth = 6;
+            ResidentID.Resizable = DataGridViewTriState.False;
+            ResidentID.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleLeft;
             ResidentID.Name = "ResidentID";
             ResidentID.ReadOnly = true;
-            ResidentID.Width = 82;
             // 
             // FullName
             // 
             FullName.DataPropertyName = "FullName";
             dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
             FullName.DefaultCellStyle = dataGridViewCellStyle4;
+            FullName.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            FullName.FillWeight = 30F;
+            FullName.MinimumWidth = 115;
             FullName.HeaderText = "Full Name";
-            FullName.MinimumWidth = 6;
+            FullName.Resizable = DataGridViewTriState.False;
+            FullName.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleLeft;
             FullName.Name = "FullName";
             FullName.ReadOnly = true;
-            FullName.Width = 132;
             // 
             // Email
             // 
             Email.DataPropertyName = "Email";
             dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
             Email.DefaultCellStyle = dataGridViewCellStyle5;
+            Email.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Email.FillWeight = 33F;
+            Email.MinimumWidth = 125;
             Email.HeaderText = "Email";
-            Email.MinimumWidth = 6;
+            Email.Resizable = DataGridViewTriState.False;
+            Email.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleLeft;
             Email.Name = "Email";
             Email.ReadOnly = true;
-            Email.Width = 140;
             // 
             // ContactNumber
             // 
             ContactNumber.DataPropertyName = "ContactNumber";
             dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
             ContactNumber.DefaultCellStyle = dataGridViewCellStyle6;
+            ContactNumber.Width = 123;
             ContactNumber.HeaderText = "Contact Number";
-            ContactNumber.MinimumWidth = 6;
+            ContactNumber.Resizable = DataGridViewTriState.False;
+            ContactNumber.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleLeft;
             ContactNumber.Name = "ContactNumber";
             ContactNumber.ReadOnly = true;
-            ContactNumber.Width = 115;
             // 
             // Address
             // 
-            Address.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             Address.DataPropertyName = "Address";
             dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
             Address.DefaultCellStyle = dataGridViewCellStyle7;
+            Address.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Address.FillWeight = 37F;
+            Address.MinimumWidth = 140;
             Address.HeaderText = "Address";
-            Address.MinimumWidth = 150;
+            Address.Resizable = DataGridViewTriState.False;
+            Address.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleLeft;
             Address.Name = "Address";
             Address.ReadOnly = true;
             // 
             // RegistrationDate
             // 
             RegistrationDate.DataPropertyName = "RegistrationDate";
-            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleCenter;
             RegistrationDate.DefaultCellStyle = dataGridViewCellStyle8;
+            RegistrationDate.Width = 138;
             RegistrationDate.HeaderText = "Registration Date";
-            RegistrationDate.MinimumWidth = 6;
+            RegistrationDate.Resizable = DataGridViewTriState.False;
+            RegistrationDate.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
             RegistrationDate.Name = "RegistrationDate";
             RegistrationDate.ReadOnly = true;
-            RegistrationDate.Width = 125;
             //
             // colAccountStatus
             //
             colAccountStatus.DataPropertyName = "AccountStatus";
+            colAccountStatus.Width = 112;
             colAccountStatus.HeaderText = "Account Status";
+            colAccountStatus.Resizable = DataGridViewTriState.False;
+            colAccountStatus.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colAccountStatus.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             colAccountStatus.Name = "colAccountStatus";
             colAccountStatus.ReadOnly = true;
-            colAccountStatus.Width = 108;
             // 
             // btnView
             // 
             btnView.FlatStyle = FlatStyle.Flat;
+            btnView.Width = 70;
             btnView.HeaderText = "Actions";
-            btnView.MinimumWidth = 6;
+            btnView.Resizable = DataGridViewTriState.False;
+            btnView.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            btnView.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             btnView.Name = "btnView";
             btnView.ReadOnly = true;
             btnView.Text = "View";
             btnView.UseColumnTextForButtonValue = true;
-            btnView.Width = 65;
             // 
             // lblNoResults
             // 
             lblNoResults.AutoSize = false;
             lblNoResults.BackColor = Color.Transparent;
-            lblNoResults.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblNoResults.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblNoResults.Location = new Point(405, 452);
             lblNoResults.Margin = new Padding(3, 5, 3, 5);
             lblNoResults.Name = "lblNoResults";
@@ -300,7 +307,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             // ResidentManagementControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(8F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(lblNoResults);
             Controls.Add(dgvResidents);
@@ -319,7 +326,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         #endregion
 
         private Panel pnlWelcome;
-        private Label lblSubtitle;
         private Label lblWelcome;
         private Guna.UI2.WinForms.Guna2TextBox txtSearchResident;
         private Guna.UI2.WinForms.Guna2Button btnRefresh;

@@ -10,8 +10,8 @@ namespace Barangay_E_Service_System.FORMS.Admin
         {
             Color primaryColor = Color.FromArgb(18, 52, 86);
             Color sectionColor = Color.FromArgb(234, 245, 245);
-            Font valueFont = new Font("Arial", 10F, FontStyle.Bold);
-            Font sectionFont = new Font("Arial", 12F, FontStyle.Bold);
+            Font valueFont = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular);
+            Font sectionFont = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular);
 
             pnlHeader = new Panel();
             lblTitle = new Guna2HtmlLabel();
@@ -74,7 +74,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             pnlHeader.Size = new Size(834, 84);
 
             lblTitle.BackColor = Color.Transparent;
-            lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold);
+            lblTitle.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular);
             lblTitle.ForeColor = primaryColor;
             lblTitle.Location = new Point(28, 24);
             lblTitle.Name = "lblTitle";
@@ -116,7 +116,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             tlpPersonalInformation.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             tlpPersonalInformation.ColumnCount = 2;
             tlpPersonalInformation.Dock = DockStyle.Top;
-            tlpPersonalInformation.Font = new Font("Arial", 10F);
+            tlpPersonalInformation.Font = new Font("Arial Rounded MT Bold", 10F);
             tlpPersonalInformation.ForeColor = primaryColor;
             tlpPersonalInformation.Margin = new Padding(0, 4, 0, 16);
             tlpPersonalInformation.Name = "tlpPersonalInformation";
@@ -302,7 +302,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             tlpResidencyInformation.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             tlpResidencyInformation.ColumnCount = 2;
             tlpResidencyInformation.Dock = DockStyle.Top;
-            tlpResidencyInformation.Font = new Font("Arial", 10F);
+            tlpResidencyInformation.Font = new Font("Arial Rounded MT Bold", 10F);
             tlpResidencyInformation.ForeColor = primaryColor;
             tlpResidencyInformation.Margin = new Padding(0, 4, 0, 16);
             tlpResidencyInformation.Name = "tlpResidencyInformation";
@@ -428,7 +428,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             tlpAccountInformation.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             tlpAccountInformation.ColumnCount = 2;
             tlpAccountInformation.Dock = DockStyle.Top;
-            tlpAccountInformation.Font = new Font("Arial", 10F);
+            tlpAccountInformation.Font = new Font("Arial Rounded MT Bold", 10F);
             tlpAccountInformation.ForeColor = primaryColor;
             tlpAccountInformation.Margin = new Padding(0, 4, 0, 0);
             tlpAccountInformation.Name = "tlpAccountInformation";
@@ -518,7 +518,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             btnToggleAccount.DisabledState.ForeColor = Color.FromArgb(71, 85, 105);
             btnToggleAccount.Enabled = false;
             btnToggleAccount.FillColor = primaryColor;
-            btnToggleAccount.Font = new Font("Arial", 9.75F, FontStyle.Bold);
+            btnToggleAccount.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular);
             btnToggleAccount.ForeColor = Color.White;
             btnToggleAccount.Location = new Point(598, 11);
             btnToggleAccount.Name = "btnToggleAccount";
@@ -532,7 +532,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             btnClose.BorderThickness = 1;
             btnClose.DialogResult = DialogResult.Cancel;
             btnClose.FillColor = Color.White;
-            btnClose.Font = new Font("Arial", 9.75F, FontStyle.Bold);
+            btnClose.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular);
             btnClose.ForeColor = primaryColor;
             btnClose.Location = new Point(482, 11);
             btnClose.Name = "btnClose";
@@ -547,7 +547,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.White;
             CancelButton = btnClose;
-            Font = new Font("Arial", 9.75F);
+            Font = new Font("Arial Rounded MT Bold", 9.75F);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
