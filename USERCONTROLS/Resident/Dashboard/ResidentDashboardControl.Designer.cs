@@ -28,9 +28,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         /// </summary>
         private void InitializeComponent()
         {
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ResidentDashboardControl));
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
@@ -43,12 +45,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges19 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             pnlSidebar = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             pictureBox8 = new PictureBox();
             pictureBox7 = new PictureBox();
@@ -59,7 +57,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pictureBox2 = new PictureBox();
             btnTrackRequest = new Guna.UI2.WinForms.Guna2Button();
             lblResidentName = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblResidentUsername = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblResidentEmail = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             btnLogout = new Guna.UI2.WinForms.Guna2Button();
             btnProfile = new Guna.UI2.WinForms.Guna2Button();
@@ -68,7 +66,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnCertificate = new Guna.UI2.WinForms.Guna2Button();
             btnDashboard = new Guna.UI2.WinForms.Guna2Button();
             pnlDashboardContent = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
-            guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
             pnlSidebar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
@@ -81,7 +78,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // pnlSidebar
             // 
-            pnlSidebar.Controls.Add(guna2Button1);
             pnlSidebar.Controls.Add(pictureBox8);
             pnlSidebar.Controls.Add(pictureBox7);
             pnlSidebar.Controls.Add(pictureBox6);
@@ -91,7 +87,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlSidebar.Controls.Add(pictureBox2);
             pnlSidebar.Controls.Add(btnTrackRequest);
             pnlSidebar.Controls.Add(lblResidentName);
-            pnlSidebar.Controls.Add(lblResidentUsername);
+            pnlSidebar.Controls.Add(lblResidentEmail);
             pnlSidebar.Controls.Add(guna2HtmlLabel2);
             pnlSidebar.Controls.Add(btnLogout);
             pnlSidebar.Controls.Add(btnProfile);
@@ -99,7 +95,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlSidebar.Controls.Add(btnReservation);
             pnlSidebar.Controls.Add(btnCertificate);
             pnlSidebar.Controls.Add(btnDashboard);
-            pnlSidebar.CustomizableEdges = customizableEdges17;
+            pnlSidebar.CustomizableEdges = customizableEdges15;
             pnlSidebar.Dock = DockStyle.Left;
             pnlSidebar.FillColor = Color.FromArgb(18, 52, 86);
             pnlSidebar.FillColor2 = Color.FromArgb(18, 52, 86);
@@ -108,7 +104,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlSidebar.ForeColor = SystemColors.ControlLight;
             pnlSidebar.Location = new Point(0, 0);
             pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.ShadowDecoration.CustomizableEdges = customizableEdges18;
+            pnlSidebar.ShadowDecoration.CustomizableEdges = customizableEdges16;
             pnlSidebar.Size = new Size(250, 761);
             pnlSidebar.TabIndex = 0;
             // 
@@ -130,7 +126,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pictureBox7.BackColor = Color.FromArgb(18, 52, 86);
             pictureBox7.BackgroundImageLayout = ImageLayout.Center;
             pictureBox7.Image = (Image)resources.GetObject("pictureBox7.Image");
-            pictureBox7.Location = new Point(12, 519);
+            pictureBox7.Location = new Point(12, 431);
             pictureBox7.Margin = new Padding(3, 2, 3, 2);
             pictureBox7.Name = "pictureBox7";
             pictureBox7.Size = new Size(37, 22);
@@ -206,7 +202,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // btnTrackRequest
             // 
             btnTrackRequest.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            btnTrackRequest.CustomizableEdges = customizableEdges3;
+            btnTrackRequest.CustomizableEdges = customizableEdges1;
             btnTrackRequest.DisabledState.BorderColor = Color.DarkGray;
             btnTrackRequest.DisabledState.CustomBorderColor = Color.DarkGray;
             btnTrackRequest.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -214,10 +210,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnTrackRequest.FillColor = Color.FromArgb(18, 52, 86);
             btnTrackRequest.Font = new Font("Arial Black", 9.75F, FontStyle.Bold);
             btnTrackRequest.ForeColor = Color.White;
-            btnTrackRequest.Location = new Point(40, 350);
+            btnTrackRequest.Location = new Point(40, 352);
             btnTrackRequest.Name = "btnTrackRequest";
-            btnTrackRequest.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            btnTrackRequest.Size = new Size(172, 67);
+            btnTrackRequest.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            btnTrackRequest.Size = new Size(210, 60);
             btnTrackRequest.TabIndex = 10;
             btnTrackRequest.Text = "TRACK REQUEST";
             btnTrackRequest.TextAlign = HorizontalAlignment.Left;
@@ -234,16 +230,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblResidentName.TabIndex = 1;
             lblResidentName.Text = "Name";
             // 
-            // lblResidentUsername
+            // lblResidentEmail
             // 
-            lblResidentUsername.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            lblResidentUsername.BackColor = Color.Transparent;
-            lblResidentUsername.Font = new Font("Arial", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblResidentUsername.Location = new Point(12, 727);
-            lblResidentUsername.Name = "lblResidentUsername";
-            lblResidentUsername.Size = new Size(67, 18);
-            lblResidentUsername.TabIndex = 2;
-            lblResidentUsername.Text = "Username";
+            lblResidentEmail.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            lblResidentEmail.BackColor = Color.Transparent;
+            lblResidentEmail.Font = new Font("Arial", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblResidentEmail.Location = new Point(12, 727);
+            lblResidentEmail.Name = "lblResidentEmail";
+            lblResidentEmail.Size = new Size(67, 18);
+            lblResidentEmail.TabIndex = 2;
+            lblResidentEmail.Text = "Email";
             // 
             // guna2HtmlLabel2
             // 
@@ -252,9 +248,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2HtmlLabel2.BackColor = Color.Transparent;
             guna2HtmlLabel2.Font = new Font("Arial", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             guna2HtmlLabel2.ForeColor = Color.White;
-            guna2HtmlLabel2.Location = new Point(3, 10);
+            guna2HtmlLabel2.Location = new Point(3, 0);
             guna2HtmlLabel2.Name = "guna2HtmlLabel2";
-            guna2HtmlLabel2.Size = new Size(241, 83);
+            guna2HtmlLabel2.Size = new Size(247, 129);
             guna2HtmlLabel2.TabIndex = 1;
             guna2HtmlLabel2.Text = "Barangay E-Service System";
             guna2HtmlLabel2.TextAlignment = ContentAlignment.MiddleCenter;
@@ -262,7 +258,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // btnLogout
             // 
             btnLogout.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            btnLogout.CustomizableEdges = customizableEdges5;
+            btnLogout.CustomizableEdges = customizableEdges3;
             btnLogout.DisabledState.BorderColor = Color.DarkGray;
             btnLogout.DisabledState.CustomBorderColor = Color.DarkGray;
             btnLogout.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -272,7 +268,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnLogout.ForeColor = Color.White;
             btnLogout.Location = new Point(40, 600);
             btnLogout.Name = "btnLogout";
-            btnLogout.ShadowDecoration.CustomizableEdges = customizableEdges6;
+            btnLogout.ShadowDecoration.CustomizableEdges = customizableEdges4;
             btnLogout.Size = new Size(139, 82);
             btnLogout.TabIndex = 8;
             btnLogout.Text = "LOGOUT";
@@ -282,7 +278,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // btnProfile
             // 
             btnProfile.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            btnProfile.CustomizableEdges = customizableEdges7;
+            btnProfile.CustomizableEdges = customizableEdges5;
             btnProfile.DisabledState.BorderColor = Color.DarkGray;
             btnProfile.DisabledState.CustomBorderColor = Color.DarkGray;
             btnProfile.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -290,10 +286,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnProfile.FillColor = Color.FromArgb(18, 52, 86);
             btnProfile.Font = new Font("Arial Black", 9.75F, FontStyle.Bold);
             btnProfile.ForeColor = Color.White;
-            btnProfile.Location = new Point(40, 498);
+            btnProfile.Location = new Point(40, 412);
             btnProfile.Name = "btnProfile";
-            btnProfile.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            btnProfile.Size = new Size(139, 63);
+            btnProfile.ShadowDecoration.CustomizableEdges = customizableEdges6;
+            btnProfile.Size = new Size(210, 60);
             btnProfile.TabIndex = 7;
             btnProfile.Text = "PROFILE";
             btnProfile.TextAlign = HorizontalAlignment.Left;
@@ -302,7 +298,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // btnComplaints
             // 
             btnComplaints.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            btnComplaints.CustomizableEdges = customizableEdges9;
+            btnComplaints.CustomizableEdges = customizableEdges7;
             btnComplaints.DisabledState.BorderColor = Color.DarkGray;
             btnComplaints.DisabledState.CustomBorderColor = Color.DarkGray;
             btnComplaints.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -310,10 +306,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnComplaints.FillColor = Color.FromArgb(18, 52, 86);
             btnComplaints.Font = new Font("Arial Black", 9.75F, FontStyle.Bold);
             btnComplaints.ForeColor = Color.White;
-            btnComplaints.Location = new Point(40, 290);
+            btnComplaints.Location = new Point(40, 292);
             btnComplaints.Name = "btnComplaints";
-            btnComplaints.ShadowDecoration.CustomizableEdges = customizableEdges10;
-            btnComplaints.Size = new Size(139, 64);
+            btnComplaints.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            btnComplaints.Size = new Size(210, 60);
             btnComplaints.TabIndex = 6;
             btnComplaints.Text = "COMPLAINTS";
             btnComplaints.TextAlign = HorizontalAlignment.Left;
@@ -322,7 +318,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // btnReservation
             // 
             btnReservation.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            btnReservation.CustomizableEdges = customizableEdges11;
+            btnReservation.CustomizableEdges = customizableEdges9;
             btnReservation.DisabledState.BorderColor = Color.DarkGray;
             btnReservation.DisabledState.CustomBorderColor = Color.DarkGray;
             btnReservation.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -330,10 +326,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnReservation.FillColor = Color.FromArgb(18, 52, 86);
             btnReservation.Font = new Font("Arial Black", 9.75F, FontStyle.Bold);
             btnReservation.ForeColor = Color.White;
-            btnReservation.Location = new Point(40, 231);
+            btnReservation.Location = new Point(40, 232);
             btnReservation.Name = "btnReservation";
-            btnReservation.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            btnReservation.Size = new Size(206, 64);
+            btnReservation.ShadowDecoration.CustomizableEdges = customizableEdges10;
+            btnReservation.Size = new Size(210, 60);
             btnReservation.TabIndex = 5;
             btnReservation.Text = "RESERVE EQUIPMENT";
             btnReservation.TextAlign = HorizontalAlignment.Left;
@@ -342,7 +338,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // btnCertificate
             // 
             btnCertificate.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            btnCertificate.CustomizableEdges = customizableEdges13;
+            btnCertificate.CustomizableEdges = customizableEdges11;
             btnCertificate.DisabledState.BorderColor = Color.DarkGray;
             btnCertificate.DisabledState.CustomBorderColor = Color.DarkGray;
             btnCertificate.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -352,8 +348,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnCertificate.ForeColor = Color.White;
             btnCertificate.Location = new Point(40, 172);
             btnCertificate.Name = "btnCertificate";
-            btnCertificate.ShadowDecoration.CustomizableEdges = customizableEdges14;
-            btnCertificate.Size = new Size(232, 60);
+            btnCertificate.ShadowDecoration.CustomizableEdges = customizableEdges12;
+            btnCertificate.Size = new Size(210, 60);
             btnCertificate.TabIndex = 4;
             btnCertificate.Text = "REQUEST CERTIFICATE";
             btnCertificate.TextAlign = HorizontalAlignment.Left;
@@ -362,7 +358,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // btnDashboard
             // 
             btnDashboard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            btnDashboard.CustomizableEdges = customizableEdges15;
+            btnDashboard.CustomizableEdges = customizableEdges13;
             btnDashboard.DisabledState.BorderColor = Color.DarkGray;
             btnDashboard.DisabledState.CustomBorderColor = Color.DarkGray;
             btnDashboard.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -372,8 +368,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnDashboard.ForeColor = Color.White;
             btnDashboard.Location = new Point(40, 112);
             btnDashboard.Name = "btnDashboard";
-            btnDashboard.ShadowDecoration.CustomizableEdges = customizableEdges16;
-            btnDashboard.Size = new Size(139, 62);
+            btnDashboard.ShadowDecoration.CustomizableEdges = customizableEdges14;
+            btnDashboard.Size = new Size(210, 60);
             btnDashboard.TabIndex = 3;
             btnDashboard.Text = "DASHBOARD";
             btnDashboard.TextAlign = HorizontalAlignment.Left;
@@ -382,31 +378,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // pnlDashboardContent
             // 
             pnlDashboardContent.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            pnlDashboardContent.CustomizableEdges = customizableEdges19;
+            pnlDashboardContent.CustomizableEdges = customizableEdges17;
             pnlDashboardContent.Location = new Point(250, 0);
             pnlDashboardContent.Name = "pnlDashboardContent";
-            pnlDashboardContent.ShadowDecoration.CustomizableEdges = customizableEdges20;
+            pnlDashboardContent.ShadowDecoration.CustomizableEdges = customizableEdges18;
             pnlDashboardContent.Size = new Size(1000, 761);
             pnlDashboardContent.TabIndex = 1;
-            // 
-            // guna2Button1
-            // 
-            guna2Button1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            guna2Button1.CustomizableEdges = customizableEdges1;
-            guna2Button1.DisabledState.BorderColor = Color.DarkGray;
-            guna2Button1.DisabledState.CustomBorderColor = Color.DarkGray;
-            guna2Button1.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
-            guna2Button1.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            guna2Button1.FillColor = Color.FromArgb(18, 52, 86);
-            guna2Button1.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            guna2Button1.ForeColor = Color.White;
-            guna2Button1.Location = new Point(0, 410);
-            guna2Button1.Name = "guna2Button1";
-            guna2Button1.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            guna2Button1.Size = new Size(250, 82);
-            guna2Button1.TabIndex = 18;
-            guna2Button1.Text = "My History";
-            guna2Button1.TextAlign = HorizontalAlignment.Left;
             // 
             // ResidentDashboardControl
             // 
@@ -439,7 +416,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private Guna.UI2.WinForms.Guna2CustomGradientPanel pnlDashboardContent;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel2;
         private Guna.UI2.WinForms.Guna2Button btnProfile;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblResidentUsername;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblResidentEmail;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblResidentName;
         private Guna.UI2.WinForms.Guna2Button btnTrackRequest;
         private PictureBox pictureBox2;
@@ -449,6 +426,5 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private PictureBox pictureBox7;
         private PictureBox pictureBox6;
         private PictureBox pictureBox8;
-        private Guna.UI2.WinForms.Guna2Button guna2Button1;
     }
 }

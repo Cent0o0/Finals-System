@@ -1,10 +1,10 @@
-﻿/*
+/*
     BARANGAY E-SERVICE SYSTEM
     DATABASE SETUP SCRIPT
 
     Run once on a new/empty SQL Server database.
     This script creates the database, tables, sequences, indexes,
-    the default admin account, and sample equipment inventory.
+    and sample equipment inventory.
 
     IMPORTANT:
       - The script does not drop or overwrite an existing database.
@@ -12,10 +12,30 @@
       - For Azure SQL Database, create the database in Azure Portal first,
         connect directly to BarangayEServiceDB, and run from the USE section
         onward (Azure SQL Database does not support USE to switch databases).
-      - The default admin password is stored as plain text because requested.
-        Use only if the C# login compares plain-text passwords.
+      - Create admin accounts manually in SSMS. The app does not create or
+        migrate accounts at startup.
+      - Use dummy credentials only. Classroom sign-in compares the entered
+        password directly with the value stored in dbo.Users.PasswordHash.
+      - If dbo.Users and dbo.Residents.UserID already exist, do not rerun this
+        setup script.
       - No sample rows are inserted into AllResidentRequests.
       - No resident account or personal resident information is included.
+*/
+
+/*
+    MANUAL ADMIN SETUP
+
+    Run this separately in SSMS against a classroom database.
+    Use a dummy username and password.
+
+    DECLARE @Username VARCHAR(255) = 'demo_admin';
+    DECLARE @Password VARCHAR(255) = 'DemoOnly2026!';
+    BEGIN TRANSACTION;
+    INSERT INTO dbo.Users (UserID, LoginIdentifier, PasswordHash, Role, IsActive)
+    SELECT ISNULL(MAX(UserID), 0) + 1, @Username, @Password, 'admin', 1
+    FROM dbo.Users WITH (TABLOCKX, HOLDLOCK);
+    COMMIT TRANSACTION;
+
 */
 
 /*
@@ -68,37 +88,32 @@ GO
    2. TABLES (PARENT TABLES FIRST, THEN REQUEST TABLES)
    ========================================================= */
 
--- Stores barangay staff/admin login accounts.
--- PasswordHash must contain a securely generated password hash, never a plain password.
--- IsActive allows an administrator account to be disabled without deleting its record.
-CREATE TABLE dbo.Admins
+-- Stores both admin and resident sign-in accounts.
+CREATE TABLE dbo.Users
 (
-    AdminID      INT IDENTITY(1,1) NOT NULL,
-    FullName     NVARCHAR(100) NOT NULL,
-    Username     NVARCHAR(50) NOT NULL,
-    PasswordHash NVARCHAR(255) NOT NULL,
-    CreatedAt    DATETIME2(7) NOT NULL
-        CONSTRAINT DF_Admins_CreatedAt DEFAULT (SYSDATETIME()),
-    IsActive     BIT NOT NULL
-        CONSTRAINT DF_Admins_IsActive DEFAULT (1),
-
-    CONSTRAINT PK_Admins PRIMARY KEY CLUSTERED (AdminID),
-    CONSTRAINT UQ_Admins_Username UNIQUE (Username)
+    UserID          INT NOT NULL,
+    LoginIdentifier VARCHAR(255) NOT NULL,
+    PasswordHash    VARCHAR(255) NOT NULL,
+    Role            VARCHAR(20) NOT NULL,
+    IsActive        BIT NOT NULL CONSTRAINT DF_Users_IsActive DEFAULT (1),
+    CONSTRAINT PK_Users PRIMARY KEY (UserID),
+    CONSTRAINT UQ_Users_LoginIdentifier UNIQUE (LoginIdentifier),
+    CONSTRAINT CK_Users_Role CHECK (Role IN ('admin', 'resident'))
 );
 GO
 
--- Stores resident profiles and login details.
+-- Stores resident profiles and links them to their sign-in accounts.
 -- ResidentID is the internal primary key used by request tables.
--- Username is unique so two residents cannot register with the same username.
--- PasswordHash must contain a secure hash, not the original password.
--- FirstName, LastName, MiddleInitial, and Suffix support separate name display/search.
+-- Email is unique across resident accounts.
+-- The legacy PasswordHash column stays in place and is left blank by the new app.
+-- MiddleInitial is retained for older resident records.
 CREATE TABLE dbo.Residents
 (
     ResidentID    INT IDENTITY(1,1) NOT NULL,
     FullName      VARCHAR(100) NOT NULL,
-    Address       VARCHAR(200) NOT NULL,
+    Address       VARCHAR(200) NULL,
     ContactNumber VARCHAR(20) NOT NULL,
-    Username      VARCHAR(50) NOT NULL,
+    Email      VARCHAR(50) NOT NULL,
     PasswordHash  VARCHAR(200) NOT NULL,
     CreatedAt     DATETIME NULL
         CONSTRAINT DF_Residents_CreatedAt DEFAULT (GETDATE()),
@@ -107,10 +122,19 @@ CREATE TABLE dbo.Residents
     LastName      VARCHAR(50) NOT NULL
         CONSTRAINT DF_Residents_LastName DEFAULT (''),
     MiddleInitial VARCHAR(5) NULL,
+    MiddleName    VARCHAR(50) NULL,
     Suffix        VARCHAR(10) NULL,
+    UserID        INT NULL,
+    DateOfBirth   DATE NULL,
+    Purok         VARCHAR(50) NULL,
+    CivilStatus   VARCHAR(20) NULL,
+    Citizenship   VARCHAR(50) NULL,
+    Occupation    VARCHAR(100) NULL,
+    ResidencyStart DATE NULL,
 
     CONSTRAINT PK_Residents PRIMARY KEY CLUSTERED (ResidentID),
-    CONSTRAINT UQ_Residents_Username UNIQUE (Username)
+    CONSTRAINT UQ_Residents_Email UNIQUE (Email),
+    CONSTRAINT FK_Residents_Users FOREIGN KEY (UserID) REFERENCES dbo.Users (UserID)
 );
 GO
 
@@ -255,30 +279,7 @@ CREATE UNIQUE INDEX UX_EquipmentReservations_ReferenceID
 GO
 
 /* =========================================================
-   4. DEFAULT ADMIN ACCOUNT
-   ========================================================= */
-
--- Creates the default Barangay Administrator account.
--- Stores the password exactly as plain text, as requested.
--- Default login:
---     Username: admin
---     Password: admin123@
--- WARNING: Plain-text passwords are not secure. Use only if your current
--- application compares plain-text passwords and this is a controlled test system.
-
-SET IDENTITY_INSERT dbo.Admins ON;
-
-INSERT INTO dbo.Admins
-    (AdminID, FullName, Username, PasswordHash, CreatedAt, IsActive)
-VALUES
-    (1, N'Barangay Administrator', N'admin',
-     N'admin123@', SYSDATETIME(), 1);
-
-SET IDENTITY_INSERT dbo.Admins OFF;
-GO
-
-/* =========================================================
-   5. STARTER EQUIPMENT DATA
+   4. STARTER EQUIPMENT DATA
    ========================================================= */
 
 -- Inserts the starter equipment inventory with the original EquipmentID values.
@@ -305,7 +306,7 @@ GO
 GO
 
 /* =========================================================
-   5. POST-IMPORT CHECKS
+   6. POST-IMPORT CHECKS
    These queries report the tables and row counts created.
    ========================================================= */
 
@@ -323,7 +324,7 @@ GO
 -- Displays the number of rows in each main table after the script runs.
 -- Zero rows in Admins/Residents/request tables is expected because account records
 -- containing plaintext passwords/personal details were intentionally not copied.
-SELECT N'Admins' AS TableName, COUNT_BIG(*) AS [RowCount] FROM dbo.Admins
+SELECT N'Users' AS TableName, COUNT_BIG(*) AS [RowCount] FROM dbo.Users
 UNION ALL SELECT N'AllResidentRequests', COUNT_BIG(*) FROM dbo.AllResidentRequests
 UNION ALL SELECT N'CertificateRequests', COUNT_BIG(*) FROM dbo.CertificateRequests
 UNION ALL SELECT N'Complaints', COUNT_BIG(*) FROM dbo.Complaints

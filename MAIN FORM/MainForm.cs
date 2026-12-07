@@ -29,9 +29,9 @@ namespace Barangay_E_Service_System //TEST GITHUB //test2
 
             pnlContent.Controls.Add(login);
         }
-        public void ShowResidentDashboardControl(string residentID, string fullName, string username)
+        public void ShowResidentDashboardControl()
         {
-            if (!UserSession.IsAuthenticated || UserSession.Role != UserRole.Resident)
+            if (UserSession.Role != UserRole.Resident || !UserSession.ResidentID.HasValue)
             {
                 MessageBox.Show("Unauthorized access. Please log in as a Resident.");
                 UserSession.ClearSession();
@@ -42,9 +42,9 @@ namespace Barangay_E_Service_System //TEST GITHUB //test2
             pnlContent.Controls.Clear();
 
             ResidentDashboardControl residentDashboard = new ResidentDashboardControl(
-                UserSession.UserID.ToString(),
+                UserSession.ResidentID.Value.ToString(),
                 UserSession.FullName,
-                UserSession.Username
+                UserSession.Email
             );
 
             residentDashboard.Dock = DockStyle.Fill;

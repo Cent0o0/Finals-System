@@ -1,4 +1,5 @@
 using Barangay_E_Service_System.DATA;
+using Barangay_E_Service_System.DATA.Barangay_E_Service_System.DATA;
 using Barangay_E_Service_System;
 using System.Drawing;
 using System.IO;
@@ -29,7 +30,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
-                    string query = "SELECT FirstName, LastName, MiddleInitial, Suffix, Address, ContactNumber, Username, FullName, ProfilePicture  FROM dbo.Residents WHERE ResidentID = @ResidentID";
+                    const string query = @"SELECT r.FirstName, r.LastName, r.MiddleName, r.Suffix,
+                        r.Address, r.ContactNumber, u.LoginIdentifier AS Email, r.FullName, r.ProfilePicture,
+                        r.Sex, r.DateOfBirth
+                        FROM dbo.Residents AS r JOIN dbo.Users AS u ON u.UserID = r.UserID
+                        WHERE r.ResidentID = @ResidentID";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -39,13 +44,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         {
                             if (reader.Read())
                             {
-                                lblFirstNameValue.Text = reader["FirstName"].ToString();
-                                lblLastNameValue.Text = reader["LastName"].ToString();
-                                lblMiddleInitialValue.Text = reader["MiddleInitial"].ToString();
-                                lblSuffixValue.Text = reader["Suffix"].ToString();
-                                lblAddressValue.Text = reader["Address"].ToString();
-                                lblContactNumberValue.Text = reader["ContactNumber"].ToString();
-                                lblUsernameValue.Text = reader["Username"].ToString();
+                                txtFirstNameValue.Text = Convert.ToString(reader["FirstName"]);
+                                txtLastNameValue.Text = Convert.ToString(reader["LastName"]);
+                                txtMiddleNameValue.Text = Convert.ToString(reader["MiddleName"]);
+                                txtSuffixValue.Text = Convert.ToString(reader["Suffix"]);
+                                txtSexValue.Text = Convert.ToString(reader["Sex"]);
+                                txtAddressValue.Text = Convert.ToString(reader["Address"]);
+                                txtContactNumberValue.Text = Convert.ToString(reader["ContactNumber"]);
+                                txtEmailValue.Text = Convert.ToString(reader["Email"]);
+                                if (reader["DateOfBirth"] != DBNull.Value)
+                                {
+                                    txtDateOfBirthValue.Text = Convert.ToDateTime(reader["DateOfBirth"]).ToLongDateString();
+                                }
                                 if (reader["ProfilePicture"] != DBNull.Value)
                                 {
                                     byte[] imageData = (byte[])reader["ProfilePicture"];
@@ -58,8 +68,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                     picProfile.Image = null;
                                 }
 
-                                if (string.IsNullOrWhiteSpace(lblFirstNameValue.Text) ||
-                                    string.IsNullOrWhiteSpace(lblLastNameValue.Text))
+                                if (string.IsNullOrWhiteSpace(txtFirstNameValue.Text) ||
+                                    string.IsNullOrWhiteSpace(txtLastNameValue.Text))
                                 {
                                     string fullName = "";
                                     int fullNameColumn = reader.GetOrdinal("FullName");
@@ -84,14 +94,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         {
             string[] nameParts = fullName.Split(' ');
 
-            if (nameParts.Length > 0 && string.IsNullOrWhiteSpace(lblFirstNameValue.Text))
+            if (nameParts.Length > 0 && string.IsNullOrWhiteSpace(txtFirstNameValue.Text))
             {
-                lblFirstNameValue.Text = nameParts[0];
+                txtFirstNameValue.Text = nameParts[0];
             }
 
-            if (nameParts.Length > 1 && string.IsNullOrWhiteSpace(lblLastNameValue.Text))
+            if (nameParts.Length > 1 && string.IsNullOrWhiteSpace(txtLastNameValue.Text))
             {
-                lblLastNameValue.Text = nameParts[nameParts.Length - 1];
+                txtLastNameValue.Text = nameParts[nameParts.Length - 1];
             }
         }
 
@@ -101,11 +111,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             {
                 dashboardControl.ShowEditProfileControl();
             }
-        }
-
-        private void lblUsernameValue_Click(object sender, EventArgs e)
-        {
-
         }
 
         private void btnDeleteAccount_Click(object sender, EventArgs e)
@@ -153,16 +158,24 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 command.ExecuteNonQuery();
                             }
 
-                            string deleteResidentQuery = "DELETE FROM dbo.Residents WHERE ResidentID = @ResidentID";
+                            string deleteResidentQuery = @"DELETE FROM dbo.Residents
+                                OUTPUT DELETED.UserID WHERE ResidentID = @ResidentID";
+                            int userID;
                             using (SqlCommand command = new SqlCommand(deleteResidentQuery, connection, transaction))
                             {
                                 command.Parameters.AddWithValue("@ResidentID", residentID);
-                                int deletedResidents = command.ExecuteNonQuery();
-
-                                if (deletedResidents != 1)
+                                object? deletedUserID = command.ExecuteScalar();
+                                if (deletedUserID == null || deletedUserID == DBNull.Value)
                                 {
                                     throw new InvalidOperationException("The resident account could not be found.");
                                 }
+                                userID = Convert.ToInt32(deletedUserID);
+                            }
+                            using (SqlCommand command = new SqlCommand("DELETE FROM dbo.Users WHERE UserID = @UserID AND Role = 'resident'", connection, transaction))
+                            {
+                                command.Parameters.AddWithValue("@UserID", userID);
+                                if (command.ExecuteNonQuery() != 1)
+                                    throw new InvalidOperationException("The resident sign-in account could not be found.");
                             }
 
                             transaction.Commit();
@@ -176,6 +189,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 }
 
                 MessageBox.Show("Your account and related records have been deleted.", "Account Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                UserSession.ClearSession();
 
                 MainForm mainForm = this.FindForm() as MainForm;
                 if (mainForm != null)

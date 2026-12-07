@@ -49,11 +49,24 @@
     <EmbeddedResource Update="USERCONTROLS\Resident\Profile\ResidentProfileControl.resx">
       <DependentUpon>ResidentProfileControl.cs</DependentUpon>
     </EmbeddedResource>
+    <Compile Update="USERCONTROLS\Resident\CertificateRequests\CertificateOfFirstTimeJobSeekerControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="USERCONTROLS\Resident\CertificateRequests\CertificateOfFirstTimeJobSeekerControl.Designer.cs">
+      <DependentUpon>CertificateOfFirstTimeJobSeekerControl.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="USERCONTROLS\Resident\CertificateRequests\CertificateOfFirstTimeJobSeekerControl.resx">
+      <DependentUpon>CertificateOfFirstTimeJobSeekerControl.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Guna.UI2.WinForms" Version="2.0.4.8" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="DATA\DATABASE LESSON\" />
   </ItemGroup>
 
 </Project>

@@ -15,77 +15,74 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnRequestClearance_Click(object sender, EventArgs e)
         {
-            Barangay_E_Service_System.MainForm mainForm = this.FindForm() as Barangay_E_Service_System.MainForm;
+            MainForm mainForm = this.FindForm() as MainForm;
 
             if (mainForm != null)
             {
                 mainForm.ShowResidentDashboardContent(
-                    new BarangayClearanceControl(residentID)
-                );
+                    new BarangayClearanceControl(Convert.ToInt32(residentID)));
             }
         }
 
         private void btnRequestResidency_Click(object sender, EventArgs e)
         {
-            Barangay_E_Service_System.MainForm mainForm = this.FindForm() as Barangay_E_Service_System.MainForm;
+            MainForm mainForm = this.FindForm() as MainForm;
 
             if (mainForm != null)
             {
                 mainForm.ShowResidentDashboardContent(
-                    new CertificateOfResidencyControl(residentID)
-                );
+                    new CertificateOfResidencyControl(Convert.ToInt32(residentID)));
             }
         }
 
         private void btnRequestIndigency_Click(object sender, EventArgs e)
         {
-            Barangay_E_Service_System.MainForm mainForm = this.FindForm() as Barangay_E_Service_System.MainForm;
+            MainForm mainForm = this.FindForm() as MainForm;
 
             if (mainForm != null)
             {
                 mainForm.ShowResidentDashboardContent(
-                    new CertificateOfIndigencyControl(residentID)
-                );
+                    new CertificateOfIndigencyControl(Convert.ToInt32(residentID)));
             }
         }
 
         private void btnRequestGoodMoral_Click(object sender, EventArgs e)
         {
-            Barangay_E_Service_System.MainForm mainForm = this.FindForm() as Barangay_E_Service_System.MainForm;
+            MainForm mainForm = this.FindForm() as MainForm;
 
             if (mainForm != null)
             {
                 mainForm.ShowResidentDashboardContent(
-                    new CertificateOfGoodMoralCharacterControl(residentID)
-                );
+                    new CertificateOfGoodMoralCharacterControl(
+                        Convert.ToInt32(residentID)));
             }
         }
 
         private void btnRequestBusiness_Click(object sender, EventArgs e)
         {
-            Barangay_E_Service_System.MainForm mainForm = this.FindForm() as Barangay_E_Service_System.MainForm;
+            MainForm mainForm = FindForm() as MainForm;
 
             if (mainForm != null)
             {
                 mainForm.ShowResidentDashboardContent(
-                    new CertificateForBusinessControl(residentID)
-                );
+                    new CertificateForBusinessControl(
+                        Convert.ToInt32(residentID)));
             }
         }
 
-        private void btnRequestNoObjection_Click(object sender, EventArgs e)
+        private void btnRequestFirstTimeJobSeeker_Click(object sender, EventArgs e)
         {
-            Barangay_E_Service_System.MainForm mainForm = this.FindForm() as Barangay_E_Service_System.MainForm;
+            MainForm mainForm = this.FindForm() as MainForm;
 
             if (mainForm != null)
             {
                 mainForm.ShowResidentDashboardContent(
-                    new CertificateOfNoObjectionControl(residentID)
-                );
+                    new CertificateOfFirstTimeJobSeekerControl(
+                        Convert.ToInt32(residentID)));
             }
         }
 
-        private void pnlNoObjection_Paint(object sender, PaintEventArgs e)
+        private void pnlFirstTimeJobSeeker_Paint(object sender, PaintEventArgs e)
         {
 
         }

@@ -118,10 +118,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 btnReserve.Left = (card.Width - btnReserve.Width) / 2;
                 btnReserve.Top = 135;
 
-                btnReserve.Click += (sender, e) =>
-                {
-                    OpenReservationForm(equipmentID);
-                };
+                btnReserve.Tag = equipmentID;
+                btnReserve.Click += btnReserve_Click;
 
                 card.Controls.Add(btnReserve);
             }
@@ -131,6 +129,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             card.Controls.Add(lblName);
 
             flpEquipmentContainer.Controls.Add(card);
+        }
+
+        private void btnReserve_Click(object? sender, EventArgs e)
+        {
+            Button? button = sender as Button;
+            if (button != null && button.Tag != null)
+            {
+                OpenReservationForm((int)button.Tag);
+            }
         }
 
         // OPEN RESERVATION FORM

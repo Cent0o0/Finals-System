@@ -24,35 +24,58 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         {
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges19 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges21 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges22 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges23 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges24 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges25 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges26 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             pnlHeader = new Panel();
             lblTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblSubtitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblUsername = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblEmail = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblContactNumber = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblAddress = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblMiddleInitial = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblMiddleName = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblSuffix = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblLastName = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblFirstName = new Guna.UI2.WinForms.Guna2HtmlLabel();
             btnSaveChanges = new Guna.UI2.WinForms.Guna2Button();
-            lblUsernameValue = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblContactNumberValue = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblAddressValue = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblMiddleInitialValue = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblSuffixValue = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblLastNameValue = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblFirstNameValue = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            txtEmailValue = new Guna.UI2.WinForms.Guna2TextBox();
+            txtContactNumberValue = new Guna.UI2.WinForms.Guna2TextBox();
+            txtAddressValue = new Guna.UI2.WinForms.Guna2TextBox();
+            txtMiddleNameValue = new Guna.UI2.WinForms.Guna2TextBox();
+            txtSuffixValue = new Guna.UI2.WinForms.Guna2TextBox();
+            txtLastNameValue = new Guna.UI2.WinForms.Guna2TextBox();
+            txtFirstNameValue = new Guna.UI2.WinForms.Guna2TextBox();
             pnlDeleteAccount = new Guna.UI2.WinForms.Guna2Panel();
             btnDeleteAccount = new Guna.UI2.WinForms.Guna2Button();
             lblDeleteAccountDescription = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblDeleteAccountTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             picProfile = new Guna.UI2.WinForms.Guna2PictureBox();
+            lblPersonalInformation = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblSex = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblDateOfBirth = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            txtSexValue = new Guna.UI2.WinForms.Guna2TextBox();
+            txtDateOfBirthValue = new Guna.UI2.WinForms.Guna2TextBox();
             pnlHeader.SuspendLayout();
             pnlDeleteAccount.SuspendLayout();
             ((ISupportInitialize)picProfile).BeginInit();
@@ -75,7 +98,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblTitle.BackColor = Color.Transparent;
             lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = Color.FromArgb(18, 52, 86);
-            lblTitle.Location = new Point(29, 22);
+            lblTitle.Location = new Point(23, 27);
             lblTitle.Margin = new Padding(3, 4, 3, 4);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(89, 34);
@@ -86,30 +109,29 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblSubtitle.BackColor = Color.Transparent;
             lblSubtitle.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSubtitle.Location = new Point(29, 72);
+            lblSubtitle.Location = new Point(25, 72);
             lblSubtitle.Margin = new Padding(3, 4, 3, 4);
             lblSubtitle.Name = "lblSubtitle";
             lblSubtitle.Size = new Size(400, 18);
             lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "View your personal information. Select Edit Profile to make changes.";
             // 
-            // lblUsername
+            // lblEmail
             // 
-            lblUsername.BackColor = Color.Transparent;
-            lblUsername.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblUsername.Location = new Point(123, 504);
-            lblUsername.Margin = new Padding(3, 4, 3, 4);
-            lblUsername.Name = "lblUsername";
-            lblUsername.Size = new Size(70, 17);
-            lblUsername.TabIndex = 8;
-            lblUsername.Text = "Username";
+            lblEmail.BackColor = Color.Transparent;
+            lblEmail.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            lblEmail.Location = new Point(270, 513);
+            lblEmail.Margin = new Padding(3, 4, 3, 4);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(40, 17);
+            lblEmail.TabIndex = 8;
+            lblEmail.Text = "Email";
             // 
             // lblContactNumber
             // 
-            lblContactNumber.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblContactNumber.BackColor = Color.Transparent;
             lblContactNumber.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblContactNumber.Location = new Point(449, 342);
+            lblContactNumber.Location = new Point(270, 339);
             lblContactNumber.Margin = new Padding(3, 4, 3, 4);
             lblContactNumber.Name = "lblContactNumber";
             lblContactNumber.Size = new Size(110, 17);
@@ -120,29 +142,30 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblAddress.BackColor = Color.Transparent;
             lblAddress.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblAddress.Location = new Point(123, 423);
+            lblAddress.Location = new Point(270, 425);
             lblAddress.Margin = new Padding(3, 4, 3, 4);
             lblAddress.Name = "lblAddress";
             lblAddress.Size = new Size(56, 17);
             lblAddress.TabIndex = 10;
             lblAddress.Text = "Address";
             // 
-            // lblMiddleInitial
+            // lblMiddleName
             // 
-            lblMiddleInitial.BackColor = Color.Transparent;
-            lblMiddleInitial.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblMiddleInitial.Location = new Point(123, 342);
-            lblMiddleInitial.Margin = new Padding(3, 4, 3, 4);
-            lblMiddleInitial.Name = "lblMiddleInitial";
-            lblMiddleInitial.Size = new Size(22, 17);
-            lblMiddleInitial.TabIndex = 4;
-            lblMiddleInitial.Text = "M.I";
+            lblMiddleName.BackColor = Color.Transparent;
+            lblMiddleName.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            lblMiddleName.Location = new Point(270, 245);
+            lblMiddleName.Margin = new Padding(3, 4, 3, 4);
+            lblMiddleName.Name = "lblMiddleName";
+            lblMiddleName.Size = new Size(87, 17);
+            lblMiddleName.TabIndex = 4;
+            lblMiddleName.Text = "Middle Name";
             // 
             // lblSuffix
             // 
+            lblSuffix.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblSuffix.BackColor = Color.Transparent;
             lblSuffix.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblSuffix.Location = new Point(742, 261);
+            lblSuffix.Location = new Point(651, 242);
             lblSuffix.Margin = new Padding(3, 4, 3, 4);
             lblSuffix.Name = "lblSuffix";
             lblSuffix.Size = new Size(39, 17);
@@ -154,7 +177,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblLastName.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblLastName.BackColor = Color.Transparent;
             lblLastName.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblLastName.Location = new Point(449, 261);
+            lblLastName.Location = new Point(651, 149);
             lblLastName.Margin = new Padding(3, 4, 3, 4);
             lblLastName.Name = "lblLastName";
             lblLastName.Size = new Size(72, 17);
@@ -165,7 +188,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblFirstName.BackColor = Color.Transparent;
             lblFirstName.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblFirstName.Location = new Point(238, 159);
+            lblFirstName.Location = new Point(270, 149);
             lblFirstName.Margin = new Padding(3, 4, 3, 4);
             lblFirstName.Name = "lblFirstName";
             lblFirstName.Size = new Size(74, 17);
@@ -185,132 +208,154 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnSaveChanges.FillColor = Color.FromArgb(18, 52, 86);
             btnSaveChanges.Font = new Font("Arial Rounded MT Bold", 9.75F);
             btnSaveChanges.ForeColor = Color.White;
-            btnSaveChanges.Location = new Point(806, 587);
+            btnSaveChanges.Location = new Point(813, 613);
             btnSaveChanges.Margin = new Padding(3, 4, 3, 4);
             btnSaveChanges.Name = "btnSaveChanges";
             btnSaveChanges.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            btnSaveChanges.Size = new Size(139, 40);
+            btnSaveChanges.Size = new Size(138, 40);
             btnSaveChanges.TabIndex = 10;
             btnSaveChanges.Text = "Edit Profile";
             btnSaveChanges.Click += btnSaveChanges_Click;
             // 
-            // lblUsernameValue
+            // txtEmailValue
             // 
-            lblUsernameValue.AutoSize = false;
-            lblUsernameValue.BackColor = Color.Transparent;
-            lblUsernameValue.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblUsernameValue.ForeColor = Color.Red;
-            lblUsernameValue.Location = new Point(123, 529);
-            lblUsernameValue.Margin = new Padding(3, 4, 3, 4);
-            lblUsernameValue.Name = "lblUsernameValue";
-            lblUsernameValue.Size = new Size(400, 48);
-            lblUsernameValue.TabIndex = 9;
-            lblUsernameValue.Text = "1";
-            lblUsernameValue.TextAlignment = ContentAlignment.MiddleLeft;
-            lblUsernameValue.Click += lblUsernameValue_Click;
+            txtEmailValue.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtEmailValue.BorderRadius = 5;
+            txtEmailValue.CustomizableEdges = customizableEdges3;
+            txtEmailValue.DefaultText = "";
+            txtEmailValue.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtEmailValue.ForeColor = Color.Black;
+            txtEmailValue.Location = new Point(266, 542);
+            txtEmailValue.Name = "txtEmailValue";
+            txtEmailValue.PlaceholderText = "";
+            txtEmailValue.ReadOnly = true;
+            txtEmailValue.SelectedText = "";
+            txtEmailValue.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            txtEmailValue.Size = new Size(685, 40);
+            txtEmailValue.TabIndex = 28;
+            txtEmailValue.TabStop = false;
             // 
-            // lblContactNumberValue
+            // txtContactNumberValue
             // 
-            lblContactNumberValue.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblContactNumberValue.AutoSize = false;
-            lblContactNumberValue.BackColor = Color.Transparent;
-            lblContactNumberValue.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblContactNumberValue.ForeColor = Color.Red;
-            lblContactNumberValue.Location = new Point(449, 367);
-            lblContactNumberValue.Margin = new Padding(3, 4, 3, 4);
-            lblContactNumberValue.Name = "lblContactNumberValue";
-            lblContactNumberValue.Size = new Size(284, 48);
-            lblContactNumberValue.TabIndex = 7;
-            lblContactNumberValue.Text = "1";
-            lblContactNumberValue.TextAlignment = ContentAlignment.MiddleLeft;
+            txtContactNumberValue.BorderRadius = 5;
+            txtContactNumberValue.CustomizableEdges = customizableEdges5;
+            txtContactNumberValue.DefaultText = "";
+            txtContactNumberValue.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtContactNumberValue.ForeColor = Color.Black;
+            txtContactNumberValue.Location = new Point(270, 368);
+            txtContactNumberValue.Name = "txtContactNumberValue";
+            txtContactNumberValue.PlaceholderText = "";
+            txtContactNumberValue.ReadOnly = true;
+            txtContactNumberValue.SelectedText = "";
+            txtContactNumberValue.ShadowDecoration.CustomizableEdges = customizableEdges6;
+            txtContactNumberValue.Size = new Size(296, 40);
+            txtContactNumberValue.TabIndex = 25;
+            txtContactNumberValue.TabStop = false;
             // 
-            // lblAddressValue
+            // txtAddressValue
             // 
-            lblAddressValue.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            lblAddressValue.AutoSize = false;
-            lblAddressValue.BackColor = Color.Transparent;
-            lblAddressValue.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblAddressValue.ForeColor = Color.Red;
-            lblAddressValue.Location = new Point(123, 448);
-            lblAddressValue.Margin = new Padding(3, 4, 3, 4);
-            lblAddressValue.Name = "lblAddressValue";
-            lblAddressValue.Size = new Size(757, 48);
-            lblAddressValue.TabIndex = 8;
-            lblAddressValue.Text = "1";
-            lblAddressValue.TextAlignment = ContentAlignment.MiddleLeft;
+            txtAddressValue.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtAddressValue.BorderRadius = 5;
+            txtAddressValue.CustomizableEdges = customizableEdges7;
+            txtAddressValue.DefaultText = "";
+            txtAddressValue.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtAddressValue.ForeColor = Color.Black;
+            txtAddressValue.Location = new Point(270, 451);
+            txtAddressValue.Name = "txtAddressValue";
+            txtAddressValue.PlaceholderText = "";
+            txtAddressValue.ReadOnly = true;
+            txtAddressValue.SelectedText = "";
+            txtAddressValue.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            txtAddressValue.Size = new Size(681, 40);
+            txtAddressValue.TabIndex = 27;
+            txtAddressValue.TabStop = false;
             // 
-            // lblMiddleInitialValue
+            // txtMiddleNameValue
             // 
-            lblMiddleInitialValue.AutoSize = false;
-            lblMiddleInitialValue.BackColor = Color.Transparent;
-            lblMiddleInitialValue.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblMiddleInitialValue.ForeColor = Color.Red;
-            lblMiddleInitialValue.Location = new Point(123, 367);
-            lblMiddleInitialValue.Margin = new Padding(3, 4, 3, 4);
-            lblMiddleInitialValue.Name = "lblMiddleInitialValue";
-            lblMiddleInitialValue.Size = new Size(183, 48);
-            lblMiddleInitialValue.TabIndex = 5;
-            lblMiddleInitialValue.Text = "1";
-            lblMiddleInitialValue.TextAlignment = ContentAlignment.MiddleLeft;
+            txtMiddleNameValue.BorderRadius = 5;
+            txtMiddleNameValue.CustomizableEdges = customizableEdges9;
+            txtMiddleNameValue.DefaultText = "";
+            txtMiddleNameValue.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtMiddleNameValue.ForeColor = Color.Black;
+            txtMiddleNameValue.Location = new Point(270, 274);
+            txtMiddleNameValue.Name = "txtMiddleNameValue";
+            txtMiddleNameValue.PlaceholderText = "";
+            txtMiddleNameValue.ReadOnly = true;
+            txtMiddleNameValue.SelectedText = "";
+            txtMiddleNameValue.ShadowDecoration.CustomizableEdges = customizableEdges10;
+            txtMiddleNameValue.Size = new Size(300, 40);
+            txtMiddleNameValue.TabIndex = 22;
+            txtMiddleNameValue.TabStop = false;
             // 
-            // lblSuffixValue
+            // txtSuffixValue
             // 
-            lblSuffixValue.AutoSize = false;
-            lblSuffixValue.BackColor = Color.Transparent;
-            lblSuffixValue.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblSuffixValue.ForeColor = Color.Red;
-            lblSuffixValue.Location = new Point(742, 282);
-            lblSuffixValue.Margin = new Padding(3, 4, 3, 4);
-            lblSuffixValue.Name = "lblSuffixValue";
-            lblSuffixValue.Size = new Size(183, 48);
-            lblSuffixValue.TabIndex = 6;
-            lblSuffixValue.Text = "1";
-            lblSuffixValue.TextAlignment = ContentAlignment.MiddleLeft;
+            txtSuffixValue.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            txtSuffixValue.BorderRadius = 5;
+            txtSuffixValue.CustomizableEdges = customizableEdges11;
+            txtSuffixValue.DefaultText = "";
+            txtSuffixValue.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtSuffixValue.ForeColor = Color.Black;
+            txtSuffixValue.Location = new Point(651, 274);
+            txtSuffixValue.Name = "txtSuffixValue";
+            txtSuffixValue.PlaceholderText = "";
+            txtSuffixValue.ReadOnly = true;
+            txtSuffixValue.SelectedText = "";
+            txtSuffixValue.ShadowDecoration.CustomizableEdges = customizableEdges12;
+            txtSuffixValue.Size = new Size(115, 24);
+            txtSuffixValue.TabIndex = 23;
+            txtSuffixValue.TabStop = false;
             // 
-            // lblLastNameValue
+            // txtLastNameValue
             // 
-            lblLastNameValue.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblLastNameValue.AutoSize = false;
-            lblLastNameValue.BackColor = Color.Transparent;
-            lblLastNameValue.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblLastNameValue.ForeColor = Color.Red;
-            lblLastNameValue.Location = new Point(449, 286);
-            lblLastNameValue.Margin = new Padding(3, 4, 3, 4);
-            lblLastNameValue.Name = "lblLastNameValue";
-            lblLastNameValue.Size = new Size(262, 48);
-            lblLastNameValue.TabIndex = 3;
-            lblLastNameValue.Text = "1";
-            lblLastNameValue.TextAlignment = ContentAlignment.MiddleLeft;
+            txtLastNameValue.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            txtLastNameValue.BorderRadius = 5;
+            txtLastNameValue.CustomizableEdges = customizableEdges13;
+            txtLastNameValue.DefaultText = "";
+            txtLastNameValue.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtLastNameValue.ForeColor = Color.Black;
+            txtLastNameValue.Location = new Point(651, 178);
+            txtLastNameValue.Name = "txtLastNameValue";
+            txtLastNameValue.PlaceholderText = "";
+            txtLastNameValue.ReadOnly = true;
+            txtLastNameValue.SelectedText = "";
+            txtLastNameValue.ShadowDecoration.CustomizableEdges = customizableEdges14;
+            txtLastNameValue.Size = new Size(300, 40);
+            txtLastNameValue.TabIndex = 21;
+            txtLastNameValue.TabStop = false;
             // 
-            // lblFirstNameValue
+            // txtFirstNameValue
             // 
-            lblFirstNameValue.AutoSize = false;
-            lblFirstNameValue.BackColor = Color.Transparent;
-            lblFirstNameValue.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblFirstNameValue.ForeColor = Color.Red;
-            lblFirstNameValue.Location = new Point(238, 184);
-            lblFirstNameValue.Margin = new Padding(3, 4, 3, 4);
-            lblFirstNameValue.Name = "lblFirstNameValue";
-            lblFirstNameValue.Size = new Size(300, 48);
-            lblFirstNameValue.TabIndex = 1;
-            lblFirstNameValue.Text = "1";
-            lblFirstNameValue.TextAlignment = ContentAlignment.MiddleLeft;
+            txtFirstNameValue.BorderRadius = 5;
+            txtFirstNameValue.CustomizableEdges = customizableEdges15;
+            txtFirstNameValue.DefaultText = "";
+            txtFirstNameValue.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtFirstNameValue.ForeColor = Color.Black;
+            txtFirstNameValue.Location = new Point(270, 178);
+            txtFirstNameValue.Name = "txtFirstNameValue";
+            txtFirstNameValue.PlaceholderText = "";
+            txtFirstNameValue.ReadOnly = true;
+            txtFirstNameValue.SelectedText = "";
+            txtFirstNameValue.ShadowDecoration.CustomizableEdges = customizableEdges16;
+            txtFirstNameValue.Size = new Size(300, 40);
+            txtFirstNameValue.TabIndex = 20;
+            txtFirstNameValue.TabStop = false;
             // 
             // pnlDeleteAccount
             // 
+            pnlDeleteAccount.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlDeleteAccount.BorderColor = Color.Red;
             pnlDeleteAccount.BorderRadius = 5;
             pnlDeleteAccount.BorderThickness = 1;
             pnlDeleteAccount.Controls.Add(btnDeleteAccount);
             pnlDeleteAccount.Controls.Add(lblDeleteAccountDescription);
             pnlDeleteAccount.Controls.Add(lblDeleteAccountTitle);
-            pnlDeleteAccount.CustomizableEdges = customizableEdges5;
+            pnlDeleteAccount.CustomizableEdges = customizableEdges19;
             pnlDeleteAccount.FillColor = Color.Transparent;
-            pnlDeleteAccount.Location = new Point(25, 649);
+            pnlDeleteAccount.Location = new Point(25, 678);
             pnlDeleteAccount.Margin = new Padding(3, 4, 3, 4);
             pnlDeleteAccount.Name = "pnlDeleteAccount";
-            pnlDeleteAccount.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            pnlDeleteAccount.Size = new Size(940, 83);
+            pnlDeleteAccount.ShadowDecoration.CustomizableEdges = customizableEdges20;
+            pnlDeleteAccount.Size = new Size(940, 69);
             pnlDeleteAccount.TabIndex = 12;
             // 
             // btnDeleteAccount
@@ -320,7 +365,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnDeleteAccount.BorderColor = Color.Red;
             btnDeleteAccount.BorderRadius = 5;
             btnDeleteAccount.BorderThickness = 1;
-            btnDeleteAccount.CustomizableEdges = customizableEdges3;
+            btnDeleteAccount.CustomizableEdges = customizableEdges17;
             btnDeleteAccount.DisabledState.BorderColor = Color.DarkGray;
             btnDeleteAccount.DisabledState.CustomBorderColor = Color.DarkGray;
             btnDeleteAccount.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -328,10 +373,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnDeleteAccount.FillColor = Color.Transparent;
             btnDeleteAccount.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnDeleteAccount.ForeColor = Color.Red;
-            btnDeleteAccount.Location = new Point(781, 21);
+            btnDeleteAccount.Location = new Point(788, 14);
             btnDeleteAccount.Margin = new Padding(3, 4, 3, 4);
             btnDeleteAccount.Name = "btnDeleteAccount";
-            btnDeleteAccount.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            btnDeleteAccount.ShadowDecoration.CustomizableEdges = customizableEdges18;
             btnDeleteAccount.Size = new Size(138, 40);
             btnDeleteAccount.TabIndex = 13;
             btnDeleteAccount.Text = "Delete Account";
@@ -342,7 +387,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblDeleteAccountDescription.AutoSize = false;
             lblDeleteAccountDescription.BackColor = Color.Transparent;
             lblDeleteAccountDescription.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblDeleteAccountDescription.Location = new Point(23, 43);
+            lblDeleteAccountDescription.Location = new Point(23, 40);
             lblDeleteAccountDescription.Margin = new Padding(3, 4, 3, 4);
             lblDeleteAccountDescription.Name = "lblDeleteAccountDescription";
             lblDeleteAccountDescription.Size = new Size(518, 23);
@@ -353,7 +398,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblDeleteAccountTitle.BackColor = Color.Transparent;
             lblDeleteAccountTitle.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblDeleteAccountTitle.Location = new Point(23, 15);
+            lblDeleteAccountTitle.Location = new Point(23, 12);
             lblDeleteAccountTitle.Margin = new Padding(3, 4, 3, 4);
             lblDeleteAccountTitle.Name = "lblDeleteAccountTitle";
             lblDeleteAccountTitle.Size = new Size(202, 20);
@@ -363,40 +408,114 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // picProfile
             // 
             picProfile.BorderStyle = BorderStyle.FixedSingle;
-            picProfile.CustomizableEdges = customizableEdges7;
+            picProfile.CustomizableEdges = customizableEdges21;
             picProfile.FillColor = Color.DimGray;
             picProfile.ImageRotate = 0F;
-            picProfile.Location = new Point(29, 130);
+            picProfile.Location = new Point(31, 150);
             picProfile.Name = "picProfile";
-            picProfile.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            picProfile.ShadowDecoration.CustomizableEdges = customizableEdges22;
             picProfile.Size = new Size(194, 199);
             picProfile.SizeMode = PictureBoxSizeMode.Zoom;
             picProfile.TabIndex = 13;
             picProfile.TabStop = false;
+            // 
+            // lblPersonalInformation
+            // 
+            lblPersonalInformation.BackColor = Color.Transparent;
+            lblPersonalInformation.Font = new Font("Arial", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPersonalInformation.ForeColor = Color.FromArgb(18, 52, 86);
+            lblPersonalInformation.Location = new Point(270, 115);
+            lblPersonalInformation.Name = "lblPersonalInformation";
+            lblPersonalInformation.Size = new Size(197, 24);
+            lblPersonalInformation.TabIndex = 30;
+            lblPersonalInformation.Text = "Personal Information";
+            // 
+            // lblSex
+            // 
+            lblSex.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblSex.BackColor = Color.Transparent;
+            lblSex.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblSex.Location = new Point(836, 242);
+            lblSex.Name = "lblSex";
+            lblSex.Size = new Size(27, 17);
+            lblSex.TabIndex = 31;
+            lblSex.Text = "Sex";
+            // 
+            // lblDateOfBirth
+            // 
+            lblDateOfBirth.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblDateOfBirth.BackColor = Color.Transparent;
+            lblDateOfBirth.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblDateOfBirth.Location = new Point(651, 339);
+            lblDateOfBirth.Name = "lblDateOfBirth";
+            lblDateOfBirth.Size = new Size(84, 17);
+            lblDateOfBirth.TabIndex = 32;
+            lblDateOfBirth.Text = "Date of Birth";
+            // 
+            // txtSexValue
+            // 
+            txtSexValue.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            txtSexValue.BorderRadius = 5;
+            txtSexValue.CustomizableEdges = customizableEdges23;
+            txtSexValue.DefaultText = "";
+            txtSexValue.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtSexValue.ForeColor = Color.Black;
+            txtSexValue.Location = new Point(836, 274);
+            txtSexValue.Name = "txtSexValue";
+            txtSexValue.PlaceholderText = "";
+            txtSexValue.ReadOnly = true;
+            txtSexValue.SelectedText = "";
+            txtSexValue.ShadowDecoration.CustomizableEdges = customizableEdges24;
+            txtSexValue.Size = new Size(115, 24);
+            txtSexValue.TabIndex = 24;
+            txtSexValue.TabStop = false;
+            // 
+            // txtDateOfBirthValue
+            // 
+            txtDateOfBirthValue.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            txtDateOfBirthValue.BorderRadius = 5;
+            txtDateOfBirthValue.CustomizableEdges = customizableEdges25;
+            txtDateOfBirthValue.DefaultText = "";
+            txtDateOfBirthValue.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtDateOfBirthValue.ForeColor = Color.Black;
+            txtDateOfBirthValue.Location = new Point(649, 368);
+            txtDateOfBirthValue.Name = "txtDateOfBirthValue";
+            txtDateOfBirthValue.PlaceholderText = "";
+            txtDateOfBirthValue.ReadOnly = true;
+            txtDateOfBirthValue.SelectedText = "";
+            txtDateOfBirthValue.ShadowDecoration.CustomizableEdges = customizableEdges26;
+            txtDateOfBirthValue.Size = new Size(302, 40);
+            txtDateOfBirthValue.TabIndex = 26;
+            txtDateOfBirthValue.TabStop = false;
             // 
             // ResidentProfileControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
+            Controls.Add(lblPersonalInformation);
+            Controls.Add(lblSex);
+            Controls.Add(lblDateOfBirth);
+            Controls.Add(txtSexValue);
+            Controls.Add(txtDateOfBirthValue);
             Controls.Add(picProfile);
             Controls.Add(pnlDeleteAccount);
-            Controls.Add(lblFirstNameValue);
-            Controls.Add(lblLastNameValue);
-            Controls.Add(lblMiddleInitialValue);
-            Controls.Add(lblSuffixValue);
+            Controls.Add(txtFirstNameValue);
+            Controls.Add(txtLastNameValue);
+            Controls.Add(txtMiddleNameValue);
+            Controls.Add(txtSuffixValue);
             Controls.Add(pnlHeader);
-            Controls.Add(lblContactNumberValue);
+            Controls.Add(txtContactNumberValue);
             Controls.Add(lblAddress);
-            Controls.Add(lblAddressValue);
+            Controls.Add(txtAddressValue);
             Controls.Add(lblFirstName);
             Controls.Add(lblLastName);
-            Controls.Add(lblMiddleInitial);
+            Controls.Add(lblMiddleName);
             Controls.Add(lblSuffix);
             Controls.Add(lblContactNumber);
-            Controls.Add(lblUsername);
+            Controls.Add(lblEmail);
             Controls.Add(btnSaveChanges);
-            Controls.Add(lblUsernameValue);
+            Controls.Add(txtEmailValue);
             Margin = new Padding(3, 4, 3, 4);
             Name = "ResidentProfileControl";
             Size = new Size(1000, 761);
@@ -410,26 +529,30 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             PerformLayout();
         }
 
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblUsername;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblEmail;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblContactNumber;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblAddress;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblMiddleInitial;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblMiddleName;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblSuffix;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblLastName;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblFirstName;
         private Guna.UI2.WinForms.Guna2Button btnSaveChanges;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblUsernameValue;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblContactNumberValue;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblAddressValue;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblMiddleInitialValue;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblSuffixValue;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblLastNameValue;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblFirstNameValue;
+        private Guna.UI2.WinForms.Guna2TextBox txtEmailValue;
+        private Guna.UI2.WinForms.Guna2TextBox txtContactNumberValue;
+        private Guna.UI2.WinForms.Guna2TextBox txtAddressValue;
+        private Guna.UI2.WinForms.Guna2TextBox txtMiddleNameValue;
+        private Guna.UI2.WinForms.Guna2TextBox txtSuffixValue;
+        private Guna.UI2.WinForms.Guna2TextBox txtLastNameValue;
+        private Guna.UI2.WinForms.Guna2TextBox txtFirstNameValue;
         private Guna.UI2.WinForms.Guna2Panel pnlDeleteAccount;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblDeleteAccountDescription;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblDeleteAccountTitle;
         private Guna.UI2.WinForms.Guna2Button btnDeleteAccount;
-        private PictureBox pictureBox1;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblPersonalInformation;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblSex;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblDateOfBirth;
+        private Guna.UI2.WinForms.Guna2TextBox txtSexValue;
+        private Guna.UI2.WinForms.Guna2TextBox txtDateOfBirthValue;
         private Guna.UI2.WinForms.Guna2PictureBox picProfile;
     }
 }

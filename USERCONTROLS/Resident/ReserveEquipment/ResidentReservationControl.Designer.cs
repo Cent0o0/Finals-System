@@ -44,7 +44,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlWelcome.Location = new Point(0, 0);
             pnlWelcome.Margin = new Padding(3, 4, 3, 4);
             pnlWelcome.Name = "pnlWelcome";
-            pnlWelcome.Size = new Size(1003, 107);
+            pnlWelcome.Size = new Size(1000, 107);
             pnlWelcome.TabIndex = 9;
             // 
             // guna2HtmlLabel1
@@ -72,6 +72,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // flpEquipmentContainer
             // 
+            flpEquipmentContainer.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            flpEquipmentContainer.AutoScroll = true;
             flpEquipmentContainer.Location = new Point(25, 115);
             flpEquipmentContainer.Margin = new Padding(3, 4, 3, 4);
             flpEquipmentContainer.Name = "flpEquipmentContainer";

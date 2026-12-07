@@ -58,7 +58,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
-                    string query = "UPDATE dbo.Residents SET PasswordHash = @PasswordHash WHERE ResidentID = @ResidentID";
+                    const string query = @"UPDATE u SET PasswordHash = @PasswordHash
+                        FROM dbo.Users AS u JOIN dbo.Residents AS r ON r.UserID = u.UserID
+                        WHERE r.ResidentID = @ResidentID AND u.Role = 'resident' AND u.IsActive = 1
+                        AND u.PasswordHash NOT LIKE 'pbkdf2-sha256$%'";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -68,7 +71,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                         if (updatedResidents != 1)
                         {
-                            MessageBox.Show("The account could not be found. Please start password recovery again.", "Account Not Found");
+                            MessageBox.Show("The account could not be found. Please start password recovery again.", "Password Reset");
                             return;
                         }
                     }

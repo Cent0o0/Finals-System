@@ -70,16 +70,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlBusinessCertificate = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             btnRequestBusiness = new Guna.UI2.WinForms.Guna2Button();
             guna2HtmlLabel6 = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            pnlNoObjection = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
-            btnRequestNoObjection = new Guna.UI2.WinForms.Guna2Button();
-            guna2HtmlLabel7 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            pnlFirstTimeJobSeeker = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
+            btnRequestFirstTimeJobSeeker = new Guna.UI2.WinForms.Guna2Button();
+            lblFirstTimeJobSeeker = new Guna.UI2.WinForms.Guna2HtmlLabel();
             pnlWelcome.SuspendLayout();
             pnlBarangayClearance.SuspendLayout();
             pnlResidency.SuspendLayout();
             pnlIndigency.SuspendLayout();
             pnlGoodMoral.SuspendLayout();
             pnlBusinessCertificate.SuspendLayout();
-            pnlNoObjection.SuspendLayout();
+            pnlFirstTimeJobSeeker.SuspendLayout();
             SuspendLayout();
             // 
             // pnlWelcome
@@ -390,67 +390,67 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2HtmlLabel6.Text = "Certificate for Business";
             guna2HtmlLabel6.TextAlignment = ContentAlignment.MiddleLeft;
             // 
-            // pnlNoObjection
-            // 
-            pnlNoObjection.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            pnlNoObjection.BackColor = Color.White;
-            pnlNoObjection.BorderRadius = 10;
-            pnlNoObjection.BorderThickness = 1;
-            pnlNoObjection.Controls.Add(btnRequestNoObjection);
-            pnlNoObjection.Controls.Add(guna2HtmlLabel7);
-            pnlNoObjection.CustomizableEdges = customizableEdges23;
-            pnlNoObjection.FillColor = Color.Gainsboro;
-            pnlNoObjection.FillColor2 = Color.Gainsboro;
-            pnlNoObjection.FillColor3 = Color.Gainsboro;
-            pnlNoObjection.FillColor4 = Color.Gainsboro;
-            pnlNoObjection.Location = new Point(677, 460);
-            pnlNoObjection.Margin = new Padding(3, 4, 3, 4);
-            pnlNoObjection.Name = "pnlNoObjection";
-            pnlNoObjection.ShadowDecoration.CustomizableEdges = customizableEdges24;
-            pnlNoObjection.Size = new Size(300, 230);
-            pnlNoObjection.TabIndex = 8;
-            pnlNoObjection.Paint += pnlNoObjection_Paint;
-            // 
-            // btnRequestNoObjection
-            // 
-            btnRequestNoObjection.Anchor = AnchorStyles.None;
-            btnRequestNoObjection.BackColor = Color.Transparent;
-            btnRequestNoObjection.BorderRadius = 5;
-            btnRequestNoObjection.CustomizableEdges = customizableEdges21;
-            btnRequestNoObjection.DisabledState.BorderColor = Color.DarkGray;
-            btnRequestNoObjection.DisabledState.CustomBorderColor = Color.DarkGray;
-            btnRequestNoObjection.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
-            btnRequestNoObjection.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            btnRequestNoObjection.FillColor = Color.FromArgb(18, 52, 86);
-            btnRequestNoObjection.Font = new Font("Arial", 9.75F);
-            btnRequestNoObjection.ForeColor = Color.White;
-            btnRequestNoObjection.Location = new Point(58, 145);
-            btnRequestNoObjection.Margin = new Padding(3, 4, 3, 4);
-            btnRequestNoObjection.Name = "btnRequestNoObjection";
-            btnRequestNoObjection.ShadowDecoration.CustomizableEdges = customizableEdges22;
-            btnRequestNoObjection.Size = new Size(184, 37);
-            btnRequestNoObjection.TabIndex = 5;
-            btnRequestNoObjection.Text = "Request Certificate";
-            btnRequestNoObjection.Click += btnRequestNoObjection_Click;
-            // 
-            // guna2HtmlLabel7
-            // 
-            guna2HtmlLabel7.AutoSize = false;
-            guna2HtmlLabel7.BackColor = Color.Transparent;
-            guna2HtmlLabel7.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel7.Location = new Point(17, 31);
-            guna2HtmlLabel7.Margin = new Padding(3, 4, 3, 4);
-            guna2HtmlLabel7.Name = "guna2HtmlLabel7";
-            guna2HtmlLabel7.Size = new Size(224, 53);
-            guna2HtmlLabel7.TabIndex = 3;
-            guna2HtmlLabel7.Text = "Certificate of No Objection";
-            guna2HtmlLabel7.TextAlignment = ContentAlignment.MiddleLeft;
+            // pnlFirstTimeJobSeeker
+            //
+            pnlFirstTimeJobSeeker.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            pnlFirstTimeJobSeeker.BackColor = Color.White;
+            pnlFirstTimeJobSeeker.BorderRadius = 10;
+            pnlFirstTimeJobSeeker.BorderThickness = 1;
+            pnlFirstTimeJobSeeker.Controls.Add(btnRequestFirstTimeJobSeeker);
+            pnlFirstTimeJobSeeker.Controls.Add(lblFirstTimeJobSeeker);
+            pnlFirstTimeJobSeeker.CustomizableEdges = customizableEdges23;
+            pnlFirstTimeJobSeeker.FillColor = Color.Gainsboro;
+            pnlFirstTimeJobSeeker.FillColor2 = Color.Gainsboro;
+            pnlFirstTimeJobSeeker.FillColor3 = Color.Gainsboro;
+            pnlFirstTimeJobSeeker.FillColor4 = Color.Gainsboro;
+            pnlFirstTimeJobSeeker.Location = new Point(677, 460);
+            pnlFirstTimeJobSeeker.Margin = new Padding(3, 4, 3, 4);
+            pnlFirstTimeJobSeeker.Name = "pnlFirstTimeJobSeeker";
+            pnlFirstTimeJobSeeker.ShadowDecoration.CustomizableEdges = customizableEdges24;
+            pnlFirstTimeJobSeeker.Size = new Size(300, 230);
+            pnlFirstTimeJobSeeker.TabIndex = 8;
+            pnlFirstTimeJobSeeker.Paint += pnlFirstTimeJobSeeker_Paint;
+            //
+            // btnRequestFirstTimeJobSeeker
+            //
+            btnRequestFirstTimeJobSeeker.Anchor = AnchorStyles.None;
+            btnRequestFirstTimeJobSeeker.BackColor = Color.Transparent;
+            btnRequestFirstTimeJobSeeker.BorderRadius = 5;
+            btnRequestFirstTimeJobSeeker.CustomizableEdges = customizableEdges21;
+            btnRequestFirstTimeJobSeeker.DisabledState.BorderColor = Color.DarkGray;
+            btnRequestFirstTimeJobSeeker.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnRequestFirstTimeJobSeeker.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnRequestFirstTimeJobSeeker.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnRequestFirstTimeJobSeeker.FillColor = Color.FromArgb(18, 52, 86);
+            btnRequestFirstTimeJobSeeker.Font = new Font("Arial", 9.75F);
+            btnRequestFirstTimeJobSeeker.ForeColor = Color.White;
+            btnRequestFirstTimeJobSeeker.Location = new Point(58, 145);
+            btnRequestFirstTimeJobSeeker.Margin = new Padding(3, 4, 3, 4);
+            btnRequestFirstTimeJobSeeker.Name = "btnRequestFirstTimeJobSeeker";
+            btnRequestFirstTimeJobSeeker.ShadowDecoration.CustomizableEdges = customizableEdges22;
+            btnRequestFirstTimeJobSeeker.Size = new Size(184, 37);
+            btnRequestFirstTimeJobSeeker.TabIndex = 5;
+            btnRequestFirstTimeJobSeeker.Text = "Request Certificate";
+            btnRequestFirstTimeJobSeeker.Click += btnRequestFirstTimeJobSeeker_Click;
+            //
+            // lblFirstTimeJobSeeker
+            //
+            lblFirstTimeJobSeeker.AutoSize = false;
+            lblFirstTimeJobSeeker.BackColor = Color.Transparent;
+            lblFirstTimeJobSeeker.Font = new Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblFirstTimeJobSeeker.Location = new Point(17, 31);
+            lblFirstTimeJobSeeker.Margin = new Padding(3, 4, 3, 4);
+            lblFirstTimeJobSeeker.Name = "lblFirstTimeJobSeeker";
+            lblFirstTimeJobSeeker.Size = new Size(266, 53);
+            lblFirstTimeJobSeeker.TabIndex = 3;
+            lblFirstTimeJobSeeker.Text = "Certificate of First-Time Job Seeker";
+            lblFirstTimeJobSeeker.TextAlignment = ContentAlignment.MiddleLeft;
             // 
             // ResidentCertificateControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(pnlNoObjection);
+            Controls.Add(pnlFirstTimeJobSeeker);
             Controls.Add(pnlBusinessCertificate);
             Controls.Add(pnlGoodMoral);
             Controls.Add(pnlIndigency);
@@ -467,7 +467,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlIndigency.ResumeLayout(false);
             pnlGoodMoral.ResumeLayout(false);
             pnlBusinessCertificate.ResumeLayout(false);
-            pnlNoObjection.ResumeLayout(false);
+            pnlFirstTimeJobSeeker.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -490,8 +490,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private Guna.UI2.WinForms.Guna2CustomGradientPanel pnlBusinessCertificate;
         private Guna.UI2.WinForms.Guna2Button btnRequestBusiness;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel6;
-        private Guna.UI2.WinForms.Guna2CustomGradientPanel pnlNoObjection;
-        private Guna.UI2.WinForms.Guna2Button btnRequestNoObjection;
-        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel7;
+        private Guna.UI2.WinForms.Guna2CustomGradientPanel pnlFirstTimeJobSeeker;
+        private Guna.UI2.WinForms.Guna2Button btnRequestFirstTimeJobSeeker;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblFirstTimeJobSeeker;
     }
 }

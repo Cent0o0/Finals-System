@@ -45,8 +45,6 @@
             colDateRequested = new DataGridViewTextBoxColumn();
             colStatus = new DataGridViewTextBoxColumn();
             btnView = new DataGridViewButtonColumn();
-            btnEdit = new DataGridViewButtonColumn();
-            btnCancel = new DataGridViewButtonColumn();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvTrackRequests).BeginInit();
             SuspendLayout();
@@ -59,7 +57,7 @@
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(1000, 80);
+            pnlHeader.Size = new Size(1000, 107);
             pnlHeader.TabIndex = 1;
             // 
             // lblTitle
@@ -67,7 +65,7 @@
             lblTitle.BackColor = Color.Transparent;
             lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold);
             lblTitle.ForeColor = Color.Black;
-            lblTitle.Location = new Point(23, 16);
+            lblTitle.Location = new Point(23, 27);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(193, 34);
             lblTitle.TabIndex = 0;
@@ -77,7 +75,7 @@
             // 
             lblSubtitle.BackColor = Color.Transparent;
             lblSubtitle.Font = new Font("Arial", 9.75F);
-            lblSubtitle.Location = new Point(25, 53);
+            lblSubtitle.Location = new Point(25, 72);
             lblSubtitle.Name = "lblSubtitle";
             lblSubtitle.Size = new Size(514, 18);
             lblSubtitle.TabIndex = 1;
@@ -98,12 +96,12 @@
             txtSearchRequest.Font = new Font("Arial", 10F);
             txtSearchRequest.ForeColor = Color.Black;
             txtSearchRequest.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtSearchRequest.Location = new Point(25, 106);
+            txtSearchRequest.Location = new Point(25, 133);
             txtSearchRequest.Margin = new Padding(3, 4, 3, 4);
             txtSearchRequest.MaxLength = 200;
             txtSearchRequest.Name = "txtSearchRequest";
             txtSearchRequest.PlaceholderForeColor = SystemColors.ActiveBorder;
-            txtSearchRequest.PlaceholderText = "Search by ID, name, username, or contact number...";
+            txtSearchRequest.PlaceholderText = "Search by reference ID or request type...";
             txtSearchRequest.SelectedText = "";
             txtSearchRequest.ShadowDecoration.CustomizableEdges = customizableEdges2;
             txtSearchRequest.Size = new Size(950, 36);
@@ -115,7 +113,7 @@
             lblNoResults.AutoSize = false;
             lblNoResults.BackColor = Color.White;
             lblNoResults.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblNoResults.Location = new Point(349, 440);
+            lblNoResults.Location = new Point(349, 454);
             lblNoResults.Name = "lblNoResults";
             lblNoResults.Size = new Size(266, 51);
             lblNoResults.TabIndex = 19;
@@ -142,7 +140,7 @@
             dgvTrackRequests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvTrackRequests.ColumnHeadersHeight = 35;
             dgvTrackRequests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dgvTrackRequests.Columns.AddRange(new DataGridViewColumn[] { ReferenceID, colRequestType, colDateRequested, colStatus, btnView, btnEdit, btnCancel });
+            dgvTrackRequests.Columns.AddRange(new DataGridViewColumn[] { ReferenceID, colRequestType, colDateRequested, colStatus, btnView });
             dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = Color.White;
             dataGridViewCellStyle4.Font = new Font("Arial", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -153,14 +151,14 @@
             dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
             dgvTrackRequests.DefaultCellStyle = dataGridViewCellStyle4;
             dgvTrackRequests.GridColor = Color.FromArgb(226, 232, 240);
-            dgvTrackRequests.Location = new Point(25, 162);
+            dgvTrackRequests.Location = new Point(25, 189);
             dgvTrackRequests.MultiSelect = false;
             dgvTrackRequests.Name = "dgvTrackRequests";
             dgvTrackRequests.ReadOnly = true;
             dgvTrackRequests.RowHeadersVisible = false;
             dgvTrackRequests.RowHeadersWidth = 51;
             dgvTrackRequests.RowTemplate.Height = 30;
-            dgvTrackRequests.Size = new Size(950, 538);
+            dgvTrackRequests.Size = new Size(950, 511);
             dgvTrackRequests.TabIndex = 20;
             dgvTrackRequests.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
             dgvTrackRequests.ThemeStyle.GridColor = Color.FromArgb(226, 232, 240);
@@ -225,26 +223,6 @@
             btnView.Text = "View";
             btnView.UseColumnTextForButtonValue = true;
             // 
-            // btnEdit
-            // 
-            btnEdit.FillWeight = 30F;
-            btnEdit.FlatStyle = FlatStyle.Flat;
-            btnEdit.HeaderText = "Edit";
-            btnEdit.Name = "btnEdit";
-            btnEdit.ReadOnly = true;
-            btnEdit.Text = "Edit";
-            btnEdit.UseColumnTextForButtonValue = true;
-            //
-            // btnCancel
-            // 
-            btnCancel.FillWeight = 30F;
-            btnCancel.FlatStyle = FlatStyle.Flat;
-            btnCancel.HeaderText = "Cancel";
-            btnCancel.Name = "btnCancel";
-            btnCancel.ReadOnly = true;
-            btnCancel.Text = "Cancel";
-            btnCancel.UseColumnTextForButtonValue = true;
-            //
             // TrackRequestControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -274,7 +252,5 @@
         private DataGridViewTextBoxColumn colDateRequested;
         private DataGridViewTextBoxColumn colStatus;
         private DataGridViewButtonColumn btnView;
-        private DataGridViewButtonColumn btnEdit;
-        private DataGridViewButtonColumn btnCancel;
     }
 }

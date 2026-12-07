@@ -1,35 +1,32 @@
-using System.Drawing;
-using System.Windows.Forms;
-
 namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 {
     partial class CertificateOfResidencyControl
     {
-        private System.ComponentModel.IContainer components = null;
         private Panel pnlHeader;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblTitle;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblSubtitle;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblRequiredInstruction;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblPersonalInformation;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblFullName;
-        private Guna.UI2.WinForms.Guna2TextBox txtFullName;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblDateStartedResiding;
-        private DateTimePicker dtpDateStartedResiding;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblAddress;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblContactNumber;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblResidencyInformation;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblResidencyStart;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblLengthOfResidency;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblRequestInformation;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblPurpose;
-        private ComboBox cmbPurpose;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblOtherPurpose;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblRemarks;
+        private Guna.UI2.WinForms.Guna2TextBox txtFullName;
+        private Guna.UI2.WinForms.Guna2TextBox txtAddress;
+        private Guna.UI2.WinForms.Guna2TextBox txtContactNumber;
+        private Guna.UI2.WinForms.Guna2DateTimePicker dtpResidencyStart;
+        private Guna.UI2.WinForms.Guna2TextBox txtLengthOfResidency;
+        private Guna.UI2.WinForms.Guna2ComboBox cmbPurpose;
         private Guna.UI2.WinForms.Guna2TextBox txtOtherPurpose;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblAdditionalRemarks;
-        private Guna.UI2.WinForms.Guna2TextBox txtAdditionalRemarks;
-        private Guna.UI2.WinForms.Guna2Button btnSubmitRequest;
-
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-
-            base.Dispose(disposing);
-        }
+        private Guna.UI2.WinForms.Guna2TextBox txtRemarks;
+        private Guna.UI2.WinForms.Guna2Button btnBack;
+        private Guna.UI2.WinForms.Guna2Button btnSubmit;
 
         private void InitializeComponent()
         {
@@ -41,68 +38,196 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges19 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             pnlHeader = new Panel();
-            lblTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblRequiredInstruction = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblSubtitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblPersonalInformation = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblFullName = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            txtFullName = new Guna.UI2.WinForms.Guna2TextBox();
-            lblDateStartedResiding = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            dtpDateStartedResiding = new DateTimePicker();
+            lblAddress = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblContactNumber = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblResidencyInformation = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblResidencyStart = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblLengthOfResidency = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblRequestInformation = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblPurpose = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            cmbPurpose = new ComboBox();
             lblOtherPurpose = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblRemarks = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            txtFullName = new Guna.UI2.WinForms.Guna2TextBox();
+            txtAddress = new Guna.UI2.WinForms.Guna2TextBox();
+            txtContactNumber = new Guna.UI2.WinForms.Guna2TextBox();
+            dtpResidencyStart = new Guna.UI2.WinForms.Guna2DateTimePicker();
+            txtLengthOfResidency = new Guna.UI2.WinForms.Guna2TextBox();
+            cmbPurpose = new Guna.UI2.WinForms.Guna2ComboBox();
             txtOtherPurpose = new Guna.UI2.WinForms.Guna2TextBox();
-            lblAdditionalRemarks = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            txtAdditionalRemarks = new Guna.UI2.WinForms.Guna2TextBox();
-            btnSubmitRequest = new Guna.UI2.WinForms.Guna2Button();
+            txtRemarks = new Guna.UI2.WinForms.Guna2TextBox();
+            btnBack = new Guna.UI2.WinForms.Guna2Button();
+            btnSubmit = new Guna.UI2.WinForms.Guna2Button();
             pnlHeader.SuspendLayout();
             SuspendLayout();
             // 
             // pnlHeader
             // 
+            pnlHeader.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlHeader.BackColor = Color.FromArgb(234, 245, 245);
-            pnlHeader.Controls.Add(lblTitle);
+            pnlHeader.Controls.Add(lblRequiredInstruction);
             pnlHeader.Controls.Add(lblSubtitle);
-            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Controls.Add(lblTitle);
             pnlHeader.Location = new Point(0, 0);
-            pnlHeader.Margin = new Padding(3, 5, 3, 5);
+            pnlHeader.Margin = new Padding(3, 4, 3, 4);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(1000, 107);
+            pnlHeader.Size = new Size(1000, 84);
             pnlHeader.TabIndex = 0;
             // 
-            // lblTitle
+            // lblRequiredInstruction
             // 
-            lblTitle.BackColor = Color.Transparent;
-            lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold);
-            lblTitle.ForeColor = Color.Black;
-            lblTitle.Location = new Point(23, 21);
-            lblTitle.Margin = new Padding(3, 5, 3, 5);
-            lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(850, 34);
-            lblTitle.TabIndex = 0;
-            lblTitle.Text = "Certificate of Residency";
+            lblRequiredInstruction.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblRequiredInstruction.BackColor = Color.Transparent;
+            lblRequiredInstruction.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblRequiredInstruction.Location = new Point(760, 53);
+            lblRequiredInstruction.Name = "lblRequiredInstruction";
+            lblRequiredInstruction.Size = new Size(197, 18);
+            lblRequiredInstruction.TabIndex = 2;
+            lblRequiredInstruction.Text = "Fields marked with * are required.";
             // 
             // lblSubtitle
             // 
             lblSubtitle.BackColor = Color.Transparent;
-            lblSubtitle.Font = new Font("Arial", 9.75F);
-            lblSubtitle.Location = new Point(25, 71);
-            lblSubtitle.Margin = new Padding(3, 5, 3, 5);
+            lblSubtitle.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblSubtitle.Location = new Point(34, 53);
+            lblSubtitle.Margin = new Padding(3, 4, 3, 4);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(900, 20);
+            lblSubtitle.Size = new Size(402, 18);
             lblSubtitle.TabIndex = 1;
-            lblSubtitle.Text = "Review your name and complete the residency request details.";
+            lblSubtitle.Text = "Complete the information below to request a Certificate of Residency.";
+            // 
+            // lblTitle
+            // 
+            lblTitle.BackColor = Color.Transparent;
+            lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitle.ForeColor = Color.FromArgb(18, 52, 86);
+            lblTitle.Location = new Point(34, 18);
+            lblTitle.Margin = new Padding(3, 4, 3, 4);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(316, 34);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "Certificate of Residency";
+            // 
+            // lblPersonalInformation
+            // 
+            lblPersonalInformation.BackColor = Color.Transparent;
+            lblPersonalInformation.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblPersonalInformation.Location = new Point(34, 99);
+            lblPersonalInformation.Name = "lblPersonalInformation";
+            lblPersonalInformation.Size = new Size(162, 21);
+            lblPersonalInformation.TabIndex = 1;
+            lblPersonalInformation.Text = "Personal Information";
             // 
             // lblFullName
             // 
             lblFullName.BackColor = Color.Transparent;
-            lblFullName.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblFullName.Location = new Point(62, 144);
-            lblFullName.Margin = new Padding(3, 5, 3, 5);
+            lblFullName.Location = new Point(34, 128);
             lblFullName.Name = "lblFullName";
-            lblFullName.Size = new Size(71, 20);
-            lblFullName.TabIndex = 1;
+            lblFullName.Size = new Size(57, 17);
+            lblFullName.TabIndex = 2;
             lblFullName.Text = "Full Name";
+            // 
+            // lblAddress
+            // 
+            lblAddress.BackColor = Color.Transparent;
+            lblAddress.Location = new Point(34, 194);
+            lblAddress.Name = "lblAddress";
+            lblAddress.Size = new Size(142, 17);
+            lblAddress.TabIndex = 3;
+            lblAddress.Text = "Complete Address / Purok";
+            // 
+            // lblContactNumber
+            // 
+            lblContactNumber.BackColor = Color.Transparent;
+            lblContactNumber.Location = new Point(676, 128);
+            lblContactNumber.Name = "lblContactNumber";
+            lblContactNumber.Size = new Size(92, 17);
+            lblContactNumber.TabIndex = 4;
+            lblContactNumber.Text = "Contact Number";
+            // 
+            // lblResidencyInformation
+            // 
+            lblResidencyInformation.BackColor = Color.Transparent;
+            lblResidencyInformation.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblResidencyInformation.Location = new Point(34, 266);
+            lblResidencyInformation.Name = "lblResidencyInformation";
+            lblResidencyInformation.Size = new Size(175, 21);
+            lblResidencyInformation.TabIndex = 5;
+            lblResidencyInformation.Text = "Residency Information";
+            // 
+            // lblResidencyStart
+            // 
+            lblResidencyStart.BackColor = Color.Transparent;
+            lblResidencyStart.Location = new Point(34, 298);
+            lblResidencyStart.Name = "lblResidencyStart";
+            lblResidencyStart.Size = new Size(87, 17);
+            lblResidencyStart.TabIndex = 6;
+            lblResidencyStart.Text = "Resident Since *";
+            // 
+            // lblLengthOfResidency
+            // 
+            lblLengthOfResidency.BackColor = Color.Transparent;
+            lblLengthOfResidency.Location = new Point(516, 298);
+            lblLengthOfResidency.Name = "lblLengthOfResidency";
+            lblLengthOfResidency.Size = new Size(110, 17);
+            lblLengthOfResidency.TabIndex = 7;
+            lblLengthOfResidency.Text = "Length of Residency";
+            // 
+            // lblRequestInformation
+            // 
+            lblRequestInformation.BackColor = Color.Transparent;
+            lblRequestInformation.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblRequestInformation.Location = new Point(34, 374);
+            lblRequestInformation.Name = "lblRequestInformation";
+            lblRequestInformation.Size = new Size(158, 21);
+            lblRequestInformation.TabIndex = 8;
+            lblRequestInformation.Text = "Request Information";
+            // 
+            // lblPurpose
+            // 
+            lblPurpose.BackColor = Color.Transparent;
+            lblPurpose.Location = new Point(34, 406);
+            lblPurpose.Name = "lblPurpose";
+            lblPurpose.Size = new Size(113, 17);
+            lblPurpose.TabIndex = 9;
+            lblPurpose.Text = "Purpose of Request *";
+            // 
+            // lblOtherPurpose
+            // 
+            lblOtherPurpose.BackColor = Color.Transparent;
+            lblOtherPurpose.Location = new Point(516, 406);
+            lblOtherPurpose.Name = "lblOtherPurpose";
+            lblOtherPurpose.Size = new Size(84, 17);
+            lblOtherPurpose.TabIndex = 10;
+            lblOtherPurpose.Text = "Please specify *";
+            lblOtherPurpose.Visible = false;
+            // 
+            // lblRemarks
+            // 
+            lblRemarks.BackColor = Color.Transparent;
+            lblRemarks.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblRemarks.Location = new Point(34, 478);
+            lblRemarks.Name = "lblRemarks";
+            lblRemarks.Size = new Size(230, 21);
+            lblRemarks.TabIndex = 11;
+            lblRemarks.Text = "Additional Remarks (Optional)";
             // 
             // txtFullName
             // 
@@ -110,165 +235,210 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtFullName.BorderRadius = 5;
             txtFullName.CustomizableEdges = customizableEdges1;
             txtFullName.DefaultText = "";
-            txtFullName.FillColor = Color.FromArgb(245, 245, 245);
-            txtFullName.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            txtFullName.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtFullName.ForeColor = Color.Black;
-            txtFullName.Location = new Point(25, 173);
-            txtFullName.Margin = new Padding(3, 7, 3, 7);
+            txtFullName.Location = new Point(34, 149);
             txtFullName.Name = "txtFullName";
             txtFullName.PlaceholderText = "";
             txtFullName.ReadOnly = true;
             txtFullName.SelectedText = "";
             txtFullName.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            txtFullName.Size = new Size(784, 48);
-            txtFullName.TabIndex = 2;
-            txtFullName.TabStop = false;
+            txtFullName.Size = new Size(614, 34);
+            txtFullName.TabIndex = 1;
             // 
-            // lblDateStartedResiding
+            // txtAddress
             // 
-            lblDateStartedResiding.BackColor = Color.Transparent;
-            lblDateStartedResiding.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblDateStartedResiding.Location = new Point(62, 245);
-            lblDateStartedResiding.Margin = new Padding(3, 5, 3, 5);
-            lblDateStartedResiding.Name = "lblDateStartedResiding";
-            lblDateStartedResiding.Size = new Size(156, 20);
-            lblDateStartedResiding.TabIndex = 3;
-            lblDateStartedResiding.Text = "Date Started Residing";
+            txtAddress.BorderColor = Color.Black;
+            txtAddress.BorderRadius = 5;
+            txtAddress.CustomizableEdges = customizableEdges3;
+            txtAddress.DefaultText = "";
+            txtAddress.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtAddress.ForeColor = Color.Black;
+            txtAddress.Location = new Point(34, 215);
+            txtAddress.Name = "txtAddress";
+            txtAddress.PlaceholderText = "";
+            txtAddress.ReadOnly = true;
+            txtAddress.SelectedText = "";
+            txtAddress.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            txtAddress.Size = new Size(614, 34);
+            txtAddress.TabIndex = 2;
             // 
-            // dtpDateStartedResiding
+            // txtContactNumber
             // 
-            dtpDateStartedResiding.Checked = false;
-            dtpDateStartedResiding.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            dtpDateStartedResiding.Format = DateTimePickerFormat.Short;
-            dtpDateStartedResiding.Location = new Point(65, 275);
-            dtpDateStartedResiding.Margin = new Padding(3, 5, 3, 5);
-            dtpDateStartedResiding.MaxDate = new DateTime(2026, 11, 26, 0, 0, 0, 0);
-            dtpDateStartedResiding.Name = "dtpDateStartedResiding";
-            dtpDateStartedResiding.ShowCheckBox = true;
-            dtpDateStartedResiding.Size = new Size(398, 26);
-            dtpDateStartedResiding.TabIndex = 0;
-            dtpDateStartedResiding.Value = new DateTime(2026, 11, 26, 0, 0, 0, 0);
+            txtContactNumber.BorderColor = Color.Black;
+            txtContactNumber.BorderRadius = 5;
+            txtContactNumber.CustomizableEdges = customizableEdges5;
+            txtContactNumber.DefaultText = "";
+            txtContactNumber.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtContactNumber.ForeColor = Color.Black;
+            txtContactNumber.Location = new Point(676, 149);
+            txtContactNumber.Name = "txtContactNumber";
+            txtContactNumber.PlaceholderText = "";
+            txtContactNumber.ReadOnly = true;
+            txtContactNumber.SelectedText = "";
+            txtContactNumber.ShadowDecoration.CustomizableEdges = customizableEdges6;
+            txtContactNumber.Size = new Size(290, 34);
+            txtContactNumber.TabIndex = 3;
             // 
-            // lblPurpose
+            // dtpResidencyStart
             // 
-            lblPurpose.BackColor = Color.Transparent;
-            lblPurpose.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblPurpose.Location = new Point(62, 336);
-            lblPurpose.Margin = new Padding(3, 5, 3, 5);
-            lblPurpose.Name = "lblPurpose";
-            lblPurpose.Size = new Size(140, 20);
-            lblPurpose.TabIndex = 4;
-            lblPurpose.Text = "Purpose of Request";
+            dtpResidencyStart.BorderRadius = 5;
+            dtpResidencyStart.BorderThickness = 1;
+            dtpResidencyStart.Checked = true;
+            dtpResidencyStart.CustomizableEdges = customizableEdges7;
+            dtpResidencyStart.FillColor = Color.White;
+            dtpResidencyStart.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dtpResidencyStart.ForeColor = Color.Black;
+            dtpResidencyStart.Format = DateTimePickerFormat.Short;
+            dtpResidencyStart.Location = new Point(34, 319);
+            dtpResidencyStart.MaxDate = new DateTime(9998, 12, 31, 0, 0, 0, 0);
+            dtpResidencyStart.MinDate = new DateTime(1753, 1, 1, 0, 0, 0, 0);
+            dtpResidencyStart.Name = "dtpResidencyStart";
+            dtpResidencyStart.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            dtpResidencyStart.Size = new Size(450, 36);
+            dtpResidencyStart.TabIndex = 4;
+            dtpResidencyStart.Value = new DateTime(2026, 12, 7, 7, 5, 16, 856);
+            dtpResidencyStart.ValueChanged += dtpResidencyStart_ValueChanged;
+            // 
+            // txtLengthOfResidency
+            // 
+            txtLengthOfResidency.BorderColor = Color.Black;
+            txtLengthOfResidency.BorderRadius = 5;
+            txtLengthOfResidency.CustomizableEdges = customizableEdges9;
+            txtLengthOfResidency.DefaultText = "";
+            txtLengthOfResidency.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtLengthOfResidency.ForeColor = Color.Black;
+            txtLengthOfResidency.Location = new Point(516, 319);
+            txtLengthOfResidency.Name = "txtLengthOfResidency";
+            txtLengthOfResidency.PlaceholderText = "";
+            txtLengthOfResidency.ReadOnly = true;
+            txtLengthOfResidency.SelectedText = "";
+            txtLengthOfResidency.ShadowDecoration.CustomizableEdges = customizableEdges10;
+            txtLengthOfResidency.Size = new Size(450, 36);
+            txtLengthOfResidency.TabIndex = 5;
             // 
             // cmbPurpose
             // 
+            cmbPurpose.BackColor = Color.Transparent;
+            cmbPurpose.CustomizableEdges = customizableEdges11;
+            cmbPurpose.DrawMode = DrawMode.OwnerDrawFixed;
             cmbPurpose.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbPurpose.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            cmbPurpose.FormattingEnabled = true;
-            cmbPurpose.Items.AddRange(new object[] { "Employment", "Pre-employment", "Bank Account Opening", "Loan Application", "Scholarship Application", "Police Clearance Requirement", "BIR Requirement", "Business Requirement", "Utility Connection", "Legal Purposes", "Government Transaction", "Personal Use", "Other" });
-            cmbPurpose.Location = new Point(65, 365);
-            cmbPurpose.Margin = new Padding(3, 5, 3, 5);
+            cmbPurpose.FocusedColor = Color.Empty;
+            cmbPurpose.Font = new Font("Segoe UI", 10F);
+            cmbPurpose.ForeColor = Color.FromArgb(68, 88, 112);
+            cmbPurpose.ItemHeight = 30;
+            cmbPurpose.Items.AddRange(new object[] { "Employment", "School Enrollment", "Scholarship Application", "Proof of Address", "Government Requirement", "Bank Requirement", "Other" });
+            cmbPurpose.Location = new Point(34, 427);
             cmbPurpose.Name = "cmbPurpose";
-            cmbPurpose.Size = new Size(398, 26);
-            cmbPurpose.TabIndex = 1;
+            cmbPurpose.ShadowDecoration.CustomizableEdges = customizableEdges12;
+            cmbPurpose.Size = new Size(450, 36);
+            cmbPurpose.TabIndex = 6;
             cmbPurpose.SelectedIndexChanged += cmbPurpose_SelectedIndexChanged;
-            // 
-            // lblOtherPurpose
-            // 
-            lblOtherPurpose.BackColor = Color.Transparent;
-            lblOtherPurpose.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblOtherPurpose.Location = new Point(62, 427);
-            lblOtherPurpose.Margin = new Padding(3, 5, 3, 5);
-            lblOtherPurpose.Name = "lblOtherPurpose";
-            lblOtherPurpose.Size = new Size(105, 20);
-            lblOtherPurpose.TabIndex = 5;
-            lblOtherPurpose.Text = "Other Purpose";
-            lblOtherPurpose.Visible = false;
             // 
             // txtOtherPurpose
             // 
             txtOtherPurpose.BorderColor = Color.Black;
             txtOtherPurpose.BorderRadius = 5;
-            txtOtherPurpose.CustomizableEdges = customizableEdges3;
+            txtOtherPurpose.CustomizableEdges = customizableEdges13;
             txtOtherPurpose.DefaultText = "";
-            txtOtherPurpose.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            txtOtherPurpose.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtOtherPurpose.ForeColor = Color.Black;
-            txtOtherPurpose.Location = new Point(65, 456);
-            txtOtherPurpose.Margin = new Padding(3, 7, 3, 7);
-            txtOtherPurpose.MaxLength = 200;
+            txtOtherPurpose.Location = new Point(516, 427);
             txtOtherPurpose.Name = "txtOtherPurpose";
             txtOtherPurpose.PlaceholderText = "";
             txtOtherPurpose.SelectedText = "";
-            txtOtherPurpose.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            txtOtherPurpose.Size = new Size(400, 48);
-            txtOtherPurpose.TabIndex = 2;
+            txtOtherPurpose.ShadowDecoration.CustomizableEdges = customizableEdges14;
+            txtOtherPurpose.Size = new Size(450, 36);
+            txtOtherPurpose.TabIndex = 7;
             txtOtherPurpose.Visible = false;
             // 
-            // lblAdditionalRemarks
+            // txtRemarks
             // 
-            lblAdditionalRemarks.BackColor = Color.Transparent;
-            lblAdditionalRemarks.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblAdditionalRemarks.Location = new Point(62, 528);
-            lblAdditionalRemarks.Margin = new Padding(3, 5, 3, 5);
-            lblAdditionalRemarks.Name = "lblAdditionalRemarks";
-            lblAdditionalRemarks.Size = new Size(138, 20);
-            lblAdditionalRemarks.TabIndex = 6;
-            lblAdditionalRemarks.Text = "Additional Remarks";
+            txtRemarks.BorderColor = Color.Black;
+            txtRemarks.BorderRadius = 5;
+            txtRemarks.CustomizableEdges = customizableEdges15;
+            txtRemarks.DefaultText = "";
+            txtRemarks.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtRemarks.ForeColor = Color.Black;
+            txtRemarks.Location = new Point(34, 504);
+            txtRemarks.MaxLength = 500;
+            txtRemarks.Multiline = true;
+            txtRemarks.Name = "txtRemarks";
+            txtRemarks.PlaceholderText = "";
+            txtRemarks.SelectedText = "";
+            txtRemarks.ShadowDecoration.CustomizableEdges = customizableEdges16;
+            txtRemarks.Size = new Size(932, 136);
+            txtRemarks.TabIndex = 8;
             // 
-            // txtAdditionalRemarks
+            // btnBack
             // 
-            txtAdditionalRemarks.BorderColor = Color.Black;
-            txtAdditionalRemarks.BorderRadius = 5;
-            txtAdditionalRemarks.CustomizableEdges = customizableEdges5;
-            txtAdditionalRemarks.DefaultText = "";
-            txtAdditionalRemarks.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            txtAdditionalRemarks.ForeColor = Color.Black;
-            txtAdditionalRemarks.Location = new Point(65, 557);
-            txtAdditionalRemarks.Margin = new Padding(3, 7, 3, 7);
-            txtAdditionalRemarks.MaxLength = 1000;
-            txtAdditionalRemarks.Multiline = true;
-            txtAdditionalRemarks.Name = "txtAdditionalRemarks";
-            txtAdditionalRemarks.PlaceholderText = "";
-            txtAdditionalRemarks.SelectedText = "";
-            txtAdditionalRemarks.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            txtAdditionalRemarks.Size = new Size(784, 107);
-            txtAdditionalRemarks.TabIndex = 3;
+            btnBack.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnBack.BackColor = Color.Transparent;
+            btnBack.BorderRadius = 5;
+            btnBack.BorderThickness = 1;
+            btnBack.CustomizableEdges = customizableEdges17;
+            btnBack.DisabledState.BorderColor = Color.DarkGray;
+            btnBack.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnBack.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnBack.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnBack.FillColor = Color.Transparent;
+            btnBack.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnBack.ForeColor = Color.Black;
+            btnBack.Location = new Point(34, 691);
+            btnBack.Name = "btnBack";
+            btnBack.ShadowDecoration.CustomizableEdges = customizableEdges18;
+            btnBack.Size = new Size(128, 42);
+            btnBack.TabIndex = 9;
+            btnBack.Text = "Back";
+            btnBack.Click += btnBack_Click;
             // 
-            // btnSubmitRequest
+            // btnSubmit
             // 
-            btnSubmitRequest.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnSubmitRequest.BorderRadius = 5;
-            btnSubmitRequest.CustomizableEdges = customizableEdges7;
-            btnSubmitRequest.FillColor = Color.FromArgb(18, 52, 86);
-            btnSubmitRequest.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            btnSubmitRequest.ForeColor = Color.White;
-            btnSubmitRequest.Location = new Point(721, 659);
-            btnSubmitRequest.Margin = new Padding(3, 5, 3, 5);
-            btnSubmitRequest.Name = "btnSubmitRequest";
-            btnSubmitRequest.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            btnSubmitRequest.Size = new Size(257, 56);
-            btnSubmitRequest.TabIndex = 4;
-            btnSubmitRequest.Text = "Submit Request";
-            btnSubmitRequest.Click += btnSubmitRequest_Click;
+            btnSubmit.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnSubmit.BackColor = Color.Transparent;
+            btnSubmit.BorderRadius = 5;
+            btnSubmit.CustomizableEdges = customizableEdges19;
+            btnSubmit.DisabledState.BorderColor = Color.DarkGray;
+            btnSubmit.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnSubmit.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnSubmit.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnSubmit.FillColor = Color.FromArgb(18, 52, 86);
+            btnSubmit.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnSubmit.ForeColor = Color.White;
+            btnSubmit.Location = new Point(796, 691);
+            btnSubmit.Name = "btnSubmit";
+            btnSubmit.ShadowDecoration.CustomizableEdges = customizableEdges20;
+            btnSubmit.Size = new Size(170, 42);
+            btnSubmit.TabIndex = 10;
+            btnSubmit.Text = "Submit Request";
+            btnSubmit.Click += btnSubmit_Click;
             // 
             // CertificateOfResidencyControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.White;
-            Controls.Add(lblFullName);
-            Controls.Add(txtFullName);
-            Controls.Add(lblDateStartedResiding);
-            Controls.Add(dtpDateStartedResiding);
-            Controls.Add(lblPurpose);
-            Controls.Add(cmbPurpose);
-            Controls.Add(lblOtherPurpose);
-            Controls.Add(txtOtherPurpose);
-            Controls.Add(lblAdditionalRemarks);
-            Controls.Add(txtAdditionalRemarks);
-            Controls.Add(btnSubmitRequest);
             Controls.Add(pnlHeader);
-            Margin = new Padding(3, 5, 3, 5);
+            Controls.Add(lblPersonalInformation);
+            Controls.Add(lblFullName);
+            Controls.Add(lblAddress);
+            Controls.Add(lblContactNumber);
+            Controls.Add(lblResidencyInformation);
+            Controls.Add(lblResidencyStart);
+            Controls.Add(lblLengthOfResidency);
+            Controls.Add(lblRequestInformation);
+            Controls.Add(lblPurpose);
+            Controls.Add(lblOtherPurpose);
+            Controls.Add(lblRemarks);
+            Controls.Add(txtFullName);
+            Controls.Add(txtAddress);
+            Controls.Add(txtContactNumber);
+            Controls.Add(dtpResidencyStart);
+            Controls.Add(txtLengthOfResidency);
+            Controls.Add(cmbPurpose);
+            Controls.Add(txtOtherPurpose);
+            Controls.Add(txtRemarks);
+            Controls.Add(btnBack);
+            Controls.Add(btnSubmit);
             Name = "CertificateOfResidencyControl";
             Size = new Size(1000, 761);
             pnlHeader.ResumeLayout(false);

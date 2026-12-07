@@ -172,7 +172,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblDescription.Name = "lblDescription";
             lblDescription.Size = new Size(139, 18);
             lblDescription.TabIndex = 8;
-            lblDescription.Text = "Complain Description";
+            lblDescription.Text = "Complaint Description";
             // 
             // txtIncidentLocation
             // 
@@ -208,7 +208,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblIncidentLocation.Name = "lblIncidentLocation";
             lblIncidentLocation.Size = new Size(109, 18);
             lblIncidentLocation.TabIndex = 6;
-            lblIncidentLocation.Text = "Incident location";
+            lblIncidentLocation.Text = "Incident Location";
             // 
             // cmbCategory
             // 

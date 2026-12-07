@@ -5,21 +5,24 @@ using System.Windows.Forms;
 using System.Drawing;
 using System.IO;
 using System.Drawing.Imaging;
+using System.Text.RegularExpressions;
 
 namespace Barangay_E_Service_System.USERCONTROLS.Resident
 {
     public partial class ResidentEditProfileControl : UserControl
     {
+        private const int MaxEmailLength = 50;
+
         private string residentID;
         private ResidentDashboardControl? dashboardControl;
         private bool profileLoaded;
         private string originalFirstName = "";
         private string originalLastName = "";
-        private string originalMiddleInitial = "";
+        private string originalMiddleName = "";
         private string originalSuffix = "";
         private string originalAddress = "";
         private string originalContactNumber = "";
-        private string originalUsername = "";
+        private string originalEmail = "";
         private byte[] selectedProfilePicture = null;
         private bool profilePictureChanged = false;
         public ResidentEditProfileControl(string residentID, ResidentDashboardControl dashboardControl)
@@ -38,7 +41,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
-                    string query = "SELECT FirstName, LastName, MiddleInitial, Suffix, Address, ContactNumber, Username, FullName, ProfilePicture FROM dbo.Residents WHERE ResidentID = @ResidentID";
+                    const string query = @"SELECT r.FirstName, r.LastName, 
+    r.MiddleName, r.Suffix, r.Address, r.ContactNumber,
+    u.LoginIdentifier AS Email, r.FullName, 
+    r.ProfilePicture, r.DateOfBirth, r.Sex
+    FROM dbo.Residents AS r
+    JOIN dbo.Users AS u ON u.UserID = r.UserID
+    WHERE r.ResidentID = @ResidentID";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -50,7 +59,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             {
                                 txtFirstName.Text = reader["FirstName"].ToString();
                                 txtLastName.Text = reader["LastName"].ToString();
-                                txtMiddleInitial.Text = reader["MiddleInitial"].ToString();
+                                txtMiddleName.Text = Convert.ToString(reader["MiddleName"]);
                                 string suffix = reader["Suffix"].ToString();
                                 if (!cmbSuffix.Items.Contains(suffix))
                                 {
@@ -59,7 +68,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 cmbSuffix.SelectedItem = suffix;
                                 txtAddress.Text = reader["Address"].ToString();
                                 txtContactNumber.Text = reader["ContactNumber"].ToString();
-                                txtUsername.Text = reader["Username"].ToString();
+                                txtEmail.Text = reader["Email"].ToString();
+                                cmbSex.SelectedItem = reader["Sex"].ToString();
+                                if (reader["DateOfBirth"] != DBNull.Value)
+                                {
+                                    dtpDateOfBirth.Value = Convert.ToDateTime(reader["DateOfBirth"]);
+                                    dtpDateOfBirth.Checked = true;
+                                }
+                                else
+                                {
+                                    dtpDateOfBirth.Checked = false;
+                                }
                                 if (reader["ProfilePicture"] != DBNull.Value)
                                 {
                                     byte[] imageData = (byte[])reader["ProfilePicture"];
@@ -116,22 +135,22 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         {
             originalFirstName = txtFirstName.Text.Trim();
             originalLastName = txtLastName.Text.Trim();
-            originalMiddleInitial = txtMiddleInitial.Text.Trim();
+            originalMiddleName = txtMiddleName.Text.Trim();
             originalSuffix = cmbSuffix.Text.Trim();
             originalAddress = txtAddress.Text.Trim();
             originalContactNumber = txtContactNumber.Text.Trim();
-            originalUsername = txtUsername.Text.Trim();
+            originalEmail = txtEmail.Text.Trim();
         }
 
         private bool HasProfileChanged()
         {
             if (txtFirstName.Text.Trim() != originalFirstName ||
                 txtLastName.Text.Trim() != originalLastName ||
-                txtMiddleInitial.Text.Trim() != originalMiddleInitial ||
+                txtMiddleName.Text.Trim() != originalMiddleName ||
                 cmbSuffix.Text.Trim() != originalSuffix ||
                 txtAddress.Text.Trim() != originalAddress ||
                 txtContactNumber.Text.Trim() != originalContactNumber ||
-                txtUsername.Text.Trim() != originalUsername)
+                txtEmail.Text.Trim() != originalEmail)
             {
                 return true;
             }
@@ -146,20 +165,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 MessageBox.Show("Your profile information has not loaded. Please return and try again.");
                 return;
             }
-
-            if (!HasProfileChanged() && !profilePictureChanged)
-            {
-                MessageBox.Show("No profile changes were made.", "No Changes");
-                return;
-            }
-
+        
             if (string.IsNullOrWhiteSpace(txtFirstName.Text) ||
                 string.IsNullOrWhiteSpace(txtLastName.Text) ||
                 string.IsNullOrWhiteSpace(txtAddress.Text) ||
                 string.IsNullOrWhiteSpace(txtContactNumber.Text) ||
-                string.IsNullOrWhiteSpace(txtUsername.Text))
+                string.IsNullOrWhiteSpace(txtEmail.Text))
             {
-                MessageBox.Show("Please fill in your first name, last name, address, contact number, and username.");
+                MessageBox.Show("Please fill in your first name, last name, address, contact number, and email.");
                 return;
             }
 
@@ -177,10 +190,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return;
             }
 
-            if (txtUsername.Text.Trim().Length < 4)
+            string email = txtEmail.Text.Trim();
+            if (email.Length > MaxEmailLength)
             {
-                MessageBox.Show("Username must be at least 4 characters.");
-                txtUsername.Focus();
+                MessageBox.Show($"Email address must be {MaxEmailLength} characters or fewer.");
+                txtEmail.Focus();
+                return;
+            }
+            if (!Regex.IsMatch(email, @"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$"))
+            {
+                MessageBox.Show("Enter a valid email address, such as you@example.com.");
+                txtEmail.Focus();
                 return;
             }
 
@@ -201,19 +221,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 txtAddress.Focus();
                 return;
             }
-            if (txtUsername.Text.Trim().Length > 50)
-            {
-                MessageBox.Show("Username must be 50 characters or fewer.");
-                txtUsername.Focus();
-                return;
-            }
 
-            string middleInitial = txtMiddleInitial.Text.Trim();
-            if (middleInitial.Length > 0 &&
-                !System.Text.RegularExpressions.Regex.IsMatch(middleInitial, @"^[a-zA-Z]$"))
+            string middleName = txtMiddleName.Text.Trim();
+            if (middleName.Length > 50 ||
+                (middleName.Length > 0 && !Regex.IsMatch(middleName, @"^[A-Za-zÑñ]+([ '-][A-Za-zÑñ]+)*$")))
             {
-                MessageBox.Show("Middle initial must be one letter.");
-                txtMiddleInitial.Focus();
+                MessageBox.Show("Middle name must be 50 characters or fewer. Use letters, spaces, apostrophes, or hyphens.");
+                txtMiddleName.Focus();
                 return;
             }
             string suffix = cmbSuffix.Text.Trim();
@@ -230,6 +244,25 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 cmbSuffix.Focus();
                 return;
             }
+            if (cmbSex.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select your sex.");
+                cmbSex.Focus();
+                return;
+            }
+
+            if (dtpDateOfBirth.Checked == false)
+            {
+                MessageBox.Show("Please select your date of birth.");
+                dtpDateOfBirth.Focus();
+                return;
+            }
+
+            if (dtpDateOfBirth.Value.Date >= DateTime.Today)
+            {
+                MessageBox.Show("Please enter a valid date of birth.");
+                return;
+            }
 
             DialogResult confirmation = MessageBox.Show("Save these changes to your profile?", "Confirm Profile Changes", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
             if (confirmation != DialogResult.Yes)
@@ -242,91 +275,121 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
-
-                    string checkQuery = "SELECT COUNT(*) FROM dbo.Residents WHERE Username = @Username AND ResidentID <> @ResidentID";
-                    using (SqlCommand checkCommand = new SqlCommand(checkQuery, connection))
+                    string fullName;
+                    using (SqlTransaction transaction = connection.BeginTransaction())
                     {
-                        checkCommand.Parameters.AddWithValue("@Username", txtUsername.Text.Trim());
-                        checkCommand.Parameters.AddWithValue("@ResidentID", residentID);
 
-                        int usernameCount = (int)checkCommand.ExecuteScalar();
-                        if (usernameCount > 0)
+                        const string checkQuery = @"SELECT COUNT(*) FROM dbo.Users WHERE LoginIdentifier = @Email
+                            AND UserID <> (SELECT UserID FROM dbo.Residents WHERE ResidentID = @ResidentID)";
+                        using (SqlCommand checkCommand = new SqlCommand(checkQuery, connection, transaction))
                         {
-                            MessageBox.Show("That username is already in use.");
-                            txtUsername.Focus();
+                            checkCommand.Parameters.AddWithValue("@Email", email);
+                            checkCommand.Parameters.AddWithValue("@ResidentID", residentID);
+
+                            int emailCount = (int)checkCommand.ExecuteScalar();
+                            if (emailCount > 0)
+                            {
+                                MessageBox.Show("That email is already in use.");
+                                txtEmail.Focus();
+                                return;
+                            }
+                        }
+
+                        string contactCheckQuery = "SELECT COUNT(*) FROM dbo.Residents WHERE LTRIM(RTRIM(ContactNumber)) = @ContactNumber AND ResidentID <> @ResidentID";
+                        using (SqlCommand contactCheckCommand = new SqlCommand(contactCheckQuery, connection, transaction))
+                        {
+                            contactCheckCommand.Parameters.AddWithValue("@ContactNumber", txtContactNumber.Text.Trim());
+                            contactCheckCommand.Parameters.AddWithValue("@ResidentID", residentID);
+
+                            int contactCount = (int)contactCheckCommand.ExecuteScalar();
+                            if (contactCount > 0)
+                            {
+                                MessageBox.Show("That contact number is already in use.");
+                                txtContactNumber.Focus();
+                                return;
+                            }
+                        }
+
+                        fullName = txtFirstName.Text.Trim() + " ";
+                        if (middleName.Length > 0)
+                        {
+                            fullName = fullName + middleName + " ";
+                        }
+                        fullName = fullName + txtLastName.Text.Trim();
+                        if (suffix.Length > 0)
+                        {
+                            fullName = fullName + " " + suffix;
+                        }
+
+                        if (fullName.Length > 100)
+                        {
+                            MessageBox.Show("The combined full name must be 100 characters or fewer.");
                             return;
                         }
-                    }
 
-                    string contactCheckQuery = "SELECT COUNT(*) FROM dbo.Residents WHERE LTRIM(RTRIM(ContactNumber)) = @ContactNumber AND ResidentID <> @ResidentID";
-                    using (SqlCommand contactCheckCommand = new SqlCommand(contactCheckQuery, connection))
-                    {
-                        contactCheckCommand.Parameters.AddWithValue("@ContactNumber", txtContactNumber.Text.Trim());
-                        contactCheckCommand.Parameters.AddWithValue("@ResidentID", residentID);
-
-                        int contactCount = (int)contactCheckCommand.ExecuteScalar();
-                        if (contactCount > 0)
+                        const string updateEmail = @"UPDATE dbo.Users SET LoginIdentifier = @Email
+                            WHERE Role = 'resident' AND IsActive = 1
+                            AND UserID = (SELECT UserID FROM dbo.Residents WHERE ResidentID = @ResidentID)";
+                        using (SqlCommand accountCommand = new SqlCommand(updateEmail, connection, transaction))
                         {
-                            MessageBox.Show("That contact number is already in use.");
-                            txtContactNumber.Focus();
-                            return;
+                            accountCommand.Parameters.AddWithValue("@Email", email);
+                            accountCommand.Parameters.AddWithValue("@ResidentID", residentID);
+                            if (accountCommand.ExecuteNonQuery() != 1)
+                                throw new InvalidOperationException("The resident sign-in account could not be found.");
                         }
-                    }
 
-                    string fullName = txtFirstName.Text.Trim() + " ";
-                    if (middleInitial.Length > 0)
-                    {
-                        fullName = fullName + middleInitial + ". ";
-                    }
-                    fullName = fullName + txtLastName.Text.Trim();
-                    if (suffix.Length > 0)
-                    {
-                        fullName = fullName + " " + suffix;
-                    }
-
-                    if (fullName.Length > 100)
-                    {
-                        MessageBox.Show("The combined full name must be 100 characters or fewer.");
-                        return;
-                    }
-
-                    string updateQuery = "UPDATE dbo.Residents SET FirstName = @FirstName, LastName = @LastName, MiddleInitial = @MiddleInitial, Suffix = @Suffix, FullName = @FullName, Address = @Address, ContactNumber = @ContactNumber, Username = @Username";
-
-                    if (profilePictureChanged)
-                    {
-                        updateQuery += ", ProfilePicture = @ProfilePicture";
-                    }
-
-                    updateQuery += " WHERE ResidentID = @ResidentID";
-                    using (SqlCommand updateCommand = new SqlCommand(updateQuery, connection))
-                    {
-                        updateCommand.Parameters.AddWithValue("@FirstName", txtFirstName.Text.Trim());
-                        updateCommand.Parameters.AddWithValue("@LastName", txtLastName.Text.Trim());
-                        updateCommand.Parameters.AddWithValue("@MiddleInitial", middleInitial);
-                        updateCommand.Parameters.AddWithValue("@Suffix", suffix);
-                        updateCommand.Parameters.AddWithValue("@FullName", fullName);
-                        updateCommand.Parameters.AddWithValue("@Address", txtAddress.Text.Trim());
-                        updateCommand.Parameters.AddWithValue("@ContactNumber", txtContactNumber.Text.Trim());
-                        updateCommand.Parameters.AddWithValue("@Username", txtUsername.Text.Trim());
+                        string updateQuery = @"UPDATE dbo.Residents SET
+                                                FirstName = @FirstName,
+                                                LastName = @LastName,
+                                                MiddleName = @MiddleName,
+                                                Suffix = @Suffix,
+                                                FullName = @FullName,
+                                                Address = @Address,
+                                                ContactNumber = @ContactNumber,
+                                                Email = @Email,
+                                                Sex = @Sex,
+                                                DateOfBirth = @DateOfBirth,
+                                                IsProfileComplete = 1";
                         if (profilePictureChanged)
                         {
-                            if (selectedProfilePicture == null)
-                            {
-                                updateCommand.Parameters.AddWithValue("@ProfilePicture", DBNull.Value);
-                            }
-                            else
-                            {
-                                updateCommand.Parameters.AddWithValue("@ProfilePicture", selectedProfilePicture);
-                            }
+                            updateQuery += ", ProfilePicture = @ProfilePicture";
                         }
-                        updateCommand.Parameters.AddWithValue("@ResidentID", residentID);
-                        updateCommand.ExecuteNonQuery();
 
+                        updateQuery += " WHERE ResidentID = @ResidentID";
+                        using (SqlCommand updateCommand = new SqlCommand(updateQuery, connection, transaction))
+                        {
+                            updateCommand.Parameters.AddWithValue("@FirstName", txtFirstName.Text.Trim());
+                            updateCommand.Parameters.AddWithValue("@LastName", txtLastName.Text.Trim());
+                            updateCommand.Parameters.AddWithValue("@MiddleName", middleName);
+                            updateCommand.Parameters.AddWithValue("@Suffix", suffix);
+                            updateCommand.Parameters.AddWithValue("@FullName", fullName);
+                            updateCommand.Parameters.AddWithValue("@Address", txtAddress.Text.Trim());
+                            updateCommand.Parameters.AddWithValue("@ContactNumber", txtContactNumber.Text.Trim());
+                            updateCommand.Parameters.AddWithValue("@Email", email);
+                            updateCommand.Parameters.AddWithValue("@Sex", cmbSex.Text);
+                            updateCommand.Parameters.AddWithValue("@DateOfBirth", dtpDateOfBirth.Value.Date);
+                            if (profilePictureChanged)
+                            {
+                                if (selectedProfilePicture == null)
+                                {
+                                    updateCommand.Parameters.AddWithValue("@ProfilePicture", DBNull.Value);
+                                }
+                                else
+                                {
+                                    updateCommand.Parameters.AddWithValue("@ProfilePicture", selectedProfilePicture);
+                                }
+                            }
+                            updateCommand.Parameters.AddWithValue("@ResidentID", residentID);
+                            if (updateCommand.ExecuteNonQuery() != 1)
+                                throw new InvalidOperationException("The resident profile could not be found.");
+
+                        }
+
+                        transaction.Commit();
                     }
-
                     if (dashboardControl != null)
                     {
-                        dashboardControl.UpdateResidentInformation(fullName, txtUsername.Text.Trim());
+                        dashboardControl.UpdateResidentInformation(fullName, email);
                     }
                 }
 

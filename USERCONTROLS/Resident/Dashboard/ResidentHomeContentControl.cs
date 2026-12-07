@@ -1,4 +1,4 @@
-
+using Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests;
 using System;
 using System.Data;
 using System.Windows.Forms;
@@ -267,59 +267,143 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private void DisplayRecentRequests(DataTable requestTable)
         {
             DataView sortedRequests = new DataView(requestTable);
+
+            sortedRequests.RowFilter = "Status = 'Pending'";
             sortedRequests.Sort = "DateRequested DESC";
+
+            dgvRecentRequests.AutoGenerateColumns = false;
             dgvRecentRequests.DataSource = sortedRequests.ToTable();
         }
-
-
         private void dgvRecentRequests_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0)
+            {
                 return;
+            }
 
-            if (dgvRecentRequests.Columns[e.ColumnIndex].Name != "btnView")
+            string columnName = dgvRecentRequests.Columns[e.ColumnIndex].Name;
+
+            if (columnName != "btnEdit" && columnName != "btnCancel")
+            {
                 return;
+            }
 
             string referenceID = dgvRecentRequests.Rows[e.RowIndex]
-                .Cells["ReferenceID"].Value?.ToString();
+                .Cells["ReferenceID"].Value.ToString();
 
-            if (string.IsNullOrEmpty(referenceID))
+            string status = dgvRecentRequests.Rows[e.RowIndex]
+                .Cells["colStatus"].Value.ToString();
+
+            if (status != "Pending")
+            {
+                MessageBox.Show("Only pending requests can be edited or cancelled.");
                 return;
+            }
 
-            string query;
+            if (columnName == "btnEdit")
+            {
+                EditRequest(referenceID);
+            }
+            else if (columnName == "btnCancel")
+            {
+                CancelRequest(referenceID);
+            }
+        }
 
+
+
+        private void EditRequest(string referenceID)
+        {
             if (referenceID.StartsWith("CRT-"))
             {
-                query = @"
-            SELECT ReferenceID, CertificateType, Purpose,
-                   DateRequested, AdditionalRemarks, Status
-            FROM dbo.CertificateRequests
-            WHERE ReferenceID = @ReferenceID
-            AND ResidentID = @ResidentID";
-            }
-            else if (referenceID.StartsWith("CMP-"))
-            {
-                query = @"
-            SELECT ReferenceID, Category, IncidentLocation,
-                   Description, IncidentDate, DateSubmitted, Status
-            FROM dbo.Complaints
-            WHERE ReferenceID = @ReferenceID
-            AND ResidentID = @ResidentID";
+                try
+                {
+                    string certificateType = "";
+
+                    using (SqlConnection connection = DatabaseConnection.GetConnection())
+                    {
+                        connection.Open();
+
+                        string query = @"SELECT CertificateType
+                                 FROM dbo.CertificateRequests
+                                 WHERE ReferenceID = @ReferenceID
+                                 AND ResidentID = @ResidentID
+                                 AND Status = 'Pending'";
+
+                        using (SqlCommand command = new SqlCommand(query, connection))
+                        {
+                            command.Parameters.AddWithValue("@ReferenceID", referenceID);
+                            command.Parameters.AddWithValue("@ResidentID", residentID);
+
+                            certificateType = Convert.ToString(command.ExecuteScalar());
+                        }
+                    }
+
+                    MainForm mainForm = FindForm() as MainForm;
+
+                    if (mainForm != null)
+                    {
+                        if (certificateType == "Barangay Clearance")
+                        {
+                            mainForm.ShowResidentDashboardContent(
+                                new BarangayClearanceControl(
+                                    Convert.ToInt32(residentID), referenceID));
+                        }
+                        else if (certificateType == "Certificate of Residency")
+                        {
+                            mainForm.ShowResidentDashboardContent(
+                                new CertificateOfResidencyControl(
+                                    Convert.ToInt32(residentID), referenceID));
+                        }
+                        else if (certificateType == "Certificate of Indigency")
+                        {
+                            mainForm.ShowResidentDashboardContent(
+                                new CertificateOfIndigencyControl(
+                                    Convert.ToInt32(residentID), referenceID));
+                        }
+                        else if (certificateType == "Barangay Business Clearance")
+                        {
+                            mainForm.ShowResidentDashboardContent(
+                                new CertificateForBusinessControl(
+                                    Convert.ToInt32(residentID), referenceID));
+                        }
+                        else if (certificateType == "Certificate of First-Time Job Seeker")
+                        {
+                            mainForm.ShowResidentDashboardContent(
+                                new CertificateOfFirstTimeJobSeekerControl(
+                                    Convert.ToInt32(residentID), referenceID));
+                        }
+                        else
+                        {
+                            MessageBox.Show("Editing is not yet available for this request.");
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Unable to edit request: " + ex.Message);
+                }
             }
             else if (referenceID.StartsWith("RSV-"))
             {
-                query = @"
-            SELECT ER.ReferenceID, E.EquipmentName, ER.Quantity,
-                   ER.EventName, ER.EventDate, ER.ReturnDate,
-                   ER.Purpose, ER.DateRequested, ER.Status
-            FROM dbo.EquipmentReservations ER
-            INNER JOIN dbo.Equipment E ON ER.EquipmentID = E.EquipmentID
-            WHERE ER.ReferenceID = @ReferenceID
-            AND ER.ResidentID = @ResidentID";
+                MessageBox.Show("Equipment reservation editing is not yet available.");
             }
-            else
+            else if (referenceID.StartsWith("CMP-"))
             {
-                MessageBox.Show("Unknown request type.");
+                MessageBox.Show("Complaint editing is not yet available.");
+            }
+        }
+
+        private void CancelRequest(string referenceID)
+        {
+            DialogResult confirmation = MessageBox.Show(
+                "Are you sure you want to cancel this request?",
+                "Cancel Request",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirmation != DialogResult.Yes)
+            {
                 return;
             }
 
@@ -329,52 +413,83 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 {
                     connection.Open();
 
-                    using (SqlCommand command = new SqlCommand(query, connection))
+                    string query;
+
+                    if (referenceID.StartsWith("CRT-"))
                     {
-                        command.Parameters.AddWithValue("@ReferenceID", referenceID);
-                        command.Parameters.AddWithValue("@ResidentID", residentID);
+                        query = @"UPDATE dbo.CertificateRequests
+                          SET Status = 'Cancelled'
+                          WHERE ReferenceID = @ReferenceID
+                          AND ResidentID = @ResidentID
+                          AND Status = 'Pending'";
+                    }
+                    else if (referenceID.StartsWith("RSV-"))
+                    {
+                        query = @"UPDATE dbo.EquipmentReservations
+                          SET Status = 'Cancelled'
+                          WHERE ReferenceID = @ReferenceID
+                          AND ResidentID = @ResidentID
+                          AND Status = 'Pending'";
+                    }
+                    else if (referenceID.StartsWith("CMP-"))
+                    {
+                        query = @"UPDATE dbo.Complaints
+                          SET Status = 'Cancelled'
+                          WHERE ReferenceID = @ReferenceID
+                          AND ResidentID = @ResidentID
+                          AND Status = 'Pending'";
+                    }
+                    else
+                    {
+                        MessageBox.Show("Unknown request type.");
+                        return;
+                    }
 
-                        using (SqlDataReader reader = command.ExecuteReader())
+                    using (SqlTransaction transaction = connection.BeginTransaction())
+                    {
+                        using (SqlCommand command = new SqlCommand(query, connection, transaction))
                         {
-                            if (reader.Read())
+                            command.Parameters.AddWithValue("@ReferenceID", referenceID);
+                            command.Parameters.AddWithValue("@ResidentID", residentID);
+
+                            if (command.ExecuteNonQuery() != 1)
                             {
-                                string details = "";
+                                transaction.Rollback();
 
-                                for (int i = 0; i < reader.FieldCount; i++)
-                                {
-                                    string value = reader.IsDBNull(i)
-                                        ? "N/A"
-                                        : reader[i].ToString();
-
-                                    if (!reader.IsDBNull(i) && reader[i] is DateTime)
-                                    {
-                                        value = Convert.ToDateTime(reader[i])
-                                            .ToString("dd/MM/yyyy");
-                                    }
-
-                                    details += reader.GetName(i) + ": " +
-                                               value + Environment.NewLine;
-                                }
-
-                                MessageBox.Show(
-                                    details,
-                                    "My Request Details - " + referenceID,
-                                    MessageBoxButtons.OK,
-                                    MessageBoxIcon.Information);
-                            }
-                            else
-                            {
-                                MessageBox.Show("Request details not found.");
+                                MessageBox.Show("Only pending requests can be cancelled.");
+                                return;
                             }
                         }
+
+                        string trackingQuery = @"UPDATE dbo.AllResidentRequests
+                                         SET Status = 'Cancelled'
+                                         WHERE ReferenceID = @ReferenceID
+                                         AND Status = 'Pending'";
+
+                        using (SqlCommand command = new SqlCommand(trackingQuery, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue("@ReferenceID", referenceID);
+
+                            if (command.ExecuteNonQuery() != 1)
+                            {
+                                transaction.Rollback();
+
+                                MessageBox.Show("Unable to update request tracking.");
+                                return;
+                            }
+                        }
+
+                        transaction.Commit();
                     }
                 }
+
+                MessageBox.Show("Request cancelled successfully.");
+
+                LoadResidentRequests(residentID);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to load request details: " + ex.Message,
-                    "My Request Details");
+                MessageBox.Show("Unable to cancel request: " + ex.Message);
             }
         }
 

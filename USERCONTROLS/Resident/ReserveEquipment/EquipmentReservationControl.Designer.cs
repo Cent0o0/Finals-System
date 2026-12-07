@@ -76,7 +76,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblTitle.BackColor = Color.Transparent;
             lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold);
             lblTitle.ForeColor = Color.Black;
-            lblTitle.Location = new Point(23, 21);
+            lblTitle.Location = new Point(23, 27);
             lblTitle.Margin = new Padding(3, 5, 3, 5);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(850, 34);
@@ -87,7 +87,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblSubtitle.BackColor = Color.Transparent;
             lblSubtitle.Font = new Font("Arial", 9.75F);
-            lblSubtitle.Location = new Point(25, 71);
+            lblSubtitle.Location = new Point(25, 72);
             lblSubtitle.Margin = new Padding(3, 5, 3, 5);
             lblSubtitle.Name = "lblSubtitle";
             lblSubtitle.Size = new Size(900, 20);

@@ -35,10 +35,10 @@ namespace Barangay_E_Service_System
             // 
             // MainForm
             // 
+            AutoScroll = true;
+            AutoScrollMinSize = new Size(1250, 761);
             ClientSize = new Size(1250, 761);
             Controls.Add(pnlContent);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             ResumeLayout(false);

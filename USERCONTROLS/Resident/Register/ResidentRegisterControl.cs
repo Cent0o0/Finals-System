@@ -1,12 +1,8 @@
-﻿using Barangay_E_Service_System;
+using Barangay_E_Service_System;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace Barangay_E_Service_System.USERCONTROLS.Resident
@@ -27,47 +23,63 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // Check required fields
             if (string.IsNullOrWhiteSpace(txtFirstName.Text) ||
                 string.IsNullOrWhiteSpace(txtLastName.Text) ||
-                string.IsNullOrWhiteSpace(txtAddress.Text) ||
                 string.IsNullOrWhiteSpace(txtContactNumber.Text) ||
-                string.IsNullOrWhiteSpace(txtUsername.Text) ||
+                string.IsNullOrWhiteSpace(txtEmail.Text) ||
                 string.IsNullOrWhiteSpace(txtPassword.Text) ||
                 string.IsNullOrWhiteSpace(txtConfirmPassword.Text))
             {
                 MessageBox.Show("Please fill in all fields.");
                 return;
             }
-            if (!System.Text.RegularExpressions.Regex.IsMatch(txtFirstName.Text.Trim(), @"^[a-zA-Z ]+$"))
+            if (!Regex.IsMatch(txtFirstName.Text.Trim(), @"^[a-zA-Z ]+$"))
             {
                 MessageBox.Show("First name must contain letters only.");
                 txtFirstName.Focus();
                 return;
             }
-            if (!System.Text.RegularExpressions.Regex.IsMatch(txtLastName.Text.Trim(), @"^[a-zA-Z ]+$"))
+            if (!Regex.IsMatch(txtLastName.Text.Trim(), @"^[a-zA-Z ]+$"))
             {
                 MessageBox.Show("Last name must contain letters only.");
                 txtLastName.Focus();
                 return;
             }
-            string middleInitial = txtMiddleInitial.Text.Trim();
-            if (middleInitial.Length > 0 &&
-                !System.Text.RegularExpressions.Regex.IsMatch(middleInitial, @"^[a-zA-Z]$"))
+            if (cmbPurokStreet.SelectedIndex == -1)
             {
-                MessageBox.Show("Middle initial must be one letter.");
-                txtMiddleInitial.Focus();
+                MessageBox.Show("Please select your Purok / Street.");
+                cmbPurokStreet.Focus();
+                return;
+            }
+            string purok = cmbPurokStreet.Text.Trim();
+            string address = purok + ", Barangay Sample";
+
+            string middleName = txtMiddleName.Text.Trim();
+            if (middleName.Length > 50 ||
+                (middleName.Length > 0 && !Regex.IsMatch(middleName, @"^[A-Za-zÑñ]+([ '-][A-Za-zÑñ]+)*$")))
+            {
+                MessageBox.Show("Middle name must be 50 characters or fewer. Use letters, spaces, apostrophes, or hyphens.");
+                txtMiddleName.Focus();
                 return;
             }
             string suffix = cmbSuffix.Text.Trim();
             if (suffix.Length > 0 &&
-                !System.Text.RegularExpressions.Regex.IsMatch(suffix, @"^[a-zA-Z0-9. ]+$"))
+                !Regex.IsMatch(suffix, @"^[a-zA-Z0-9. ]+$"))
             {
                 MessageBox.Show("Suffix may contain letters, numbers, spaces, and periods only.");
                 cmbSuffix.Focus();
                 return;
             }
-            if (txtUsername.Text.Trim().Length < 4)
+            string email = txtEmail.Text.Trim();
+
+            if (email.Length > 50)
             {
-                MessageBox.Show("Username must be at least 4 characters.");
-                txtUsername.Focus();
+                MessageBox.Show("Email address must be 50 characters or fewer.");
+                txtEmail.Focus();
+                return;
+            }
+            if (!Regex.IsMatch(email, @"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$"))
+            {
+                MessageBox.Show("Enter a valid email address, such as you@example.com.");
+                txtEmail.Focus();
                 return;
             }
             string contactNumber = txtContactNumber.Text.Trim();
@@ -84,7 +96,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 txtContactNumber.Focus();
                 return;
             }
-            else if (!System.Text.RegularExpressions.Regex.IsMatch(contactNumber, @"^[0-9]+$"))
+            else if (!Regex.IsMatch(contactNumber, @"^[0-9]+$"))
             {
                 MessageBox.Show("Contact number must contain numbers only.");
                 txtContactNumber.Focus();
@@ -96,7 +108,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 txtPassword.Focus();
                 return;
             }
-            if (!System.Text.RegularExpressions.Regex.IsMatch(txtPassword.Text, @"[^a-zA-Z0-9]"))
+            if (!Regex.IsMatch(txtPassword.Text, @"[^a-zA-Z0-9]"))
             {
                 MessageBox.Show("Password must contain at least one symbol");
                 txtPassword.Focus();
@@ -110,24 +122,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             }
             string firstName = txtFirstName.Text.Trim();
             string lastName = txtLastName.Text.Trim();
-            string address = txtAddress.Text.Trim();
-            string username = txtUsername.Text.Trim();
 
             if (firstName.Length > 50 || lastName.Length > 50)
             {
                 MessageBox.Show("First name and last name must be 50 characters or fewer.");
-                return;
-            }
-            if (address.Length > 200)
-            {
-                MessageBox.Show("Address must be 200 characters or fewer.");
-                txtAddress.Focus();
-                return;
-            }
-            if (username.Length > 50)
-            {
-                MessageBox.Show("Username must be 50 characters or fewer.");
-                txtUsername.Focus();
                 return;
             }
             if (suffix.Length > 10)
@@ -138,9 +136,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             }
 
             string fullName = firstName + " ";
-            if (middleInitial.Length > 0)
+            if (middleName.Length > 0)
             {
-                fullName = fullName + middleInitial + ". ";
+                fullName = fullName + middleName + " ";
             }
             fullName = fullName + lastName;
             if (suffix.Length > 0)
@@ -154,61 +152,98 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             }
             try
             {
-                using (SqlConnection conn = DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
-                    conn.Open();
+                    connection.Open();
 
-                    // Check if username already exists
-                    string checkQuery = "SELECT COUNT(*) FROM dbo.Residents WHERE Username = @Username";
-
-                    using (SqlCommand checkCmd = new SqlCommand(checkQuery, conn))
+                    using (SqlTransaction transaction = connection.BeginTransaction())
                     {
-                        checkCmd.Parameters.AddWithValue("@Username", username);
-                        int count = (int)checkCmd.ExecuteScalar();
-                        if (count > 0)
+                        // Generate UserID
+                        string idQuery = "SELECT ISNULL(MAX(UserID), 0) + 1 FROM dbo.Users WITH (TABLOCKX, HOLDLOCK)";
+
+                        int userID;
+
+                        using (SqlCommand command = new SqlCommand(idQuery, connection, transaction))
                         {
-                            MessageBox.Show("Username already exists.");
-                            return;
+                            userID = Convert.ToInt32(command.ExecuteScalar());
                         }
-                    }
 
-                    string contactCheckQuery = "SELECT COUNT(*) FROM dbo.Residents WHERE LTRIM(RTRIM(ContactNumber)) = @ContactNumber";
-                    using (SqlCommand contactCheckCmd = new SqlCommand(contactCheckQuery, conn))
-                    {
-                        contactCheckCmd.Parameters.AddWithValue("@ContactNumber", contactNumber);
-                        int contactCount = (int)contactCheckCmd.ExecuteScalar();
-                        if (contactCount > 0)
+                        // Check duplicate email
+                        string emailQuery = "SELECT COUNT(*) FROM dbo.Users WHERE LoginIdentifier = @Email";
+
+                        using (SqlCommand command = new SqlCommand(emailQuery, connection, transaction))
                         {
-                            MessageBox.Show("This contact number is already registered.");
-                            txtContactNumber.Focus();
-                            return;
+                            command.Parameters.AddWithValue("@Email", email);
+
+                            if (Convert.ToInt32(command.ExecuteScalar()) > 0)
+                            {
+                                MessageBox.Show("This email address is already registered.");
+                                txtEmail.Focus();
+                                return;
+                            }
                         }
-                    }
 
-                    string insertQuery = @"INSERT INTO dbo.Residents (FullName, Address, ContactNumber, Username, PasswordHash, FirstName, LastName, MiddleInitial, Suffix) VALUES
-                                           (@FullName, @Address, @ContactNumber, @Username, @PasswordHash,
-                                            @FirstName, @LastName, @MiddleInitial, @Suffix);";
+                        // Check duplicate contact number
+                        string contactQuery = "SELECT COUNT(*) FROM dbo.Residents WHERE LTRIM(RTRIM(ContactNumber)) = @ContactNumber";
 
-                    using (SqlCommand insertCmd = new SqlCommand(insertQuery, conn))
-                    {
-                        insertCmd.Parameters.AddWithValue("@FullName", fullName);
-                        insertCmd.Parameters.AddWithValue("@Address", address);
-                        insertCmd.Parameters.AddWithValue("@ContactNumber", contactNumber);
-                        insertCmd.Parameters.AddWithValue("@Username", username);
-                        insertCmd.Parameters.AddWithValue("@PasswordHash", txtPassword.Text);
-                        insertCmd.Parameters.AddWithValue("@FirstName", firstName);
-                        insertCmd.Parameters.AddWithValue("@LastName", lastName);
-                        insertCmd.Parameters.AddWithValue("@MiddleInitial", middleInitial);
-                        insertCmd.Parameters.AddWithValue("@Suffix", suffix);
-
-                        int rowsInserted = insertCmd.ExecuteNonQuery();
-                        if (rowsInserted != 1)
+                        using (SqlCommand command = new SqlCommand(contactQuery, connection, transaction))
                         {
-                            throw new InvalidOperationException("Registration did not insert exactly one resident.");
+                            command.Parameters.AddWithValue("@ContactNumber", contactNumber);
+
+                            if (Convert.ToInt32(command.ExecuteScalar()) > 0)
+                            {
+                                MessageBox.Show("This contact number is already registered.");
+                                txtContactNumber.Focus();
+                                return;
+                            }
                         }
+
+                        // Insert into Users table
+                        string userQuery = @"INSERT INTO dbo.Users
+                (UserID, LoginIdentifier, PasswordHash, Role, IsActive)
+                VALUES (@UserID, @Email, @PasswordHash, 'resident', 1)";
+
+                        using (SqlCommand command = new SqlCommand(userQuery, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue("@UserID", userID);
+                            command.Parameters.AddWithValue("@Email", email);
+                            command.Parameters.AddWithValue("@PasswordHash", txtPassword.Text);
+                            command.ExecuteNonQuery();
+                        }
+
+                        // Insert into Residents table
+                        string residentQuery = @"INSERT INTO dbo.Residents
+    (FullName, Address, ContactNumber, Email, PasswordHash,
+    FirstName, LastName, MiddleName, Suffix, UserID, Purok)
+    VALUES
+    (@FullName, @Address, @ContactNumber, @Email, '',
+    @FirstName, @LastName, @MiddleName, @Suffix, @UserID, @Purok)";
+
+                        using (SqlCommand command = new SqlCommand(residentQuery, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue("@FullName", fullName);
+                            command.Parameters.AddWithValue("@Address", address);
+                            command.Parameters.AddWithValue("@ContactNumber", contactNumber);
+                            command.Parameters.AddWithValue("@Email", email);
+                            command.Parameters.AddWithValue("@FirstName", firstName);
+                            command.Parameters.AddWithValue("@LastName", lastName);
+                            command.Parameters.AddWithValue("@MiddleName", middleName);
+                            command.Parameters.AddWithValue("@Suffix", suffix);
+                            command.Parameters.AddWithValue("@UserID", userID);
+                            command.Parameters.AddWithValue("@Purok", purok);
+
+                            if (command.ExecuteNonQuery() != 1)
+                            {
+                                throw new InvalidOperationException("Unable to save resident.");
+                            }
+                        }
+
+                        transaction.Commit();
                     }
                 }
-                MessageBox.Show("Account created successfully!");
+
+                MessageBox.Show("Account created successfully.");
+
                 MainForm main = (MainForm)this.FindForm();
                 main.ShowResidentLoginControl();
             }
@@ -216,11 +251,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             {
                 MessageBox.Show("Registration failed: " + ex.Message);
             }
-        }
-
-        private void ResidentRegisterControl_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

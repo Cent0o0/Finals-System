@@ -15,13 +15,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
     public partial class ResidentDashboardControl : UserControl
     {
         private string residentID;
-        public ResidentDashboardControl(string residentID, string fullName, string username)
+        public ResidentDashboardControl(string residentID, string fullName, string email)
         {
             InitializeComponent();
             this.residentID = residentID;
             ShowDashboardContent();
             lblResidentName.Text = fullName;
-            lblResidentUsername.Text = "@" + username;
+            lblResidentEmail.Text = email;
         }
 
         protected override void OnLoad(EventArgs e)
@@ -41,12 +41,40 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnCertificate_Click(object sender, EventArgs e)
         {
-            ResidentCertificateControl certificatePage = new ResidentCertificateControl(residentID);
-            certificatePage.Dock = DockStyle.Fill;
+            try
+            {
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
+                {
+                    connection.Open();
 
-            pnlDashboardContent.Controls.Clear();
-            pnlDashboardContent.Controls.Add(certificatePage);
+                    string query = "SELECT IsProfileComplete FROM dbo.Residents WHERE ResidentID = @ResidentID";
 
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@ResidentID", residentID);
+
+                        object result = command.ExecuteScalar();
+
+                        if (result == null || Convert.ToBoolean(result) == false)
+                        {
+                            MessageBox.Show("Please complete your profile first.");
+
+                            ShowEditProfileControl();
+                            return;
+                        }
+                    }
+                }
+
+                ResidentCertificateControl certificatePage = new ResidentCertificateControl(residentID);
+                certificatePage.Dock = DockStyle.Fill;
+
+                pnlDashboardContent.Controls.Clear();
+                pnlDashboardContent.Controls.Add(certificatePage);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Unable to check profile: " + ex.Message);
+            }
         }
 
         private void ShowDashboardContent()
@@ -65,10 +93,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlDashboardContent.Controls.Add(control);
         }
 
-        public void UpdateResidentInformation(string fullName, string username)
+        public void UpdateResidentInformation(string fullName, string email)
         {
             lblResidentName.Text = fullName;
-            lblResidentUsername.Text = "@" + username;
+            lblResidentEmail.Text = email;
         }
 
         private void btnProfile_Click(object sender, EventArgs e)
@@ -90,22 +118,80 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnReservation_Click(object sender, EventArgs e)
         {
-            pnlDashboardContent.Controls.Clear();
+            try
+            {
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
+                {
+                    connection.Open();
 
-            ResidentReservationControl reservationPage =
-                new ResidentReservationControl(residentID);
+                    string query = "SELECT IsProfileComplete FROM dbo.Residents WHERE ResidentID = @ResidentID";
 
-            reservationPage.Dock = DockStyle.Fill;
-            pnlDashboardContent.Controls.Add(reservationPage);
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@ResidentID", residentID);
+
+                        object result = command.ExecuteScalar();
+
+                        if (result == null || Convert.ToBoolean(result) == false)
+                        {
+                            MessageBox.Show("Please complete your profile first.");
+                            ShowEditProfileControl();
+                            return;
+                        }
+                    }
+                }
+
+                pnlDashboardContent.Controls.Clear();
+
+                ResidentReservationControl reservationPage =
+                    new ResidentReservationControl(residentID);
+
+                reservationPage.Dock = DockStyle.Fill;
+                pnlDashboardContent.Controls.Add(reservationPage);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Unable to check profile: " + ex.Message);
+            }
         }
 
         private void btnComplaints_Click(object sender, EventArgs e)
         {
-            pnlDashboardContent.Controls.Clear();
-            ResidentComplaintControl residentComplaintControl = new ResidentComplaintControl(residentID);
+            try
+            {
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
+                {
+                    connection.Open();
 
-            residentComplaintControl.Dock = DockStyle.Fill;
-            pnlDashboardContent.Controls.Add(residentComplaintControl);
+                    string query = "SELECT IsProfileComplete FROM dbo.Residents WHERE ResidentID = @ResidentID";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@ResidentID", residentID);
+
+                        object result = command.ExecuteScalar();
+
+                        if (result == null || Convert.ToBoolean(result) == false)
+                        {
+                            MessageBox.Show("Please complete your profile first.");
+                            ShowEditProfileControl();
+                            return;
+                        }
+                    }
+                }
+
+                pnlDashboardContent.Controls.Clear();
+
+                ResidentComplaintControl residentComplaintControl =
+                    new ResidentComplaintControl(residentID);
+
+                residentComplaintControl.Dock = DockStyle.Fill;
+                pnlDashboardContent.Controls.Add(residentComplaintControl);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Unable to check profile: " + ex.Message);
+            }
         }
 
 

@@ -10,9 +10,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private Guna.UI2.WinForms.Guna2CustomGradientPanel pnlCard = null!;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblTitle = null!;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblSubtitle = null!;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblUsername = null!;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblEmail = null!;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblContactNumber = null!;
-        private Guna.UI2.WinForms.Guna2TextBox txtUsername = null!;
+        private Guna.UI2.WinForms.Guna2TextBox txtEmail = null!;
         private Guna.UI2.WinForms.Guna2TextBox txtContactNumber = null!;
         private Guna.UI2.WinForms.Guna2Button btnContinue = null!;
         private Guna.UI2.WinForms.Guna2Button btnBackToLogin = null!;
@@ -41,8 +41,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlCard = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             lblTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblSubtitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblUsername = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            txtUsername = new Guna.UI2.WinForms.Guna2TextBox();
+            lblEmail = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            txtEmail = new Guna.UI2.WinForms.Guna2TextBox();
             lblContactNumber = new Guna.UI2.WinForms.Guna2HtmlLabel();
             txtContactNumber = new Guna.UI2.WinForms.Guna2TextBox();
             btnContinue = new Guna.UI2.WinForms.Guna2Button();
@@ -57,8 +57,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlCard.BorderThickness = 1;
             pnlCard.Controls.Add(lblTitle);
             pnlCard.Controls.Add(lblSubtitle);
-            pnlCard.Controls.Add(lblUsername);
-            pnlCard.Controls.Add(txtUsername);
+            pnlCard.Controls.Add(lblEmail);
+            pnlCard.Controls.Add(txtEmail);
             pnlCard.Controls.Add(lblContactNumber);
             pnlCard.Controls.Add(txtContactNumber);
             pnlCard.Controls.Add(btnContinue);
@@ -93,35 +93,35 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblSubtitle.Name = "lblSubtitle";
             lblSubtitle.Size = new Size(315, 18);
             lblSubtitle.TabIndex = 1;
-            lblSubtitle.Text = "Enter your username and contact number to continue.";
+            lblSubtitle.Text = "Enter your email and contact number to continue.";
             // 
-            // lblUsername
+            // lblEmail
             // 
-            lblUsername.BackColor = Color.Transparent;
-            lblUsername.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblUsername.Location = new Point(50, 160);
-            lblUsername.Margin = new Padding(3, 4, 3, 4);
-            lblUsername.Name = "lblUsername";
-            lblUsername.Size = new Size(70, 17);
-            lblUsername.TabIndex = 2;
-            lblUsername.Text = "Username";
+            lblEmail.BackColor = Color.Transparent;
+            lblEmail.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblEmail.Location = new Point(50, 160);
+            lblEmail.Margin = new Padding(3, 4, 3, 4);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(70, 17);
+            lblEmail.TabIndex = 2;
+            lblEmail.Text = "Email";
             // 
-            // txtUsername
+            // txtEmail
             // 
-            txtUsername.BorderColor = Color.Black;
-            txtUsername.BorderRadius = 5;
-            txtUsername.CustomizableEdges = customizableEdges11;
-            txtUsername.DefaultText = "";
-            txtUsername.Font = new Font("Arial", 9.75F);
-            txtUsername.ForeColor = Color.Black;
-            txtUsername.Location = new Point(50, 184);
-            txtUsername.Margin = new Padding(3, 5, 3, 5);
-            txtUsername.Name = "txtUsername";
-            txtUsername.PlaceholderText = "Enter your username";
-            txtUsername.SelectedText = "";
-            txtUsername.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            txtUsername.Size = new Size(450, 38);
-            txtUsername.TabIndex = 3;
+            txtEmail.BorderColor = Color.Black;
+            txtEmail.BorderRadius = 5;
+            txtEmail.CustomizableEdges = customizableEdges11;
+            txtEmail.DefaultText = "";
+            txtEmail.Font = new Font("Arial", 9.75F);
+            txtEmail.ForeColor = Color.Black;
+            txtEmail.Location = new Point(50, 184);
+            txtEmail.Margin = new Padding(3, 5, 3, 5);
+            txtEmail.Name = "txtEmail";
+            txtEmail.PlaceholderText = "Enter your email";
+            txtEmail.SelectedText = "";
+            txtEmail.ShadowDecoration.CustomizableEdges = customizableEdges12;
+            txtEmail.Size = new Size(450, 38);
+            txtEmail.TabIndex = 3;
             // 
             // lblContactNumber
             // 

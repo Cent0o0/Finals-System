@@ -1,3 +1,4 @@
+
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System;
@@ -7,199 +8,382 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 {
     public partial class CertificateOfResidencyControl : UserControl
     {
-        private string residentID;
-        private bool isSubmitting;
+        private int residentID;
+        private string editReferenceID = "";
 
         public CertificateOfResidencyControl()
         {
             InitializeComponent();
-            btnSubmitRequest.Enabled = false;
         }
-
-        public CertificateOfResidencyControl(string resident) : this()
+        public CertificateOfResidencyControl(int residentID, string referenceID): this(residentID)
         {
-            residentID = resident;
-            LoadResidentName();
+            editReferenceID = referenceID;
+
+            btnSubmit.Text = "Save Changes";
+
+            LoadExistingRequest();
         }
 
-        private void LoadResidentName()
+        private void LoadExistingRequest()
         {
             try
             {
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
-                    string query = "SELECT FullName FROM dbo.Residents WHERE ResidentID = @ResidentID";
+
+                    string query = @"SELECT ResidencyStart, Purpose, AdditionalRemarks
+                             FROM dbo.CertificateRequests
+                             WHERE ReferenceID = @ReferenceID
+                             AND ResidentID = @ResidentID
+                             AND CertificateType = 'Certificate of Residency'
+                             AND Status = 'Pending'";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@ReferenceID", editReferenceID);
+                        command.Parameters.AddWithValue("@ResidentID", residentID);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                if (reader["ResidencyStart"] != DBNull.Value)
+                                {
+                                    dtpResidencyStart.Value =
+                                        Convert.ToDateTime(reader["ResidencyStart"]);
+                                }
+
+                                string purpose = reader["Purpose"].ToString();
+
+                                if (cmbPurpose.Items.Contains(purpose))
+                                {
+                                    cmbPurpose.SelectedItem = purpose;
+                                }
+                                else
+                                {
+                                    cmbPurpose.SelectedItem = "Other";
+                                    txtOtherPurpose.Text = purpose;
+                                }
+
+                                txtRemarks.Text =
+                                    reader["AdditionalRemarks"].ToString();
+                            }
+                            else
+                            {
+                                btnSubmit.Enabled = false;
+                                MessageBox.Show("Pending request not found.");
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                btnSubmit.Enabled = false;
+                MessageBox.Show("Unable to load request: " + ex.Message);
+            }
+        }
+
+
+        private void UpdateRequest()
+        {
+            string purpose = cmbPurpose.Text;
+
+            if (purpose == "Other")
+            {
+                purpose = txtOtherPurpose.Text.Trim();
+            }
+
+            try
+            {
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
+                {
+                    connection.Open();
+
+                    string query = @"UPDATE dbo.CertificateRequests
+                             SET ResidencyStart = @ResidencyStart,
+                                 Purpose = @Purpose,
+                                 AdditionalRemarks = @AdditionalRemarks
+                             WHERE ReferenceID = @ReferenceID
+                             AND ResidentID = @ResidentID
+                             AND CertificateType = 'Certificate of Residency'
+                             AND Status = 'Pending'";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@ResidencyStart", dtpResidencyStart.Value.Date);
+                        command.Parameters.AddWithValue("@Purpose", purpose);
+                        command.Parameters.AddWithValue("@AdditionalRemarks", txtRemarks.Text.Trim());
+                        command.Parameters.AddWithValue("@ReferenceID", editReferenceID);
+                        command.Parameters.AddWithValue("@ResidentID", residentID);
+
+                        if (command.ExecuteNonQuery() == 1)
+                        {
+                            MessageBox.Show("Request updated successfully.");
+                            btnSubmit.Enabled = false;
+                        }
+                        else
+                        {
+                            MessageBox.Show("Only pending requests can be edited.");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Unable to update request: " + ex.Message);
+            }
+        }
+
+        public CertificateOfResidencyControl(int residentID) : this()
+        {
+            this.residentID = residentID;
+            LoadResidentInformation();
+
+            dtpResidencyStart_ValueChanged(this, EventArgs.Empty);
+        }
+
+        private void LoadResidentInformation()
+        {
+            try
+            {
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
+                {
+                    connection.Open();
+
+                    string query = @"SELECT FullName, Address, ContactNumber
+                                     FROM dbo.Residents
+                                     WHERE ResidentID = @ResidentID
+                                     AND IsProfileComplete = 1";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@ResidentID", residentID);
 
-                        object fullName = command.ExecuteScalar();
-                        if (fullName != null && fullName != DBNull.Value)
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
-                            txtFullName.Text = fullName.ToString();
-                            btnSubmitRequest.Enabled = true;
-                            return;
+                            if (reader.Read())
+                            {
+                                txtFullName.Text = reader["FullName"].ToString();
+                                txtAddress.Text = reader["Address"].ToString();
+                                txtContactNumber.Text = reader["ContactNumber"].ToString();
+                            }
                         }
                     }
                 }
-
-                MessageBox.Show("Your resident information could not be found. Please sign in again or contact the barangay office.", "Resident Information Not Found");
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Could not load your resident name: " + ex.Message, "Certificate of Residency");
+                MessageBox.Show("Could not load resident information: " + ex.Message);
             }
         }
 
-        private void cmbPurpose_SelectedIndexChanged(object sender, EventArgs e)
+        private void btnBack_Click(object sender, EventArgs e)
         {
-            bool isOtherPurpose = cmbPurpose.Text == "Other";
-            lblOtherPurpose.Visible = isOtherPurpose;
-            txtOtherPurpose.Visible = isOtherPurpose;
+            MainForm mainForm = FindForm() as MainForm;
 
-            if (!isOtherPurpose)
+            if (mainForm != null)
             {
-                txtOtherPurpose.Clear();
+                if (editReferenceID != "")
+                {
+                    mainForm.ShowResidentDashboardContent(
+                        new ResidentHomeContentControl(residentID.ToString()));
+                }
+                else
+                {
+                    mainForm.ShowResidentDashboardContent(
+                        new ResidentCertificateControl(residentID.ToString()));
+                }
             }
         }
 
-
-        private void btnSubmitRequest_Click(object sender, EventArgs e)
+        private void btnSubmit_Click(object sender, EventArgs e)
         {
-            if (!dtpDateStartedResiding.Checked)
+            // Validate personal information
+            if (string.IsNullOrWhiteSpace(txtFullName.Text) ||
+                string.IsNullOrWhiteSpace(txtAddress.Text) ||
+                string.IsNullOrWhiteSpace(txtContactNumber.Text))
             {
-                MessageBox.Show("Please select the date you started residing in the barangay.", "Date Started Residing Required");
-                dtpDateStartedResiding.Focus();
+                MessageBox.Show("Resident information is incomplete.");
                 return;
             }
 
-            if (cmbPurpose.SelectedIndex < 0)
+            // Validate residency date
+            if (dtpResidencyStart.Value.Date > DateTime.Today)
             {
-                MessageBox.Show("Please select a purpose for the residency certificate.", "Purpose Required");
+                MessageBox.Show("Please enter a valid residency start date.");
+                dtpResidencyStart.Focus();
+                return;
+            }
+
+            // Validate purpose
+            if (cmbPurpose.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select your purpose of request.");
                 cmbPurpose.Focus();
                 return;
             }
 
-            string purpose = cmbPurpose.Text.Trim();
-            string otherPurpose = txtOtherPurpose.Text.Trim();
-
-            if (purpose == "Other" && otherPurpose.Length == 0)
+            if (cmbPurpose.Text == "Other" &&
+                string.IsNullOrWhiteSpace(txtOtherPurpose.Text))
             {
-                MessageBox.Show("Please specify the other purpose for the certificate.", "Other Purpose Required");
+                MessageBox.Show("Please specify your purpose of request.");
                 txtOtherPurpose.Focus();
                 return;
             }
-
-            string requestDetails = "Date Started Residing: " +
-                dtpDateStartedResiding.Value.ToString("MMMM d, yyyy");
+            if (editReferenceID != "")
+            {
+                UpdateRequest();
+                return;
+            }
+            // Prepare request values
+            string certificateType = "Certificate of Residency";
+            DateTime residencyStart = dtpResidencyStart.Value.Date;
+            string purpose = cmbPurpose.Text;
+            string remarks = txtRemarks.Text.Trim();
+            string status = "Pending";
 
             if (purpose == "Other")
             {
-                requestDetails = requestDetails +
-                    Environment.NewLine + "Other Purpose: " + otherPurpose;
+                purpose = txtOtherPurpose.Text.Trim();
             }
-
-            string remarks = txtAdditionalRemarks.Text.Trim();
-
-            if (remarks.Length > 0)
-            {
-                requestDetails = requestDetails +
-                    Environment.NewLine + "Additional Remarks: " + remarks;
-            }
-
-            if (requestDetails.Length > 1000)
-            {
-                MessageBox.Show("The request details must be 1000 characters or fewer.", "Request Details Too Long");
-                txtAdditionalRemarks.Focus();
-                return;
-            }
-
-            if (isSubmitting)
-                return;
-
-            isSubmitting = true;
-            btnSubmitRequest.Enabled = false;
 
             try
             {
-                DialogResult confirmation = MessageBox.Show("Do you want to submit this Certificate of Residency request?", "Confirm Submission", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-                if (confirmation != DialogResult.Yes)
-                    return;
-
-                string referenceID;
-
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
-                    // Generate the next shared Certificate Reference ID
-                    string referenceQuery = @"SELECT NEXT VALUE FOR dbo.CertificateReferenceSequence";
-
-                    int nextNumber;
-
-                    using (SqlCommand referenceCommand =
-                        new SqlCommand(referenceQuery, connection))
+                    using (SqlTransaction transaction = connection.BeginTransaction())
                     {
-                        nextNumber = Convert.ToInt32(referenceCommand.ExecuteScalar());
+                        // Insert certificate request
+                        string insertQuery = @"INSERT INTO dbo.CertificateRequests
+                            (ResidentID, CertificateType, Status, Purpose,
+                            AdditionalRemarks, ResidencyStart)
+
+                            OUTPUT INSERTED.RequestID
+
+                            SELECT ResidentID, @CertificateType, @Status,
+                            @Purpose, @AdditionalRemarks, @ResidencyStart
+                            FROM dbo.Residents
+                            WHERE ResidentID = @ResidentID
+                            AND IsProfileComplete = 1";
+
+                        int requestID;
+
+                        using (SqlCommand command = new SqlCommand(insertQuery, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue("@ResidentID", residentID);
+                            command.Parameters.AddWithValue("@CertificateType", certificateType);
+                            command.Parameters.AddWithValue("@Status", status);
+                            command.Parameters.AddWithValue("@Purpose", purpose);
+                            command.Parameters.AddWithValue("@AdditionalRemarks", remarks);
+                            command.Parameters.AddWithValue("@ResidencyStart", residencyStart);
+
+                            object result = command.ExecuteScalar();
+
+                            if (result == null)
+                            {
+                                MessageBox.Show("Please complete your profile first.");
+                                return;
+                            }
+
+                            requestID = Convert.ToInt32(result);
+                        }
+
+                        // Generate ReferenceID
+                        string referenceID = "CRT-" + requestID.ToString("D5");
+
+                        // Update ReferenceID
+                        string updateQuery = @"UPDATE dbo.CertificateRequests
+                            SET ReferenceID = @ReferenceID
+                            WHERE RequestID = @RequestID";
+
+                        using (SqlCommand command = new SqlCommand(updateQuery, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue("@ReferenceID", referenceID);
+                            command.Parameters.AddWithValue("@RequestID", requestID);
+
+                            command.ExecuteNonQuery();
+                        }
+
+                        // Save to request tracking
+                        string trackingQuery = @"INSERT INTO dbo.AllResidentRequests
+                            (ReferenceID, RequestType, DateSubmitted, Status)
+
+                            SELECT ReferenceID, CertificateType,
+                            DateRequested, Status
+                            FROM dbo.CertificateRequests
+                            WHERE RequestID = @RequestID";
+
+                        using (SqlCommand command = new SqlCommand(trackingQuery, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue("@RequestID", requestID);
+
+                            command.ExecuteNonQuery();
+                        }
+
+                        transaction.Commit();
+
+                        btnSubmit.Enabled = false;
+
+                        MessageBox.Show("Request submitted successfully!\nReference ID: "
+                                        + referenceID);
                     }
-
-                    referenceID = "CRT-" + nextNumber.ToString("D3");
-
-                    // Insert the Certificate of Residency request
-                    string query = @"
-                INSERT INTO dbo.CertificateRequests
-                (ReferenceID, ResidentID, CertificateType, Purpose, AdditionalRemarks)
-                VALUES
-                (@ReferenceID, @ResidentID, @CertificateType, @Purpose, @AdditionalRemarks)";
-
-                    using (SqlCommand command = new SqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@ReferenceID", referenceID);
-                        command.Parameters.AddWithValue("@ResidentID", residentID);
-                        command.Parameters.AddWithValue("@CertificateType", "Certificate of Residency");
-                        command.Parameters.AddWithValue("@Purpose", purpose);
-                        command.Parameters.AddWithValue("@AdditionalRemarks", requestDetails);
-
-                        command.ExecuteNonQuery();
-                    }
-                    string dashboardQuery = @"INSERT INTO dbo.AllResidentRequests (ReferenceID, RequestType, DateSubmitted, Status) SELECT ReferenceID, CertificateType, DateRequested, Status FROM dbo.CertificateRequests WHERE ReferenceID = @ReferenceID";
-
-                    using (SqlCommand dashboardCommand = new SqlCommand(dashboardQuery, connection))
-                    {
-                        dashboardCommand.Parameters.AddWithValue("@ReferenceID", referenceID);
-                        dashboardCommand.ExecuteNonQuery();
-                    }
-                }
-
-                MessageBox.Show(
-                    "Your Certificate of Residency request was submitted successfully.\n\n" +
-                    "Reference ID: " + referenceID,
-                    "Request Submitted",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-
-                Barangay_E_Service_System.MainForm mainForm =
-                    FindForm() as Barangay_E_Service_System.MainForm;
-
-                if (mainForm != null)
-                {
-                    mainForm.ShowResidentDashboardContent(
-                        new Barangay_E_Service_System.USERCONTROLS.Resident.ResidentCertificateControl(residentID));
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Could not submit your residency certificate request: " + ex.Message, "Certificate of Residency");
-            }
-            finally
-            {
-                isSubmitting = false;
-                btnSubmitRequest.Enabled = true;
+                MessageBox.Show("Could not submit request: " + ex.Message);
             }
         }
 
+        private void dtpResidencyStart_ValueChanged(object sender, EventArgs e)
+        {
+            DateTime startDate = dtpResidencyStart.Value.Date;
+            DateTime today = DateTime.Today;
+
+            if (startDate > today)
+            {
+                txtLengthOfResidency.Clear();
+                return;
+            }
+
+            int years = today.Year - startDate.Year;
+
+            if (startDate.AddYears(years) > today)
+            {
+                years--;
+            }
+
+            DateTime anniversary = startDate.AddYears(years);
+
+            int months = (today.Year - anniversary.Year) * 12
+                         + today.Month - anniversary.Month;
+
+            if (anniversary.AddMonths(months) > today)
+            {
+                months--;
+            }
+
+            txtLengthOfResidency.Text = years + " year(s), "
+                                        + months + " month(s)";
+        }
+
+        private void cmbPurpose_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmbPurpose.Text == "Other")
+            {
+                txtOtherPurpose.Visible = true;
+                lblOtherPurpose.Visible = true;
+            }
+            else
+            {
+                txtOtherPurpose.Visible = false;
+                lblOtherPurpose.Visible = false;
+                txtOtherPurpose.Clear();
+            }
+        }
     }
 }

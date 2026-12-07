@@ -82,7 +82,7 @@
             pnlWelcome.Location = new Point(0, 0);
             pnlWelcome.Margin = new Padding(3, 4, 3, 4);
             pnlWelcome.Name = "pnlWelcome";
-            pnlWelcome.Size = new Size(1124, 107);
+            pnlWelcome.Size = new Size(1000, 107);
             pnlWelcome.TabIndex = 14;
             // 
             // lblSubtitle
@@ -110,7 +110,7 @@
             // 
             // btnAddEquipment
             // 
-            btnAddEquipment.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnAddEquipment.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnAddEquipment.BorderRadius = 5;
             btnAddEquipment.CustomizableEdges = customizableEdges1;
             btnAddEquipment.DisabledState.BorderColor = Color.DarkGray;
@@ -120,7 +120,7 @@
             btnAddEquipment.FillColor = Color.FromArgb(18, 52, 86);
             btnAddEquipment.Font = new Font("Arial", 9.75F, FontStyle.Bold);
             btnAddEquipment.ForeColor = Color.White;
-            btnAddEquipment.Location = new Point(929, 143);
+            btnAddEquipment.Location = new Point(805, 143);
             btnAddEquipment.Margin = new Padding(3, 4, 3, 4);
             btnAddEquipment.Name = "btnAddEquipment";
             btnAddEquipment.ShadowDecoration.CustomizableEdges = customizableEdges2;
@@ -152,7 +152,7 @@
             txtSearchEquipment.PlaceholderText = "Search equipment by name...";
             txtSearchEquipment.SelectedText = "";
             txtSearchEquipment.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            txtSearchEquipment.Size = new Size(950, 48);
+            txtSearchEquipment.Size = new Size(764, 48);
             txtSearchEquipment.TabIndex = 18;
             txtSearchEquipment.TextChanged += txtSearchEquipment_TextChanged;
             // 
@@ -164,7 +164,7 @@
             dgvEquipment.AllowUserToResizeRows = false;
             dataGridViewCellStyle1.BackColor = Color.White;
             dgvEquipment.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dgvEquipment.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            dgvEquipment.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(18, 52, 86);
             dataGridViewCellStyle2.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);

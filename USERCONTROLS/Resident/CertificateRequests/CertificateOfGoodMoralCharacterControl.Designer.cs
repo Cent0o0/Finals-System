@@ -1,37 +1,32 @@
-using System.Drawing;
-using System.Windows.Forms;
-
 namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 {
     partial class CertificateOfGoodMoralCharacterControl
     {
-        private System.ComponentModel.IContainer components = null;
         private Panel pnlHeader;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblTitle;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblSubtitle;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblRequiredInstruction;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblPersonalInformation;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblFullName;
-        private Guna.UI2.WinForms.Guna2TextBox txtFullName;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblAddress;
-        private Guna.UI2.WinForms.Guna2TextBox txtAddress;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblContactNumber;
-        private Guna.UI2.WinForms.Guna2TextBox txtContactNumber;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblRequestInformation;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblPurpose;
-        private ComboBox cmbPurpose;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblOtherPurpose;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblSupportingDocuments;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblSupportingDocumentsDescription;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblRemarks;
+        private Guna.UI2.WinForms.Guna2TextBox txtFullName;
+        private Guna.UI2.WinForms.Guna2TextBox txtAddress;
+        private Guna.UI2.WinForms.Guna2TextBox txtContactNumber;
+        private Guna.UI2.WinForms.Guna2ComboBox cmbPurpose;
         private Guna.UI2.WinForms.Guna2TextBox txtOtherPurpose;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblAdditionalRemarks;
-        private Guna.UI2.WinForms.Guna2TextBox txtAdditionalRemarks;
-        private Guna.UI2.WinForms.Guna2Button btnSubmitRequest;
-
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-
-            base.Dispose(disposing);
-        }
+        private Guna.UI2.WinForms.Guna2Button btnBrowseDocuments;
+        private ListBox lstSupportingDocuments;
+        private Guna.UI2.WinForms.Guna2Button btnRemoveDocument;
+        private Guna.UI2.WinForms.Guna2TextBox txtRemarks;
+        private Guna.UI2.WinForms.Guna2Button btnBack;
+        private Guna.UI2.WinForms.Guna2Button btnSubmit;
 
         private void InitializeComponent()
         {
@@ -47,70 +42,183 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges19 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             pnlHeader = new Panel();
-            lblTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblRequiredInstruction = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblSubtitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblPersonalInformation = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblFullName = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            txtFullName = new Guna.UI2.WinForms.Guna2TextBox();
             lblAddress = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            txtAddress = new Guna.UI2.WinForms.Guna2TextBox();
             lblContactNumber = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            txtContactNumber = new Guna.UI2.WinForms.Guna2TextBox();
+            lblRequestInformation = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblPurpose = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            cmbPurpose = new ComboBox();
             lblOtherPurpose = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblSupportingDocuments = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblSupportingDocumentsDescription = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblRemarks = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            txtFullName = new Guna.UI2.WinForms.Guna2TextBox();
+            txtAddress = new Guna.UI2.WinForms.Guna2TextBox();
+            txtContactNumber = new Guna.UI2.WinForms.Guna2TextBox();
+            cmbPurpose = new Guna.UI2.WinForms.Guna2ComboBox();
             txtOtherPurpose = new Guna.UI2.WinForms.Guna2TextBox();
-            lblAdditionalRemarks = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            txtAdditionalRemarks = new Guna.UI2.WinForms.Guna2TextBox();
-            btnSubmitRequest = new Guna.UI2.WinForms.Guna2Button();
+            btnBrowseDocuments = new Guna.UI2.WinForms.Guna2Button();
+            lstSupportingDocuments = new ListBox();
+            btnRemoveDocument = new Guna.UI2.WinForms.Guna2Button();
+            txtRemarks = new Guna.UI2.WinForms.Guna2TextBox();
+            btnBack = new Guna.UI2.WinForms.Guna2Button();
+            btnSubmit = new Guna.UI2.WinForms.Guna2Button();
             pnlHeader.SuspendLayout();
             SuspendLayout();
             // 
             // pnlHeader
             // 
+            pnlHeader.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlHeader.BackColor = Color.FromArgb(234, 245, 245);
-            pnlHeader.Controls.Add(lblTitle);
+            pnlHeader.Controls.Add(lblRequiredInstruction);
             pnlHeader.Controls.Add(lblSubtitle);
-            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Controls.Add(lblTitle);
             pnlHeader.Location = new Point(0, 0);
-            pnlHeader.Margin = new Padding(3, 5, 3, 5);
+            pnlHeader.Margin = new Padding(3, 4, 3, 4);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(1000, 107);
+            pnlHeader.Size = new Size(1000, 84);
             pnlHeader.TabIndex = 0;
             // 
-            // lblTitle
+            // lblRequiredInstruction
             // 
-            lblTitle.BackColor = Color.Transparent;
-            lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold);
-            lblTitle.ForeColor = Color.Black;
-            lblTitle.Location = new Point(23, 21);
-            lblTitle.Margin = new Padding(3, 5, 3, 5);
-            lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(850, 34);
-            lblTitle.TabIndex = 0;
-            lblTitle.Text = "Good Moral Character Certificate";
+            lblRequiredInstruction.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblRequiredInstruction.BackColor = Color.Transparent;
+            lblRequiredInstruction.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblRequiredInstruction.Location = new Point(760, 53);
+            lblRequiredInstruction.Name = "lblRequiredInstruction";
+            lblRequiredInstruction.Size = new Size(197, 18);
+            lblRequiredInstruction.TabIndex = 0;
+            lblRequiredInstruction.Text = "Fields marked with * are required.";
             // 
             // lblSubtitle
             // 
             lblSubtitle.BackColor = Color.Transparent;
-            lblSubtitle.Font = new Font("Arial", 9.75F);
-            lblSubtitle.Location = new Point(25, 71);
-            lblSubtitle.Margin = new Padding(3, 5, 3, 5);
+            lblSubtitle.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblSubtitle.Location = new Point(34, 53);
+            lblSubtitle.Margin = new Padding(3, 4, 3, 4);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(900, 20);
+            lblSubtitle.Size = new Size(468, 18);
             lblSubtitle.TabIndex = 1;
-            lblSubtitle.Text = "Review your information and complete the request details below.";
+            lblSubtitle.Text = "Complete the information below to request a Certificate of Good Moral Character.";
+            // 
+            // lblTitle
+            // 
+            lblTitle.BackColor = Color.Transparent;
+            lblTitle.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitle.ForeColor = Color.FromArgb(18, 52, 86);
+            lblTitle.Location = new Point(34, 18);
+            lblTitle.Margin = new Padding(3, 4, 3, 4);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(467, 34);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "Certificate of Good Moral Character";
+            // 
+            // lblPersonalInformation
+            // 
+            lblPersonalInformation.BackColor = Color.Transparent;
+            lblPersonalInformation.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblPersonalInformation.Location = new Point(34, 99);
+            lblPersonalInformation.Name = "lblPersonalInformation";
+            lblPersonalInformation.Size = new Size(162, 21);
+            lblPersonalInformation.TabIndex = 1;
+            lblPersonalInformation.Text = "Personal Information";
             // 
             // lblFullName
             // 
             lblFullName.BackColor = Color.Transparent;
-            lblFullName.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblFullName.Location = new Point(25, 142);
-            lblFullName.Margin = new Padding(3, 5, 3, 5);
+            lblFullName.Location = new Point(34, 128);
             lblFullName.Name = "lblFullName";
-            lblFullName.Size = new Size(71, 20);
+            lblFullName.Size = new Size(57, 17);
             lblFullName.TabIndex = 2;
             lblFullName.Text = "Full Name";
+            // 
+            // lblAddress
+            // 
+            lblAddress.BackColor = Color.Transparent;
+            lblAddress.Location = new Point(34, 194);
+            lblAddress.Name = "lblAddress";
+            lblAddress.Size = new Size(142, 17);
+            lblAddress.TabIndex = 3;
+            lblAddress.Text = "Complete Address / Purok";
+            // 
+            // lblContactNumber
+            // 
+            lblContactNumber.BackColor = Color.Transparent;
+            lblContactNumber.Location = new Point(675, 128);
+            lblContactNumber.Name = "lblContactNumber";
+            lblContactNumber.Size = new Size(92, 17);
+            lblContactNumber.TabIndex = 4;
+            lblContactNumber.Text = "Contact Number";
+            // 
+            // lblRequestInformation
+            // 
+            lblRequestInformation.BackColor = Color.Transparent;
+            lblRequestInformation.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblRequestInformation.Location = new Point(34, 266);
+            lblRequestInformation.Name = "lblRequestInformation";
+            lblRequestInformation.Size = new Size(158, 21);
+            lblRequestInformation.TabIndex = 5;
+            lblRequestInformation.Text = "Request Information";
+            // 
+            // lblPurpose
+            // 
+            lblPurpose.BackColor = Color.Transparent;
+            lblPurpose.Location = new Point(34, 298);
+            lblPurpose.Name = "lblPurpose";
+            lblPurpose.Size = new Size(113, 17);
+            lblPurpose.TabIndex = 6;
+            lblPurpose.Text = "Purpose of Request *";
+            // 
+            // lblOtherPurpose
+            // 
+            lblOtherPurpose.BackColor = Color.Transparent;
+            lblOtherPurpose.Location = new Point(516, 298);
+            lblOtherPurpose.Name = "lblOtherPurpose";
+            lblOtherPurpose.Size = new Size(130, 17);
+            lblOtherPurpose.TabIndex = 7;
+            lblOtherPurpose.Text = "Please specify purpose *";
+            lblOtherPurpose.Visible = false;
+            // 
+            // lblSupportingDocuments
+            // 
+            lblSupportingDocuments.BackColor = Color.Transparent;
+            lblSupportingDocuments.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblSupportingDocuments.Location = new Point(34, 377);
+            lblSupportingDocuments.Name = "lblSupportingDocuments";
+            lblSupportingDocuments.Size = new Size(259, 21);
+            lblSupportingDocuments.TabIndex = 8;
+            lblSupportingDocuments.Text = "Supporting Documents (Optional)";
+            // 
+            // lblSupportingDocumentsDescription
+            // 
+            lblSupportingDocumentsDescription.BackColor = Color.Transparent;
+            lblSupportingDocumentsDescription.Location = new Point(34, 404);
+            lblSupportingDocumentsDescription.Name = "lblSupportingDocumentsDescription";
+            lblSupportingDocumentsDescription.Size = new Size(232, 17);
+            lblSupportingDocumentsDescription.TabIndex = 9;
+            lblSupportingDocumentsDescription.Text = "Attach any relevant supporting documents.";
+            // 
+            // lblRemarks
+            // 
+            lblRemarks.BackColor = Color.Transparent;
+            lblRemarks.Font = new Font("Arial", 12F, FontStyle.Bold);
+            lblRemarks.Location = new Point(34, 548);
+            lblRemarks.Name = "lblRemarks";
+            lblRemarks.Size = new Size(230, 21);
+            lblRemarks.TabIndex = 10;
+            lblRemarks.Text = "Additional Remarks (Optional)";
             // 
             // txtFullName
             // 
@@ -118,30 +226,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtFullName.BorderRadius = 5;
             txtFullName.CustomizableEdges = customizableEdges1;
             txtFullName.DefaultText = "";
-            txtFullName.FillColor = Color.FromArgb(245, 245, 245);
-            txtFullName.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            txtFullName.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtFullName.ForeColor = Color.Black;
-            txtFullName.Location = new Point(25, 171);
-            txtFullName.Margin = new Padding(3, 7, 3, 7);
+            txtFullName.Location = new Point(34, 149);
             txtFullName.Name = "txtFullName";
             txtFullName.PlaceholderText = "";
             txtFullName.ReadOnly = true;
             txtFullName.SelectedText = "";
             txtFullName.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            txtFullName.Size = new Size(950, 49);
-            txtFullName.TabIndex = 3;
-            txtFullName.TabStop = false;
-            // 
-            // lblAddress
-            // 
-            lblAddress.BackColor = Color.Transparent;
-            lblAddress.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblAddress.Location = new Point(78, 254);
-            lblAddress.Margin = new Padding(3, 5, 3, 5);
-            lblAddress.Name = "lblAddress";
-            lblAddress.Size = new Size(131, 20);
-            lblAddress.TabIndex = 4;
-            lblAddress.Text = "Complete Address";
+            txtFullName.Size = new Size(614, 34);
+            txtFullName.TabIndex = 1;
             // 
             // txtAddress
             // 
@@ -149,30 +243,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtAddress.BorderRadius = 5;
             txtAddress.CustomizableEdges = customizableEdges3;
             txtAddress.DefaultText = "";
-            txtAddress.FillColor = Color.FromArgb(245, 245, 245);
-            txtAddress.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            txtAddress.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtAddress.ForeColor = Color.Black;
-            txtAddress.Location = new Point(78, 283);
-            txtAddress.Margin = new Padding(3, 7, 3, 7);
+            txtAddress.Location = new Point(34, 215);
             txtAddress.Name = "txtAddress";
             txtAddress.PlaceholderText = "";
             txtAddress.ReadOnly = true;
             txtAddress.SelectedText = "";
             txtAddress.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            txtAddress.Size = new Size(771, 48);
-            txtAddress.TabIndex = 5;
-            txtAddress.TabStop = false;
-            // 
-            // lblContactNumber
-            // 
-            lblContactNumber.BackColor = Color.Transparent;
-            lblContactNumber.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblContactNumber.Location = new Point(78, 368);
-            lblContactNumber.Margin = new Padding(3, 5, 3, 5);
-            lblContactNumber.Name = "lblContactNumber";
-            lblContactNumber.Size = new Size(117, 20);
-            lblContactNumber.TabIndex = 6;
-            lblContactNumber.Text = "Contact Number";
+            txtAddress.Size = new Size(614, 34);
+            txtAddress.TabIndex = 2;
             // 
             // txtContactNumber
             // 
@@ -180,144 +260,195 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtContactNumber.BorderRadius = 5;
             txtContactNumber.CustomizableEdges = customizableEdges5;
             txtContactNumber.DefaultText = "";
-            txtContactNumber.FillColor = Color.FromArgb(245, 245, 245);
-            txtContactNumber.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            txtContactNumber.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtContactNumber.ForeColor = Color.Black;
-            txtContactNumber.Location = new Point(78, 397);
-            txtContactNumber.Margin = new Padding(3, 7, 3, 7);
+            txtContactNumber.Location = new Point(675, 149);
             txtContactNumber.Name = "txtContactNumber";
             txtContactNumber.PlaceholderText = "";
             txtContactNumber.ReadOnly = true;
             txtContactNumber.SelectedText = "";
             txtContactNumber.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            txtContactNumber.Size = new Size(457, 49);
-            txtContactNumber.TabIndex = 7;
-            txtContactNumber.TabStop = false;
-            // 
-            // lblPurpose
-            // 
-            lblPurpose.BackColor = Color.Transparent;
-            lblPurpose.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblPurpose.Location = new Point(78, 478);
-            lblPurpose.Margin = new Padding(3, 5, 3, 5);
-            lblPurpose.Name = "lblPurpose";
-            lblPurpose.Size = new Size(140, 20);
-            lblPurpose.TabIndex = 9;
-            lblPurpose.Text = "Purpose of Request";
+            txtContactNumber.Size = new Size(294, 34);
+            txtContactNumber.TabIndex = 3;
             // 
             // cmbPurpose
             // 
+            cmbPurpose.BackColor = Color.Transparent;
+            cmbPurpose.CustomizableEdges = customizableEdges7;
+            cmbPurpose.DrawMode = DrawMode.OwnerDrawFixed;
             cmbPurpose.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbPurpose.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            cmbPurpose.FormattingEnabled = true;
-            cmbPurpose.Items.AddRange(new object[] { "School Admission", "Scholarship Application", "Employment", "Job Application", "Internship / OJT", "Government Requirement", "Personal Requirement", "Other" });
-            cmbPurpose.Location = new Point(78, 506);
-            cmbPurpose.Margin = new Padding(3, 5, 3, 5);
+            cmbPurpose.FocusedColor = Color.Empty;
+            cmbPurpose.Font = new Font("Segoe UI", 10F);
+            cmbPurpose.ForeColor = Color.FromArgb(68, 88, 112);
+            cmbPurpose.ItemHeight = 30;
+            cmbPurpose.Items.AddRange(new object[] { "Employment", "Educational Requirement", "Scholarship Application", "Licensure Examination", "Government Requirement", "Other" });
+            cmbPurpose.Location = new Point(34, 319);
             cmbPurpose.Name = "cmbPurpose";
-            cmbPurpose.Size = new Size(398, 26);
-            cmbPurpose.TabIndex = 0;
+            cmbPurpose.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            cmbPurpose.Size = new Size(450, 36);
+            cmbPurpose.TabIndex = 4;
             cmbPurpose.SelectedIndexChanged += cmbPurpose_SelectedIndexChanged;
-            // 
-            // lblOtherPurpose
-            // 
-            lblOtherPurpose.BackColor = Color.Transparent;
-            lblOtherPurpose.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblOtherPurpose.Location = new Point(78, 560);
-            lblOtherPurpose.Margin = new Padding(3, 5, 3, 5);
-            lblOtherPurpose.Name = "lblOtherPurpose";
-            lblOtherPurpose.Size = new Size(105, 20);
-            lblOtherPurpose.TabIndex = 10;
-            lblOtherPurpose.Text = "Other Purpose";
-            lblOtherPurpose.Visible = false;
             // 
             // txtOtherPurpose
             // 
             txtOtherPurpose.BorderColor = Color.Black;
             txtOtherPurpose.BorderRadius = 5;
-            txtOtherPurpose.CustomizableEdges = customizableEdges7;
+            txtOtherPurpose.CustomizableEdges = customizableEdges9;
             txtOtherPurpose.DefaultText = "";
-            txtOtherPurpose.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            txtOtherPurpose.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtOtherPurpose.ForeColor = Color.Black;
-            txtOtherPurpose.Location = new Point(78, 589);
-            txtOtherPurpose.Margin = new Padding(3, 7, 3, 7);
-            txtOtherPurpose.MaxLength = 200;
+            txtOtherPurpose.Location = new Point(516, 319);
             txtOtherPurpose.Name = "txtOtherPurpose";
             txtOtherPurpose.PlaceholderText = "";
             txtOtherPurpose.SelectedText = "";
-            txtOtherPurpose.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            txtOtherPurpose.Size = new Size(457, 48);
-            txtOtherPurpose.TabIndex = 1;
+            txtOtherPurpose.ShadowDecoration.CustomizableEdges = customizableEdges10;
+            txtOtherPurpose.Size = new Size(450, 36);
+            txtOtherPurpose.TabIndex = 5;
             txtOtherPurpose.Visible = false;
             // 
-            // lblAdditionalRemarks
+            // btnBrowseDocuments
             // 
-            lblAdditionalRemarks.BackColor = Color.Transparent;
-            lblAdditionalRemarks.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblAdditionalRemarks.Location = new Point(46, 646);
-            lblAdditionalRemarks.Margin = new Padding(3, 5, 3, 5);
-            lblAdditionalRemarks.Name = "lblAdditionalRemarks";
-            lblAdditionalRemarks.Size = new Size(138, 20);
-            lblAdditionalRemarks.TabIndex = 14;
-            lblAdditionalRemarks.Text = "Additional Remarks";
+            btnBrowseDocuments.BackColor = Color.Transparent;
+            btnBrowseDocuments.BorderRadius = 5;
+            btnBrowseDocuments.BorderThickness = 1;
+            btnBrowseDocuments.CustomizableEdges = customizableEdges11;
+            btnBrowseDocuments.DisabledState.BorderColor = Color.DarkGray;
+            btnBrowseDocuments.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnBrowseDocuments.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnBrowseDocuments.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnBrowseDocuments.FillColor = Color.Transparent;
+            btnBrowseDocuments.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnBrowseDocuments.ForeColor = Color.Black;
+            btnBrowseDocuments.Location = new Point(766, 430);
+            btnBrowseDocuments.Name = "btnBrowseDocuments";
+            btnBrowseDocuments.ShadowDecoration.CustomizableEdges = customizableEdges12;
+            btnBrowseDocuments.Size = new Size(200, 36);
+            btnBrowseDocuments.TabIndex = 6;
+            btnBrowseDocuments.Text = "Browse Files";
+            btnBrowseDocuments.Click += btnBrowseDocuments_Click;
             // 
-            // txtAdditionalRemarks
+            // lstSupportingDocuments
             // 
-            txtAdditionalRemarks.BorderColor = Color.Black;
-            txtAdditionalRemarks.BorderRadius = 5;
-            txtAdditionalRemarks.CustomizableEdges = customizableEdges9;
-            txtAdditionalRemarks.DefaultText = "";
-            txtAdditionalRemarks.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            txtAdditionalRemarks.ForeColor = Color.Black;
-            txtAdditionalRemarks.Location = new Point(46, 675);
-            txtAdditionalRemarks.Margin = new Padding(3, 7, 3, 7);
-            txtAdditionalRemarks.MaxLength = 1000;
-            txtAdditionalRemarks.Multiline = true;
-            txtAdditionalRemarks.Name = "txtAdditionalRemarks";
-            txtAdditionalRemarks.PlaceholderText = "";
-            txtAdditionalRemarks.SelectedText = "";
-            txtAdditionalRemarks.ShadowDecoration.CustomizableEdges = customizableEdges10;
-            txtAdditionalRemarks.Size = new Size(769, 75);
-            txtAdditionalRemarks.TabIndex = 1;
+            lstSupportingDocuments.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lstSupportingDocuments.ForeColor = Color.Black;
+            lstSupportingDocuments.FormattingEnabled = true;
+            lstSupportingDocuments.HorizontalScrollbar = true;
+            lstSupportingDocuments.IntegralHeight = false;
+            lstSupportingDocuments.Location = new Point(34, 430);
+            lstSupportingDocuments.Name = "lstSupportingDocuments";
+            lstSupportingDocuments.Size = new Size(708, 94);
+            lstSupportingDocuments.TabIndex = 7;
             // 
-            // btnSubmitRequest
+            // btnRemoveDocument
             // 
-            btnSubmitRequest.BorderRadius = 5;
-            btnSubmitRequest.CustomizableEdges = customizableEdges11;
-            btnSubmitRequest.FillColor = Color.FromArgb(18, 52, 86);
-            btnSubmitRequest.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            btnSubmitRequest.ForeColor = Color.White;
-            btnSubmitRequest.Location = new Point(691, 506);
-            btnSubmitRequest.Margin = new Padding(3, 5, 3, 5);
-            btnSubmitRequest.Name = "btnSubmitRequest";
-            btnSubmitRequest.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            btnSubmitRequest.Size = new Size(157, 55);
-            btnSubmitRequest.TabIndex = 4;
-            btnSubmitRequest.Text = "Submit Request";
-            btnSubmitRequest.Click += btnSubmitRequest_Click;
+            btnRemoveDocument.BackColor = Color.Transparent;
+            btnRemoveDocument.BorderRadius = 5;
+            btnRemoveDocument.BorderThickness = 1;
+            btnRemoveDocument.CustomizableEdges = customizableEdges13;
+            btnRemoveDocument.DisabledState.BorderColor = Color.DarkGray;
+            btnRemoveDocument.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnRemoveDocument.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnRemoveDocument.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnRemoveDocument.FillColor = Color.Transparent;
+            btnRemoveDocument.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnRemoveDocument.ForeColor = Color.Black;
+            btnRemoveDocument.Location = new Point(766, 478);
+            btnRemoveDocument.Name = "btnRemoveDocument";
+            btnRemoveDocument.ShadowDecoration.CustomizableEdges = customizableEdges14;
+            btnRemoveDocument.Size = new Size(200, 36);
+            btnRemoveDocument.TabIndex = 8;
+            btnRemoveDocument.Text = "Remove Selected";
+            btnRemoveDocument.Click += btnRemoveDocument_Click;
+            // 
+            // txtRemarks
+            // 
+            txtRemarks.BorderColor = Color.Black;
+            txtRemarks.BorderRadius = 5;
+            txtRemarks.CustomizableEdges = customizableEdges15;
+            txtRemarks.DefaultText = "";
+            txtRemarks.Font = new Font("Arial", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtRemarks.ForeColor = Color.Black;
+            txtRemarks.Location = new Point(34, 575);
+            txtRemarks.MaxLength = 500;
+            txtRemarks.Multiline = true;
+            txtRemarks.Name = "txtRemarks";
+            txtRemarks.PlaceholderText = "";
+            txtRemarks.SelectedText = "";
+            txtRemarks.ShadowDecoration.CustomizableEdges = customizableEdges16;
+            txtRemarks.Size = new Size(932, 80);
+            txtRemarks.TabIndex = 9;
+            // 
+            // btnBack
+            // 
+            btnBack.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnBack.BackColor = Color.Transparent;
+            btnBack.BorderRadius = 5;
+            btnBack.BorderThickness = 1;
+            btnBack.CustomizableEdges = customizableEdges17;
+            btnBack.DisabledState.BorderColor = Color.DarkGray;
+            btnBack.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnBack.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnBack.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnBack.FillColor = Color.Transparent;
+            btnBack.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnBack.ForeColor = Color.Black;
+            btnBack.Location = new Point(34, 691);
+            btnBack.Name = "btnBack";
+            btnBack.ShadowDecoration.CustomizableEdges = customizableEdges18;
+            btnBack.Size = new Size(128, 42);
+            btnBack.TabIndex = 10;
+            btnBack.Text = "Back";
+            btnBack.Click += btnBack_Click;
+            // 
+            // btnSubmit
+            // 
+            btnSubmit.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnSubmit.BackColor = Color.Transparent;
+            btnSubmit.BorderRadius = 5;
+            btnSubmit.CustomizableEdges = customizableEdges19;
+            btnSubmit.DisabledState.BorderColor = Color.DarkGray;
+            btnSubmit.DisabledState.CustomBorderColor = Color.DarkGray;
+            btnSubmit.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            btnSubmit.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            btnSubmit.FillColor = Color.FromArgb(18, 52, 86);
+            btnSubmit.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnSubmit.ForeColor = Color.White;
+            btnSubmit.Location = new Point(796, 691);
+            btnSubmit.Name = "btnSubmit";
+            btnSubmit.ShadowDecoration.CustomizableEdges = customizableEdges20;
+            btnSubmit.Size = new Size(170, 42);
+            btnSubmit.TabIndex = 11;
+            btnSubmit.Text = "Submit Request";
+            btnSubmit.Click += btnSubmit_Click;
             // 
             // CertificateOfGoodMoralCharacterControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.White;
-            Controls.Add(lblFullName);
-            Controls.Add(txtFullName);
-            Controls.Add(lblAddress);
-            Controls.Add(txtAddress);
-            Controls.Add(lblContactNumber);
-            Controls.Add(txtContactNumber);
-            Controls.Add(lblPurpose);
-            Controls.Add(cmbPurpose);
-            Controls.Add(lblOtherPurpose);
-            Controls.Add(txtOtherPurpose);
-            Controls.Add(lblAdditionalRemarks);
-            Controls.Add(txtAdditionalRemarks);
-            Controls.Add(btnSubmitRequest);
             Controls.Add(pnlHeader);
-            Margin = new Padding(3, 5, 3, 5);
+            Controls.Add(lblPersonalInformation);
+            Controls.Add(lblFullName);
+            Controls.Add(lblAddress);
+            Controls.Add(lblContactNumber);
+            Controls.Add(lblRequestInformation);
+            Controls.Add(lblPurpose);
+            Controls.Add(lblOtherPurpose);
+            Controls.Add(lblSupportingDocuments);
+            Controls.Add(lblSupportingDocumentsDescription);
+            Controls.Add(lblRemarks);
+            Controls.Add(txtFullName);
+            Controls.Add(txtAddress);
+            Controls.Add(txtContactNumber);
+            Controls.Add(cmbPurpose);
+            Controls.Add(txtOtherPurpose);
+            Controls.Add(btnBrowseDocuments);
+            Controls.Add(lstSupportingDocuments);
+            Controls.Add(btnRemoveDocument);
+            Controls.Add(txtRemarks);
+            Controls.Add(btnBack);
+            Controls.Add(btnSubmit);
             Name = "CertificateOfGoodMoralCharacterControl";
             Size = new Size(1000, 761);
-            Load += CertificateOfGoodMoralCharacterControl_Load;
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             ResumeLayout(false);

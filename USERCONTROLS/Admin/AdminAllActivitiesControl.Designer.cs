@@ -72,14 +72,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             pnlWelcome.Controls.Add(lblWelcome);
             pnlWelcome.Location = new Point(0, 0);
             pnlWelcome.Name = "pnlWelcome";
-            pnlWelcome.Size = new Size(875, 71);
+            pnlWelcome.Size = new Size(875, 107);
             pnlWelcome.TabIndex = 12;
             // 
             // lblSubtitle
             // 
             lblSubtitle.BackColor = Color.Transparent;
             lblSubtitle.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSubtitle.Location = new Point(20, 50);
+            lblSubtitle.Location = new Point(25, 72);
             lblSubtitle.Name = "lblSubtitle";
             lblSubtitle.Size = new Size(371, 18);
             lblSubtitle.TabIndex = 1;
@@ -90,7 +90,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             lblWelcome.BackColor = Color.Transparent;
             lblWelcome.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblWelcome.ForeColor = Color.FromArgb(18, 52, 86);
-            lblWelcome.Location = new Point(20, 15);
+            lblWelcome.Location = new Point(23, 27);
             lblWelcome.Name = "lblWelcome";
             lblWelcome.Size = new Size(167, 34);
             lblWelcome.TabIndex = 0;
@@ -111,7 +111,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             txtSearchActivities.Font = new Font("Arial", 10F);
             txtSearchActivities.ForeColor = Color.Black;
             txtSearchActivities.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            txtSearchActivities.Location = new Point(20, 85);
+            txtSearchActivities.Location = new Point(20, 121);
             txtSearchActivities.Margin = new Padding(3, 4, 3, 4);
             txtSearchActivities.MaxLength = 200;
             txtSearchActivities.Name = "txtSearchActivities";
@@ -124,10 +124,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             // chkShowArchived
             // 
-            chkShowArchived.Anchor = AnchorStyles.None;
+            chkShowArchived.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             chkShowArchived.BackColor = Color.Transparent;
             chkShowArchived.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            chkShowArchived.Location = new Point(749, 134);
+            chkShowArchived.Location = new Point(740, 170);
             chkShowArchived.Margin = new Padding(3, 2, 3, 2);
             chkShowArchived.Name = "chkShowArchived";
             chkShowArchived.Size = new Size(113, 27);
@@ -144,7 +144,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvAllActivities.AllowUserToResizeRows = false;
             dataGridViewCellStyle1.BackColor = Color.White;
             dgvAllActivities.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dgvAllActivities.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            dgvAllActivities.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvAllActivities.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(18, 52, 86);
@@ -167,15 +167,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
             dgvAllActivities.DefaultCellStyle = dataGridViewCellStyle3;
             dgvAllActivities.GridColor = Color.FromArgb(226, 232, 240);
-            dgvAllActivities.Location = new Point(22, 176);
+            dgvAllActivities.Location = new Point(22, 212);
             dgvAllActivities.MultiSelect = false;
             dgvAllActivities.Name = "dgvAllActivities";
             dgvAllActivities.RowHeadersVisible = false;
             dgvAllActivities.RowHeadersWidth = 51;
             dgvAllActivities.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             dgvAllActivities.RowTemplate.Height = 30;
-            dgvAllActivities.ScrollBars = ScrollBars.None;
-            dgvAllActivities.Size = new Size(831, 379);
+            dgvAllActivities.ScrollBars = ScrollBars.Both;
+            dgvAllActivities.Size = new Size(831, 343);
             dgvAllActivities.TabIndex = 20;
             dgvAllActivities.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
             dgvAllActivities.ThemeStyle.GridColor = Color.FromArgb(226, 232, 240);
@@ -196,16 +196,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             ReferenceID.HeaderText = "Reference ID";
             ReferenceID.MinimumWidth = 6;
             ReferenceID.Name = "ReferenceID";
-            ReferenceID.Width = 125;
+            ReferenceID.Width = 115;
             // 
             // RequestType
             // 
+            RequestType.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             RequestType.DataPropertyName = "RequestType";
             RequestType.FillWeight = 67.87527F;
             RequestType.HeaderText = "Request Type";
-            RequestType.MinimumWidth = 6;
+            RequestType.MinimumWidth = 165;
             RequestType.Name = "RequestType";
-            RequestType.Width = 125;
             // 
             // DateSubmitted
             // 
@@ -214,7 +214,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             DateSubmitted.HeaderText = "Date Submitted";
             DateSubmitted.MinimumWidth = 6;
             DateSubmitted.Name = "DateSubmitted";
-            DateSubmitted.Width = 125;
+            DateSubmitted.Width = 110;
             // 
             // Status
             // 
@@ -223,7 +223,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             Status.HeaderText = "Status";
             Status.MinimumWidth = 6;
             Status.Name = "Status";
-            Status.Width = 125;
+            Status.Width = 100;
             // 
             // btnView
             // 
@@ -234,7 +234,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnView.Name = "btnView";
             btnView.Text = "View";
             btnView.UseColumnTextForButtonValue = true;
-            btnView.Width = 125;
+            btnView.Width = 65;
             // 
             // cmbAction
             // 
@@ -246,7 +246,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             cmbAction.Name = "cmbAction";
             cmbAction.Resizable = DataGridViewTriState.True;
             cmbAction.ToolTipText = "Approve / Reject";
-            cmbAction.Width = 125;
+            cmbAction.Width = 95;
             // 
             // btnReturn
             // 
@@ -257,7 +257,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnReturn.Name = "btnReturn";
             btnReturn.Text = "Return";
             btnReturn.UseColumnTextForButtonValue = true;
-            btnReturn.Width = 125;
+            btnReturn.Width = 70;
             // 
             // btnArchive
             // 
@@ -268,14 +268,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnArchive.Name = "btnArchive";
             btnArchive.Text = "Archive";
             btnArchive.UseColumnTextForButtonValue = true;
-            btnArchive.Width = 125;
+            btnArchive.Width = 80;
             // 
             // lblNoActivitiesFound
             // 
             lblNoActivitiesFound.AutoSize = false;
             lblNoActivitiesFound.BackColor = Color.Transparent;
             lblNoActivitiesFound.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblNoActivitiesFound.Location = new Point(366, 350);
+            lblNoActivitiesFound.Location = new Point(366, 368);
             lblNoActivitiesFound.Name = "lblNoActivitiesFound";
             lblNoActivitiesFound.Size = new Size(124, 30);
             lblNoActivitiesFound.TabIndex = 21;
@@ -293,7 +293,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnAll.FillColor = Color.FromArgb(18, 52, 86);
             btnAll.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnAll.ForeColor = Color.White;
-            btnAll.Location = new Point(22, 131);
+            btnAll.Location = new Point(22, 167);
             btnAll.Margin = new Padding(3, 4, 3, 4);
             btnAll.Name = "btnAll";
             btnAll.ShadowDecoration.CustomizableEdges = customizableEdges4;
@@ -313,7 +313,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnEquipment.FillColor = Color.FromArgb(18, 52, 86);
             btnEquipment.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnEquipment.ForeColor = Color.White;
-            btnEquipment.Location = new Point(390, 131);
+            btnEquipment.Location = new Point(390, 167);
             btnEquipment.Margin = new Padding(3, 4, 3, 4);
             btnEquipment.Name = "btnEquipment";
             btnEquipment.ShadowDecoration.CustomizableEdges = customizableEdges6;
@@ -333,7 +333,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnCertificate.FillColor = Color.FromArgb(18, 52, 86);
             btnCertificate.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnCertificate.ForeColor = Color.White;
-            btnCertificate.Location = new Point(197, 131);
+            btnCertificate.Location = new Point(197, 167);
             btnCertificate.Margin = new Padding(3, 4, 3, 4);
             btnCertificate.Name = "btnCertificate";
             btnCertificate.ShadowDecoration.CustomizableEdges = customizableEdges8;
@@ -353,7 +353,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnComplaint.FillColor = Color.FromArgb(18, 52, 86);
             btnComplaint.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnComplaint.ForeColor = Color.White;
-            btnComplaint.Location = new Point(596, 131);
+            btnComplaint.Location = new Point(596, 167);
             btnComplaint.Margin = new Padding(3, 4, 3, 4);
             btnComplaint.Name = "btnComplaint";
             btnComplaint.ShadowDecoration.CustomizableEdges = customizableEdges10;

@@ -1,9 +1,9 @@
 ﻿
+using Barangay_E_Service_System.DATA;
+using Microsoft.Data.SqlClient;
 using System;
 using System.Data;
 using System.Windows.Forms;
-using Barangay_E_Service_System.DATA;
-using Microsoft.Data.SqlClient;
 
 namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
 {
@@ -20,6 +20,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
         {
             this.residentID = residentID;
             LoadTrackRequests(residentID);
+
         }
 
         // LOAD RESIDENT REQUESTS
@@ -305,121 +306,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
             sortedRequests.Sort = "DateRequested DESC";
 
             dgvTrackRequests.DataSource = sortedRequests.ToTable();
-
-            foreach (DataGridViewRow row in dgvTrackRequests.Rows)
-            {
-                string referenceID = row.Cells["ReferenceID"].Value?.ToString();
-                string status = row.Cells["colStatus"].Value?.ToString();
-
-                row.Cells["btnCancel"].Value =
-                    referenceID != null &&
-                    (referenceID.StartsWith("RSV-") || referenceID.StartsWith("CMP-")) &&
-                    status == "Pending"
-                        ? "Cancel"
-                        : "";
-            }
-        }
-
-        private void CancelRequest(string referenceID)
-        {
-            DialogResult confirmation = MessageBox.Show(
-                "Are you sure you want to cancel request " + referenceID + "?",
-                "Cancel Request",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (confirmation != DialogResult.Yes)
-                return;
-
-            try
-            {
-                using (SqlConnection connection = DatabaseConnection.GetConnection())
-                {
-                    connection.Open();
-
-                    using (SqlTransaction transaction = connection.BeginTransaction())
-                    {
-                        try
-                        {
-                            string requestQuery;
-
-                            if (referenceID.StartsWith("RSV-"))
-                            {
-                                requestQuery = @"
-                                    UPDATE dbo.EquipmentReservations
-                                    SET Status = 'Cancelled'
-                                    WHERE ReferenceID = @ReferenceID
-                                      AND ResidentID = @ResidentID
-                                      AND Status = 'Pending'";
-                            }
-                            else if (referenceID.StartsWith("CMP-"))
-                            {
-                                requestQuery = @"
-                                    UPDATE dbo.Complaints
-                                    SET Status = 'Cancelled'
-                                    WHERE ReferenceID = @ReferenceID
-                                      AND ResidentID = @ResidentID
-                                      AND Status = 'Pending'";
-                            }
-                            else
-                            {
-                                throw new InvalidOperationException(
-                                    "This type of request cannot be cancelled here.");
-                            }
-
-                            using (SqlCommand command = new SqlCommand(requestQuery, connection, transaction))
-                            {
-                                command.Parameters.AddWithValue("@ReferenceID", referenceID);
-                                command.Parameters.AddWithValue("@ResidentID", residentID);
-
-                                if (command.ExecuteNonQuery() != 1)
-                                    throw new InvalidOperationException(
-                                        "Only a pending request can be cancelled.");
-                            }
-
-                            string trackingQuery = @"
-                                UPDATE dbo.AllResidentRequests
-                                SET Status = 'Cancelled'
-                                WHERE ReferenceID = @ReferenceID
-                                  AND Status = 'Pending'";
-
-                            using (SqlCommand command = new SqlCommand(trackingQuery, connection, transaction))
-                            {
-                                command.Parameters.AddWithValue("@ReferenceID", referenceID);
-
-                                if (command.ExecuteNonQuery() != 1)
-                                    throw new InvalidOperationException(
-                                        "The tracking status could not be updated.");
-                            }
-
-                            transaction.Commit();
-                        }
-                        catch
-                        {
-                            transaction.Rollback();
-                            throw;
-                        }
-                    }
-                }
-
-                MessageBox.Show(
-                    "Request " + referenceID + " has been cancelled.",
-                    "Request Cancelled",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-
-                LoadTrackRequests(residentID);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    "Unable to cancel the request: " + ex.Message,
-                    "Cancel Request",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
-                LoadTrackRequests(residentID);
-            }
         }
 
         // SEARCH REQUESTS
@@ -455,38 +341,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
             if (string.IsNullOrEmpty(referenceID))
                 return;
 
-            // EDIT BUTTON
-            if (columnName == "btnEdit")
-            {
-                string status = selectedRow["Status"].ToString();
-
-                if (status == "Pending")
-                {
-                    EditRequest(referenceID);
-                }
-                else
-                {
-                    MessageBox.Show(
-                        "You can only edit requests that are still pending.",
-                        "Edit Request");
-                }
-
-                return;
-            }
-
-            if (columnName == "btnCancel")
-            {
-                string status = selectedRow["Status"].ToString();
-
-                if ((referenceID.StartsWith("RSV-") || referenceID.StartsWith("CMP-")) &&
-                    status == "Pending")
-                {
-                    CancelRequest(referenceID);
-                }
-
-                return;
-            }
-
             // VIEW BUTTON
             if (columnName != "btnView")
                 return;
@@ -496,11 +350,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
             if (referenceID.StartsWith("CRT-"))
             {
                 query = @"
-            SELECT ReferenceID, CertificateType, Purpose,
-                   DateRequested, AdditionalRemarks, Status
-            FROM dbo.CertificateRequests
-            WHERE ReferenceID = @ReferenceID
-            AND ResidentID = @ResidentID";
+    SELECT ReferenceID, CertificateType, Purpose,
+           DateRequested, CivilStatus, Citizenship,
+           Occupation, ResidencyStart, EmploymentStatus,
+           BusinessName, BusinessAddress, BusinessNature,
+           ApplicationType, OwnershipType,
+           EducationalAttainment, AdditionalRemarks, Status
+    FROM dbo.CertificateRequests
+    WHERE ReferenceID = @ReferenceID
+    AND ResidentID = @ResidentID";
             }
             else if (referenceID.StartsWith("CMP-"))
             {
@@ -547,11 +405,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
 
                                 for (int i = 0; i < reader.FieldCount; i++)
                                 {
-                                    string value = reader.IsDBNull(i)
-                                        ? "N/A"
-                                        : reader[i].ToString();
+                                    if (reader.IsDBNull(i))
+                                    {
+                                        continue;
+                                    }
 
-                                    if (!reader.IsDBNull(i) && reader[i] is DateTime)
+                                    string value = reader[i].ToString();
+
+                                    if (reader[i] is DateTime)
                                     {
                                         value = Convert.ToDateTime(reader[i])
                                             .ToString("dd/MM/yyyy");
@@ -576,63 +437,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
                 MessageBox.Show(
                     "Unable to load request details: " + ex.Message,
                     "My Request Details");
-            }
-        }
-
-        private void EditRequest(string referenceID)
-        {
-            if (referenceID.StartsWith("CRT-"))
-            {
-                try
-                {
-                    using (SqlConnection connection = DatabaseConnection.GetConnection())
-                    {
-                        connection.Open();
-
-                        string query = @"SELECT CertificateType
-                                 FROM dbo.CertificateRequests
-                                 WHERE ReferenceID = @ReferenceID
-                                 AND ResidentID = @ResidentID
-                                 AND Status = 'Pending'";
-
-                        using (SqlCommand command = new SqlCommand(query, connection))
-                        {
-                            command.Parameters.AddWithValue("@ReferenceID", referenceID);
-                            command.Parameters.AddWithValue("@ResidentID", residentID);
-
-                            string certificateType = command.ExecuteScalar()?.ToString();
-
-                            if (certificateType == "Barangay Clearance")
-                            {
-                                Barangay_E_Service_System.MainForm mainForm =
-                                    FindForm() as Barangay_E_Service_System.MainForm;
-
-                                if (mainForm != null)
-                                {
-                                    mainForm.ShowResidentDashboardContent(
-                                        new Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests.BarangayClearanceControl(
-                                            residentID, referenceID));
-                                }
-                            }
-                            else
-                            {
-                                MessageBox.Show("This certificate type is not connected to editing yet.");
-                            }
-                        }
-                    }
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Unable to open the request for editing: " + ex.Message);
-                }
-            }
-            else if (referenceID.StartsWith("CMP-"))
-            {
-                MessageBox.Show("Complaint editing will be connected next.");
-            }
-            else if (referenceID.StartsWith("RSV-"))
-            {
-                MessageBox.Show("Equipment reservation editing will be connected next.");
             }
         }
     }

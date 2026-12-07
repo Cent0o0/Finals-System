@@ -15,12 +15,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnContinue_Click(object sender, EventArgs e)
         {
-            string username = txtUsername.Text.Trim();
+            string email = txtEmail.Text.Trim();
             string contactNumber = txtContactNumber.Text.Trim();
 
-            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(contactNumber))
+            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(contactNumber))
             {
-                MessageBox.Show("Enter your username and contact number.", "Missing Information");
+                MessageBox.Show("Enter your email and contact number.", "Missing Information");
                 return;
             }
 
@@ -29,17 +29,20 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
-                    string query = "SELECT ResidentID FROM dbo.Residents WHERE Username = @Username AND ContactNumber = @ContactNumber";
+                    const string query = @"SELECT r.ResidentID FROM dbo.Residents AS r
+                        JOIN dbo.Users AS u ON u.UserID = r.UserID
+                        WHERE u.LoginIdentifier = @Email AND r.ContactNumber = @ContactNumber
+                        AND u.Role = 'resident' AND u.IsActive = 1";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@Username", username);
+                        command.Parameters.AddWithValue("@Email", email);
                         command.Parameters.AddWithValue("@ContactNumber", contactNumber);
 
                         object residentIDValue = command.ExecuteScalar();
                         if (residentIDValue == null || residentIDValue == DBNull.Value)
                         {
-                            MessageBox.Show("The username or contact number does not match our records.", "Account Not Found");
+                            MessageBox.Show("The email or contact number does not match our records.", "Account Not Found");
                             return;
                         }
 

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -15,16 +15,21 @@ namespace Barangay_E_Service_System.DATA
         public static class UserSession
         {
             public static int UserID { get; private set; }
-            public static string Username { get; private set; }
-            public static string FullName { get; private set; }
+            public static int? ResidentID { get; private set; }
+            public static string Email { get; private set; } = "";
+            public static string FullName { get; private set; } = "";
             public static UserRole? Role { get; private set; }
 
-            public static bool IsAuthenticated => Role.HasValue;
+            public static bool IsAuthenticated
+            {
+                get { return Role.HasValue; }
+            }
 
-            public static void SetSession(int userID, string username, string fullName, UserRole role)
+            public static void SetSession(int userID, int? residentID, string email, string fullName, UserRole role)
             {
                 UserID = userID;
-                Username = username;
+                ResidentID = residentID;
+                Email = email;
                 FullName = fullName;
                 Role = role;
             }
@@ -32,8 +37,9 @@ namespace Barangay_E_Service_System.DATA
             public static void ClearSession()
             {
                 UserID = 0;
-                Username = null;
-                FullName = null;
+                ResidentID = null;
+                Email = "";
+                FullName = "";
                 Role = null;
             }
         }

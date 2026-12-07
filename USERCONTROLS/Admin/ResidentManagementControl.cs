@@ -20,7 +20,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 using (SqlConnection conn = DatabaseConnection.GetConnection())
                 {
-                    string query = @"SELECT ResidentID,FullName,Username, ContactNumber, Address, CreatedAt AS RegistrationDate FROM dbo.Residents WHERE CAST(ResidentID AS VARCHAR(50)) LIKE @SearchTerm OR FullName LIKE @SearchTerm OR Username LIKE @SearchTerm OR ContactNumber LIKE @SearchTerm ORDER BY CreatedAt DESC";
+                    const string query = @"SELECT r.ResidentID, r.FullName, u.LoginIdentifier AS Email,
+                        r.ContactNumber, r.Address, r.CreatedAt AS RegistrationDate
+                        FROM dbo.Residents AS r JOIN dbo.Users AS u ON u.UserID = r.UserID
+                        WHERE CAST(r.ResidentID AS VARCHAR(50)) LIKE @SearchTerm OR r.FullName LIKE @SearchTerm
+                            OR u.LoginIdentifier LIKE @SearchTerm OR r.ContactNumber LIKE @SearchTerm
+                        ORDER BY r.CreatedAt DESC";
 
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
@@ -55,7 +60,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 string fullName = dgvResidents.Rows[e.RowIndex].Cells["FullName"].Value?.ToString();
 
-                string username = dgvResidents.Rows[e.RowIndex].Cells["Username"].Value?.ToString();
+                string email = dgvResidents.Rows[e.RowIndex].Cells["Email"].Value?.ToString();
 
                 string contact = dgvResidents.Rows[e.RowIndex].Cells["ContactNumber"].Value?.ToString();
 
@@ -63,7 +68,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 string dateRegistered = dgvResidents.Rows[e.RowIndex].Cells["RegistrationDate"].Value?.ToString();
 
-                MessageBox.Show($"Resident ID: {residentID}\n" + $"Full Name: {fullName}\n" + $"Username: {username}\n" + $"Contact Number: {contact}\n" + $"Address: {address}\n" + $"Date Registered: {dateRegistered}", "Resident Details", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show($"Resident ID: {residentID}\n" + $"Full Name: {fullName}\n" + $"Email: {email}\n" + $"Contact Number: {contact}\n" + $"Address: {address}\n" + $"Date Registered: {dateRegistered}", "Resident Details", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 

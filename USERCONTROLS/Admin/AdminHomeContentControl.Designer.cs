@@ -7,7 +7,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
     {
         private System.ComponentModel.IContainer components = null;
         private Guna.UI2.WinForms.Guna2DataGridView dgvRecentActivities;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblRecentRequests;
         private Guna.UI2.WinForms.Guna2CustomGradientPanel pnlPending;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblPendingCount;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblPending;
@@ -56,7 +55,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             Status = new DataGridViewTextBoxColumn();
             btnView = new DataGridViewButtonColumn();
             cmbAction = new DataGridViewComboBoxColumn();
-            lblRecentRequests = new Guna.UI2.WinForms.Guna2HtmlLabel();
             pnlPending = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             lblPendingCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblPending = new Guna.UI2.WinForms.Guna2HtmlLabel();
@@ -196,17 +194,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             cmbAction.Resizable = DataGridViewTriState.True;
             cmbAction.ToolTipText = "Approve / Reject";
             // 
-            // lblRecentRequests
-            // 
-            lblRecentRequests.BackColor = Color.Transparent;
-            lblRecentRequests.Font = new Font("Arial", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblRecentRequests.Location = new Point(46, 681);
-            lblRecentRequests.Margin = new Padding(3, 4, 3, 4);
-            lblRecentRequests.Name = "lblRecentRequests";
-            lblRecentRequests.Size = new Size(161, 26);
-            lblRecentRequests.TabIndex = 1;
-            lblRecentRequests.Text = "Recent Activities";
-            // 
             // pnlPending
             // 
             pnlPending.BackColor = Color.Transparent;
@@ -341,18 +328,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             pnlWelcome.BackColor = Color.FromArgb(234, 245, 245);
             pnlWelcome.Controls.Add(lblSubtitle);
             pnlWelcome.Controls.Add(lblWelcome);
-            pnlWelcome.Controls.Add(lblRecentRequests);
             pnlWelcome.Location = new Point(0, 0);
             pnlWelcome.Margin = new Padding(3, 4, 3, 4);
             pnlWelcome.Name = "pnlWelcome";
-            pnlWelcome.Size = new Size(1000, 132);
+            pnlWelcome.Size = new Size(1000, 84);
             pnlWelcome.TabIndex = 11;
             // 
             // lblSubtitle
             // 
             lblSubtitle.BackColor = Color.Transparent;
             lblSubtitle.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSubtitle.Location = new Point(25, 72);
+            lblSubtitle.Location = new Point(34, 53);
             lblSubtitle.Margin = new Padding(3, 4, 3, 4);
             lblSubtitle.Name = "lblSubtitle";
             lblSubtitle.Size = new Size(381, 18);
@@ -364,7 +350,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             lblWelcome.BackColor = Color.Transparent;
             lblWelcome.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblWelcome.ForeColor = Color.FromArgb(18, 52, 86);
-            lblWelcome.Location = new Point(23, 27);
+            lblWelcome.Location = new Point(34, 18);
             lblWelcome.Margin = new Padding(3, 4, 3, 4);
             lblWelcome.Name = "lblWelcome";
             lblWelcome.Size = new Size(242, 34);

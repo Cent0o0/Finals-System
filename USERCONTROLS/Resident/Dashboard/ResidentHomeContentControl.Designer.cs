@@ -32,35 +32,37 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             dgvRecentRequests = new Guna.UI2.WinForms.Guna2DataGridView();
-            ReferenceID = new DataGridViewTextBoxColumn();
-            colRequestType = new DataGridViewTextBoxColumn();
-            colDateRequested = new DataGridViewTextBoxColumn();
-            colStatus = new DataGridViewTextBoxColumn();
-            btnView = new DataGridViewButtonColumn();
             lblRecentRequests = new Guna.UI2.WinForms.Guna2HtmlLabel();
             pnlPending = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
+            lblApproved = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblApprovedCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblPendingCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblPending = new Guna.UI2.WinForms.Guna2HtmlLabel();
             pnlApproved = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
-            lblApprovedCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblApproved = new Guna.UI2.WinForms.Guna2HtmlLabel();
             pnlTotalRequests = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             lblTotalCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblTotalRequests = new Guna.UI2.WinForms.Guna2HtmlLabel();
             pnlWelcome = new Panel();
             lblSubtitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblWelcome = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            ReferenceID = new DataGridViewTextBoxColumn();
+            colRequestType = new DataGridViewTextBoxColumn();
+            colDateRequested = new DataGridViewTextBoxColumn();
+            colStatus = new DataGridViewTextBoxColumn();
+            btnEdit = new DataGridViewButtonColumn();
+            btnCancel = new DataGridViewButtonColumn();
+            btnView = new DataGridViewButtonColumn();
             ((System.ComponentModel.ISupportInitialize)dgvRecentRequests).BeginInit();
             pnlPending.SuspendLayout();
             pnlApproved.SuspendLayout();
@@ -74,31 +76,30 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dgvRecentRequests.AllowUserToDeleteRows = false;
             dgvRecentRequests.AllowUserToResizeColumns = false;
             dgvRecentRequests.AllowUserToResizeRows = false;
-            dataGridViewCellStyle5.BackColor = Color.White;
-            dgvRecentRequests.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
-            dgvRecentRequests.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dataGridViewCellStyle1.BackColor = Color.White;
+            dgvRecentRequests.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvRecentRequests.BackgroundColor = Color.Gainsboro;
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = Color.FromArgb(18, 52, 86);
-            dataGridViewCellStyle6.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle6.ForeColor = Color.White;
-            dataGridViewCellStyle6.Padding = new Padding(10, 0, 10, 0);
-            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(18, 52, 86);
-            dataGridViewCellStyle6.SelectionForeColor = Color.White;
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.True;
-            dgvRecentRequests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(18, 52, 86);
+            dataGridViewCellStyle2.Font = new Font("Arial", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.Padding = new Padding(10, 0, 10, 0);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(18, 52, 86);
+            dataGridViewCellStyle2.SelectionForeColor = Color.White;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvRecentRequests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvRecentRequests.ColumnHeadersHeight = 35;
             dgvRecentRequests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dgvRecentRequests.Columns.AddRange(new DataGridViewColumn[] { ReferenceID, colRequestType, colDateRequested, colStatus, btnView });
-            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = Color.White;
-            dataGridViewCellStyle8.Font = new Font("Arial", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle8.ForeColor = Color.FromArgb(51, 65, 85);
-            dataGridViewCellStyle8.Padding = new Padding(10, 0, 10, 0);
-            dataGridViewCellStyle8.SelectionBackColor = Color.Teal;
-            dataGridViewCellStyle8.SelectionForeColor = Color.White;
-            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
-            dgvRecentRequests.DefaultCellStyle = dataGridViewCellStyle8;
+            dgvRecentRequests.Columns.AddRange(new DataGridViewColumn[] { ReferenceID, colRequestType, colDateRequested, colStatus, btnEdit, btnCancel, btnView });
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            dataGridViewCellStyle4.Font = new Font("Arial", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle4.ForeColor = Color.FromArgb(51, 65, 85);
+            dataGridViewCellStyle4.Padding = new Padding(10, 0, 10, 0);
+            dataGridViewCellStyle4.SelectionBackColor = Color.Teal;
+            dataGridViewCellStyle4.SelectionForeColor = Color.White;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+            dgvRecentRequests.DefaultCellStyle = dataGridViewCellStyle4;
             dgvRecentRequests.GridColor = Color.FromArgb(226, 232, 240);
             dgvRecentRequests.Location = new Point(25, 350);
             dgvRecentRequests.Margin = new Padding(3, 4, 3, 4);
@@ -124,56 +125,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dgvRecentRequests.ThemeStyle.RowsStyle.SelectionForeColor = Color.White;
             dgvRecentRequests.CellContentClick += dgvRecentRequests_CellContentClick;
             // 
-            // ReferenceID
-            // 
-            ReferenceID.DataPropertyName = "ReferenceID";
-            ReferenceID.FillWeight = 18F;
-            ReferenceID.HeaderText = "Reference ID";
-            ReferenceID.MinimumWidth = 6;
-            ReferenceID.Name = "ReferenceID";
-            ReferenceID.ReadOnly = true;
-            // 
-            // colRequestType
-            // 
-            colRequestType.DataPropertyName = "RequestType";
-            colRequestType.FillWeight = 30F;
-            colRequestType.HeaderText = "Request Type";
-            colRequestType.MinimumWidth = 6;
-            colRequestType.Name = "colRequestType";
-            colRequestType.ReadOnly = true;
-            // 
-            // colDateRequested
-            // 
-            colDateRequested.DataPropertyName = "DateRequested";
-            dataGridViewCellStyle7.Format = "MMM d, yyyy h:mm tt";
-            dataGridViewCellStyle7.NullValue = "Not recorded";
-            colDateRequested.DefaultCellStyle = dataGridViewCellStyle7;
-            colDateRequested.FillWeight = 22F;
-            colDateRequested.HeaderText = "Date Requested";
-            colDateRequested.MinimumWidth = 6;
-            colDateRequested.Name = "colDateRequested";
-            colDateRequested.ReadOnly = true;
-            // 
-            // colStatus
-            // 
-            colStatus.DataPropertyName = "Status";
-            colStatus.FillWeight = 12F;
-            colStatus.HeaderText = "Status";
-            colStatus.MinimumWidth = 6;
-            colStatus.Name = "colStatus";
-            colStatus.ReadOnly = true;
-            // 
-            // btnView
-            // 
-            btnView.FillWeight = 18F;
-            btnView.FlatStyle = FlatStyle.Flat;
-            btnView.HeaderText = "View";
-            btnView.MinimumWidth = 6;
-            btnView.Name = "btnView";
-            btnView.ReadOnly = true;
-            btnView.Text = "View";
-            btnView.UseColumnTextForButtonValue = true;
-            // 
             // lblRecentRequests
             // 
             lblRecentRequests.BackColor = Color.Transparent;
@@ -192,7 +143,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlPending.BorderThickness = 1;
             pnlPending.Controls.Add(lblApproved);
             pnlPending.Controls.Add(lblApprovedCount);
-            pnlPending.CustomizableEdges = customizableEdges7;
+            pnlPending.CustomizableEdges = customizableEdges1;
             pnlPending.FillColor = Color.Gainsboro;
             pnlPending.FillColor2 = Color.Gainsboro;
             pnlPending.FillColor3 = Color.Gainsboro;
@@ -200,9 +151,32 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlPending.Location = new Point(675, 131);
             pnlPending.Margin = new Padding(3, 4, 3, 4);
             pnlPending.Name = "pnlPending";
-            pnlPending.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            pnlPending.ShadowDecoration.CustomizableEdges = customizableEdges2;
             pnlPending.Size = new Size(300, 167);
             pnlPending.TabIndex = 2;
+            // 
+            // lblApproved
+            // 
+            lblApproved.BackColor = Color.Transparent;
+            lblApproved.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblApproved.Location = new Point(109, 21);
+            lblApproved.Margin = new Padding(3, 4, 3, 4);
+            lblApproved.Name = "lblApproved";
+            lblApproved.Size = new Size(78, 21);
+            lblApproved.TabIndex = 7;
+            lblApproved.Text = "Approved";
+            // 
+            // lblApprovedCount
+            // 
+            lblApprovedCount.BackColor = Color.Transparent;
+            lblApprovedCount.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblApprovedCount.Location = new Point(141, 80);
+            lblApprovedCount.Margin = new Padding(3, 4, 3, 4);
+            lblApprovedCount.Name = "lblApprovedCount";
+            lblApprovedCount.Size = new Size(18, 34);
+            lblApprovedCount.TabIndex = 6;
+            lblApprovedCount.Text = "0";
+            lblApprovedCount.TextAlignment = ContentAlignment.MiddleCenter;
             // 
             // lblPendingCount
             // 
@@ -235,7 +209,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlApproved.BorderThickness = 1;
             pnlApproved.Controls.Add(lblPendingCount);
             pnlApproved.Controls.Add(lblPending);
-            pnlApproved.CustomizableEdges = customizableEdges9;
+            pnlApproved.CustomizableEdges = customizableEdges3;
             pnlApproved.FillColor = Color.Gainsboro;
             pnlApproved.FillColor2 = Color.Gainsboro;
             pnlApproved.FillColor3 = Color.Gainsboro;
@@ -243,32 +217,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlApproved.Location = new Point(350, 131);
             pnlApproved.Margin = new Padding(3, 4, 3, 4);
             pnlApproved.Name = "pnlApproved";
-            pnlApproved.ShadowDecoration.CustomizableEdges = customizableEdges10;
+            pnlApproved.ShadowDecoration.CustomizableEdges = customizableEdges4;
             pnlApproved.Size = new Size(300, 167);
             pnlApproved.TabIndex = 5;
-            // 
-            // lblApprovedCount
-            // 
-            lblApprovedCount.BackColor = Color.Transparent;
-            lblApprovedCount.Font = new Font("Arial", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblApprovedCount.Location = new Point(141, 80);
-            lblApprovedCount.Margin = new Padding(3, 4, 3, 4);
-            lblApprovedCount.Name = "lblApprovedCount";
-            lblApprovedCount.Size = new Size(18, 34);
-            lblApprovedCount.TabIndex = 6;
-            lblApprovedCount.Text = "0";
-            lblApprovedCount.TextAlignment = ContentAlignment.MiddleCenter;
-            // 
-            // lblApproved
-            // 
-            lblApproved.BackColor = Color.Transparent;
-            lblApproved.Font = new Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblApproved.Location = new Point(109, 21);
-            lblApproved.Margin = new Padding(3, 4, 3, 4);
-            lblApproved.Name = "lblApproved";
-            lblApproved.Size = new Size(78, 21);
-            lblApproved.TabIndex = 7;
-            lblApproved.Text = "Approved";
             // 
             // pnlTotalRequests
             // 
@@ -277,7 +228,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlTotalRequests.BorderThickness = 1;
             pnlTotalRequests.Controls.Add(lblTotalCount);
             pnlTotalRequests.Controls.Add(lblTotalRequests);
-            pnlTotalRequests.CustomizableEdges = customizableEdges11;
+            pnlTotalRequests.CustomizableEdges = customizableEdges5;
             pnlTotalRequests.FillColor = Color.Gainsboro;
             pnlTotalRequests.FillColor2 = Color.Gainsboro;
             pnlTotalRequests.FillColor3 = Color.Gainsboro;
@@ -285,7 +236,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlTotalRequests.Location = new Point(25, 131);
             pnlTotalRequests.Margin = new Padding(3, 4, 3, 4);
             pnlTotalRequests.Name = "pnlTotalRequests";
-            pnlTotalRequests.ShadowDecoration.CustomizableEdges = customizableEdges12;
+            pnlTotalRequests.ShadowDecoration.CustomizableEdges = customizableEdges6;
             pnlTotalRequests.Size = new Size(300, 167);
             pnlTotalRequests.TabIndex = 8;
             // 
@@ -348,6 +299,76 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblWelcome.TabIndex = 0;
             lblWelcome.Text = "Welcome to the Resident Portal!";
             // 
+            // ReferenceID
+            // 
+            ReferenceID.DataPropertyName = "ReferenceID";
+            ReferenceID.FillWeight = 18F;
+            ReferenceID.HeaderText = "Reference ID";
+            ReferenceID.MinimumWidth = 6;
+            ReferenceID.Name = "ReferenceID";
+            ReferenceID.ReadOnly = true;
+            // 
+            // colRequestType
+            // 
+            colRequestType.DataPropertyName = "RequestType";
+            colRequestType.FillWeight = 30F;
+            colRequestType.HeaderText = "Request Type";
+            colRequestType.MinimumWidth = 6;
+            colRequestType.Name = "colRequestType";
+            colRequestType.ReadOnly = true;
+            // 
+            // colDateRequested
+            // 
+            colDateRequested.DataPropertyName = "DateRequested";
+            dataGridViewCellStyle3.Format = "MMM d, yyyy h:mm tt";
+            dataGridViewCellStyle3.NullValue = "Not recorded";
+            colDateRequested.DefaultCellStyle = dataGridViewCellStyle3;
+            colDateRequested.FillWeight = 22F;
+            colDateRequested.HeaderText = "Date Requested";
+            colDateRequested.MinimumWidth = 6;
+            colDateRequested.Name = "colDateRequested";
+            colDateRequested.ReadOnly = true;
+            // 
+            // colStatus
+            // 
+            colStatus.DataPropertyName = "Status";
+            colStatus.FillWeight = 12F;
+            colStatus.HeaderText = "Status";
+            colStatus.MinimumWidth = 6;
+            colStatus.Name = "colStatus";
+            colStatus.ReadOnly = true;
+            // 
+            // btnEdit
+            // 
+            btnEdit.FillWeight = 10F;
+            btnEdit.FlatStyle = FlatStyle.Flat;
+            btnEdit.HeaderText = "Edit";
+            btnEdit.Name = "btnEdit";
+            btnEdit.ReadOnly = true;
+            btnEdit.Text = "Edit";
+            btnEdit.UseColumnTextForButtonValue = true;
+            // 
+            // btnCancel
+            // 
+            btnCancel.FillWeight = 10F;
+            btnCancel.FlatStyle = FlatStyle.Flat;
+            btnCancel.HeaderText = "Cancel";
+            btnCancel.Name = "btnCancel";
+            btnCancel.ReadOnly = true;
+            btnCancel.Text = "Cancel";
+            btnCancel.UseColumnTextForButtonValue = true;
+            // 
+            // btnView
+            // 
+            btnView.FillWeight = 18F;
+            btnView.FlatStyle = FlatStyle.Flat;
+            btnView.HeaderText = "View";
+            btnView.MinimumWidth = 6;
+            btnView.Name = "btnView";
+            btnView.ReadOnly = true;
+            btnView.Text = "View";
+            btnView.UseColumnTextForButtonValue = true;
+            // 
             // ResidentHomeContentControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -379,6 +400,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private DataGridViewTextBoxColumn colRequestType;
         private DataGridViewTextBoxColumn colDateRequested;
         private DataGridViewTextBoxColumn colStatus;
+        private DataGridViewButtonColumn btnEdit;
+        private DataGridViewButtonColumn btnCancel;
         private DataGridViewButtonColumn btnView;
     }
 }
