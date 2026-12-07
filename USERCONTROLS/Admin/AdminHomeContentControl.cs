@@ -355,9 +355,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             }
         }        
         
-            // UPDATE CERTIFICATE AND COMPLAINT STATUS
-            private void UpdateRequestStatus( string referenceID, string currentStatus, string newStatus)
-            {
+        // UPDATE CERTIFICATE AND COMPLAINT STATUS
+        private void UpdateRequestStatus(string referenceID, string currentStatus, string newStatus)
+        {
             string tableName;
 
             if (referenceID.StartsWith("CRT-"))
@@ -381,7 +381,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 using (SqlTransaction transaction =
                     connection.BeginTransaction())
                 {
-                    string query = @"UPDATE dbo.AllResidentRequests SET Status = @NewStatus, LastUpdated = SYSDATETIME(), IsAcknowledged = 0 WHERE ReferenceID = @ReferenceID AND Status = @CurrentStatus AND IsArchived = 0";
+                    string query = "UPDATE " + tableName + @"
+                        SET Status = @NewStatus
+                        WHERE ReferenceID = @ReferenceID
+                        AND Status = @CurrentStatus";
 
                     using (SqlCommand command =
                         new SqlCommand(query, connection, transaction))
@@ -603,8 +606,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     }
 
                     UpdateTrackingStatus(
-                        connection, transaction,
-                        referenceID, currentStatus, newStatus);
+                        connection,
+                        transaction,
+                        referenceID,
+                        currentStatus,
+                        newStatus);
 
                     transaction.Commit();
                 }
@@ -852,23 +858,27 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             string newStatus)
         {
             string query = @"
-        UPDATE dbo.AllResidentRequests
-        SET Status = @NewStatus
-        WHERE ReferenceID = @ReferenceID
-        AND Status = @CurrentStatus
-        AND IsArchived = 0";
+                UPDATE dbo.AllResidentRequests
+
+                SET Status = @NewStatus,
+                    LastUpdated = SYSDATETIME(),
+                    IsAcknowledged = 0
+
+                WHERE ReferenceID = @ReferenceID
+                AND Status = @CurrentStatus
+                AND IsArchived = 0";
 
             using (SqlCommand command =
                 new SqlCommand(query, connection, transaction))
             {
                 command.Parameters.AddWithValue(
-                    "@NewStatus", newStatus);
-
-                command.Parameters.AddWithValue(
                     "@ReferenceID", referenceID);
 
                 command.Parameters.AddWithValue(
                     "@CurrentStatus", currentStatus);
+
+                command.Parameters.AddWithValue(
+                    "@NewStatus", newStatus);
 
                 if (command.ExecuteNonQuery() != 1)
                 {
