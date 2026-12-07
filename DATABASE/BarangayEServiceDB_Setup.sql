@@ -267,8 +267,8 @@ BEGIN
 END;
 
 -- Optional first administrator for a local classroom installation.
-DECLARE @DemoAdminUsername varchar(255) = admin;
-DECLARE @DemoAdminPassword varchar(255) = admin123;
+DECLARE @DemoAdminUsername varchar(255) = 'admin';
+DECLARE @DemoAdminPassword varchar(255) = 'admin123';
 
 IF @DemoAdminUsername IS NOT NULL OR @DemoAdminPassword IS NOT NULL
 BEGIN
