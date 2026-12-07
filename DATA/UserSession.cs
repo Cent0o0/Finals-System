@@ -1,10 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-
-namespace Barangay_E_Service_System.DATA
-{
-
     namespace Barangay_E_Service_System.DATA
     {
         public enum UserRole
@@ -44,5 +40,3 @@ namespace Barangay_E_Service_System.DATA
             }
         }
     }
-
-}
