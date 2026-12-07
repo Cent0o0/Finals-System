@@ -258,17 +258,18 @@ namespace Barangay_E_Service_System.FORMS.Admin
                     connection.Open();
 
                     string query = @"
-                        UPDATE U
-                        SET IsActive = @NewStatus
-
-                        FROM dbo.Users U
-
-                        INNER JOIN dbo.Residents R
-                        ON U.UserID = R.UserID
-
-                        WHERE R.ResidentID = @ResidentID
-                        AND U.Role = 'Resident'
-                        AND U.IsActive = @CurrentStatus";
+    UPDATE U
+    SET IsActive = @NewStatus,
+        DeactivatedBy = CASE
+            WHEN @NewStatus = 0 THEN 'Admin'
+            ELSE NULL
+        END
+    FROM dbo.Users U
+    INNER JOIN dbo.Residents R
+    ON U.UserID = R.UserID
+    WHERE R.ResidentID = @ResidentID
+    AND U.Role = 'Resident'
+    AND U.IsActive = @CurrentStatus";
 
                     using (SqlCommand command =
                         new SqlCommand(query, connection))

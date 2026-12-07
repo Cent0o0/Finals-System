@@ -98,7 +98,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblTitle.Location = new Point(23, 36);
             lblTitle.Margin = new Padding(3, 4, 3, 4);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(89, 34);
+            lblTitle.Size = new Size(88, 34);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Profile";
             // 
@@ -194,11 +194,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnSaveChanges.FillColor = Color.FromArgb(18, 52, 86);
             btnSaveChanges.Font = new Font("Arial Rounded MT Bold", 9.75F);
             btnSaveChanges.ForeColor = Color.White;
-            btnSaveChanges.Location = new Point(813, 613);
+            btnSaveChanges.Location = new Point(801, 613);
             btnSaveChanges.Margin = new Padding(3, 4, 3, 4);
             btnSaveChanges.Name = "btnSaveChanges";
             btnSaveChanges.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            btnSaveChanges.Size = new Size(138, 40);
+            btnSaveChanges.Size = new Size(150, 40);
             btnSaveChanges.TabIndex = 10;
             btnSaveChanges.Text = "Edit Profile";
             btnSaveChanges.Click += btnSaveChanges_Click;
@@ -357,15 +357,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnDeleteAccount.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
             btnDeleteAccount.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
             btnDeleteAccount.FillColor = Color.Transparent;
-            btnDeleteAccount.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnDeleteAccount.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnDeleteAccount.ForeColor = Color.Red;
-            btnDeleteAccount.Location = new Point(788, 14);
+            btnDeleteAccount.Location = new Point(776, 14);
             btnDeleteAccount.Margin = new Padding(3, 4, 3, 4);
             btnDeleteAccount.Name = "btnDeleteAccount";
             btnDeleteAccount.ShadowDecoration.CustomizableEdges = customizableEdges18;
-            btnDeleteAccount.Size = new Size(138, 40);
+            btnDeleteAccount.Size = new Size(150, 40);
             btnDeleteAccount.TabIndex = 13;
-            btnDeleteAccount.Text = "Delete Account";
+            btnDeleteAccount.Text = "Deactivate Account";
             btnDeleteAccount.Click += btnDeleteAccount_Click;
             // 
             // lblDeleteAccountDescription
@@ -387,9 +387,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblDeleteAccountTitle.Location = new Point(23, 12);
             lblDeleteAccountTitle.Margin = new Padding(3, 4, 3, 4);
             lblDeleteAccountTitle.Name = "lblDeleteAccountTitle";
-            lblDeleteAccountTitle.Size = new Size(202, 20);
+            lblDeleteAccountTitle.Size = new Size(237, 20);
             lblDeleteAccountTitle.TabIndex = 0;
-            lblDeleteAccountTitle.Text = "Delete Personal Account";
+            lblDeleteAccountTitle.Text = "Deactivate Personal Account";
             // 
             // picProfile
             // 
@@ -412,7 +412,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblPersonalInformation.ForeColor = Color.FromArgb(18, 52, 86);
             lblPersonalInformation.Location = new Point(270, 115);
             lblPersonalInformation.Name = "lblPersonalInformation";
-            lblPersonalInformation.Size = new Size(197, 24);
+            lblPersonalInformation.Size = new Size(192, 24);
             lblPersonalInformation.TabIndex = 30;
             lblPersonalInformation.Text = "Personal Information";
             // 

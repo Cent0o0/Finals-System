@@ -116,10 +116,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private void btnDeleteAccount_Click(object sender, EventArgs e)
         {
             DialogResult confirmation = MessageBox.Show(
-                "Delete your account and all related certificate requests, complaints, and equipment reservations? This action cannot be undone.",
-                "Confirm Account Deletion",
+                "Are you sure you want to deactivate your account?\n\n" +
+                "You can reactivate your account by logging in again.",
+                "Confirm Account Deactivation",
                 MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning,
+                MessageBoxIcon.Question,
                 MessageBoxDefaultButton.Button2);
 
             if (confirmation != DialogResult.Yes)
@@ -129,69 +130,51 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             try
             {
-                using (SqlConnection connection = DatabaseConnection.GetConnection())
+                using (SqlConnection connection =
+                    DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
-                    using (SqlTransaction transaction = connection.BeginTransaction())
+                    string query = @"
+                UPDATE U
+                SET IsActive = 0,
+                    DeactivatedBy = 'Resident'
+                FROM dbo.Users U
+                INNER JOIN dbo.Residents R
+                ON U.UserID = R.UserID
+                WHERE R.ResidentID = @ResidentID
+                AND U.UserID = @UserID
+                AND U.Role = 'resident'
+                AND U.IsActive = 1";
+
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
-                        try
+                        command.Parameters.AddWithValue(
+                            "@ResidentID", Convert.ToInt32(residentID));
+
+                        command.Parameters.AddWithValue(
+                            "@UserID", UserSession.UserID);
+
+                        if (command.ExecuteNonQuery() != 1)
                         {
-                            string deleteRequestsQuery = "DELETE FROM dbo.CertificateRequests WHERE ResidentID = @ResidentID";
-                            using (SqlCommand command = new SqlCommand(deleteRequestsQuery, connection, transaction))
-                            {
-                                command.Parameters.AddWithValue("@ResidentID", residentID);
-                                command.ExecuteNonQuery();
-                            }
-
-                            string deleteComplaintsQuery = "DELETE FROM dbo.Complaints WHERE ResidentID = @ResidentID";
-                            using (SqlCommand command = new SqlCommand(deleteComplaintsQuery, connection, transaction))
-                            {
-                                command.Parameters.AddWithValue("@ResidentID", residentID);
-                                command.ExecuteNonQuery();
-                            }
-
-                            string deleteReservationsQuery = "DELETE FROM dbo.EquipmentReservations WHERE ResidentID = @ResidentID";
-                            using (SqlCommand command = new SqlCommand(deleteReservationsQuery, connection, transaction))
-                            {
-                                command.Parameters.AddWithValue("@ResidentID", residentID);
-                                command.ExecuteNonQuery();
-                            }
-
-                            string deleteResidentQuery = @"DELETE FROM dbo.Residents
-                                OUTPUT DELETED.UserID WHERE ResidentID = @ResidentID";
-                            int userID;
-                            using (SqlCommand command = new SqlCommand(deleteResidentQuery, connection, transaction))
-                            {
-                                command.Parameters.AddWithValue("@ResidentID", residentID);
-                                object? deletedUserID = command.ExecuteScalar();
-                                if (deletedUserID == null || deletedUserID == DBNull.Value)
-                                {
-                                    throw new InvalidOperationException("The resident account could not be found.");
-                                }
-                                userID = Convert.ToInt32(deletedUserID);
-                            }
-                            using (SqlCommand command = new SqlCommand("DELETE FROM dbo.Users WHERE UserID = @UserID AND Role = 'resident'", connection, transaction))
-                            {
-                                command.Parameters.AddWithValue("@UserID", userID);
-                                if (command.ExecuteNonQuery() != 1)
-                                    throw new InvalidOperationException("The resident sign-in account could not be found.");
-                            }
-
-                            transaction.Commit();
-                        }
-                        catch
-                        {
-                            transaction.Rollback();
-                            throw;
+                            MessageBox.Show(
+                                "Unable to deactivate your account.");
+                            return;
                         }
                     }
                 }
 
-                MessageBox.Show("Your account and related records have been deleted.", "Account Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(
+                    "Your account has been deactivated successfully.",
+                    "Account Deactivated",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
                 UserSession.ClearSession();
 
-                MainForm mainForm = this.FindForm() as MainForm;
+                MainForm mainForm = FindForm() as MainForm;
+
                 if (mainForm != null)
                 {
                     mainForm.ShowResidentLoginControl();
@@ -199,7 +182,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Could not delete your account: " + ex.Message, "Account Deletion Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "Unable to deactivate account: " + ex.Message);
             }
         }
 

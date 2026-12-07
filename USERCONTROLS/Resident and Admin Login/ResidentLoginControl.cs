@@ -20,74 +20,178 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             string identifier = txtEmail.Text.Trim();
             string password = txtPassword.Text;
 
-
             if (string.IsNullOrWhiteSpace(identifier) ||
-        string.IsNullOrWhiteSpace(password))
+                string.IsNullOrWhiteSpace(password))
             {
                 MessageBox.Show("Enter your email and password.");
                 return;
             }
 
-            string pattern = @"^[a-zA-Z0-9]+(\.[a-zA-Z0-9]+)*@gmail\.com$";
+            string pattern =
+                @"^[a-zA-Z0-9]+(\.[a-zA-Z0-9]+)*@gmail\.com$";
 
             if (!Regex.IsMatch(identifier, pattern, RegexOptions.IgnoreCase))
             {
-                MessageBox.Show("Please enter a valid Gmail address.", "Invalid Email",MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
+                MessageBox.Show("Please enter a valid Gmail address.",
+                    "Invalid Email",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
                 return;
             }
 
             try
             {
-                using (SqlConnection connection = DatabaseConnection.GetConnection())
+                using (SqlConnection connection =
+                    DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
-                    string query = @"SELECT u.UserID, u.LoginIdentifier, u.PasswordHash, u.Role, r.ResidentID, r.FullName FROM dbo.Users AS u
-                LEFT JOIN dbo.Residents AS r ON r.UserID = u.UserID
-                WHERE u.LoginIdentifier = @LoginIdentifier
-                AND u.IsActive = 1";
+                    int userID;
+                    int residentID = 0;
+                    string loginIdentifier;
+                    string role;
+                    string fullName = "";
+                    string deactivatedBy;
+                    bool isActive;
 
-                    using (SqlCommand command = new SqlCommand(query, connection))
+                    string query = @"
+                SELECT U.UserID,
+                       U.LoginIdentifier,
+                       U.PasswordHash,
+                       U.Role,
+                       R.ResidentID,
+                       R.FullName,
+                       U.IsActive,
+                       U.DeactivatedBy
+                FROM dbo.Users U
+                LEFT JOIN dbo.Residents R
+                ON R.UserID = U.UserID
+                WHERE U.LoginIdentifier = @LoginIdentifier";
+
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@LoginIdentifier", identifier);
+                        command.Parameters.AddWithValue(
+                            "@LoginIdentifier", identifier);
 
-                        using (SqlDataReader reader = command.ExecuteReader())
+                        using (SqlDataReader reader =
+                            command.ExecuteReader())
                         {
-                            if (reader.Read() && reader.GetString(2) == password)
-                            {
-                                int userID = reader.GetInt32(0);
-                                string loginIdentifier = reader.GetString(1);
-                                string role = reader.GetString(3);
-
-                                MainForm main = (MainForm)this.FindForm();
-
-                                if (role == "admin")
-                                {
-                                    UserSession.SetSession(userID, null,
-                                        loginIdentifier, "Administrator", UserRole.Admin);
-
-                                    main.ShowAdminDashboardControl();
-                                }
-                                else if (role == "resident" && !reader.IsDBNull(4))
-                                {
-                                    UserSession.SetSession(userID,
-                                        reader.GetInt32(4), loginIdentifier,
-                                        reader.GetString(5), UserRole.Resident);
-
-                                    main.ShowResidentDashboardControl();
-                                }
-                                else
-                                {
-                                    MessageBox.Show("Invalid account.");
-                                }
-                            }
-                            else
+                            if (!reader.Read() ||
+                                reader["PasswordHash"].ToString() != password)
                             {
                                 MessageBox.Show("Incorrect sign-in details.");
+                                return;
+                            }
+
+                            userID = Convert.ToInt32(reader["UserID"]);
+                            loginIdentifier = reader["LoginIdentifier"].ToString();
+                            role = reader["Role"].ToString();
+                            isActive = Convert.ToBoolean(reader["IsActive"]);
+                            deactivatedBy = reader["DeactivatedBy"].ToString();
+
+                            if (reader["ResidentID"] != DBNull.Value)
+                            {
+                                residentID = Convert.ToInt32(reader["ResidentID"]);
+                                fullName = reader["FullName"].ToString();
                             }
                         }
                     }
+
+                    MainForm main = FindForm() as MainForm;
+
+                    if (main == null)
+                    {
+                        return;
+                    }
+
+                    // ADMIN LOGIN
+                    if (role == "admin")
+                    {
+                        if (!isActive)
+                        {
+                            MessageBox.Show("This account is inactive.");
+                            return;
+                        }
+
+                        UserSession.SetSession(
+                            userID, null, loginIdentifier,
+                            "Administrator", UserRole.Admin);
+
+                        main.ShowAdminDashboardControl();
+                        return;
+                    }
+
+                    // VALIDATE RESIDENT
+                    if (role != "resident" || residentID == 0)
+                    {
+                        MessageBox.Show("Invalid account.");
+                        return;
+                    }
+
+                    // CHECK DEACTIVATED ACCOUNT
+                    if (!isActive)
+                    {
+                        if (deactivatedBy != "Resident")
+                        {
+                            MessageBox.Show(
+                                "Your account has been deactivated. " +
+                                "Please contact the barangay administrator.",
+                                "Account Inactive",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+                            return;
+                        }
+
+                        DialogResult confirmation = MessageBox.Show(
+                            "Your account is currently deactivated.\n\n" +
+                            "Are you sure you want to reactivate your account?",
+                            "Reactivate Account",
+                            MessageBoxButtons.YesNo,
+                            MessageBoxIcon.Question,
+                            MessageBoxDefaultButton.Button2);
+
+                        if (confirmation != DialogResult.Yes)
+                        {
+                            return;
+                        }
+
+                        string reactivateQuery = @"
+                    UPDATE dbo.Users
+                    SET IsActive = 1,
+                        DeactivatedBy = NULL
+                    WHERE UserID = @UserID
+                    AND Role = 'resident'
+                    AND IsActive = 0
+                    AND DeactivatedBy = 'Resident'";
+
+                        using (SqlCommand command =
+                            new SqlCommand(reactivateQuery, connection))
+                        {
+                            command.Parameters.AddWithValue(
+                                "@UserID", userID);
+
+                            if (command.ExecuteNonQuery() != 1)
+                            {
+                                MessageBox.Show(
+                                    "Unable to reactivate your account. " +
+                                    "Please try again.");
+                                return;
+                            }
+                        }
+
+                        MessageBox.Show("Your account has been successfully reactivated.",
+                            "Account Reactivated",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
+                    }
+
+                    // RESIDENT LOGIN
+                    UserSession.SetSession(
+                        userID, residentID, loginIdentifier,
+                        fullName, UserRole.Resident);
+
+                    main.ShowResidentDashboardControl();
                 }
             }
             catch (Exception ex)
@@ -95,13 +199,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 MessageBox.Show("Unable to log in. " + ex.Message);
             }
         }
-
-        private void btnBack_Click(object sender, EventArgs e)
-        {
-            MainForm main = (MainForm)this.FindForm();
-            main.ShowResidentLoginControl();
-        }
-
         private void btnRegister_Click(object sender, EventArgs e)
         {
 
