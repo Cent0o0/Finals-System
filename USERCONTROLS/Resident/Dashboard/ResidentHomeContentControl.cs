@@ -630,7 +630,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                 WHERE IsAcknowledged = 0
                 AND LastUpdated IS NOT NULL
-                AND Status != 'Pending'
+                AND (
+                    Status IN ('Released', 'Returned', 'Resolved', 'Rejected')
+                    OR (Status = 'Approved' AND ReferenceID LIKE 'RSV-%')
+                    OR (Status = 'In Progress' AND ReferenceID LIKE 'CMP-%')
+                )
 
                 AND ReferenceID IN
                 (

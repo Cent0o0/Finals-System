@@ -126,6 +126,7 @@ namespace Barangay_E_Service_System.FORMS
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.White;
             ClientSize = new Size(434, 341);
+            ControlBox = false;
             Controls.Add(picStatusIcon);
             Controls.Add(lblTitle);
             Controls.Add(pnlMessage);

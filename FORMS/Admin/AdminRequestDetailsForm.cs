@@ -264,7 +264,6 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 // SHOW SUPPORTING DOCUMENTS
                 if (referenceID.StartsWith("CRT-"))
                 {
-                    pnlSupportingDocuments.Visible = true;
 
                     LoadSupportingDocuments();
                 }
@@ -418,6 +417,8 @@ namespace Barangay_E_Service_System.FORMS.Admin
                         {
                             adapter.Fill(documents);
                         }
+
+                        pnlSupportingDocuments.Visible = documents.Rows.Count > 0;
 
                         lstDocuments.DisplayMember = "FileName";
                         lstDocuments.ValueMember = "DocumentID";

@@ -862,7 +862,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 SET Status = @NewStatus,
                     LastUpdated = SYSDATETIME(),
-                    IsAcknowledged = 0
+                    IsAcknowledged = CASE
+                        WHEN @NewStatus IN ('Released', 'Returned', 'Resolved', 'Rejected')
+                            OR (@NewStatus = 'Approved' AND @ReferenceID LIKE 'RSV-%')
+                            OR (@NewStatus = 'In Progress' AND @ReferenceID LIKE 'CMP-%')
+                        THEN 0
+                        ELSE 1
+                    END
 
                 WHERE ReferenceID = @ReferenceID
                 AND Status = @CurrentStatus

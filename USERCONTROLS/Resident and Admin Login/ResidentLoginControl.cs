@@ -15,34 +15,21 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             InitializeComponent();
             txtPassword.PasswordChar = '●';
         }
+
         private void btnLogin_Click(object sender, EventArgs e)
         {
             string identifier = txtEmail.Text.Trim();
             string password = txtPassword.Text;
 
-            if (string.IsNullOrWhiteSpace(identifier) ||
-                string.IsNullOrWhiteSpace(password))
+            if (string.IsNullOrWhiteSpace(identifier) || string.IsNullOrWhiteSpace(password))
             {
-                MessageBox.Show("Enter your email and password.");
-                return;
-            }
-
-            string pattern =
-                @"^[a-zA-Z0-9]+(\.[a-zA-Z0-9]+)*@gmail\.com$";
-
-            if (!Regex.IsMatch(identifier, pattern, RegexOptions.IgnoreCase))
-            {
-                MessageBox.Show("Please enter a valid Gmail address.",
-                    "Invalid Email",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
+                MessageBox.Show("Enter your email or username and password.");
                 return;
             }
 
             try
             {
-                using (SqlConnection connection =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
@@ -54,31 +41,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     string deactivatedBy;
                     bool isActive;
 
-                    string query = @"
-                SELECT U.UserID,
-                       U.LoginIdentifier,
-                       U.PasswordHash,
-                       U.Role,
-                       R.ResidentID,
-                       R.FullName,
-                       U.IsActive,
-                       U.DeactivatedBy
-                FROM dbo.Users U
-                LEFT JOIN dbo.Residents R
-                ON R.UserID = U.UserID
-                WHERE U.LoginIdentifier = @LoginIdentifier";
+                    string query = @"SELECT U.UserID, U.LoginIdentifier, U.PasswordHash, U.Role, R.ResidentID, R.FullName, U.IsActive, U.DeactivatedBy
+                        FROM dbo.Users U LEFT JOIN dbo.Residents R ON R.UserID = U.UserID WHERE U.LoginIdentifier = @LoginIdentifier";
 
-                    using (SqlCommand command =
-                        new SqlCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue(
-                            "@LoginIdentifier", identifier);
+                        command.Parameters.AddWithValue("@LoginIdentifier", identifier);
 
-                        using (SqlDataReader reader =
-                            command.ExecuteReader())
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
-                            if (!reader.Read() ||
-                                reader["PasswordHash"].ToString() != password)
+                            if (!reader.Read() || reader["PasswordHash"].ToString() != password)
                             {
                                 MessageBox.Show("Incorrect sign-in details.");
                                 return;
@@ -105,7 +77,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         return;
                     }
 
-                    // ADMIN LOGIN
+                    // Admin login
                     if (role == "admin")
                     {
                         if (!isActive)
@@ -114,83 +86,61 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             return;
                         }
 
-                        UserSession.SetSession(
-                            userID, null, loginIdentifier,
-                            "Administrator", UserRole.Admin);
-
+                        UserSession.SetSession(userID, null, loginIdentifier, "Administrator", UserRole.Admin);
                         main.ShowAdminDashboardControl();
                         return;
                     }
 
-                    // VALIDATE RESIDENT
+                    // Validate resident account
                     if (role != "resident" || residentID == 0)
                     {
                         MessageBox.Show("Invalid account.");
                         return;
                     }
 
-                    // CHECK DEACTIVATED ACCOUNT
+                    string pattern = @"^[a-zA-Z0-9]+(\.[a-zA-Z0-9]+)*@gmail\.com$";
+
+                    if (!Regex.IsMatch(identifier, pattern, RegexOptions.IgnoreCase))
+                    {
+                        MessageBox.Show("Please enter a valid Gmail address.", "Invalid Email", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    // Account reactivation
                     if (!isActive)
                     {
                         if (deactivatedBy != "Resident")
                         {
-                            MessageBox.Show(
-                                "Your account has been deactivated. " +
-                                "Please contact the barangay administrator.",
-                                "Account Inactive",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Warning);
+                            MessageBox.Show("Your account has been deactivated. Please contact the barangay administrator.", "Account Inactive", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                             return;
                         }
 
-                        DialogResult confirmation = MessageBox.Show(
-                            "Your account is currently deactivated.\n\n" +
-                            "Are you sure you want to reactivate your account?",
-                            "Reactivate Account",
-                            MessageBoxButtons.YesNo,
-                            MessageBoxIcon.Question,
-                            MessageBoxDefaultButton.Button2);
+                        DialogResult confirmation = MessageBox.Show("Your account is currently deactivated.\n\nAre you sure you want to reactivate your account?", "Reactivate Account", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
 
                         if (confirmation != DialogResult.Yes)
                         {
                             return;
                         }
 
-                        string reactivateQuery = @"
-                    UPDATE dbo.Users
-                    SET IsActive = 1,
-                        DeactivatedBy = NULL
-                    WHERE UserID = @UserID
-                    AND Role = 'resident'
-                    AND IsActive = 0
-                    AND DeactivatedBy = 'Resident'";
+                        string reactivateQuery = @"UPDATE dbo.Users SET IsActive = 1, DeactivatedBy = NULL
+                            WHERE UserID = @UserID AND Role = 'resident' AND IsActive = 0 AND DeactivatedBy = 'Resident'";
 
-                        using (SqlCommand command =
-                            new SqlCommand(reactivateQuery, connection))
+                        using (SqlCommand command = new SqlCommand(reactivateQuery, connection))
                         {
-                            command.Parameters.AddWithValue(
-                                "@UserID", userID);
+                            command.Parameters.AddWithValue("@UserID", userID);
 
                             if (command.ExecuteNonQuery() != 1)
                             {
-                                MessageBox.Show(
-                                    "Unable to reactivate your account. " +
-                                    "Please try again.");
+                                MessageBox.Show("Unable to reactivate your account. Please try again.");
                                 return;
                             }
                         }
 
-                        MessageBox.Show("Your account has been successfully reactivated.",
-                            "Account Reactivated",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Information);
+                        MessageBox.Show("Your account has been successfully reactivated.", "Account Reactivated", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
 
-                    // RESIDENT LOGIN
-                    UserSession.SetSession(
-                        userID, residentID, loginIdentifier,
-                        fullName, UserRole.Resident);
-
+                    // Resident login
+                    UserSession.SetSession(userID, residentID, loginIdentifier, fullName, UserRole.Resident);
                     main.ShowResidentDashboardControl();
                 }
             }
@@ -199,9 +149,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 MessageBox.Show("Unable to log in. " + ex.Message);
             }
         }
+
         private void btnRegister_Click(object sender, EventArgs e)
         {
-
             MainForm main = (MainForm)this.FindForm();
             main.ShowResidentRegisterControl();
         }
@@ -226,7 +176,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void txtEmail_TextChanged(object sender, EventArgs e)
         {
-
         }
     }
 }
