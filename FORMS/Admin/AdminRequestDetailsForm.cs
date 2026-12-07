@@ -459,9 +459,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 lstDocuments.SelectedIndex >= 0;
         }
 
-        // SAVE AND OPEN DOCUMENT
-        private void btnOpenDocument_Click(
-            object sender, EventArgs e)
+        private void btnOpenDocument_Click(object sender, EventArgs e)
         {
             if (lstDocuments.SelectedIndex == -1)
             {
@@ -471,44 +469,31 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             try
             {
-                int documentID =
-                    Convert.ToInt32(lstDocuments.SelectedValue);
-
+                int documentID = Convert.ToInt32(lstDocuments.SelectedValue);
                 string fileName = "";
-                byte[] fileData = null;
+                byte[]? fileData = null;
 
-                using (SqlConnection connection =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
                     string query = @"
                         SELECT D.FileName, D.FileData
-
                         FROM dbo.CertificateSupportingDocuments D
-
-                        INNER JOIN dbo.CertificateRequests C
-                        ON D.RequestID = C.RequestID
-
+                        INNER JOIN dbo.CertificateRequests C ON D.RequestID = C.RequestID
                         WHERE D.DocumentID = @DocumentID
                         AND C.ReferenceID = @ReferenceID";
 
-                    using (SqlCommand command =
-                        new SqlCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue(
-                            "@DocumentID", documentID);
+                        command.Parameters.AddWithValue("@DocumentID", documentID);
+                        command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
-                        command.Parameters.AddWithValue(
-                            "@ReferenceID", referenceID);
-
-                        using (SqlDataReader reader =
-                            command.ExecuteReader())
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
                             if (reader.Read())
                             {
-                                fileName = Path.GetFileName(
-                                    reader["FileName"].ToString());
+                                fileName = Path.GetFileName(reader["FileName"].ToString()) ?? "";
 
                                 if (reader["FileData"] != DBNull.Value)
                                 {
@@ -519,66 +504,37 @@ namespace Barangay_E_Service_System.FORMS.Admin
                     }
                 }
 
-                if (fileData == null)
+                if (fileData == null || fileData.Length == 0)
                 {
                     MessageBox.Show("Document not found.");
                     return;
                 }
 
-                string extension =
-                    Path.GetExtension(fileName).ToLower();
-
-                if (extension != ".pdf" &&
-                    extension != ".jpg" &&
-                    extension != ".jpeg" &&
-                    extension != ".png")
+                string extension = Path.GetExtension(fileName).ToLowerInvariant();
+                if (extension != ".pdf" && extension != ".jpg" && extension != ".jpeg" && extension != ".png")
                 {
                     MessageBox.Show("Unsupported file type.");
                     return;
                 }
 
-                using (SaveFileDialog saveFileDialog =
-                    new SaveFileDialog())
+                string folderPath = Path.Combine(Path.GetTempPath(), "BarangayEServices");
+                Directory.CreateDirectory(folderPath);
+
+                string filePath = Path.Combine(folderPath, Guid.NewGuid().ToString() + extension);
+                using (FileStream stream = new FileStream(filePath, FileMode.CreateNew))
                 {
-                    saveFileDialog.FileName = fileName;
-
-                    saveFileDialog.Filter =
-                        "Document (*" + extension + ")|*"
-                        + extension;
-
-                    saveFileDialog.DefaultExt =
-                        extension.TrimStart('.');
-
-                    saveFileDialog.AddExtension = true;
-
-                    if (saveFileDialog.ShowDialog(this)
-                        == DialogResult.OK)
-                    {
-                        if (Path.GetExtension(
-                            saveFileDialog.FileName).ToLower()
-                            != extension)
-                        {
-                            MessageBox.Show(
-                                "Please keep the original file extension.");
-
-                            return;
-                        }
-
-                        File.WriteAllBytes(
-                            saveFileDialog.FileName, fileData);
-
-                        Process.Start(new ProcessStartInfo
-                        {
-                            FileName = saveFileDialog.FileName,
-                            UseShellExecute = true
-                        });
-                    }
+                    stream.Write(fileData, 0, fileData.Length);
                 }
+
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = filePath,
+                    UseShellExecute = true
+                });
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to open document: " + ex.Message);
+                MessageBox.Show("Unable to open document: " + ex.Message);
             }
         }
     }

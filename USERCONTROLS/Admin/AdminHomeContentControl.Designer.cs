@@ -211,12 +211,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             cmbAction.FlatStyle = FlatStyle.Flat;
             cmbAction.Width = 134;
             cmbAction.HeaderText = "Action";
-            cmbAction.Items.AddRange(new object[] { "Approve", "Reject" });
+            cmbAction.DataPropertyName = "";
             cmbAction.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
             cmbAction.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             cmbAction.Name = "cmbAction";
             cmbAction.Resizable = DataGridViewTriState.False;
-            cmbAction.ToolTipText = "Approve / Reject";
+            cmbAction.ToolTipText = "Select action";
             // 
             // pnlPending
             // 

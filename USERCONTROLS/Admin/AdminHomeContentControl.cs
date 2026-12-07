@@ -16,6 +16,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             InitializeComponent();
 
             dgvRecentActivities.AutoGenerateColumns = false;
+            dgvRecentActivities.DataBindingComplete += dgvRecentActivities_DataBindingComplete;
 
             dgvRecentActivities.CurrentCellDirtyStateChanged += dgvRecentActivities_CurrentCellDirtyStateChanged;
 
@@ -51,8 +52,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                         adapter.Fill(dt);
 
                         dgvRecentActivities.DataSource = dt;
-
-                        ConfigureActionDropdown();
                     }
                 }
             }
@@ -65,6 +64,21 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 isLoadingActivities = false;
             }
         }
+        private void dgvRecentActivities_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            bool previousState = isLoadingActivities;
+            isLoadingActivities = true;
+
+            try
+            {
+                ConfigureActionDropdown();
+            }
+            finally
+            {
+                isLoadingActivities = previousState;
+            }
+        }
+
         private void dgvRecentActivities_CurrentCellDirtyStateChanged(object sender, EventArgs e)
         {
             if (dgvRecentActivities.IsCurrentCellDirty &&

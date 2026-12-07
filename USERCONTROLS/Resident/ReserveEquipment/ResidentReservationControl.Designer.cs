@@ -392,7 +392,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dgvEquipment.AllowUserToAddRows = false;
             dgvEquipment.AllowUserToDeleteRows = false;
             dgvEquipment.AllowUserToResizeColumns = false;
-            dgvEquipment.BackgroundColor = Color.Gainsboro;
+            dgvEquipment.BackgroundColor = Color.White;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(240, 245, 250);
             dgvEquipment.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
@@ -418,7 +418,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dgvEquipment.MultiSelect = false;
             dgvEquipment.AllowUserToOrderColumns = false;
             dgvEquipment.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvEquipment.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+            dgvEquipment.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvEquipment.EditMode = DataGridViewEditMode.EditOnEnter;
             dgvEquipment.Name = "dgvEquipment";
             dgvEquipment.RowHeadersVisible = false;
             dgvEquipment.RowTemplate.Height = 30;
@@ -426,7 +427,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dgvEquipment.Size = new Size(932, 160);
             dgvEquipment.TabIndex = 7;
             dgvEquipment.ThemeStyle.AlternatingRowsStyle.BackColor = Color.FromArgb(240, 245, 250);
-            dgvEquipment.ThemeStyle.BackColor = Color.Gainsboro;
+            dgvEquipment.ThemeStyle.BackColor = Color.White;
             dgvEquipment.ThemeStyle.GridColor = Color.FromArgb(223, 231, 239);
             dgvEquipment.ThemeStyle.HeaderStyle.BackColor = Color.FromArgb(18, 52, 86);
             dgvEquipment.ThemeStyle.HeaderStyle.Font = new Font("Arial Rounded MT Bold", 12F);
@@ -523,8 +524,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
             colEquipmentName.DefaultCellStyle = dataGridViewCellStyle4;
-            colEquipmentName.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            colEquipmentName.FillWeight = 100F;
+            colEquipmentName.FillWeight = 40F;
             colEquipmentName.MinimumWidth = 155;
             colEquipmentName.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleLeft;
             colEquipmentName.HeaderText = "Equipment Name";
@@ -535,10 +535,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // colAvailableQuantity
             // 
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
             colAvailableQuantity.DefaultCellStyle = dataGridViewCellStyle5;
-            colAvailableQuantity.Width = 166;
-            colAvailableQuantity.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colAvailableQuantity.FillWeight = 30F;
+            colAvailableQuantity.MinimumWidth = 166;
+            colAvailableQuantity.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
             colAvailableQuantity.HeaderText = "Available Quantity";
             colAvailableQuantity.Name = "colAvailableQuantity";
             colAvailableQuantity.ReadOnly = true;
@@ -547,11 +548,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // colRequestedQuantity
             // 
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle6.BackColor = Color.FromArgb(224, 224, 224);
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle6.BackColor = Color.LightYellow;
             colRequestedQuantity.DefaultCellStyle = dataGridViewCellStyle6;
-            colRequestedQuantity.Width = 175;
-            colRequestedQuantity.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colRequestedQuantity.FillWeight = 30F;
+            colRequestedQuantity.MinimumWidth = 175;
+            colRequestedQuantity.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
             colRequestedQuantity.HeaderText = "Requested Quantity";
             colRequestedQuantity.Name = "colRequestedQuantity";
             colRequestedQuantity.Resizable = DataGridViewTriState.False;
