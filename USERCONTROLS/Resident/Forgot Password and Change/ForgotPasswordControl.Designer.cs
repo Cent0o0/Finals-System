@@ -59,10 +59,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlCard.Controls.Add(btnContinue);
             pnlCard.Controls.Add(btnBackToLogin);
             pnlCard.CustomizableEdges = customizableEdges7;
-            pnlCard.FillColor = Color.Gainsboro;
-            pnlCard.FillColor2 = Color.Gainsboro;
-            pnlCard.FillColor3 = Color.Gainsboro;
-            pnlCard.FillColor4 = Color.Gainsboro;
+            pnlCard.FillColor2 = SystemColors.ActiveCaption;
             pnlCard.Location = new Point(342, 100);
             pnlCard.Margin = new Padding(3, 4, 3, 4);
             pnlCard.Name = "pnlCard";
@@ -72,18 +69,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // lblTitle
             // 
+            lblTitle.AutoSize = false;
             lblTitle.BackColor = Color.Transparent;
-            lblTitle.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular);
+            lblTitle.Dock = DockStyle.Top;
+            lblTitle.Font = new Font("Arial Rounded MT Bold", 20.25F);
             lblTitle.ForeColor = Color.FromArgb(18, 52, 86);
             lblTitle.Location = new Point(0, 0);
             lblTitle.Margin = new Padding(3, 4, 3, 4);
-            lblTitle.Dock = DockStyle.Top;
-            lblTitle.AutoSize = false;
-            lblTitle.TextAlignment = ContentAlignment.MiddleCenter;
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(550, 144);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Forgot Password";
+            lblTitle.TextAlignment = ContentAlignment.MiddleCenter;
             // 
             // lblEmail
             // 
@@ -92,7 +89,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblEmail.Location = new Point(50, 211);
             lblEmail.Margin = new Padding(3, 4, 3, 4);
             lblEmail.Name = "lblEmail";
-            lblEmail.Size = new Size(191, 17);
+            lblEmail.Size = new Size(167, 17);
             lblEmail.TabIndex = 2;
             lblEmail.Text = "Email or Contact Number";
             // 

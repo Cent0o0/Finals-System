@@ -38,6 +38,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             pnlCard = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
+            chkShowPassword = new Guna.UI2.WinForms.Guna2CheckBox();
             lblTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblNewPassword = new Guna.UI2.WinForms.Guna2HtmlLabel();
             txtNewPassword = new Guna.UI2.WinForms.Guna2TextBox();
@@ -45,7 +46,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtConfirmPassword = new Guna.UI2.WinForms.Guna2TextBox();
             btnSavePassword = new Guna.UI2.WinForms.Guna2Button();
             btnBackToLogin = new Guna.UI2.WinForms.Guna2Button();
-            chkShowPassword = new Guna.UI2.WinForms.Guna2CheckBox();
             pnlCard.SuspendLayout();
             SuspendLayout();
             // 
@@ -63,10 +63,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlCard.Controls.Add(btnSavePassword);
             pnlCard.Controls.Add(btnBackToLogin);
             pnlCard.CustomizableEdges = customizableEdges9;
-            pnlCard.FillColor = Color.Gainsboro;
-            pnlCard.FillColor2 = Color.Gainsboro;
-            pnlCard.FillColor3 = Color.Gainsboro;
-            pnlCard.FillColor4 = Color.Gainsboro;
+            pnlCard.FillColor2 = SystemColors.ActiveCaption;
             pnlCard.Location = new Point(342, 50);
             pnlCard.Margin = new Padding(3, 4, 3, 4);
             pnlCard.Name = "pnlCard";
@@ -74,20 +71,41 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlCard.Size = new Size(550, 650);
             pnlCard.TabIndex = 1;
             // 
+            // chkShowPassword
+            // 
+            chkShowPassword.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            chkShowPassword.AutoSize = true;
+            chkShowPassword.CheckedState.BorderColor = Color.FromArgb(94, 148, 255);
+            chkShowPassword.CheckedState.BorderRadius = 0;
+            chkShowPassword.CheckedState.BorderThickness = 0;
+            chkShowPassword.CheckedState.FillColor = Color.FromArgb(94, 148, 255);
+            chkShowPassword.Font = new Font("Arial Rounded MT Bold", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            chkShowPassword.ForeColor = Color.FromArgb(18, 52, 86);
+            chkShowPassword.Location = new Point(50, 315);
+            chkShowPassword.Name = "chkShowPassword";
+            chkShowPassword.Size = new Size(111, 16);
+            chkShowPassword.TabIndex = 8;
+            chkShowPassword.Text = "Show Password";
+            chkShowPassword.UncheckedState.BorderColor = Color.FromArgb(125, 137, 149);
+            chkShowPassword.UncheckedState.BorderRadius = 0;
+            chkShowPassword.UncheckedState.BorderThickness = 0;
+            chkShowPassword.UncheckedState.FillColor = Color.FromArgb(125, 137, 149);
+            chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
+            // 
             // lblTitle
             // 
+            lblTitle.AutoSize = false;
             lblTitle.BackColor = Color.Transparent;
-            lblTitle.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular);
+            lblTitle.Dock = DockStyle.Top;
+            lblTitle.Font = new Font("Arial Rounded MT Bold", 20.25F);
             lblTitle.ForeColor = Color.FromArgb(18, 52, 86);
             lblTitle.Location = new Point(0, 0);
             lblTitle.Margin = new Padding(3, 4, 3, 4);
-            lblTitle.Dock = DockStyle.Top;
-            lblTitle.AutoSize = false;
-            lblTitle.TextAlignment = ContentAlignment.MiddleCenter;
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(550, 144);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Change Password";
+            lblTitle.TextAlignment = ContentAlignment.MiddleCenter;
             // 
             // lblNewPassword
             // 
@@ -180,27 +198,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnBackToLogin.Text = "Back to Login";
             btnBackToLogin.UseTransparentBackground = true;
             btnBackToLogin.Click += btnBackToLogin_Click;
-            // 
-            // chkShowPassword
-            // 
-            chkShowPassword.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            chkShowPassword.AutoSize = true;
-            chkShowPassword.CheckedState.BorderColor = Color.FromArgb(94, 148, 255);
-            chkShowPassword.CheckedState.BorderRadius = 0;
-            chkShowPassword.CheckedState.BorderThickness = 0;
-            chkShowPassword.CheckedState.FillColor = Color.FromArgb(94, 148, 255);
-            chkShowPassword.Font = new Font("Arial Rounded MT Bold", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            chkShowPassword.ForeColor = Color.FromArgb(18, 52, 86);
-            chkShowPassword.Location = new Point(50, 315);
-            chkShowPassword.Name = "chkShowPassword";
-            chkShowPassword.Size = new Size(111, 16);
-            chkShowPassword.TabIndex = 8;
-            chkShowPassword.Text = "Show Password";
-            chkShowPassword.UncheckedState.BorderColor = Color.FromArgb(125, 137, 149);
-            chkShowPassword.UncheckedState.BorderRadius = 0;
-            chkShowPassword.UncheckedState.BorderThickness = 0;
-            chkShowPassword.UncheckedState.FillColor = Color.FromArgb(125, 137, 149);
-            chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
             // 
             // ChangePasswordControl
             // 

@@ -189,10 +189,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2CustomGradientPanel2.Controls.Add(guna2HtmlLabel6);
             guna2CustomGradientPanel2.Controls.Add(chkShowPassword);
             guna2CustomGradientPanel2.CustomizableEdges = customizableEdges11;
-            guna2CustomGradientPanel2.FillColor = Color.Gainsboro;
-            guna2CustomGradientPanel2.FillColor2 = Color.Gainsboro;
-            guna2CustomGradientPanel2.FillColor3 = Color.Gainsboro;
-            guna2CustomGradientPanel2.FillColor4 = Color.Gainsboro;
+            guna2CustomGradientPanel2.FillColor2 = SystemColors.ActiveCaption;
             guna2CustomGradientPanel2.Location = new Point(353, 29);
             guna2CustomGradientPanel2.Name = "guna2CustomGradientPanel2";
             guna2CustomGradientPanel2.ShadowDecoration.CustomizableEdges = customizableEdges12;
@@ -218,7 +215,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblTitle.ForeColor = Color.Black;
             lblTitle.Location = new Point(120, 52);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(418, 30);
+            lblTitle.Size = new Size(388, 30);
             lblTitle.TabIndex = 20;
             lblTitle.Text = "Welcome to Barangay E-Services";
             // 

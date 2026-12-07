@@ -67,11 +67,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtEmail = new Guna.UI2.WinForms.Guna2TextBox();
             guna2HtmlLabel5 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2CustomGradientPanel1 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
+            chkShowPassword = new Guna.UI2.WinForms.Guna2CheckBox();
             cmbPurokStreet = new ComboBox();
             guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2HtmlLabel6 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblWelcome = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            chkShowPassword = new Guna.UI2.WinForms.Guna2CheckBox();
             guna2CustomGradientPanel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -252,7 +252,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // btnBack
             // 
             btnBack.Anchor = AnchorStyles.None;
-            btnBack.BackColor = Color.White;
+            btnBack.BackColor = Color.Transparent;
             btnBack.BorderColor = Color.Transparent;
             btnBack.BorderRadius = 5;
             btnBack.CustomizableEdges = customizableEdges15;
@@ -260,7 +260,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnBack.DisabledState.CustomBorderColor = Color.DarkGray;
             btnBack.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
             btnBack.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            btnBack.FillColor = Color.White;
+            btnBack.FillColor = Color.Transparent;
             btnBack.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnBack.ForeColor = Color.FromArgb(18, 52, 86);
             btnBack.Location = new Point(252, 653);
@@ -432,16 +432,36 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2CustomGradientPanel1.Controls.Add(lblEmail);
             guna2CustomGradientPanel1.Controls.Add(guna2HtmlLabel1);
             guna2CustomGradientPanel1.CustomizableEdges = customizableEdges19;
-            guna2CustomGradientPanel1.FillColor = Color.Gainsboro;
-            guna2CustomGradientPanel1.FillColor2 = Color.Gainsboro;
-            guna2CustomGradientPanel1.FillColor3 = Color.Gainsboro;
-            guna2CustomGradientPanel1.FillColor4 = Color.Gainsboro;
+            guna2CustomGradientPanel1.FillColor2 = SystemColors.ActiveCaption;
             guna2CustomGradientPanel1.Location = new Point(519, 25);
             guna2CustomGradientPanel1.Margin = new Padding(3, 4, 3, 4);
             guna2CustomGradientPanel1.Name = "guna2CustomGradientPanel1";
             guna2CustomGradientPanel1.ShadowDecoration.CustomizableEdges = customizableEdges20;
             guna2CustomGradientPanel1.Size = new Size(700, 700);
             guna2CustomGradientPanel1.TabIndex = 16;
+            // 
+            // chkShowPassword
+            // 
+            chkShowPassword.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            chkShowPassword.AutoSize = true;
+            chkShowPassword.BackColor = Color.Transparent;
+            chkShowPassword.CheckedState.BorderColor = Color.FromArgb(94, 148, 255);
+            chkShowPassword.CheckedState.BorderRadius = 0;
+            chkShowPassword.CheckedState.BorderThickness = 0;
+            chkShowPassword.CheckedState.FillColor = Color.FromArgb(94, 148, 255);
+            chkShowPassword.Font = new Font("Arial Rounded MT Bold", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            chkShowPassword.ForeColor = Color.FromArgb(18, 52, 86);
+            chkShowPassword.Location = new Point(371, 504);
+            chkShowPassword.Name = "chkShowPassword";
+            chkShowPassword.Size = new Size(111, 16);
+            chkShowPassword.TabIndex = 23;
+            chkShowPassword.Text = "Show Password";
+            chkShowPassword.UncheckedState.BorderColor = Color.FromArgb(125, 137, 149);
+            chkShowPassword.UncheckedState.BorderRadius = 0;
+            chkShowPassword.UncheckedState.BorderThickness = 0;
+            chkShowPassword.UncheckedState.FillColor = Color.FromArgb(125, 137, 149);
+            chkShowPassword.UseVisualStyleBackColor = false;
+            chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
             // 
             // cmbPurokStreet
             // 
@@ -497,29 +517,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblWelcome.TabIndex = 18;
             lblWelcome.Text = "Create an Account";
             lblWelcome.TextAlignment = ContentAlignment.TopCenter;
-            // 
-            // chkShowPassword
-            // 
-            chkShowPassword.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            chkShowPassword.AutoSize = true;
-            chkShowPassword.BackColor = Color.White;
-            chkShowPassword.CheckedState.BorderColor = Color.FromArgb(94, 148, 255);
-            chkShowPassword.CheckedState.BorderRadius = 0;
-            chkShowPassword.CheckedState.BorderThickness = 0;
-            chkShowPassword.CheckedState.FillColor = Color.FromArgb(94, 148, 255);
-            chkShowPassword.Font = new Font("Arial Rounded MT Bold", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            chkShowPassword.ForeColor = Color.FromArgb(18, 52, 86);
-            chkShowPassword.Location = new Point(371, 504);
-            chkShowPassword.Name = "chkShowPassword";
-            chkShowPassword.Size = new Size(111, 16);
-            chkShowPassword.TabIndex = 23;
-            chkShowPassword.Text = "Show Password";
-            chkShowPassword.UncheckedState.BorderColor = Color.FromArgb(125, 137, 149);
-            chkShowPassword.UncheckedState.BorderRadius = 0;
-            chkShowPassword.UncheckedState.BorderThickness = 0;
-            chkShowPassword.UncheckedState.FillColor = Color.FromArgb(125, 137, 149);
-            chkShowPassword.UseVisualStyleBackColor = false;
-            chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
             // 
             // ResidentRegisterControl
             // 
