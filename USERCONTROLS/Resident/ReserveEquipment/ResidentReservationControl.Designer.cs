@@ -37,17 +37,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges19 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             pnlWelcome = new Panel();
+            btnBackToDashboard = new Guna.UI2.WinForms.Guna2Button();
             lblWelcome = new Guna2HtmlLabel();
             pnlForm = new Panel();
             lblResident = new Label();
@@ -69,15 +70,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblReturnDate = new Label();
             dtpReturnDate = new Guna2DateTimePicker();
             dgvEquipment = new Guna2DataGridView();
+            colEquipmentID = new DataGridViewTextBoxColumn();
+            colEquipmentName = new DataGridViewTextBoxColumn();
+            colAvailableQuantity = new DataGridViewTextBoxColumn();
+            colRequestedQuantity = new DataGridViewTextBoxColumn();
             lblRemarks = new Label();
             txtRemarks = new Guna2TextBox();
             btnBack = new Guna2Button();
             btnSubmit = new Guna2Button();
             flpEquipmentContainer = new FlowLayoutPanel();
-            colEquipmentID = new DataGridViewTextBoxColumn();
-            colEquipmentName = new DataGridViewTextBoxColumn();
-            colAvailableQuantity = new DataGridViewTextBoxColumn();
-            colRequestedQuantity = new DataGridViewTextBoxColumn();
             pnlWelcome.SuspendLayout();
             pnlForm.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvEquipment).BeginInit();
@@ -86,19 +87,37 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // pnlWelcome
             // 
             pnlWelcome.BackColor = Color.FromArgb(234, 245, 245);
+            pnlWelcome.Controls.Add(btnBackToDashboard);
             pnlWelcome.Controls.Add(lblWelcome);
             pnlWelcome.Dock = DockStyle.Top;
             pnlWelcome.Location = new Point(0, 0);
             pnlWelcome.Name = "pnlWelcome";
             pnlWelcome.Size = new Size(1000, 84);
             pnlWelcome.TabIndex = 0;
+            //
+            // btnBackToDashboard
+            //
+            btnBackToDashboard.AccessibleName = "Back to resident dashboard";
+            btnBackToDashboard.BorderRadius = 6;
+            btnBackToDashboard.BorderThickness = 0;
+            btnBackToDashboard.Cursor = Cursors.Hand;
+            btnBackToDashboard.FillColor = Color.FromArgb(234, 245, 245);
+            btnBackToDashboard.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            btnBackToDashboard.ForeColor = Color.FromArgb(18, 52, 86);
+            btnBackToDashboard.HoverState.FillColor = Color.Gainsboro;
+            btnBackToDashboard.Location = new Point(20, 21);
+            btnBackToDashboard.Name = "btnBackToDashboard";
+            btnBackToDashboard.Size = new Size(42, 42);
+            btnBackToDashboard.TabIndex = 1;
+            btnBackToDashboard.Text = "<";
+            btnBackToDashboard.Click += btnBack_Click;
             // 
             // lblWelcome
             // 
             lblWelcome.BackColor = Color.Transparent;
             lblWelcome.Font = new Font("Arial Rounded MT Bold", 20.25F);
             lblWelcome.ForeColor = Color.FromArgb(18, 52, 86);
-            lblWelcome.Location = new Point(34, 25);
+            lblWelcome.Location = new Point(72, 25);
             lblWelcome.Name = "lblWelcome";
             lblWelcome.Size = new Size(260, 34);
             lblWelcome.TabIndex = 0;
@@ -392,9 +411,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dgvEquipment.AllowUserToAddRows = false;
             dgvEquipment.AllowUserToDeleteRows = false;
             dgvEquipment.AllowUserToResizeColumns = false;
-            dgvEquipment.BackgroundColor = Color.White;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(240, 245, 250);
             dgvEquipment.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dgvEquipment.BackgroundColor = Color.Gainsboro;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(18, 52, 86);
             dataGridViewCellStyle2.Font = new Font("Arial Rounded MT Bold", 12F);
@@ -413,13 +432,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dataGridViewCellStyle7.SelectionForeColor = Color.FromArgb(18, 52, 86);
             dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
             dgvEquipment.DefaultCellStyle = dataGridViewCellStyle7;
+            dgvEquipment.EditMode = DataGridViewEditMode.EditOnEnter;
             dgvEquipment.GridColor = Color.FromArgb(223, 231, 239);
             dgvEquipment.Location = new Point(34, 476);
             dgvEquipment.MultiSelect = false;
-            dgvEquipment.AllowUserToOrderColumns = false;
-            dgvEquipment.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvEquipment.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvEquipment.EditMode = DataGridViewEditMode.EditOnEnter;
             dgvEquipment.Name = "dgvEquipment";
             dgvEquipment.RowHeadersVisible = false;
             dgvEquipment.RowTemplate.Height = 30;
@@ -427,7 +443,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dgvEquipment.Size = new Size(932, 160);
             dgvEquipment.TabIndex = 7;
             dgvEquipment.ThemeStyle.AlternatingRowsStyle.BackColor = Color.FromArgb(240, 245, 250);
-            dgvEquipment.ThemeStyle.BackColor = Color.White;
+            dgvEquipment.ThemeStyle.BackColor = Color.Gainsboro;
             dgvEquipment.ThemeStyle.GridColor = Color.FromArgb(223, 231, 239);
             dgvEquipment.ThemeStyle.HeaderStyle.BackColor = Color.FromArgb(18, 52, 86);
             dgvEquipment.ThemeStyle.HeaderStyle.Font = new Font("Arial Rounded MT Bold", 12F);
@@ -438,6 +454,52 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dgvEquipment.ThemeStyle.RowsStyle.Height = 30;
             dgvEquipment.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(201, 221, 240);
             dgvEquipment.ThemeStyle.RowsStyle.SelectionForeColor = Color.FromArgb(18, 52, 86);
+            // 
+            // colEquipmentID
+            // 
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            colEquipmentID.DefaultCellStyle = dataGridViewCellStyle3;
+            colEquipmentID.HeaderText = "Equipment ID";
+            colEquipmentID.Name = "colEquipmentID";
+            colEquipmentID.ReadOnly = true;
+            colEquipmentID.Resizable = DataGridViewTriState.False;
+            colEquipmentID.Visible = false;
+            // 
+            // colEquipmentName
+            // 
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            colEquipmentName.DefaultCellStyle = dataGridViewCellStyle4;
+            colEquipmentName.FillWeight = 40F;
+            colEquipmentName.HeaderText = "Equipment Name";
+            colEquipmentName.MinimumWidth = 155;
+            colEquipmentName.Name = "colEquipmentName";
+            colEquipmentName.ReadOnly = true;
+            colEquipmentName.Resizable = DataGridViewTriState.False;
+            colEquipmentName.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colAvailableQuantity
+            // 
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colAvailableQuantity.DefaultCellStyle = dataGridViewCellStyle5;
+            colAvailableQuantity.FillWeight = 30F;
+            colAvailableQuantity.HeaderText = "Available Quantity";
+            colAvailableQuantity.MinimumWidth = 166;
+            colAvailableQuantity.Name = "colAvailableQuantity";
+            colAvailableQuantity.ReadOnly = true;
+            colAvailableQuantity.Resizable = DataGridViewTriState.False;
+            colAvailableQuantity.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colRequestedQuantity
+            // 
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle6.BackColor = Color.LightYellow;
+            colRequestedQuantity.DefaultCellStyle = dataGridViewCellStyle6;
+            colRequestedQuantity.FillWeight = 30F;
+            colRequestedQuantity.HeaderText = "Requested Quantity";
+            colRequestedQuantity.MinimumWidth = 175;
+            colRequestedQuantity.Name = "colRequestedQuantity";
+            colRequestedQuantity.Resizable = DataGridViewTriState.False;
+            colRequestedQuantity.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // lblRemarks
             // 
@@ -510,55 +572,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             flpEquipmentContainer.TabIndex = 2;
             flpEquipmentContainer.Visible = false;
             // 
-            // colEquipmentID
-            // 
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            colEquipmentID.DefaultCellStyle = dataGridViewCellStyle3;
-            colEquipmentID.HeaderText = "Equipment ID";
-            colEquipmentID.Name = "colEquipmentID";
-            colEquipmentID.ReadOnly = true;
-            colEquipmentID.Resizable = DataGridViewTriState.False;
-            colEquipmentID.Visible = false;
-            // 
-            // colEquipmentName
-            // 
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            colEquipmentName.DefaultCellStyle = dataGridViewCellStyle4;
-            colEquipmentName.FillWeight = 40F;
-            colEquipmentName.MinimumWidth = 155;
-            colEquipmentName.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            colEquipmentName.HeaderText = "Equipment Name";
-            colEquipmentName.Name = "colEquipmentName";
-            colEquipmentName.ReadOnly = true;
-            colEquipmentName.Resizable = DataGridViewTriState.False;
-            colEquipmentName.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colAvailableQuantity
-            // 
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colAvailableQuantity.DefaultCellStyle = dataGridViewCellStyle5;
-            colAvailableQuantity.FillWeight = 30F;
-            colAvailableQuantity.MinimumWidth = 166;
-            colAvailableQuantity.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colAvailableQuantity.HeaderText = "Available Quantity";
-            colAvailableQuantity.Name = "colAvailableQuantity";
-            colAvailableQuantity.ReadOnly = true;
-            colAvailableQuantity.Resizable = DataGridViewTriState.False;
-            colAvailableQuantity.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
-            // colRequestedQuantity
-            // 
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle6.BackColor = Color.LightYellow;
-            colRequestedQuantity.DefaultCellStyle = dataGridViewCellStyle6;
-            colRequestedQuantity.FillWeight = 30F;
-            colRequestedQuantity.MinimumWidth = 175;
-            colRequestedQuantity.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colRequestedQuantity.HeaderText = "Requested Quantity";
-            colRequestedQuantity.Name = "colRequestedQuantity";
-            colRequestedQuantity.Resizable = DataGridViewTriState.False;
-            colRequestedQuantity.SortMode = DataGridViewColumnSortMode.NotSortable;
-            // 
             // ResidentReservationControl
             // 
             AutoScaleDimensions = new SizeF(8F, 15F);
@@ -580,6 +593,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         #endregion
 
         private Panel pnlWelcome;
+        private Guna.UI2.WinForms.Guna2Button btnBackToDashboard;
         private Guna2HtmlLabel lblWelcome;
         private Panel pnlForm;
         private Label lblResident;

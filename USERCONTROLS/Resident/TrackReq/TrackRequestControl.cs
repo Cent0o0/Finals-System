@@ -26,6 +26,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
         }
 
         // LOAD RESIDENT REQUESTS
+        private void btnBackToDashboard_Click(object sender, EventArgs e)
+        {
+            MainForm mainForm = FindForm() as MainForm;
+
+            if (mainForm != null)
+            {
+                mainForm.ShowResidentDashboardContent(
+                    new ResidentHomeContentControl(residentID));
+            }
+        }
+
         private void LoadTrackRequests(string residentID)
         {
             try

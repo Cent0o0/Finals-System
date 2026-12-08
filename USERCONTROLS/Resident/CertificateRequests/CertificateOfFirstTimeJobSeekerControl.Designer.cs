@@ -457,7 +457,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             cmbCitizenship.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCitizenship.FocusedColor = Color.Empty;
             cmbCitizenship.Font = new Font("Arial Rounded MT Bold", 10F);
-            cmbCitizenship.ForeColor = Color.FromArgb(68, 88, 112);
+            cmbCitizenship.ForeColor = Color.Black;
             cmbCitizenship.ItemHeight = 30;
             cmbCitizenship.Items.AddRange(new object[] { "Filipino", "Other" });
             cmbCitizenship.Location = new Point(34, 336);
@@ -529,7 +529,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             cmbEducationalAttainment.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEducationalAttainment.FocusedColor = Color.Empty;
             cmbEducationalAttainment.Font = new Font("Arial Rounded MT Bold", 10F);
-            cmbEducationalAttainment.ForeColor = Color.FromArgb(68, 88, 112);
+            cmbEducationalAttainment.ForeColor = Color.Black;
             cmbEducationalAttainment.ItemHeight = 30;
             cmbEducationalAttainment.Items.AddRange(new object[] { "Elementary Level", "Elementary Graduate", "Junior High School Level", "Junior High School Graduate", "Senior High School Level", "Senior High School Graduate", "Vocational / Technical", "College Level", "College Graduate", "Other" });
             cmbEducationalAttainment.Location = new Point(34, 482);

@@ -42,6 +42,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             pnlWelcome = new Panel();
+            btnBackToDashboard = new Guna.UI2.WinForms.Guna2Button();
             lblWelcome = new Guna.UI2.WinForms.Guna2HtmlLabel();
             txtSearchActivities = new Guna.UI2.WinForms.Guna2TextBox();
             chkShowArchived = new CheckBox();
@@ -65,10 +66,26 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             pnlWelcome.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlWelcome.BackColor = Color.FromArgb(234, 245, 245);
+            pnlWelcome.Controls.Add(btnBackToDashboard);
             pnlWelcome.Controls.Add(lblWelcome);
             pnlWelcome.Location = new Point(0, 0);
             pnlWelcome.Name = "pnlWelcome";
             pnlWelcome.Size = new Size(875, 107);
+
+            btnBackToDashboard.AccessibleName = "Back to admin dashboard";
+            btnBackToDashboard.BorderRadius = 6;
+            btnBackToDashboard.BorderThickness = 0;
+            btnBackToDashboard.Cursor = Cursors.Hand;
+            btnBackToDashboard.FillColor = Color.FromArgb(234, 245, 245);
+            btnBackToDashboard.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            btnBackToDashboard.ForeColor = Color.FromArgb(18, 52, 86);
+            btnBackToDashboard.HoverState.FillColor = Color.Gainsboro;
+            btnBackToDashboard.Location = new Point(20, 32);
+            btnBackToDashboard.Name = "btnBackToDashboard";
+            btnBackToDashboard.Size = new Size(42, 42);
+            btnBackToDashboard.TabIndex = 1;
+            btnBackToDashboard.Text = "<";
+            btnBackToDashboard.Click += btnBackToDashboard_Click;
             pnlWelcome.TabIndex = 12;
             // 
             // lblWelcome
@@ -76,7 +93,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             lblWelcome.BackColor = Color.Transparent;
             lblWelcome.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblWelcome.ForeColor = Color.FromArgb(18, 52, 86);
-            lblWelcome.Location = new Point(23, 36);
+            lblWelcome.Location = new Point(72, 36);
             lblWelcome.Name = "lblWelcome";
             lblWelcome.Size = new Size(167, 34);
             lblWelcome.TabIndex = 0;
@@ -360,6 +377,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         #endregion
 
         private Panel pnlWelcome;
+        private Guna.UI2.WinForms.Guna2Button btnBackToDashboard;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblWelcome;
         private Guna.UI2.WinForms.Guna2TextBox txtSearchActivities;
         private CheckBox chkShowArchived;

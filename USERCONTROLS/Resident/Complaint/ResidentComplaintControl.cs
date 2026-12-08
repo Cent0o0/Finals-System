@@ -35,6 +35,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             LoadExistingComplaint();
         }
+        private void btnBackToDashboard_Click(object sender, EventArgs e)
+        {
+            MainForm mainForm = FindForm() as MainForm;
+
+            if (mainForm != null)
+            {
+                mainForm.ShowResidentDashboardContent(
+                    new ResidentHomeContentControl(residentID));
+            }
+        }
+
         private void LoadExistingComplaint()
         {
             try

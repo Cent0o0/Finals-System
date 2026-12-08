@@ -39,6 +39,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             pnlWelcome = new Panel();
+            btnBackToDashboard = new Guna.UI2.WinForms.Guna2Button();
             pnlContent = new Panel();
             lblWelcome = new Guna.UI2.WinForms.Guna2HtmlLabel();
             btnSubmitComplaint = new Guna.UI2.WinForms.Guna2Button();
@@ -60,19 +61,37 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             pnlWelcome.Dock = DockStyle.Top;
             pnlWelcome.BackColor = Color.FromArgb(234, 245, 245);
+            pnlWelcome.Controls.Add(btnBackToDashboard);
             pnlWelcome.Controls.Add(lblWelcome);
             pnlWelcome.Location = new Point(0, 0);
             pnlWelcome.Margin = new Padding(3, 4, 3, 4);
             pnlWelcome.Name = "pnlWelcome";
             pnlWelcome.Size = new Size(1000, 107);
             pnlWelcome.TabIndex = 9;
+            //
+            // btnBackToDashboard
+            //
+            btnBackToDashboard.AccessibleName = "Back to resident dashboard";
+            btnBackToDashboard.BorderRadius = 6;
+            btnBackToDashboard.BorderThickness = 0;
+            btnBackToDashboard.Cursor = Cursors.Hand;
+            btnBackToDashboard.FillColor = Color.FromArgb(234, 245, 245);
+            btnBackToDashboard.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            btnBackToDashboard.ForeColor = Color.FromArgb(18, 52, 86);
+            btnBackToDashboard.HoverState.FillColor = Color.Gainsboro;
+            btnBackToDashboard.Location = new Point(20, 32);
+            btnBackToDashboard.Name = "btnBackToDashboard";
+            btnBackToDashboard.Size = new Size(42, 42);
+            btnBackToDashboard.TabIndex = 1;
+            btnBackToDashboard.Text = "<";
+            btnBackToDashboard.Click += btnBackToDashboard_Click;
             // 
             // lblWelcome
             // 
             lblWelcome.BackColor = Color.Transparent;
             lblWelcome.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblWelcome.ForeColor = Color.Black;
-            lblWelcome.Location = new Point(23, 36);
+            lblWelcome.Location = new Point(72, 36);
             lblWelcome.Margin = new Padding(3, 4, 3, 4);
             lblWelcome.Name = "lblWelcome";
             lblWelcome.Size = new Size(266, 34);
@@ -297,6 +316,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         #endregion
         private Panel pnlWelcome;
+        private Guna.UI2.WinForms.Guna2Button btnBackToDashboard;
         private Panel pnlContent;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblWelcome;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblCategory;

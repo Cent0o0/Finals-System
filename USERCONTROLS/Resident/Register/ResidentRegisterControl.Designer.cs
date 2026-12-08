@@ -95,7 +95,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtFirstName.Margin = new Padding(3, 5, 3, 5);
             txtFirstName.Name = "txtFirstName";
             txtFirstName.PlaceholderForeColor = Color.DimGray;
-            txtFirstName.PlaceholderText = "Enter your first name";
+            txtFirstName.PlaceholderText = "Juan";
             txtFirstName.SelectedText = "";
             txtFirstName.ShadowDecoration.CustomizableEdges = customizableEdges2;
             txtFirstName.Size = new Size(300, 40);
@@ -114,7 +114,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtLastName.Location = new Point(371, 126);
             txtLastName.Margin = new Padding(3, 5, 3, 5);
             txtLastName.Name = "txtLastName";
-            txtLastName.PlaceholderText = "";
+            txtLastName.PlaceholderForeColor = Color.DimGray;
+            txtLastName.PlaceholderText = "Dela Cruz";
             txtLastName.SelectedText = "";
             txtLastName.ShadowDecoration.CustomizableEdges = customizableEdges4;
             txtLastName.Size = new Size(300, 40);
@@ -134,7 +135,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtMiddleName.Margin = new Padding(3, 5, 3, 5);
             txtMiddleName.MaxLength = 50;
             txtMiddleName.Name = "txtMiddleName";
-            txtMiddleName.PlaceholderText = "";
+            txtMiddleName.PlaceholderForeColor = Color.DimGray;
+            txtMiddleName.PlaceholderText = "Diaz";
             txtMiddleName.SelectedText = "";
             txtMiddleName.ShadowDecoration.CustomizableEdges = customizableEdges6;
             txtMiddleName.Size = new Size(131, 40);
@@ -146,6 +148,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             cmbSuffix.BackColor = Color.White;
             cmbSuffix.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSuffix.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            cmbSuffix.ForeColor = Color.Black;
             cmbSuffix.FormattingEnabled = true;
             cmbSuffix.Items.AddRange(new object[] { "", "Jr.", "Sr.", "II", "III", "IV" });
             cmbSuffix.Location = new Point(550, 206);
@@ -167,7 +170,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtContactNumber.Location = new Point(28, 206);
             txtContactNumber.Margin = new Padding(3, 5, 3, 5);
             txtContactNumber.Name = "txtContactNumber";
-            txtContactNumber.PlaceholderText = "";
+            txtContactNumber.PlaceholderForeColor = Color.DimGray;
+            txtContactNumber.PlaceholderText = "09123456789";
             txtContactNumber.SelectedText = "";
             txtContactNumber.ShadowDecoration.CustomizableEdges = customizableEdges8;
             txtContactNumber.Size = new Size(300, 40);
@@ -303,7 +307,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblMiddleName.Anchor = AnchorStyles.None;
             lblMiddleName.BackColor = Color.Transparent;
             lblMiddleName.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblMiddleName.Location = new Point(371, 176);
+            lblMiddleName.Location = new Point(371, 180);
             lblMiddleName.Margin = new Padding(3, 4, 3, 4);
             lblMiddleName.Name = "lblMiddleName";
             lblMiddleName.Size = new Size(87, 17);
@@ -316,7 +320,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblSuffix.Anchor = AnchorStyles.None;
             lblSuffix.BackColor = Color.Transparent;
             lblSuffix.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblSuffix.Location = new Point(550, 176);
+            lblSuffix.Location = new Point(550, 181);
             lblSuffix.Margin = new Padding(3, 4, 3, 4);
             lblSuffix.Name = "lblSuffix";
             lblSuffix.Size = new Size(39, 17);
@@ -383,7 +387,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtEmail.Margin = new Padding(3, 5, 3, 5);
             txtEmail.Name = "txtEmail";
             txtEmail.PlaceholderForeColor = Color.DimGray;
-            txtEmail.PlaceholderText = "you@example.com";
+            txtEmail.PlaceholderText = "juan@gmail.com";
             txtEmail.SelectedText = "";
             txtEmail.ShadowDecoration.CustomizableEdges = customizableEdges18;
             txtEmail.Size = new Size(643, 40);
@@ -469,6 +473,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             cmbPurokStreet.BackColor = Color.White;
             cmbPurokStreet.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbPurokStreet.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            cmbPurokStreet.ForeColor = Color.Black;
             cmbPurokStreet.FormattingEnabled = true;
             cmbPurokStreet.Items.AddRange(new object[] { "Purok 1", "Purok 2", "Purok 3", "Purok 4", "Purok 5" });
             cmbPurokStreet.Location = new Point(28, 379);

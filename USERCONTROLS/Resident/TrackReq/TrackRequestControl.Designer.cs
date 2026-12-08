@@ -35,6 +35,7 @@
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             pnlHeader = new Panel();
+            btnBackToDashboard = new Guna.UI2.WinForms.Guna2Button();
             lblTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             txtSearchRequest = new Guna.UI2.WinForms.Guna2TextBox();
             lblNoResults = new Guna.UI2.WinForms.Guna2HtmlLabel();
@@ -51,19 +52,37 @@
             // pnlHeader
             // 
             pnlHeader.BackColor = Color.FromArgb(234, 245, 245);
+            pnlHeader.Controls.Add(btnBackToDashboard);
             pnlHeader.Controls.Add(lblTitle);
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Name = "pnlHeader";
             pnlHeader.Size = new Size(1000, 107);
             pnlHeader.TabIndex = 1;
+            //
+            // btnBackToDashboard
+            //
+            btnBackToDashboard.AccessibleName = "Back to resident dashboard";
+            btnBackToDashboard.BorderRadius = 6;
+            btnBackToDashboard.BorderThickness = 0;
+            btnBackToDashboard.Cursor = Cursors.Hand;
+            btnBackToDashboard.FillColor = Color.FromArgb(234, 245, 245);
+            btnBackToDashboard.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            btnBackToDashboard.ForeColor = Color.FromArgb(18, 52, 86);
+            btnBackToDashboard.HoverState.FillColor = Color.Gainsboro;
+            btnBackToDashboard.Location = new Point(20, 32);
+            btnBackToDashboard.Name = "btnBackToDashboard";
+            btnBackToDashboard.Size = new Size(42, 42);
+            btnBackToDashboard.TabIndex = 1;
+            btnBackToDashboard.Text = "<";
+            btnBackToDashboard.Click += btnBackToDashboard_Click;
             // 
             // lblTitle
             // 
             lblTitle.BackColor = Color.Transparent;
             lblTitle.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular);
             lblTitle.ForeColor = Color.Black;
-            lblTitle.Location = new Point(23, 36);
+            lblTitle.Location = new Point(72, 36);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(193, 34);
             lblTitle.TabIndex = 0;
@@ -247,6 +266,7 @@
         #endregion
 
         private Panel pnlHeader;
+        private Guna.UI2.WinForms.Guna2Button btnBackToDashboard;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblTitle;
         private Guna.UI2.WinForms.Guna2TextBox txtSearchRequest;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblNoResults;

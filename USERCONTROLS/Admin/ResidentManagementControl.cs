@@ -103,5 +103,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         {
             LoadResidents(txtSearchResident.Text.Trim());
         }
+
+        private void btnBackToDashboard_Click(object sender, EventArgs e)
+        {
+            if (Parent?.Parent is AdminDashboardControl dashboard)
+            {
+                dashboard.ShowDashboardContent();
+            }
+        }
+
     }
 }

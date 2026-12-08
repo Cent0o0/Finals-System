@@ -298,7 +298,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             cmbEmploymentStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEmploymentStatus.FocusedColor = Color.Empty;
             cmbEmploymentStatus.Font = new Font("Arial Rounded MT Bold", 10F);
-            cmbEmploymentStatus.ForeColor = Color.FromArgb(68, 88, 112);
+            cmbEmploymentStatus.ForeColor = Color.Black;
             cmbEmploymentStatus.ItemHeight = 30;
             cmbEmploymentStatus.Items.AddRange(new object[] { "Employed", "Self-employed", "Unemployed", "Student", "Retired", "Other" });
             cmbEmploymentStatus.Location = new Point(34, 235);
@@ -333,7 +333,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             cmbPurpose.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbPurpose.FocusedColor = Color.Empty;
             cmbPurpose.Font = new Font("Arial Rounded MT Bold", 10F);
-            cmbPurpose.ForeColor = Color.FromArgb(68, 88, 112);
+            cmbPurpose.ForeColor = Color.Black;
             cmbPurpose.ItemHeight = 30;
             cmbPurpose.Items.AddRange(new object[] { "Medical Assistance", "Educational Assistance", "Financial Assistance", "Burial Assistance", "Legal Assistance", "Livelihood Assistance", "Other" });
             cmbPurpose.Location = new Point(34, 303);

@@ -314,7 +314,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             cmbPurpose.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbPurpose.FocusedColor = Color.Empty;
             cmbPurpose.Font = new Font("Arial Rounded MT Bold", 10F);
-            cmbPurpose.ForeColor = Color.FromArgb(68, 88, 112);
+            cmbPurpose.ForeColor = Color.Black;
             cmbPurpose.ItemHeight = 30;
             cmbPurpose.Items.AddRange(new object[] { "Employment", "School Enrollment", "Scholarship Application", "Proof of Address", "Government Requirement", "Bank Requirement", "Other" });
             cmbPurpose.Location = new Point(34, 343);

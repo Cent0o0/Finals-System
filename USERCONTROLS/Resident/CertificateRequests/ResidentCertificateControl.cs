@@ -13,6 +13,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             this.residentID = resident;
         }
 
+        private void btnBackToDashboard_Click(object sender, EventArgs e)
+        {
+            MainForm mainForm = FindForm() as MainForm;
+
+            if (mainForm != null)
+            {
+                mainForm.ShowResidentDashboardContent(
+                    new ResidentHomeContentControl(residentID));
+            }
+        }
+
         private void btnRequestClearance_Click(object sender, EventArgs e)
         {
             MainForm mainForm = this.FindForm() as MainForm;

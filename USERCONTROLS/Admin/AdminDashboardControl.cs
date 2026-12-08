@@ -1,5 +1,4 @@
 ﻿using Barangay_E_Service_System.DATA;
-using Barangay_E_Service_System.DATA.Barangay_E_Service_System.DATA;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -28,7 +27,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         {
             ShowDashboardContent();
         }
-        private void ShowDashboardContent()
+        internal void ShowDashboardContent()
         {
             pnlDashboardContent.Controls.Clear();
             AdminHomeContentControl homeP = new AdminHomeContentControl();

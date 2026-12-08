@@ -1,5 +1,4 @@
 using Barangay_E_Service_System.DATA;
-using Barangay_E_Service_System.DATA.Barangay_E_Service_System.DATA;
 using Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq;
 using Microsoft.Data.SqlClient;
 using System;

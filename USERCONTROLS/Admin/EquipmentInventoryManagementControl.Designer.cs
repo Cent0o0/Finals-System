@@ -19,6 +19,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             pnlHeader = new Panel();
+            btnBackToDashboard = new Guna.UI2.WinForms.Guna2Button();
             lblTitle = new Guna2HtmlLabel();
             txtSearch = new Guna2TextBox();
             btnAddEquipment = new Guna2Button();
@@ -35,11 +36,27 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // pnlHeader
             // 
             pnlHeader.BackColor = Color.FromArgb(234, 245, 245);
+            pnlHeader.Controls.Add(btnBackToDashboard);
             pnlHeader.Controls.Add(lblTitle);
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Name = "pnlHeader";
             pnlHeader.Size = new Size(1000, 107);
+
+            btnBackToDashboard.AccessibleName = "Back to admin dashboard";
+            btnBackToDashboard.BorderRadius = 6;
+            btnBackToDashboard.BorderThickness = 0;
+            btnBackToDashboard.Cursor = Cursors.Hand;
+            btnBackToDashboard.FillColor = Color.FromArgb(234, 245, 245);
+            btnBackToDashboard.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            btnBackToDashboard.ForeColor = Color.FromArgb(18, 52, 86);
+            btnBackToDashboard.HoverState.FillColor = Color.Gainsboro;
+            btnBackToDashboard.Location = new Point(20, 32);
+            btnBackToDashboard.Name = "btnBackToDashboard";
+            btnBackToDashboard.Size = new Size(42, 42);
+            btnBackToDashboard.TabIndex = 1;
+            btnBackToDashboard.Text = "<";
+            btnBackToDashboard.Click += btnBackToDashboard_Click;
             pnlHeader.TabIndex = 0;
             // 
             // lblTitle
@@ -47,7 +64,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             lblTitle.BackColor = Color.Transparent;
             lblTitle.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular);
             lblTitle.ForeColor = Color.FromArgb(18, 52, 86);
-            lblTitle.Location = new Point(23, 36);
+            lblTitle.Location = new Point(72, 36);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(279, 34);
             lblTitle.TabIndex = 0;
@@ -224,6 +241,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         }
 
         private Panel pnlHeader;
+        private Guna.UI2.WinForms.Guna2Button btnBackToDashboard;
         private Guna2HtmlLabel lblTitle;
         private Guna2TextBox txtSearch;
         private Guna2Button btnAddEquipment;

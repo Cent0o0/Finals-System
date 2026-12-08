@@ -361,7 +361,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             cmbCivilStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCivilStatus.FocusedColor = Color.Empty;
             cmbCivilStatus.Font = new Font("Arial Rounded MT Bold", 10F);
-            cmbCivilStatus.ForeColor = Color.FromArgb(68, 88, 112);
+            cmbCivilStatus.ForeColor = Color.Black;
             cmbCivilStatus.ItemHeight = 30;
             cmbCivilStatus.Items.AddRange(new object[] { "Single", "Married", "Widowed", "Separated", "Annulled" });
             cmbCivilStatus.Location = new Point(34, 235);
@@ -378,7 +378,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             cmbCitizenship.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCitizenship.FocusedColor = Color.Empty;
             cmbCitizenship.Font = new Font("Arial Rounded MT Bold", 10F);
-            cmbCitizenship.ForeColor = Color.FromArgb(68, 88, 112);
+            cmbCitizenship.ForeColor = Color.Black;
             cmbCitizenship.ItemHeight = 30;
             cmbCitizenship.Items.AddRange(new object[] { "Filipino", "Other" });
             cmbCitizenship.Location = new Point(516, 235);
@@ -429,7 +429,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             cmbPurpose.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbPurpose.FocusedColor = Color.Empty;
             cmbPurpose.Font = new Font("Arial Rounded MT Bold", 10F);
-            cmbPurpose.ForeColor = Color.FromArgb(68, 88, 112);
+            cmbPurpose.ForeColor = Color.Black;
             cmbPurpose.ItemHeight = 30;
             cmbPurpose.Items.AddRange(new object[] { "Employment", "Educational Requirement", "Government Requirement", "Bank Requirement", "Police Clearance Requirement", "Other" });
             cmbPurpose.Location = new Point(34, 371);

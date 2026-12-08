@@ -173,6 +173,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             cmbSex.Items.AddRange(new object[] { "", "Jr.", "Sr.", "II", "III", "IV" });
             cmbSex.Location = new Point(836, 167);
             cmbSex.Margin = new Padding(3, 4, 3, 4);
+            cmbSex.ForeColor = Color.Black;
             cmbSex.Name = "cmbSex";
             cmbSex.Size = new Size(115, 23);
             cmbSex.TabIndex = 17;
@@ -341,6 +342,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             cmbSuffix.Items.AddRange(new object[] { "", "Jr.", "Sr.", "II", "III", "IV" });
             cmbSuffix.Location = new Point(651, 167);
             cmbSuffix.Margin = new Padding(3, 4, 3, 4);
+            cmbSuffix.ForeColor = Color.Black;
             cmbSuffix.Name = "cmbSuffix";
             cmbSuffix.Size = new Size(115, 23);
             cmbSuffix.TabIndex = 6;

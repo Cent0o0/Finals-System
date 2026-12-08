@@ -1,7 +1,6 @@
 using Barangay_E_Service_System;
 using System.Text.RegularExpressions;
 using Barangay_E_Service_System.DATA;
-using Barangay_E_Service_System.DATA.Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System;
 using System.Windows.Forms;

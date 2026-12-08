@@ -376,7 +376,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             cmbBusinessNature.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbBusinessNature.FocusedColor = Color.Empty;
             cmbBusinessNature.Font = new Font("Arial Rounded MT Bold", 10F);
-            cmbBusinessNature.ForeColor = Color.FromArgb(68, 88, 112);
+            cmbBusinessNature.ForeColor = Color.Black;
             cmbBusinessNature.ItemHeight = 30;
             cmbBusinessNature.Items.AddRange(new object[] { "Retail", "Food and Beverage", "Services", "Agriculture", "Manufacturing", "Wholesale", "Online Business", "Other" });
             cmbBusinessNature.Location = new Point(34, 283);
@@ -411,7 +411,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             cmbApplicationType.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbApplicationType.FocusedColor = Color.Empty;
             cmbApplicationType.Font = new Font("Arial Rounded MT Bold", 10F);
-            cmbApplicationType.ForeColor = Color.FromArgb(68, 88, 112);
+            cmbApplicationType.ForeColor = Color.Black;
             cmbApplicationType.ItemHeight = 30;
             cmbApplicationType.Items.AddRange(new object[] { "New Application", "Renewal" });
             cmbApplicationType.Location = new Point(34, 337);
@@ -428,7 +428,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             cmbOwnershipType.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbOwnershipType.FocusedColor = Color.Empty;
             cmbOwnershipType.Font = new Font("Arial Rounded MT Bold", 10F);
-            cmbOwnershipType.ForeColor = Color.FromArgb(68, 88, 112);
+            cmbOwnershipType.ForeColor = Color.Black;
             cmbOwnershipType.ItemHeight = 30;
             cmbOwnershipType.Items.AddRange(new object[] { "Sole Proprietorship", "Partnership", "Corporation", "Cooperative", "Other" });
             cmbOwnershipType.Location = new Point(34, 391);
