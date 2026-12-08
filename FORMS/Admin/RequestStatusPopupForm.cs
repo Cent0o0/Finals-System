@@ -17,7 +17,8 @@ namespace Barangay_E_Service_System.FORMS
         public RequestStatusPopupForm(
             string referenceID,
             string requestType,
-            string status) : this()
+            string status,
+            string rejectionReason = "") : this()
         {
             lblReferenceID.Text = "Reference ID: " + referenceID;
             lblStatus.Text = "Status: " + status;
@@ -34,14 +35,13 @@ namespace Barangay_E_Service_System.FORMS
             // CERTIFICATE REQUEST
             if (referenceID.StartsWith("CRT-"))
             {
-                if (status == "Approved")
+                if (status == "Ready for Pickup")
                 {
-                    lblTitle.Text = "Certificate Approved";
+                    lblTitle.Text = "Certificate Ready for Pickup";
 
                     lblMessage.Text =
                         "Your " + requestType +
-                        " request has been approved. Please contact " +
-                        "the barangay office for pickup information.";
+                        " is ready for pickup. Please visit the barangay office to claim your certificate.";
                 }
                 else if (status == "Released")
                 {
@@ -109,15 +109,15 @@ namespace Barangay_E_Service_System.FORMS
             {
                 lblTitle.Text = "Request Rejected";
 
-                lblMessage.Text =
-                    "Your " + requestType +
-                    " request has been rejected. Please contact " +
-                    "the barangay office for further information.";
+                if (string.IsNullOrWhiteSpace(rejectionReason))
+                {
+                    rejectionReason = "No reason was provided.";
+                }
+
+                lblMessage.Text = "Your " + requestType + " request has been rejected.\n\nReason: " + rejectionReason;
 
                 picStatusIcon.Image.Dispose();
-
-                picStatusIcon.Image =
-                    SystemIcons.Warning.ToBitmap();
+                picStatusIcon.Image = SystemIcons.Warning.ToBitmap();
             }
         }
 

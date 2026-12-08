@@ -4,8 +4,10 @@ using System;
 using System.Data;
 using System.Diagnostics;
 using System.Drawing;
+using System.Drawing.Printing;
 using System.IO;
 using System.Windows.Forms;
+using Guna.UI2.WinForms;
 
 namespace Barangay_E_Service_System.FORMS.Admin
 {
@@ -23,6 +25,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             pnlSupportingDocuments.Visible = false;
 
             btnOpenDocument.Click += btnOpenDocument_Click;
+            btnGenerateCertificate.Click += btnGenerateCertificate_Click;
 
             lstDocuments.SelectedIndexChanged +=
                 lstDocuments_SelectedIndexChanged;
@@ -80,7 +83,10 @@ namespace Barangay_E_Service_System.FORMS.Admin
                            C.EducationalAttainment AS [Educational Attainment],
                            C.EligibilityConfirmed AS [Eligibility Confirmed],
                            C.AdditionalRemarks AS [Additional Remarks],
-                           C.DateRequested AS [Date Requested]
+                           C.DateRequested AS [Date Requested],
+                           CASE WHEN C.Status = 'Rejected' THEN COALESCE(
+                               (SELECT RejectionReason FROM dbo.AllResidentRequests WHERE ReferenceID = @ReferenceID),
+                               'No reason was provided.') END AS [Rejection Reason]
 
                     FROM dbo.CertificateRequests C
 
@@ -104,7 +110,10 @@ namespace Barangay_E_Service_System.FORMS.Admin
                            ER.ReturnDate AS [Return Date],
                            ER.ActualReturnDate AS [Actual Return Date],
                            ER.AdditionalRemarks AS [Additional Remarks],
-                           ER.DateRequested AS [Date Requested]
+                           ER.DateRequested AS [Date Requested],
+                           CASE WHEN ER.Status = 'Rejected' THEN COALESCE(
+                               (SELECT RejectionReason FROM dbo.AllResidentRequests WHERE ReferenceID = @ReferenceID),
+                               'No reason was provided.') END AS [Rejection Reason]
 
                     FROM dbo.EquipmentReservations ER
 
@@ -126,7 +135,10 @@ namespace Barangay_E_Service_System.FORMS.Admin
                            C.IncidentLocation AS [Incident Location],
                            C.Description,
                            C.IncidentDate AS [Incident Date],
-                           C.DateSubmitted AS [Date Submitted]
+                           C.DateSubmitted AS [Date Submitted],
+                           CASE WHEN C.Status = 'Rejected' THEN COALESCE(
+                               (SELECT RejectionReason FROM dbo.AllResidentRequests WHERE ReferenceID = @ReferenceID),
+                               'No reason was provided.') END AS [Rejection Reason]
 
                     FROM dbo.Complaints C
 
@@ -180,8 +192,12 @@ namespace Barangay_E_Service_System.FORMS.Admin
                             lblResidentContactNumberValue.Text =
                                 reader["ContactNumber"].ToString();
 
-                            lblStatus.Text =
-                                "Status: " + reader["Status"].ToString();
+                            string status = reader["Status"].ToString() ?? "";
+                            lblStatus.Text = "Status: " + status;
+                            LoadRequestProgress(status);
+                            btnGenerateCertificate.Visible = UserSession.Role == UserRole.Admin
+                                && referenceID.StartsWith("CRT-")
+                                && (status == "Approved" || status == "Ready for Pickup" || status == "Released");
 
                             // REQUEST INFORMATION
                             for (int i = 4; i < reader.FieldCount; i++)
@@ -272,6 +288,127 @@ namespace Barangay_E_Service_System.FORMS.Admin
             {
                 MessageBox.Show(
                     "Unable to load request details: " + ex.Message);
+            }
+        }
+
+        private void LoadRequestProgress(string status)
+        {
+            string[] steps;
+
+            if (referenceID.StartsWith("CRT-"))
+            {
+                steps = new string[] { "Pending", "Approved", "Ready for Pickup", "Released" };
+            }
+            else if (referenceID.StartsWith("RSV-"))
+            {
+                steps = new string[] { "Pending", "Approved", "Borrowed", "Returned" };
+            }
+            else if (referenceID.StartsWith("CMP-"))
+            {
+                steps = new string[] { "Pending", "In Progress", "Resolved" };
+            }
+            else
+            {
+                pnlRequestProgress.Visible = false;
+                return;
+            }
+
+            Guna2CircleButton[] buttons = { btnStep1, btnStep2, btnStep3, btnStep4 };
+            Label[] labels = { lblStep1, lblStep2, lblStep3, lblStep4 };
+            Panel[] lines = { pnlLine1, pnlLine2, pnlLine3 };
+
+            Color activeColor = btnStep1.FillColor;
+            Color inactiveColor = btnStep2.FillColor;
+            Color activeText = btnStep1.ForeColor;
+            Color inactiveText = btnStep2.ForeColor;
+
+            int currentStep = Array.IndexOf(steps, status);
+
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                buttons[i].Visible = i < steps.Length;
+                labels[i].Visible = i < steps.Length;
+
+                if (i >= steps.Length)
+                {
+                    continue;
+                }
+
+                labels[i].Text = steps[i];
+
+                if (i <= currentStep)
+                {
+                    buttons[i].FillColor = activeColor;
+                    buttons[i].ForeColor = activeText;
+                }
+                else
+                {
+                    buttons[i].FillColor = inactiveColor;
+                    buttons[i].ForeColor = inactiveText;
+                }
+
+                if (i < currentStep || (currentStep == steps.Length - 1 && i == currentStep))
+                {
+                    buttons[i].Text = "✓";
+                }
+                else
+                {
+                    buttons[i].Text = (i + 1).ToString();
+                }
+            }
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                lines[i].Visible = i < steps.Length - 1;
+                lines[i].BackColor = i < currentStep ? activeColor : inactiveColor;
+            }
+
+            pnlProgressSteps.Width = lblStep1.Width * steps.Length;
+            pnlProgressSteps.Left = (pnlRequestProgress.ClientSize.Width - pnlProgressSteps.Width) / 2;
+
+            if (status == "Pending")
+            {
+                lblProgressMessage.Text = "This request is pending review.";
+            }
+            else if (status == "Approved")
+            {
+                lblProgressMessage.Text = "This request has been approved.";
+            }
+            else if (status == "Ready for Pickup")
+            {
+                lblProgressMessage.Text = "The certificate is ready for pickup.";
+            }
+            else if (status == "Released")
+            {
+                lblProgressMessage.Text = "The certificate has been released.";
+            }
+            else if (status == "Borrowed")
+            {
+                lblProgressMessage.Text = "The reserved equipment has been borrowed.";
+            }
+            else if (status == "Returned")
+            {
+                lblProgressMessage.Text = "The borrowed equipment has been returned.";
+            }
+            else if (status == "In Progress")
+            {
+                lblProgressMessage.Text = "The complaint is currently being addressed.";
+            }
+            else if (status == "Resolved")
+            {
+                lblProgressMessage.Text = "The complaint has been resolved.";
+            }
+            else if (status == "Rejected")
+            {
+                lblProgressMessage.Text = "This request has been rejected.";
+            }
+            else if (status == "Cancelled")
+            {
+                lblProgressMessage.Text = "This request has been cancelled.";
+            }
+            else
+            {
+                lblProgressMessage.Text = "Current status: " + status;
             }
         }
 
@@ -535,6 +672,292 @@ namespace Barangay_E_Service_System.FORMS.Admin
             catch (Exception ex)
             {
                 MessageBox.Show("Unable to open document: " + ex.Message);
+            }
+        }
+
+        private void btnGenerateCertificate_Click(object? sender, EventArgs e)
+        {
+            if (UserSession.Role != UserRole.Admin)
+            {
+                return;
+            }
+
+            try
+            {
+                string certificateType;
+                string body;
+                DateTime issuedDate = DateTime.Today;
+
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
+                {
+                    connection.Open();
+
+                    string query = @"SELECT R.FullName, R.Address, C.CertificateType, C.Purpose, C.ResidencyStart,
+                               C.BusinessName, C.BusinessAddress, C.BusinessNature, C.EligibilityConfirmed
+                        FROM dbo.CertificateRequests C INNER JOIN dbo.Residents R ON C.ResidentID = R.ResidentID
+                        WHERE C.ReferenceID = @ReferenceID
+                        AND C.Status IN ('Approved', 'Ready for Pickup', 'Released')";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@ReferenceID", referenceID);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (!reader.Read())
+                            {
+                                MessageBox.Show("This certificate is not available for printing.");
+                                return;
+                            }
+
+                            certificateType = reader["CertificateType"].ToString() ?? "";
+                            body = BuildCertificateBody(reader, issuedDate);
+                        }
+                    }
+                }
+
+                using (PrintDocument document = new PrintDocument())
+                using (PrintPreviewDialog preview = new PrintPreviewDialog())
+                using (PrintDialog printDialog = new PrintDialog())
+                {
+                    document.DocumentName = referenceID + " - " + certificateType;
+                    document.DefaultPageSettings.Margins = new Margins(60, 60, 60, 60);
+
+                    foreach (PaperSize paper in document.PrinterSettings.PaperSizes)
+                    {
+                        if (paper.Kind == PaperKind.A4)
+                        {
+                            document.DefaultPageSettings.PaperSize = paper;
+                            break;
+                        }
+                    }
+
+                    document.PrintPage += (s, args) =>
+                    {
+                        DrawCertificate(args, certificateType, body, issuedDate);
+                    };
+
+                    preview.Document = document;
+                    preview.WindowState = FormWindowState.Normal;
+                    preview.StartPosition = FormStartPosition.CenterParent;
+                    preview.Size = new Size(900, 700);
+                    preview.MaximizeBox = false;
+                    preview.MinimizeBox = false;
+
+                    ToolStrip? toolbar = null;
+
+                    foreach (Control control in preview.Controls)
+                    {
+                        if (control is ToolStrip strip)
+                        {
+                            toolbar = strip;
+                            break;
+                        }
+                    }
+
+                    if (toolbar == null || toolbar.Items.Count == 0 || !(toolbar.Items[0] is ToolStripButton))
+                    {
+                        MessageBox.Show("Unable to configure the print preview toolbar.");
+                        return;
+                    }
+
+                    toolbar.Items[0].Visible = false;
+
+                    ToolStripButton printButton = new ToolStripButton("Print Certificate");
+
+                    printButton.Click += (s, args) =>
+                    {
+                        preview.DialogResult = DialogResult.OK;
+                        preview.Close();
+                    };
+
+                    toolbar.Items.Insert(0, printButton);
+
+                    if (preview.ShowDialog(this) == DialogResult.OK)
+                    {
+                        printDialog.Document = document;
+                        printDialog.UseEXDialog = true;
+
+                        if (printDialog.ShowDialog(this) == DialogResult.OK)
+                        {
+                            document.Print();
+
+                            DialogResult confirmation = MessageBox.Show(
+                                "Was the certificate successfully printed or saved as PDF?",
+                                "Confirm Certificate Preparation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                            if (confirmation == DialogResult.Yes)
+                            {
+                                MarkCertificatePrepared();
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Unable to generate certificate: " + ex.Message);
+            }
+        }
+
+        private void MarkCertificatePrepared()
+        {
+            if (UserSession.Role != UserRole.Admin)
+            {
+                return;
+            }
+
+            using (SqlConnection connection = DatabaseConnection.GetConnection())
+            {
+                connection.Open();
+
+                string query = @"UPDATE dbo.CertificateRequests
+                    SET PreparedAt = COALESCE(PreparedAt, SYSDATETIME())
+                    WHERE ReferenceID = @ReferenceID AND Status IN ('Approved', 'Ready for Pickup', 'Released')";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@ReferenceID", referenceID);
+
+                    if (command.ExecuteNonQuery() != 1)
+                    {
+                        throw new Exception("Unable to record certificate preparation.");
+                    }
+                }
+            }
+
+            MessageBox.Show("Certificate preparation recorded successfully.");
+        }
+
+        private string BuildCertificateBody(SqlDataReader reader, DateTime issuedDate)
+        {
+            string certificateType = reader["CertificateType"].ToString() ?? "";
+            string fullName = reader["FullName"].ToString() ?? "";
+            string address = reader["Address"].ToString() ?? "";
+            string purpose = reader["Purpose"].ToString() ?? "";
+
+            string body = "     This is to certify that " + fullName.ToUpper() + " is a resident of " + address + ".";
+
+            if (certificateType == "Barangay Clearance")
+            {
+                body += "\n\n     This clearance is issued upon the request of the above-named person.";
+            }
+            else if (certificateType == "Certificate of Residency")
+            {
+                if (reader["ResidencyStart"] != DBNull.Value)
+                {
+                    DateTime residencyStart = Convert.ToDateTime(reader["ResidencyStart"]);
+                    body += "\n\n     The above-named person has been residing at the stated address since " + residencyStart.ToString("MMMM d, yyyy") + ".";
+                }
+            }
+            else if (certificateType == "Certificate of Indigency")
+            {
+                body += "\n\n     The above-named person has an approved request for certification of indigency, subject to official verification by the barangay.";
+            }
+            else if (certificateType == "Certificate of Good Moral Character")
+            {
+                body += "\n\n     The above-named person has an approved request for certification of good moral character, subject to official verification by the barangay.";
+            }
+            else if (certificateType == "Barangay Business Clearance")
+            {
+                string businessName = reader["BusinessName"].ToString() ?? "";
+                string businessAddress = reader["BusinessAddress"].ToString() ?? "";
+                string businessNature = reader["BusinessNature"].ToString() ?? "";
+
+                body += "\n\n     This clearance pertains to the following business:";
+                body += "\n\nBusiness Name: " + businessName;
+                body += "\nBusiness Address: " + businessAddress;
+                body += "\nNature of Business: " + businessNature;
+            }
+            else if (certificateType == "Certificate of First-Time Job Seeker")
+            {
+                if (reader["EligibilityConfirmed"] == DBNull.Value || !Convert.ToBoolean(reader["EligibilityConfirmed"]))
+                {
+                    throw new InvalidOperationException("First-time job seeker eligibility has not been confirmed.");
+                }
+
+                body += "\n\n     The above-named person has declared eligibility as a first-time job seeker.";
+                body += "\n\n     This certification is prepared to support the resident's employment application.";
+            }
+            else
+            {
+                throw new InvalidOperationException("Unsupported certificate type.");
+            }
+
+            if (!string.IsNullOrWhiteSpace(purpose))
+            {
+                body += "\n\n     This certification is issued for " + purpose.ToUpper() + " purposes.";
+            }
+
+            body += "\n\n     Issued on " + issuedDate.ToString("MMMM d, yyyy") + " at Barangay Ragasa, City of Tarlac, Province of Tarlac.";
+
+            return body;
+        }
+
+        private void DrawCertificate(PrintPageEventArgs e, string certificateType, string body, DateTime issuedDate)
+        {
+            Graphics graphics = e.Graphics ?? throw new InvalidOperationException("The print page is unavailable.");
+            Rectangle bounds = e.MarginBounds;
+
+            using (Font headerFont = new Font("Times New Roman", 12))
+            using (Font boldFont = new Font("Times New Roman", 12, FontStyle.Bold))
+            using (Font titleFont = new Font("Times New Roman", 22, FontStyle.Bold))
+            using (Font bodyFont = new Font("Times New Roman", 13))
+            using (Font footerFont = new Font("Times New Roman", 10))
+            using (Font watermarkFont = new Font("Times New Roman", 65, FontStyle.Bold))
+            using (StringFormat center = new StringFormat())
+            {
+                center.Alignment = StringAlignment.Center;
+
+                float x = bounds.Left;
+                float y = bounds.Top;
+                float width = bounds.Width;
+
+                graphics.DrawString("Republic of the Philippines", headerFont, Brushes.Black, new RectangleF(x, y, width, 25), center);
+                y += 25;
+
+                graphics.DrawString("Province of Tarlac", headerFont, Brushes.Black, new RectangleF(x, y, width, 25), center);
+                y += 25;
+
+                graphics.DrawString("City of Tarlac", headerFont, Brushes.Black, new RectangleF(x, y, width, 25), center);
+                y += 25;
+
+                graphics.DrawString("BARANGAY RAGASA", boldFont, Brushes.Black, new RectangleF(x, y, width, 25), center);
+                y += 40;
+
+                graphics.DrawString("OFFICE OF THE PUNONG BARANGAY", boldFont, Brushes.Black, new RectangleF(x, y, width, 30), center);
+                y += 40;
+
+                graphics.DrawLine(Pens.Black, x, y, bounds.Right, y);
+                y += 55;
+
+                float titleHeight = Math.Max(55, graphics.MeasureString(certificateType.ToUpper(), titleFont, bounds.Width).Height);
+                graphics.DrawString(certificateType.ToUpper(), titleFont, Brushes.Black, new RectangleF(x, y, width, titleHeight + 5), center);
+                y += titleHeight + 35;
+
+                graphics.DrawString("TO WHOM IT MAY CONCERN:", boldFont, Brushes.Black, x, y);
+                y += 50;
+
+                float bodyHeight = graphics.MeasureString(body, bodyFont, bounds.Width).Height;
+
+                if (y + bodyHeight > bounds.Bottom - 160)
+                {
+                    throw new InvalidOperationException("The certificate information is too long for one page.");
+                }
+
+                float signatureY = bounds.Bottom - 115;
+                float signatureX = bounds.Right - 250;
+
+                graphics.DrawString("SAMPLE", watermarkFont, Brushes.LightGray, new RectangleF(x, signatureY - 110, width, 90), center);
+                graphics.DrawString(body, bodyFont, Brushes.Black, new RectangleF(x, y, width, bodyHeight + 10));
+
+                graphics.DrawLine(Pens.Black, signatureX, signatureY, bounds.Right, signatureY);
+                graphics.DrawString("Punong Barangay", boldFont, Brushes.Black, new RectangleF(signatureX, signatureY + 10, 250, 30), center);
+
+                graphics.DrawString("Reference ID: " + referenceID, footerFont, Brushes.Black, x, bounds.Bottom - 40);
+                graphics.DrawString("Date Issued: " + issuedDate.ToString("MMMM d, yyyy"), footerFont, Brushes.Black, x, bounds.Bottom - 20);
+
+                e.HasMorePages = false;
             }
         }
     }

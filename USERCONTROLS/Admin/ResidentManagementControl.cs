@@ -11,6 +11,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         public ResidentManagementControl()
         {
             InitializeComponent();
+            dgvResidents.CellFormatting += GridActionColors.FormatViewButton;
             LoadResidents();
         }
         private void LoadResidents(string searchTerm = "")

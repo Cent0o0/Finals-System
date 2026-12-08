@@ -95,7 +95,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtFirstName.Margin = new Padding(3, 5, 3, 5);
             txtFirstName.Name = "txtFirstName";
             txtFirstName.PlaceholderForeColor = Color.DimGray;
-            txtFirstName.PlaceholderText = "Juan";
+            txtFirstName.PlaceholderText = "Enter your name";
             txtFirstName.SelectedText = "";
             txtFirstName.ShadowDecoration.CustomizableEdges = customizableEdges2;
             txtFirstName.Size = new Size(300, 40);
@@ -115,7 +115,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtLastName.Margin = new Padding(3, 5, 3, 5);
             txtLastName.Name = "txtLastName";
             txtLastName.PlaceholderForeColor = Color.DimGray;
-            txtLastName.PlaceholderText = "Dela Cruz";
+            txtLastName.PlaceholderText = "Enter your surname";
             txtLastName.SelectedText = "";
             txtLastName.ShadowDecoration.CustomizableEdges = customizableEdges4;
             txtLastName.Size = new Size(300, 40);
@@ -136,10 +136,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtMiddleName.MaxLength = 50;
             txtMiddleName.Name = "txtMiddleName";
             txtMiddleName.PlaceholderForeColor = Color.DimGray;
-            txtMiddleName.PlaceholderText = "Diaz";
+            txtMiddleName.PlaceholderText = "Enter your middle name";
             txtMiddleName.SelectedText = "";
             txtMiddleName.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            txtMiddleName.Size = new Size(131, 40);
+            txtMiddleName.Size = new Size(191, 40);
             txtMiddleName.TabIndex = 4;
             // 
             // cmbSuffix
@@ -150,11 +150,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             cmbSuffix.Font = new Font("Arial Rounded MT Bold", 9.75F);
             cmbSuffix.ForeColor = Color.Black;
             cmbSuffix.FormattingEnabled = true;
-            cmbSuffix.Items.AddRange(new object[] { "Male", "Female" });
-            cmbSuffix.Location = new Point(550, 206);
+            cmbSuffix.Items.AddRange(new object[] { "Jr.", "Sr.", "I", "II", "III", "IV", "V" });
+            cmbSuffix.Location = new Point(586, 206);
             cmbSuffix.Margin = new Padding(3, 4, 3, 4);
             cmbSuffix.Name = "cmbSuffix";
-            cmbSuffix.Size = new Size(121, 23);
+            cmbSuffix.Size = new Size(85, 23);
             cmbSuffix.TabIndex = 5;
             // 
             // txtContactNumber
@@ -171,7 +171,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtContactNumber.Margin = new Padding(3, 5, 3, 5);
             txtContactNumber.Name = "txtContactNumber";
             txtContactNumber.PlaceholderForeColor = Color.DimGray;
-            txtContactNumber.PlaceholderText = "09123456789";
+            txtContactNumber.PlaceholderText = "09";
             txtContactNumber.SelectedText = "";
             txtContactNumber.ShadowDecoration.CustomizableEdges = customizableEdges8;
             txtContactNumber.Size = new Size(300, 40);
@@ -320,7 +320,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblSuffix.Anchor = AnchorStyles.None;
             lblSuffix.BackColor = Color.Transparent;
             lblSuffix.Font = new Font("Arial Rounded MT Bold", 9.75F);
-            lblSuffix.Location = new Point(550, 181);
+            lblSuffix.Location = new Point(586, 180);
             lblSuffix.Margin = new Padding(3, 4, 3, 4);
             lblSuffix.Name = "lblSuffix";
             lblSuffix.Size = new Size(39, 17);

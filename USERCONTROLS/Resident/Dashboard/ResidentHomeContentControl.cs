@@ -3,6 +3,7 @@ using Barangay_E_Service_System.FORMS;
 using Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests;
 using System;
 using System.Data;
+using System.Drawing;
 using System.Windows.Forms;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
@@ -15,6 +16,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ResidentHomeContentControl()
         {
             InitializeComponent();
+            dgvRecentRequests.CellFormatting += GridActionColors.FormatViewButton;
 
             dgvRecentRequests.DataBindingComplete += dgvRecentRequests_DataBindingComplete;
         }
@@ -34,15 +36,22 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                 if (status == "Pending")
                 {
-                    row.Cells["btnEdit"].Value = "Edit";
-                    row.Cells["btnCancel"].Value = "Cancel";
+                    ConfigureRequestAction(row.Cells["btnEdit"], "Edit", Color.FromArgb(21, 101, 192));
+                    ConfigureRequestAction(row.Cells["btnCancel"], "Cancel", Color.FromArgb(198, 40, 40));
                 }
                 else
                 {
-                    row.Cells["btnEdit"].Value = "";
-                    row.Cells["btnCancel"].Value = "";
+                    ConfigureRequestAction(row.Cells["btnEdit"], "", Color.Empty);
+                    ConfigureRequestAction(row.Cells["btnCancel"], "", Color.Empty);
                 }
             }
+        }
+
+        private void ConfigureRequestAction(DataGridViewCell cell, string text, Color backgroundColor)
+        {
+            Color textColor = backgroundColor.IsEmpty ? Color.Empty : Color.White;
+            GridActionColors.SetButtonColors(cell.Style, backgroundColor, textColor);
+            cell.Value = text;
         }
 
         private void LoadResidentRequests(string residentID)
@@ -76,30 +85,20 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void LoadRequestCounts(SqlConnection connection, string residentID, string reservationTableName)
         {
-            string equipmentTable = "";
-
-            if (reservationTableName.Length > 0)
-            {
-                equipmentTable = " + (SELECT COUNT(*) FROM dbo.[" + reservationTableName.Replace("]", "]]") + "] WHERE ResidentID = @ResidentID)";
-            }
-
-            string pendingEquipment = "";
-            string approvedEquipment = "";
+            string equipmentQuery = "";
 
             if (reservationTableName.Length > 0)
             {
                 string safeTableName = "dbo.[" + reservationTableName.Replace("]", "]]") + "]";
-                pendingEquipment = " + (SELECT COUNT(*) FROM " + safeTableName + " WHERE ResidentID = @ResidentID AND Status = 'Pending')";
-                approvedEquipment = " + (SELECT COUNT(*) FROM " + safeTableName + " WHERE ResidentID = @ResidentID AND Status = 'Approved')";
+                equipmentQuery = " UNION ALL SELECT Status FROM " + safeTableName + " WHERE ResidentID = @ResidentID";
             }
 
-            string query = "SELECT " +
-                           "(SELECT COUNT(*) FROM dbo.CertificateRequests WHERE ResidentID = @ResidentID) + " +
-                           "(SELECT COUNT(*) FROM dbo.Complaints WHERE ResidentID = @ResidentID)" + equipmentTable + " AS TotalCount, " +
-                           "(SELECT COUNT(*) FROM dbo.CertificateRequests WHERE ResidentID = @ResidentID AND Status = 'Pending') + " +
-                           "(SELECT COUNT(*) FROM dbo.Complaints WHERE ResidentID = @ResidentID AND Status = 'Pending')" + pendingEquipment + " AS PendingCount, " +
-                           "(SELECT COUNT(*) FROM dbo.CertificateRequests WHERE ResidentID = @ResidentID AND Status = 'Approved') + " +
-                           "(SELECT COUNT(*) FROM dbo.Complaints WHERE ResidentID = @ResidentID AND Status = 'Approved')" + approvedEquipment + " AS ApprovedCount";
+            string query = @"SELECT COUNT(*) AS TotalCount,
+                COUNT(CASE WHEN Status = 'Pending' THEN 1 END) AS PendingCount,
+                COUNT(CASE WHEN Status IN ('Approved', 'Ready for Pickup', 'Borrowed', 'In Progress') THEN 1 END) AS OngoingCount,
+                COUNT(CASE WHEN Status IN ('Released', 'Returned', 'Resolved') THEN 1 END) AS CompletedCount
+                FROM (SELECT Status FROM dbo.CertificateRequests WHERE ResidentID = @ResidentID
+                      UNION ALL SELECT Status FROM dbo.Complaints WHERE ResidentID = @ResidentID" + equipmentQuery + ") AS ResidentRequests";
 
             using (SqlCommand command = new SqlCommand(query, connection))
             {
@@ -111,7 +110,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     {
                         lblTotalCount.Text = reader["TotalCount"].ToString();
                         lblPendingCount.Text = reader["PendingCount"].ToString();
-                        lblApprovedCount.Text = reader["ApprovedCount"].ToString();
+                        lblApprovedCount.Text = reader["OngoingCount"].ToString();
+                        lblCompletedCount.Text = reader["CompletedCount"].ToString();
                     }
                 }
             }
@@ -291,7 +291,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         {
             DataView sortedRequests = new DataView(requestTable);
 
-            sortedRequests.RowFilter ="Status IN ('Pending', 'Approved', 'Borrowed', 'In Progress')";
+            sortedRequests.RowFilter = "Status IN ('Pending', 'Approved', 'Ready for Pickup', 'Borrowed', 'In Progress')";
 
             sortedRequests.Sort = "DateRequested DESC";
 
@@ -624,7 +624,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 SELECT ReferenceID,
                        RequestType,
                        Status,
-                       LastUpdated
+                       LastUpdated,
+                       RejectionReason
 
                 FROM dbo.AllResidentRequests
 
@@ -632,6 +633,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 AND LastUpdated IS NOT NULL
                 AND (
                     Status IN ('Released', 'Returned', 'Resolved', 'Rejected')
+                    OR (Status = 'Ready for Pickup' AND ReferenceID LIKE 'CRT-%')
                     OR (Status = 'Approved' AND ReferenceID LIKE 'RSV-%')
                     OR (Status = 'In Progress' AND ReferenceID LIKE 'CMP-%')
                 )
@@ -681,13 +683,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                     string status =
                         row["Status"].ToString();
+                    string rejectionReason = row["RejectionReason"].ToString() ?? "";
 
                     DateTime lastUpdated =
                         Convert.ToDateTime(row["LastUpdated"]);
 
                     using (RequestStatusPopupForm form =
                         new RequestStatusPopupForm(
-                            referenceID, requestType, status))
+                            referenceID, requestType, status, rejectionReason))
                     {
                         if (form.ShowDialog(this) == DialogResult.OK)
                         {

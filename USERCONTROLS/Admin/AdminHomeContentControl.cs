@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Drawing;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System.Windows.Forms;
@@ -14,6 +15,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         public AdminHomeContentControl()
         {
             InitializeComponent();
+            dgvRecentActivities.CellFormatting += GridActionColors.FormatViewButton;
+            dgvRecentActivities.CellFormatting += dgvRecentActivities_CellFormatting;
+            dgvRecentActivities.EditingControlShowing += dgvRecentActivities_EditingControlShowing;
 
             dgvRecentActivities.AutoGenerateColumns = false;
             dgvRecentActivities.DataBindingComplete += dgvRecentActivities_DataBindingComplete;
@@ -40,10 +44,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 {
                     connection.Open();
 
-                    string query = @"SELECT ReferenceID, RequestType,DateSubmitted, Status FROM dbo.AllResidentRequests WHERE IsArchived = 0 AND Status IN ('Pending',
-                    'Approved',
-                    'Borrowed',
-                    'In Progress') ORDER BY DateSubmitted DESC";
+                    string query = @"SELECT A.ReferenceID, A.RequestType, A.DateSubmitted, A.Status,
+                        CASE WHEN A.Status = 'Borrowed' AND CAST(ER.ReturnDate AS DATE) < CAST(GETDATE() AS DATE)
+                            THEN DATEDIFF(DAY, ER.ReturnDate, GETDATE()) ELSE 0 END AS OverdueDays
+                    FROM dbo.AllResidentRequests A
+                    LEFT JOIN dbo.EquipmentReservations ER ON A.ReferenceID = ER.ReferenceID
+                    WHERE A.IsArchived = 0
+                    AND A.Status IN ('Pending', 'Approved', 'Ready for Pickup', 'Borrowed', 'In Progress')
+                    ORDER BY A.DateSubmitted DESC";
 
                     using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
                     {
@@ -64,6 +72,34 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 isLoadingActivities = false;
             }
         }
+        private void dgvRecentActivities_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+            {
+                return;
+            }
+
+            if (dgvRecentActivities.Columns[e.ColumnIndex].Name != "Status")
+            {
+                return;
+            }
+
+            DataRowView row = dgvRecentActivities.Rows[e.RowIndex].DataBoundItem as DataRowView;
+
+            if (row == null)
+            {
+                return;
+            }
+
+            int overdueDays = Convert.ToInt32(row["OverdueDays"]);
+
+            if (overdueDays > 0)
+            {
+                e.Value = "Overdue (" + overdueDays + "d)";
+                e.FormattingApplied = true;
+            }
+        }
+
         private void dgvRecentActivities_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
             bool previousState = isLoadingActivities;
@@ -88,6 +124,66 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     DataGridViewDataErrorContexts.Commit);
             }
         }
+
+        private void dgvRecentActivities_EditingControlShowing(object? sender, DataGridViewEditingControlShowingEventArgs e)
+        {
+            if (dgvRecentActivities.CurrentCell?.OwningColumn == cmbAction && e.Control is ComboBox actionList)
+            {
+                actionList.DrawMode = DrawMode.OwnerDrawFixed;
+                actionList.DrawItem -= ActionList_DrawItem;
+                actionList.DrawItem += ActionList_DrawItem;
+            }
+        }
+
+        private void ActionList_DrawItem(object? sender, DrawItemEventArgs e)
+        {
+            if (!(sender is ComboBox actionList) || e.Index < 0 || e.Index >= actionList.Items.Count)
+            {
+                e.DrawBackground();
+                return;
+            }
+
+            string action = actionList.GetItemText(actionList.Items[e.Index]);
+            Color backgroundColor = GetActionColor(action);
+            Color textColor = GetActionTextColor(action);
+            using (SolidBrush brush = new SolidBrush(backgroundColor))
+            {
+                e.Graphics.FillRectangle(brush, e.Bounds);
+            }
+
+            Rectangle textBounds = Rectangle.Inflate(e.Bounds, -4, 0);
+            TextRenderer.DrawText(e.Graphics, action, e.Font ?? actionList.Font, textBounds, textColor,
+                TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis);
+            e.DrawFocusRectangle();
+        }
+
+        private Color GetActionColor(string action)
+        {
+            switch (action)
+            {
+                case "Approve":
+                case "Resolve":
+                    return Color.FromArgb(46, 125, 50);
+                case "Reject":
+                    return Color.FromArgb(198, 40, 40);
+                case "Ready for Pickup":
+                    return Color.FromArgb(0, 121, 107);
+                case "Release":
+                    return Color.FromArgb(21, 101, 192);
+                case "Return":
+                    return Color.FromArgb(109, 76, 65);
+                case "In Progress":
+                    return Color.FromArgb(224, 161, 38);
+                default:
+                    return Color.FromArgb(18, 52, 86);
+            }
+        }
+
+        private Color GetActionTextColor(string action)
+        {
+            return action == "In Progress" ? Color.FromArgb(18, 52, 86) : Color.White;
+        }
+
         private string[] GetAvailableActions(string referenceID, string status)
         {
             if (referenceID.StartsWith("CRT-"))
@@ -96,6 +192,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     return new string[] { "Approve", "Reject" };
 
                 if (status == "Approved")
+                    return new string[] { "Ready for Pickup" };
+
+                if (status == "Ready for Pickup")
                     return new string[] { "Release" };
             }
             else if (referenceID.StartsWith("RSV-"))
@@ -124,39 +223,40 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         {
             foreach (DataGridViewRow row in dgvRecentActivities.Rows)
             {
-                string referenceID = Convert.ToString(
-                    row.Cells["ReferenceID"].Value);
+                string referenceID = Convert.ToString(row.Cells["ReferenceID"].Value) ?? "";
+                string status = Convert.ToString(row.Cells["Status"].Value) ?? "";
+                string[] actions = GetAvailableActions(referenceID, status);
 
-                string status = Convert.ToString(
-                    row.Cells["Status"].Value);
-
-                DataGridViewComboBoxCell actionCell =
-                    (DataGridViewComboBoxCell)row.Cells["cmbAction"];
-
-                actionCell.Value = null;
-                actionCell.Items.Clear();
-
-                string[] actions =
-                    GetAvailableActions(referenceID, status);
-
-                foreach (string action in actions)
+                if (actions.Length == 1)
                 {
-                    actionCell.Items.Add(action);
-                }
+                    DataGridViewButtonCell buttonCell = new DataGridViewButtonCell();
+                    buttonCell.FlatStyle = cmbAction.FlatStyle;
+                    string action = actions[0];
+                    Color backgroundColor = GetActionColor(action);
+                    Color textColor = GetActionTextColor(action);
+                    GridActionColors.SetButtonColors(buttonCell.Style, backgroundColor, textColor);
+                    buttonCell.Value = action;
 
-                if (actionCell.Items.Count == 0)
-                {
-                    actionCell.ReadOnly = true;
-
-                    actionCell.DisplayStyle =
-                        DataGridViewComboBoxDisplayStyle.Nothing;
+                    row.Cells[cmbAction.Index] = buttonCell;
                 }
                 else
                 {
-                    actionCell.ReadOnly = false;
+                    DataGridViewComboBoxCell actionCell = (DataGridViewComboBoxCell)cmbAction.CellTemplate.Clone();
+                    row.Cells[cmbAction.Index] = actionCell;
 
-                    actionCell.DisplayStyle =
-                        DataGridViewComboBoxDisplayStyle.DropDownButton;
+                    actionCell.Value = null;
+                    actionCell.Items.Clear();
+
+                    foreach (string action in actions)
+                    {
+                        actionCell.Items.Add(action);
+                    }
+
+                    actionCell.ReadOnly = actions.Length == 0;
+                    if (actionCell.ReadOnly)
+                    {
+                        actionCell.DisplayStyle = DataGridViewComboBoxDisplayStyle.Nothing;
+                    }
                 }
             }
         }
@@ -230,13 +330,25 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     return;
                 }
 
+                string rejectionReason = "";
+
+                if (selectedAction == "Reject")
+                {
+                    using (RejectionReasonForm form = new RejectionReasonForm(referenceID))
+                    {
+                        if (form.ShowDialog(this) != DialogResult.OK)
+                        {
+                            return;
+                        }
+
+                        rejectionReason = form.RejectionReason;
+                    }
+                }
+
                 // EQUIPMENT RESERVATIONS
                 if (referenceID.StartsWith("RSV-"))
                 {
-                    ProcessEquipmentAction(
-                        referenceID,
-                        currentStatus,
-                        selectedAction);
+                    ProcessEquipmentAction(referenceID, currentStatus, selectedAction, rejectionReason);
 
                     return;
                 }
@@ -250,6 +362,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 else if (selectedAction == "Reject")
                 {
                     newStatus = "Rejected";
+                }
+                else if (selectedAction == "Ready for Pickup")
+                {
+                    newStatus = "Ready for Pickup";
                 }
                 else if (selectedAction == "Release")
                 {
@@ -281,10 +397,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     return;
                 }
 
-                UpdateRequestStatus(
-                    referenceID,
-                    currentStatus,
-                    newStatus);
+                UpdateRequestStatus(referenceID, currentStatus, newStatus, rejectionReason);
 
                 MessageBox.Show(
                     "Request status updated successfully.");
@@ -310,24 +423,38 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 return;
             }
 
-            if (dgvRecentActivities.Columns[e.ColumnIndex].Name != "btnView")
+            if (isLoadingActivities || isProcessingAction)
             {
                 return;
             }
 
-            string referenceID = Convert.ToString(
-                dgvRecentActivities.Rows[e.RowIndex]
-                .Cells["ReferenceID"].Value);
+            DataGridViewRow row = dgvRecentActivities.Rows[e.RowIndex];
+            string columnName = dgvRecentActivities.Columns[e.ColumnIndex].Name;
+            string referenceID = Convert.ToString(row.Cells["ReferenceID"].Value) ?? "";
 
             if (string.IsNullOrEmpty(referenceID))
             {
                 return;
             }
 
-            using (AdminRequestDetailsForm form =
-                new AdminRequestDetailsForm(referenceID))
+            if (columnName == "cmbAction" && row.Cells["cmbAction"] is DataGridViewButtonCell)
             {
-                form.ShowDialog(this);
+                string currentStatus = Convert.ToString(row.Cells["Status"].Value) ?? "";
+                string selectedAction = Convert.ToString(row.Cells["cmbAction"].Value) ?? "";
+
+                isProcessingAction = true;
+
+                BeginInvoke(new Action(() =>
+                {
+                    ProcessDashboardAction(referenceID, currentStatus, selectedAction);
+                }));
+            }
+            else if (columnName == "btnView")
+            {
+                using (AdminRequestDetailsForm form = new AdminRequestDetailsForm(referenceID))
+                {
+                    form.ShowDialog(this);
+                }
             }
         }
         private void LoadDashboardStatistics()
@@ -341,11 +468,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     string query = @"SELECT
                     (SELECT COUNT(*) FROM dbo.Residents) AS TotalResidents,
                     (SELECT COUNT(*) FROM dbo.AllResidentRequests) AS TotalRequests,
-                    (SELECT COUNT(*) FROM dbo.AllResidentRequests WHERE Status = 'Approved') AS ApprovedCount,
-                    (SELECT COUNT(*) FROM dbo.AllResidentRequests WHERE Status = 'Pending') AS PendingCount,
+                    (SELECT COUNT(*) FROM dbo.AllResidentRequests
+                     WHERE Status IN ('Approved', 'Ready for Pickup', 'Borrowed', 'In Progress')
+                     AND IsArchived = 0) AS OngoingCount,
+                    (SELECT COUNT(*) FROM dbo.AllResidentRequests
+                     WHERE Status = 'Pending' AND IsArchived = 0) AS PendingCount,
                     (SELECT COUNT(*) FROM dbo.CertificateRequests) AS TotalCertificates,
                     (SELECT COUNT(*) FROM dbo.EquipmentReservations) AS TotalReservations,
-                    (SELECT COUNT(*) FROM dbo.Complaints) AS TotalComplaints";
+                    (SELECT COUNT(*) FROM dbo.Complaints) AS TotalComplaints,
+                    (SELECT COUNT(*) FROM dbo.EquipmentReservations ER
+                     INNER JOIN dbo.AllResidentRequests A ON ER.ReferenceID = A.ReferenceID
+                     WHERE A.Status = 'Borrowed' AND A.IsArchived = 0
+                     AND CAST(ER.ReturnDate AS DATE) < CAST(GETDATE() AS DATE)) AS OverdueCount";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     using (SqlDataReader reader = command.ExecuteReader())
@@ -354,11 +488,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                         {
                             lblTotalResidents.Text = reader["TotalResidents"].ToString();
                             lblTotalCount.Text = reader["TotalRequests"].ToString();
-                            lblApprovedCount.Text = reader["ApprovedCount"].ToString();
                             lblPendingCount.Text = reader["PendingCount"].ToString();
+                            lblApprovedCount.Text = reader["OngoingCount"].ToString();
                             lblTotalCert.Text = reader["TotalCertificates"].ToString();
                             lblTotalReserve.Text = reader["TotalReservations"].ToString();
                             lblTotalComplaint.Text = reader["TotalComplaints"].ToString();
+                            lblOverdueCount.Text = reader["OverdueCount"].ToString();
                         }
                     }
                 }
@@ -370,7 +505,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         }        
         
         // UPDATE CERTIFICATE AND COMPLAINT STATUS
-        private void UpdateRequestStatus(string referenceID, string currentStatus, string newStatus)
+        private void UpdateRequestStatus(string referenceID, string currentStatus, string newStatus, string rejectionReason)
         {
             string tableName;
 
@@ -395,6 +530,22 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 using (SqlTransaction transaction =
                     connection.BeginTransaction())
                 {
+                    if (referenceID.StartsWith("CRT-") && (newStatus == "Ready for Pickup" || newStatus == "Released"))
+                    {
+                        string checkQuery = @"SELECT COUNT(*) FROM dbo.CertificateRequests WITH (UPDLOCK, HOLDLOCK)
+                            WHERE ReferenceID = @ReferenceID AND PreparedAt IS NOT NULL";
+
+                        using (SqlCommand command = new SqlCommand(checkQuery, connection, transaction))
+                        {
+                            command.Parameters.AddWithValue("@ReferenceID", referenceID);
+
+                            if (Convert.ToInt32(command.ExecuteScalar()) == 0)
+                            {
+                                throw new Exception("Please generate and print or save the certificate first.");
+                            }
+                        }
+                    }
+
                     string query = "UPDATE " + tableName + @"
                         SET Status = @NewStatus
                         WHERE ReferenceID = @ReferenceID
@@ -419,9 +570,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                         }
                     }
 
-                    UpdateTrackingStatus(
-                        connection, transaction,
-                        referenceID, currentStatus, newStatus);
+                    UpdateTrackingStatus(connection, transaction, referenceID, currentStatus, newStatus, rejectionReason);
 
                     transaction.Commit();
                 }
@@ -429,10 +578,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         }
 
         // PROCESS EQUIPMENT ACTION
-        private void ProcessEquipmentAction(
-            string referenceID,
-            string currentStatus,
-            string selectedAction)
+        private void ProcessEquipmentAction(string referenceID, string currentStatus, string selectedAction, string rejectionReason)
         {
             string newStatus;
 
@@ -619,12 +765,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                         }
                     }
 
-                    UpdateTrackingStatus(
-                        connection,
-                        transaction,
-                        referenceID,
-                        currentStatus,
-                        newStatus);
+                    UpdateTrackingStatus(connection, transaction, referenceID, currentStatus, newStatus, rejectionReason);
 
                     transaction.Commit();
                 }
@@ -869,15 +1010,21 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             SqlTransaction transaction,
             string referenceID,
             string currentStatus,
-            string newStatus)
+            string newStatus,
+            string rejectionReason)
         {
-            string query = @"
-                UPDATE dbo.AllResidentRequests
+            if (newStatus == "Rejected" && (string.IsNullOrWhiteSpace(rejectionReason) || rejectionReason.Length > 500))
+            {
+                throw new Exception("A valid rejection reason is required.");
+            }
 
+            string query = @"UPDATE dbo.AllResidentRequests
                 SET Status = @NewStatus,
+                    RejectionReason = CASE WHEN @NewStatus = 'Rejected' THEN @RejectionReason ELSE NULL END,
                     LastUpdated = SYSDATETIME(),
                     IsAcknowledged = CASE
                         WHEN @NewStatus IN ('Released', 'Returned', 'Resolved', 'Rejected')
+                            OR (@NewStatus = 'Ready for Pickup' AND @ReferenceID LIKE 'CRT-%')
                             OR (@NewStatus = 'Approved' AND @ReferenceID LIKE 'RSV-%')
                             OR (@NewStatus = 'In Progress' AND @ReferenceID LIKE 'CMP-%')
                         THEN 0
@@ -899,6 +1046,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 command.Parameters.AddWithValue(
                     "@NewStatus", newStatus);
+
+                command.Parameters.AddWithValue(
+                    "@RejectionReason", rejectionReason);
 
                 if (command.ExecuteNonQuery() != 1)
                 {

@@ -17,6 +17,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         public AdminAllActivitiesControl()
         {
             InitializeComponent();
+            dgvAllActivities.CellFormatting += GridActionColors.FormatViewButton;
 
             dgvAllActivities.AutoGenerateColumns = false;
 

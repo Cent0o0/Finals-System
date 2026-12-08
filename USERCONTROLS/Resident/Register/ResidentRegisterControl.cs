@@ -51,11 +51,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return;
             }
             string purok = cmbPurokStreet.Text.Trim();
-            string address = purok + ", Barangay Sitioion";
+            string address = purok + ", Barangay Ragasa";
 
             string middleName = txtMiddleName.Text.Trim();
-            if (middleName.Length > 50 ||
-                (middleName.Length > 0 && !Regex.IsMatch(middleName, @"^[A-Za-zÑñ]+([ '-][A-Za-zÑñ]+)*$")))
+            if (middleName.Length > 50 || (middleName.Length > 0 && !Regex.IsMatch(middleName, @"^[A-Za-zÑñ]+([ '-][A-Za-zÑñ]+)*$")))
             {
                 MessageBox.Show("Middle name must be 50 characters or fewer. Use letters, spaces, apostrophes, or hyphens.");
                 txtMiddleName.Focus();
@@ -200,9 +199,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         }
 
                         // Insert into Users table
-                        string userQuery = @"INSERT INTO dbo.Users
-                (UserID, LoginIdentifier, PasswordHash, Role, IsActive)
-                VALUES (@UserID, @Email, @PasswordHash, 'resident', 1)";
+                        string userQuery = @"INSERT INTO dbo.Users (UserID, LoginIdentifier, PasswordHash, Role, IsActive) VALUES (@UserID, @Email, @PasswordHash, 'resident', 1)";
 
                         using (SqlCommand command = new SqlCommand(userQuery, connection, transaction))
                         {
@@ -213,12 +210,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         }
 
                         // Insert into Residents table
-                        string residentQuery = @"INSERT INTO dbo.Residents
-    (FullName, Address, ContactNumber, Email, PasswordHash,
-    FirstName, LastName, MiddleName, Suffix, UserID, Purok)
-    VALUES
-    (@FullName, @Address, @ContactNumber, @Email, '',
-    @FirstName, @LastName, @MiddleName, @Suffix, @UserID, @Purok)";
+                        string residentQuery = @"INSERT INTO dbo.Residents (FullName, Address, ContactNumber, Email, PasswordHash, FirstName, LastName, MiddleName, Suffix, UserID, Purok)
+                                               VALUES (@FullName, @Address, @ContactNumber, @Email, '', @FirstName, @LastName, @MiddleName, @Suffix, @UserID, @Purok)";
 
                         using (SqlCommand command = new SqlCommand(residentQuery, connection, transaction))
                         {

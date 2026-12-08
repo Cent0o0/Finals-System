@@ -27,13 +27,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblResidentName.Text = fullName;
             lblResidentEmail.Text = email;
         }
-
-        protected override void OnLoad(EventArgs e)
-        {
-            base.OnLoad(e);
-            pnlSidebar.Height = 761;
-        }
-
         private void btnDashboard_Click(object sender, EventArgs e)
         {
             pnlDashboardContent.Controls.Clear();
@@ -147,8 +140,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                 pnlDashboardContent.Controls.Clear();
 
-                ResidentReservationControl reservationPage =
-                    new ResidentReservationControl(residentID);
+                ResidentReservationControl reservationPage = new ResidentReservationControl(residentID);
 
                 reservationPage.Dock = DockStyle.Fill;
                 pnlDashboardContent.Controls.Add(reservationPage);
@@ -186,8 +178,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                 pnlDashboardContent.Controls.Clear();
 
-                ResidentComplaintControl residentComplaintControl =
-                    new ResidentComplaintControl(residentID);
+                ResidentComplaintControl residentComplaintControl = new ResidentComplaintControl(residentID);
 
                 residentComplaintControl.Dock = DockStyle.Fill;
                 pnlDashboardContent.Controls.Add(residentComplaintControl);
@@ -224,11 +215,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         {
             TrackRequestControl trackRequestControl = new TrackRequestControl(residentID);
             ShowTrackRequestControl(trackRequestControl);
-        }
-
-        private void pnlSidebar_Paint(object sender, PaintEventArgs e)
-        {
-
         }
     }
 }

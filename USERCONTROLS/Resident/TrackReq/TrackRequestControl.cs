@@ -13,6 +13,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
         public TrackRequestControl()
         {
             InitializeComponent();
+            dgvTrackRequests.CellFormatting += GridActionColors.FormatViewButton;
 
             dgvTrackRequests.AutoGenerateColumns = false;
             lblNoResults.Visible = false;

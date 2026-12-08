@@ -30,34 +30,40 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         {
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             pnlWelcome = new Panel();
             btnBackToDashboard = new Guna.UI2.WinForms.Guna2Button();
             lblWelcome = new Guna.UI2.WinForms.Guna2HtmlLabel();
             txtSearchActivities = new Guna.UI2.WinForms.Guna2TextBox();
             chkShowArchived = new CheckBox();
             dgvAllActivities = new Guna.UI2.WinForms.Guna2DataGridView();
-            lblNoActivitiesFound = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            btnAll = new Guna.UI2.WinForms.Guna2Button();
-            btnEquipment = new Guna.UI2.WinForms.Guna2Button();
-            btnCertificate = new Guna.UI2.WinForms.Guna2Button();
-            btnComplaint = new Guna.UI2.WinForms.Guna2Button();
             ReferenceID = new DataGridViewTextBoxColumn();
             RequestType = new DataGridViewTextBoxColumn();
             DateSubmitted = new DataGridViewTextBoxColumn();
             Status = new DataGridViewTextBoxColumn();
             btnView = new DataGridViewButtonColumn();
             btnArchive = new DataGridViewButtonColumn();
+            lblNoActivitiesFound = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            btnAll = new Guna.UI2.WinForms.Guna2Button();
+            btnEquipment = new Guna.UI2.WinForms.Guna2Button();
+            btnCertificate = new Guna.UI2.WinForms.Guna2Button();
+            btnComplaint = new Guna.UI2.WinForms.Guna2Button();
             pnlWelcome.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvAllActivities).BeginInit();
             SuspendLayout();
@@ -70,23 +76,26 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             pnlWelcome.Controls.Add(lblWelcome);
             pnlWelcome.Location = new Point(0, 0);
             pnlWelcome.Name = "pnlWelcome";
-            pnlWelcome.Size = new Size(875, 107);
-
+            pnlWelcome.Size = new Size(1000, 107);
+            pnlWelcome.TabIndex = 12;
+            // 
+            // btnBackToDashboard
+            // 
             btnBackToDashboard.AccessibleName = "Back to admin dashboard";
             btnBackToDashboard.BorderRadius = 6;
-            btnBackToDashboard.BorderThickness = 0;
             btnBackToDashboard.Cursor = Cursors.Hand;
+            btnBackToDashboard.CustomizableEdges = customizableEdges1;
             btnBackToDashboard.FillColor = Color.FromArgb(234, 245, 245);
             btnBackToDashboard.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
             btnBackToDashboard.ForeColor = Color.FromArgb(18, 52, 86);
             btnBackToDashboard.HoverState.FillColor = Color.Gainsboro;
             btnBackToDashboard.Location = new Point(20, 32);
             btnBackToDashboard.Name = "btnBackToDashboard";
+            btnBackToDashboard.ShadowDecoration.CustomizableEdges = customizableEdges2;
             btnBackToDashboard.Size = new Size(42, 42);
             btnBackToDashboard.TabIndex = 1;
             btnBackToDashboard.Text = "<";
             btnBackToDashboard.Click += btnBackToDashboard_Click;
-            pnlWelcome.TabIndex = 12;
             // 
             // lblWelcome
             // 
@@ -95,7 +104,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             lblWelcome.ForeColor = Color.FromArgb(18, 52, 86);
             lblWelcome.Location = new Point(72, 36);
             lblWelcome.Name = "lblWelcome";
-            lblWelcome.Size = new Size(167, 34);
+            lblWelcome.Size = new Size(165, 34);
             lblWelcome.TabIndex = 0;
             lblWelcome.Text = "All Activities";
             // 
@@ -104,7 +113,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             txtSearchActivities.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtSearchActivities.BorderColor = Color.Black;
             txtSearchActivities.BorderRadius = 5;
-            txtSearchActivities.CustomizableEdges = customizableEdges1;
+            txtSearchActivities.CustomizableEdges = customizableEdges3;
             txtSearchActivities.DefaultText = "";
             txtSearchActivities.DisabledState.BorderColor = Color.FromArgb(208, 208, 208);
             txtSearchActivities.DisabledState.FillColor = Color.FromArgb(226, 226, 226);
@@ -121,16 +130,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             txtSearchActivities.PlaceholderForeColor = SystemColors.ActiveBorder;
             txtSearchActivities.PlaceholderText = "Search by Reference ID, Request Type, etc.....";
             txtSearchActivities.SelectedText = "";
-            txtSearchActivities.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            txtSearchActivities.Size = new Size(833, 30);
+            txtSearchActivities.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            txtSearchActivities.Size = new Size(958, 30);
             txtSearchActivities.TabIndex = 18;
             // 
             // chkShowArchived
             // 
             chkShowArchived.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             chkShowArchived.BackColor = Color.Transparent;
-            chkShowArchived.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            chkShowArchived.Location = new Point(740, 170);
+            chkShowArchived.Font = new Font("Arial Rounded MT Bold", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            chkShowArchived.Location = new Point(865, 170);
             chkShowArchived.Margin = new Padding(3, 2, 3, 2);
             chkShowArchived.Name = "chkShowArchived";
             chkShowArchived.Size = new Size(113, 27);
@@ -149,6 +158,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvAllActivities.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvAllActivities.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvAllActivities.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+            dgvAllActivities.BackgroundColor = Color.Gainsboro;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(18, 52, 86);
             dataGridViewCellStyle2.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -160,27 +170,24 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvAllActivities.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvAllActivities.ColumnHeadersHeight = 45;
             dgvAllActivities.Columns.AddRange(new DataGridViewColumn[] { ReferenceID, RequestType, DateSubmitted, Status, btnView, btnArchive });
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle3.ForeColor = Color.FromArgb(51, 65, 85);
-            dataGridViewCellStyle3.Padding = new Padding(6, 0, 10, 0);
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(201, 221, 240);
-            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(18, 52, 86);
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgvAllActivities.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = Color.White;
+            dataGridViewCellStyle7.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle7.ForeColor = Color.FromArgb(51, 65, 85);
+            dataGridViewCellStyle7.Padding = new Padding(6, 0, 10, 0);
+            dataGridViewCellStyle7.SelectionBackColor = Color.FromArgb(201, 221, 240);
+            dataGridViewCellStyle7.SelectionForeColor = Color.FromArgb(18, 52, 86);
+            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
+            dgvAllActivities.DefaultCellStyle = dataGridViewCellStyle7;
             dgvAllActivities.GridColor = Color.FromArgb(223, 231, 239);
             dgvAllActivities.Location = new Point(22, 212);
             dgvAllActivities.MultiSelect = false;
-            dgvAllActivities.BackgroundColor = Color.Gainsboro;
-            dgvAllActivities.AllowUserToOrderColumns = false;
-            dgvAllActivities.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvAllActivities.Name = "dgvAllActivities";
             dgvAllActivities.RowHeadersVisible = false;
             dgvAllActivities.RowHeadersWidth = 51;
             dgvAllActivities.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             dgvAllActivities.RowTemplate.Height = 30;
-            dgvAllActivities.Size = new Size(831, 343);
+            dgvAllActivities.Size = new Size(956, 533);
             dgvAllActivities.TabIndex = 20;
             dgvAllActivities.ThemeStyle.AlternatingRowsStyle.BackColor = Color.FromArgb(240, 245, 250);
             dgvAllActivities.ThemeStyle.BackColor = Color.Gainsboro;
@@ -195,10 +202,71 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvAllActivities.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(201, 221, 240);
             dgvAllActivities.ThemeStyle.RowsStyle.SelectionForeColor = Color.FromArgb(18, 52, 86);
             // 
+            // ReferenceID
+            // 
+            ReferenceID.DataPropertyName = "ReferenceID";
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            ReferenceID.DefaultCellStyle = dataGridViewCellStyle3;
+            ReferenceID.HeaderText = "Reference ID";
+            ReferenceID.Name = "ReferenceID";
+            ReferenceID.Resizable = DataGridViewTriState.False;
+            ReferenceID.Width = 115;
+            // 
+            // RequestType
+            // 
+            RequestType.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            RequestType.DataPropertyName = "RequestType";
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            RequestType.DefaultCellStyle = dataGridViewCellStyle4;
+            RequestType.HeaderText = "Request Type";
+            RequestType.MinimumWidth = 180;
+            RequestType.Name = "RequestType";
+            RequestType.Resizable = DataGridViewTriState.False;
+            // 
+            // DateSubmitted
+            // 
+            DateSubmitted.DataPropertyName = "DateSubmitted";
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            DateSubmitted.DefaultCellStyle = dataGridViewCellStyle5;
+            DateSubmitted.HeaderText = "Date Submitted";
+            DateSubmitted.Name = "DateSubmitted";
+            DateSubmitted.Resizable = DataGridViewTriState.False;
+            DateSubmitted.Width = 156;
+            // 
+            // Status
+            // 
+            Status.DataPropertyName = "Status";
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            Status.DefaultCellStyle = dataGridViewCellStyle6;
+            Status.HeaderText = "Status";
+            Status.Name = "Status";
+            Status.Resizable = DataGridViewTriState.False;
+            Status.Width = 118;
+            // 
+            // btnView
+            // 
+            btnView.FlatStyle = FlatStyle.Flat;
+            btnView.HeaderText = "View";
+            btnView.Name = "btnView";
+            btnView.Resizable = DataGridViewTriState.False;
+            btnView.Text = "View";
+            btnView.UseColumnTextForButtonValue = true;
+            btnView.Width = 65;
+            // 
+            // btnArchive
+            // 
+            btnArchive.FlatStyle = FlatStyle.Flat;
+            btnArchive.HeaderText = "Archive";
+            btnArchive.Name = "btnArchive";
+            btnArchive.Resizable = DataGridViewTriState.False;
+            btnArchive.Text = "Archive";
+            btnArchive.UseColumnTextForButtonValue = true;
+            btnArchive.Width = 84;
+            // 
             // lblNoActivitiesFound
             // 
             lblNoActivitiesFound.AutoSize = false;
-            lblNoActivitiesFound.BackColor = Color.Transparent;
+            lblNoActivitiesFound.BackColor = Color.Gainsboro;
             lblNoActivitiesFound.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblNoActivitiesFound.Location = new Point(366, 368);
             lblNoActivitiesFound.Name = "lblNoActivitiesFound";
@@ -210,7 +278,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // btnAll
             // 
             btnAll.BorderRadius = 5;
-            btnAll.CustomizableEdges = customizableEdges3;
+            btnAll.CustomizableEdges = customizableEdges5;
             btnAll.DisabledState.BorderColor = Color.DarkGray;
             btnAll.DisabledState.CustomBorderColor = Color.DarkGray;
             btnAll.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -221,7 +289,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnAll.Location = new Point(22, 167);
             btnAll.Margin = new Padding(3, 4, 3, 4);
             btnAll.Name = "btnAll";
-            btnAll.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            btnAll.ShadowDecoration.CustomizableEdges = customizableEdges6;
             btnAll.Size = new Size(100, 30);
             btnAll.TabIndex = 22;
             btnAll.Text = "All";
@@ -230,7 +298,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // btnEquipment
             // 
             btnEquipment.BorderRadius = 5;
-            btnEquipment.CustomizableEdges = customizableEdges5;
+            btnEquipment.CustomizableEdges = customizableEdges7;
             btnEquipment.DisabledState.BorderColor = Color.DarkGray;
             btnEquipment.DisabledState.CustomBorderColor = Color.DarkGray;
             btnEquipment.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -241,7 +309,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnEquipment.Location = new Point(390, 167);
             btnEquipment.Margin = new Padding(3, 4, 3, 4);
             btnEquipment.Name = "btnEquipment";
-            btnEquipment.ShadowDecoration.CustomizableEdges = customizableEdges6;
+            btnEquipment.ShadowDecoration.CustomizableEdges = customizableEdges8;
             btnEquipment.Size = new Size(100, 30);
             btnEquipment.TabIndex = 23;
             btnEquipment.Text = "Equipment";
@@ -250,7 +318,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // btnCertificate
             // 
             btnCertificate.BorderRadius = 5;
-            btnCertificate.CustomizableEdges = customizableEdges7;
+            btnCertificate.CustomizableEdges = customizableEdges9;
             btnCertificate.DisabledState.BorderColor = Color.DarkGray;
             btnCertificate.DisabledState.CustomBorderColor = Color.DarkGray;
             btnCertificate.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -261,7 +329,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnCertificate.Location = new Point(197, 167);
             btnCertificate.Margin = new Padding(3, 4, 3, 4);
             btnCertificate.Name = "btnCertificate";
-            btnCertificate.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            btnCertificate.ShadowDecoration.CustomizableEdges = customizableEdges10;
             btnCertificate.Size = new Size(100, 30);
             btnCertificate.TabIndex = 24;
             btnCertificate.Text = "Certificate";
@@ -270,7 +338,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // btnComplaint
             // 
             btnComplaint.BorderRadius = 5;
-            btnComplaint.CustomizableEdges = customizableEdges9;
+            btnComplaint.CustomizableEdges = customizableEdges11;
             btnComplaint.DisabledState.BorderColor = Color.DarkGray;
             btnComplaint.DisabledState.CustomBorderColor = Color.DarkGray;
             btnComplaint.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -281,77 +349,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnComplaint.Location = new Point(596, 167);
             btnComplaint.Margin = new Padding(3, 4, 3, 4);
             btnComplaint.Name = "btnComplaint";
-            btnComplaint.ShadowDecoration.CustomizableEdges = customizableEdges10;
+            btnComplaint.ShadowDecoration.CustomizableEdges = customizableEdges12;
             btnComplaint.Size = new Size(100, 30);
             btnComplaint.TabIndex = 25;
             btnComplaint.Text = "Complaint";
             btnComplaint.Click += btnComplaint_Click_1;
-            // 
-            // ReferenceID
-            // 
-            ReferenceID.DataPropertyName = "ReferenceID";
-            ReferenceID.Width = 115;
-            ReferenceID.HeaderText = "Reference ID";
-            ReferenceID.Resizable = DataGridViewTriState.False;
-            ReferenceID.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            ReferenceID.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            ReferenceID.Name = "ReferenceID";
-            // 
-            // RequestType
-            // 
-            RequestType.DataPropertyName = "RequestType";
-            RequestType.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            RequestType.FillWeight = 100F;
-            RequestType.MinimumWidth = 180;
-            RequestType.HeaderText = "Request Type";
-            RequestType.Resizable = DataGridViewTriState.False;
-            RequestType.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            RequestType.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            RequestType.Name = "RequestType";
-            // 
-            // DateSubmitted
-            // 
-            DateSubmitted.DataPropertyName = "DateSubmitted";
-            DateSubmitted.Width = 156;
-            DateSubmitted.HeaderText = "Date Submitted";
-            DateSubmitted.Resizable = DataGridViewTriState.False;
-            DateSubmitted.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            DateSubmitted.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            DateSubmitted.Name = "DateSubmitted";
-            // 
-            // Status
-            // 
-            Status.DataPropertyName = "Status";
-            Status.Width = 118;
-            Status.HeaderText = "Status";
-            Status.Resizable = DataGridViewTriState.False;
-            Status.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            Status.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            Status.Name = "Status";
-            // 
-            // btnView
-            // 
-            btnView.FlatStyle = FlatStyle.Flat;
-            btnView.Width = 65;
-            btnView.HeaderText = "View";
-            btnView.Resizable = DataGridViewTriState.False;
-            btnView.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            btnView.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            btnView.Name = "btnView";
-            btnView.Text = "View";
-            btnView.UseColumnTextForButtonValue = true;
-            // 
-            // btnArchive
-            // 
-            btnArchive.FlatStyle = FlatStyle.Flat;
-            btnArchive.Width = 84;
-            btnArchive.HeaderText = "Archive";
-            btnArchive.Resizable = DataGridViewTriState.False;
-            btnArchive.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            btnArchive.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            btnArchive.Name = "btnArchive";
-            btnArchive.Text = "Archive";
-            btnArchive.UseColumnTextForButtonValue = true;
             // 
             // AdminAllActivitiesControl
             // 
@@ -367,7 +369,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             Controls.Add(txtSearchActivities);
             Controls.Add(pnlWelcome);
             Name = "AdminAllActivitiesControl";
-            Size = new Size(875, 571);
+            Size = new Size(1000, 761);
             pnlWelcome.ResumeLayout(false);
             pnlWelcome.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvAllActivities).EndInit();

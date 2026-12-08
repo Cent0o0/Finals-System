@@ -171,6 +171,8 @@ BEGIN TRY
         LastUpdated datetime2(7) NULL,
         IsAcknowledged bit NOT NULL DEFAULT (1)
     );
+    ALTER TABLE dbo.AllResidentRequests ADD RejectionReason NVARCHAR(500) NULL;
+    ALTER TABLE dbo.CertificateRequests ADD PreparedAt DATETIME2 NULL;
 
     -- Unique reference numbers
 
