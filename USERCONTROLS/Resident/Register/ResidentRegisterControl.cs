@@ -51,7 +51,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return;
             }
             string purok = cmbPurokStreet.Text.Trim();
-            string address = purok + ", Barangay Sample";
+            string address = purok + ", Barangay Sitioion";
 
             string middleName = txtMiddleName.Text.Trim();
             if (middleName.Length > 50 ||

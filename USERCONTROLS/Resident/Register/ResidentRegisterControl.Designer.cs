@@ -150,7 +150,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             cmbSuffix.Font = new Font("Arial Rounded MT Bold", 9.75F);
             cmbSuffix.ForeColor = Color.Black;
             cmbSuffix.FormattingEnabled = true;
-            cmbSuffix.Items.AddRange(new object[] { "", "Jr.", "Sr.", "II", "III", "IV" });
+            cmbSuffix.Items.AddRange(new object[] { "Male", "Female" });
             cmbSuffix.Location = new Point(550, 206);
             cmbSuffix.Margin = new Padding(3, 4, 3, 4);
             cmbSuffix.Name = "cmbSuffix";

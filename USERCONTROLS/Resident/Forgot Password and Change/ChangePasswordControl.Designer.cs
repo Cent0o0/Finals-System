@@ -129,7 +129,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtNewPassword.Location = new Point(50, 184);
             txtNewPassword.Margin = new Padding(3, 5, 3, 5);
             txtNewPassword.Name = "txtNewPassword";
-            txtNewPassword.PasswordChar = '●';
             txtNewPassword.PlaceholderText = "Enter a new password";
             txtNewPassword.SelectedText = "";
             txtNewPassword.ShadowDecoration.CustomizableEdges = customizableEdges2;

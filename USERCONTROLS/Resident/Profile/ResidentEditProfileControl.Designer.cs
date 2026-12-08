@@ -169,11 +169,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             cmbSex.BackColor = Color.White;
             cmbSex.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSex.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cmbSex.ForeColor = Color.Black;
             cmbSex.FormattingEnabled = true;
-            cmbSex.Items.AddRange(new object[] { "", "Jr.", "Sr.", "II", "III", "IV" });
+            cmbSex.Items.AddRange(new object[] { "Male", "Female" });
             cmbSex.Location = new Point(836, 167);
             cmbSex.Margin = new Padding(3, 4, 3, 4);
-            cmbSex.ForeColor = Color.Black;
             cmbSex.Name = "cmbSex";
             cmbSex.Size = new Size(115, 23);
             cmbSex.TabIndex = 17;
@@ -338,11 +338,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             cmbSuffix.BackColor = Color.White;
             cmbSuffix.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSuffix.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cmbSuffix.ForeColor = Color.Black;
             cmbSuffix.FormattingEnabled = true;
             cmbSuffix.Items.AddRange(new object[] { "", "Jr.", "Sr.", "II", "III", "IV" });
             cmbSuffix.Location = new Point(651, 167);
             cmbSuffix.Margin = new Padding(3, 4, 3, 4);
-            cmbSuffix.ForeColor = Color.Black;
             cmbSuffix.Name = "cmbSuffix";
             cmbSuffix.Size = new Size(115, 23);
             cmbSuffix.TabIndex = 6;

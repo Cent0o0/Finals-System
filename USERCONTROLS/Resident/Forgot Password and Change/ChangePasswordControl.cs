@@ -11,12 +11,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
     {
         private string residentID = "";
 
-        public ChangePasswordControl()
-        {
-            InitializeComponent();
-            txtConfirmPassword.PasswordChar = '●';
-        }
-
         public ChangePasswordControl(string residentID)
         {
             InitializeComponent();
