@@ -27,7 +27,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             this.residentID = residentID;
             LoadResidentInformation();
         }
-        public CertificateOfGoodMoralCharacterControl(int residentID, string referenceID): this(residentID)
+        public CertificateOfGoodMoralCharacterControl(int residentID, string referenceID) : this(residentID)
         {
             editReferenceID = referenceID;
 
@@ -108,8 +108,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                                     txtOtherPurpose.Text = purpose;
                                 }
 
-                                txtRemarks.Text =
-                                    reader["AdditionalRemarks"].ToString();
+                                txtRemarks.Text = reader["AdditionalRemarks"].ToString();
                             }
                             else
                             {
@@ -134,11 +133,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         {
                             while (reader.Read())
                             {
-                                existingDocumentIDs.Add(
-                                    Convert.ToInt32(reader["DocumentID"]));
+                                existingDocumentIDs.Add(Convert.ToInt32(reader["DocumentID"]));
 
-                                lstSupportingDocuments.Items.Add(
-                                    reader["FileName"].ToString());
+                                lstSupportingDocuments.Items.Add(reader["FileName"].ToString());
                             }
                         }
                     }
@@ -200,8 +197,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         {
                             selectedFiles.Add(file);
 
-                            lstSupportingDocuments.Items.Add(
-                                Path.GetFileName(file));
+                            lstSupportingDocuments.Items.Add(Path.GetFileName(file));
                         }
                     }
                 }
@@ -321,8 +317,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                                 command.Parameters.AddWithValue("@RequestID", editRequestID);
                                 command.Parameters.AddWithValue("@FileName", fileName);
 
-                                command.Parameters.Add(
-                                    "@FileData", SqlDbType.VarBinary, -1).Value = fileData;
+                                command.Parameters.Add("@FileData", SqlDbType.VarBinary, -1).Value = fileData;
 
                                 command.ExecuteNonQuery();
                             }
@@ -365,8 +360,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 return;
             }
 
-            if (cmbPurpose.Text == "Other" &&
-                string.IsNullOrWhiteSpace(txtOtherPurpose.Text))
+            if (cmbPurpose.Text == "Other" && string.IsNullOrWhiteSpace(txtOtherPurpose.Text))
             {
                 MessageBox.Show("Please specify your purpose of request.");
                 txtOtherPurpose.Focus();
@@ -500,8 +494,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         btnBrowseDocuments.Enabled = false;
                         btnRemoveDocument.Enabled = false;
 
-                        MessageBox.Show("Request submitted successfully!\nReference ID: "
-                                        + referenceID);
+                        MessageBox.Show("Request submitted successfully!\nReference ID: " + referenceID);
 
                         ReturnAfterSuccess();
                     }
@@ -526,13 +519,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 if (editReferenceID != "")
                 {
-                    mainForm.ShowResidentDashboardContent(
-                        new ResidentHomeContentControl(residentID.ToString()));
+                    mainForm.ShowResidentDashboardContent(new ResidentHomeContentControl(residentID.ToString()));
                 }
                 else
                 {
-                    mainForm.ShowResidentDashboardContent(
-                        new ResidentCertificateControl(residentID.ToString()));
+                    mainForm.ShowResidentDashboardContent(new ResidentCertificateControl(residentID.ToString()));
                 }
             }
         }

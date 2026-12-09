@@ -27,8 +27,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             btnOpenDocument.Click += btnOpenDocument_Click;
             btnGenerateCertificate.Click += btnGenerateCertificate_Click;
 
-            lstDocuments.SelectedIndexChanged +=
-                lstDocuments_SelectedIndexChanged;
+            lstDocuments.SelectedIndexChanged += lstDocuments_SelectedIndexChanged;
 
             dgvRequestedEquipment.AutoGenerateColumns = false;
 
@@ -40,8 +39,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             for (int i = 0; i < tlpSections.RowCount; i++)
             {
-                tlpSections.RowStyles.Add(
-                    new RowStyle(SizeType.AutoSize));
+                tlpSections.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             }
         }
 
@@ -49,8 +47,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
         {
             this.referenceID = referenceID;
 
-            lblReferenceID.Text =
-                "Reference ID: " + referenceID;
+            lblReferenceID.Text = "Reference ID: " + referenceID;
 
             LoadRequestDetails();
         }
@@ -160,37 +157,29 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 tlpRequestInformation.RowStyles.Clear();
                 tlpRequestInformation.RowCount = 0;
 
-                using (SqlConnection connection =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
-                    using (SqlCommand command =
-                        new SqlCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue(
-                            "@ReferenceID", referenceID);
+                        command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
-                        using (SqlDataReader reader =
-                            command.ExecuteReader())
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
                             if (!reader.Read())
                             {
-                                MessageBox.Show(
-                                    "Request details not found.");
+                                MessageBox.Show("Request details not found.");
 
                                 return;
                             }
 
                             // RESIDENT INFORMATION
-                            lblResidentNameValue.Text =
-                                reader["FullName"].ToString();
+                            lblResidentNameValue.Text = reader["FullName"].ToString();
 
-                            lblResidentAddressValue.Text =
-                                reader["Address"].ToString();
+                            lblResidentAddressValue.Text = reader["Address"].ToString();
 
-                            lblResidentContactNumberValue.Text =
-                                reader["ContactNumber"].ToString();
+                            lblResidentContactNumberValue.Text = reader["ContactNumber"].ToString();
 
                             string status = reader["Status"].ToString() ?? "";
                             lblStatus.Text = "Status: " + status;
@@ -207,11 +196,9 @@ namespace Barangay_E_Service_System.FORMS.Admin
                                     continue;
                                 }
 
-                                string fieldName =
-                                    reader.GetName(i);
+                                string fieldName = reader.GetName(i);
 
-                                string value =
-                                    reader[i].ToString();
+                                string value = reader[i].ToString();
 
                                 if (string.IsNullOrWhiteSpace(value))
                                 {
@@ -221,32 +208,24 @@ namespace Barangay_E_Service_System.FORMS.Admin
                                 // FORMAT DATE VALUES
                                 if (reader[i] is DateTime)
                                 {
-                                    DateTime date =
-                                        Convert.ToDateTime(reader[i]);
+                                    DateTime date = Convert.ToDateTime(reader[i]);
 
                                     if (fieldName == "Incident Date")
                                     {
-                                        AddRequestRow(
-                                            "Incident Date",
-                                            date.ToString("MMMM d, yyyy"));
+                                        AddRequestRow("Incident Date", date.ToString("MMMM d, yyyy"));
 
-                                        AddRequestRow(
-                                            "Incident Time",
-                                            date.ToString("hh:mm tt"));
+                                        AddRequestRow("Incident Time", date.ToString("hh:mm tt"));
 
                                         continue;
                                     }
 
-                                    if (fieldName == "Date Requested" ||
-                                        fieldName == "Date Submitted")
+                                    if (fieldName == "Date Requested" || fieldName == "Date Submitted")
                                     {
-                                        value = date.ToString(
-                                            "MMMM d, yyyy hh:mm tt");
+                                        value = date.ToString("MMMM d, yyyy hh:mm tt");
                                     }
                                     else
                                     {
-                                        value = date.ToString(
-                                            "MMMM d, yyyy");
+                                        value = date.ToString("MMMM d, yyyy");
                                     }
                                 }
 
@@ -280,14 +259,12 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 // SHOW SUPPORTING DOCUMENTS
                 if (referenceID.StartsWith("CRT-"))
                 {
-
                     LoadSupportingDocuments();
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to load request details: " + ex.Message);
+                MessageBox.Show("Unable to load request details: " + ex.Message);
             }
         }
 
@@ -419,8 +396,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             tlpRequestInformation.RowCount++;
 
-            tlpRequestInformation.RowStyles.Add(
-                new RowStyle(SizeType.AutoSize));
+            tlpRequestInformation.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 
             // FIELD LABEL
             Label lblField = new Label();
@@ -448,11 +424,9 @@ namespace Barangay_E_Service_System.FORMS.Admin
             lblValue.MaximumSize = new Size(440, 0);
             lblValue.Margin = new Padding(0, 4, 10, 4);
 
-            tlpRequestInformation.Controls.Add(
-                lblField, 0, rowIndex);
+            tlpRequestInformation.Controls.Add(lblField, 0, rowIndex);
 
-            tlpRequestInformation.Controls.Add(
-                lblValue, 1, rowIndex);
+            tlpRequestInformation.Controls.Add(lblValue, 1, rowIndex);
         }
 
         // LOAD REQUESTED EQUIPMENT
@@ -462,8 +436,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             {
                 dgvRequestedEquipment.Rows.Clear();
 
-                using (SqlConnection connection =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
@@ -483,27 +456,21 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
                         ORDER BY E.EquipmentName";
 
-                    using (SqlCommand command =
-                        new SqlCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue(
-                            "@ReferenceID", referenceID);
+                        command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
-                        using (SqlDataReader reader =
-                            command.ExecuteReader())
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
                             {
-                                int rowIndex =
-                                    dgvRequestedEquipment.Rows.Add();
+                                int rowIndex = dgvRequestedEquipment.Rows.Add();
 
                                 dgvRequestedEquipment.Rows[rowIndex]
                                     .Cells["colEquipmentName"].Value =
                                     reader["EquipmentName"];
 
-                                dgvRequestedEquipment.Rows[rowIndex]
-                                    .Cells["colQuantity"].Value =
-                                    reader["Quantity"];
+                                dgvRequestedEquipment.Rows[rowIndex].Cells["colQuantity"].Value = reader["Quantity"];
                             }
                         }
                     }
@@ -513,8 +480,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to load equipment: " + ex.Message);
+                MessageBox.Show("Unable to load equipment: " + ex.Message);
             }
         }
 
@@ -523,8 +489,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
         {
             try
             {
-                using (SqlConnection connection =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
@@ -541,16 +506,13 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
                         ORDER BY D.DocumentID";
 
-                    using (SqlCommand command =
-                        new SqlCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue(
-                            "@ReferenceID", referenceID);
+                        command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
                         DataTable documents = new DataTable();
 
-                        using (SqlDataAdapter adapter =
-                            new SqlDataAdapter(command))
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                         {
                             adapter.Fill(documents);
                         }
@@ -563,11 +525,9 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
                         lstDocuments.SelectedIndex = -1;
 
-                        lblNoDocuments.Text =
-                            "No supporting documents attached.";
+                        lblNoDocuments.Text = "No supporting documents attached.";
 
-                        lblNoDocuments.Visible =
-                            documents.Rows.Count == 0;
+                        lblNoDocuments.Visible = documents.Rows.Count == 0;
 
                         btnOpenDocument.Enabled = false;
                     }
@@ -577,20 +537,16 @@ namespace Barangay_E_Service_System.FORMS.Admin
             {
                 btnOpenDocument.Enabled = false;
 
-                lblNoDocuments.Text =
-                    "Unable to load supporting documents.";
+                lblNoDocuments.Text = "Unable to load supporting documents.";
 
                 lblNoDocuments.Visible = true;
 
-                MessageBox.Show(
-                    "Unable to load supporting documents: "
-                    + ex.Message);
+                MessageBox.Show("Unable to load supporting documents: " + ex.Message);
             }
         }
 
         // SELECT DOCUMENT
-        private void lstDocuments_SelectedIndexChanged(
-            object sender, EventArgs e)
+        private void lstDocuments_SelectedIndexChanged(object sender, EventArgs e)
         {
             btnOpenDocument.Enabled =
                 lstDocuments.SelectedIndex >= 0;
@@ -913,26 +869,58 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 float y = bounds.Top;
                 float width = bounds.Width;
 
-                graphics.DrawString("Republic of the Philippines", headerFont, Brushes.Black, new RectangleF(x, y, width, 25), center);
+                graphics.DrawString(
+                    "Republic of the Philippines",
+                    headerFont,
+                    Brushes.Black,
+                    new RectangleF(x, y, width, 25),
+                    center);
                 y += 25;
 
-                graphics.DrawString("Province of Tarlac", headerFont, Brushes.Black, new RectangleF(x, y, width, 25), center);
+                graphics.DrawString(
+                    "Province of Tarlac",
+                    headerFont,
+                    Brushes.Black,
+                    new RectangleF(x, y, width, 25),
+                    center);
                 y += 25;
 
-                graphics.DrawString("City of Tarlac", headerFont, Brushes.Black, new RectangleF(x, y, width, 25), center);
+                graphics.DrawString(
+                    "City of Tarlac",
+                    headerFont,
+                    Brushes.Black,
+                    new RectangleF(x, y, width, 25),
+                    center);
                 y += 25;
 
-                graphics.DrawString("BARANGAY RAGASA", boldFont, Brushes.Black, new RectangleF(x, y, width, 25), center);
+                graphics.DrawString(
+                    "BARANGAY RAGASA",
+                    boldFont,
+                    Brushes.Black,
+                    new RectangleF(x, y, width, 25),
+                    center);
                 y += 40;
 
-                graphics.DrawString("OFFICE OF THE PUNONG BARANGAY", boldFont, Brushes.Black, new RectangleF(x, y, width, 30), center);
+                graphics.DrawString(
+                    "OFFICE OF THE PUNONG BARANGAY",
+                    boldFont,
+                    Brushes.Black,
+                    new RectangleF(x, y, width, 30),
+                    center);
                 y += 40;
 
                 graphics.DrawLine(Pens.Black, x, y, bounds.Right, y);
                 y += 55;
 
-                float titleHeight = Math.Max(55, graphics.MeasureString(certificateType.ToUpper(), titleFont, bounds.Width).Height);
-                graphics.DrawString(certificateType.ToUpper(), titleFont, Brushes.Black, new RectangleF(x, y, width, titleHeight + 5), center);
+                float titleHeight = Math.Max(
+                    55,
+                    graphics.MeasureString(certificateType.ToUpper(), titleFont, bounds.Width).Height);
+                graphics.DrawString(
+                    certificateType.ToUpper(),
+                    titleFont,
+                    Brushes.Black,
+                    new RectangleF(x, y, width, titleHeight + 5),
+                    center);
                 y += titleHeight + 35;
 
                 graphics.DrawString("TO WHOM IT MAY CONCERN:", boldFont, Brushes.Black, x, y);
@@ -948,14 +936,29 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 float signatureY = bounds.Bottom - 115;
                 float signatureX = bounds.Right - 250;
 
-                graphics.DrawString("SAMPLE", watermarkFont, Brushes.LightGray, new RectangleF(x, signatureY - 110, width, 90), center);
+                graphics.DrawString(
+                    "SAMPLE",
+                    watermarkFont,
+                    Brushes.LightGray,
+                    new RectangleF(x, signatureY - 110, width, 90),
+                    center);
                 graphics.DrawString(body, bodyFont, Brushes.Black, new RectangleF(x, y, width, bodyHeight + 10));
 
                 graphics.DrawLine(Pens.Black, signatureX, signatureY, bounds.Right, signatureY);
-                graphics.DrawString("Punong Barangay", boldFont, Brushes.Black, new RectangleF(signatureX, signatureY + 10, 250, 30), center);
+                graphics.DrawString(
+                    "Punong Barangay",
+                    boldFont,
+                    Brushes.Black,
+                    new RectangleF(signatureX, signatureY + 10, 250, 30),
+                    center);
 
                 graphics.DrawString("Reference ID: " + referenceID, footerFont, Brushes.Black, x, bounds.Bottom - 40);
-                graphics.DrawString("Date Issued: " + issuedDate.ToString("MMMM d, yyyy"), footerFont, Brushes.Black, x, bounds.Bottom - 20);
+                graphics.DrawString(
+                    "Date Issued: " + issuedDate.ToString("MMMM d, yyyy"),
+                    footerFont,
+                    Brushes.Black,
+                    x,
+                    bounds.Bottom - 20);
 
                 e.HasMorePages = false;
             }

@@ -32,7 +32,11 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             if (string.IsNullOrWhiteSpace(reason))
             {
-                MessageBox.Show("Please provide a rejection reason.", "Required Field", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Please provide a rejection reason.",
+                    "Required Field",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
                 txtRejectionReason.Focus();
                 return;
             }

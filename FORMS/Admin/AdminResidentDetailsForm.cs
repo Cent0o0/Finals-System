@@ -31,8 +31,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             try
             {
-                using (SqlConnection connection =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
@@ -61,82 +60,61 @@ namespace Barangay_E_Service_System.FORMS.Admin
                         WHERE R.ResidentID = @ResidentID
                         AND U.Role = 'Resident'";
 
-                    using (SqlCommand command =
-                        new SqlCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue(
-                            "@ResidentID", residentID);
+                        command.Parameters.AddWithValue("@ResidentID", residentID);
 
-                        using (SqlDataReader reader =
-                            command.ExecuteReader())
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
                             if (!reader.Read())
                             {
-                                MessageBox.Show(
-                                    "Resident record not found.");
+                                MessageBox.Show("Resident record not found.");
 
                                 return;
                             }
 
                             // PERSONAL INFORMATION
-                            lblResidentIDValue.Text =
-                                reader["ResidentID"].ToString();
+                            lblResidentIDValue.Text = reader["ResidentID"].ToString();
 
-                            lblFullNameValue.Text =
-                                FormatValue(reader["FullName"]);
+                            lblFullNameValue.Text = FormatValue(reader["FullName"]);
 
-                            lblDateOfBirthValue.Text =
-                                FormatDate(reader["DateOfBirth"]);
+                            lblDateOfBirthValue.Text = FormatDate(reader["DateOfBirth"]);
 
-                            lblAgeValue.Text =
-                                CalculateAge(reader["DateOfBirth"]);
+                            lblAgeValue.Text = CalculateAge(reader["DateOfBirth"]);
 
-                            lblSexValue.Text =
-                                FormatValue(reader["Sex"]);
+                            lblSexValue.Text = FormatValue(reader["Sex"]);
 
-                            lblCivilStatusValue.Text =
-                                FormatValue(reader["CivilStatus"]);
+                            lblCivilStatusValue.Text = FormatValue(reader["CivilStatus"]);
 
-                            lblCitizenshipValue.Text =
-                                FormatValue(reader["Citizenship"]);
+                            lblCitizenshipValue.Text = FormatValue(reader["Citizenship"]);
 
-                            lblOccupationValue.Text =
-                                FormatValue(reader["Occupation"]);
+                            lblOccupationValue.Text = FormatValue(reader["Occupation"]);
 
                             // CONTACT AND RESIDENCY INFORMATION
-                            lblEmailValue.Text =
-                                FormatValue(reader["Email"]);
+                            lblEmailValue.Text = FormatValue(reader["Email"]);
 
-                            lblContactNumberValue.Text =
-                                FormatValue(reader["ContactNumber"]);
+                            lblContactNumberValue.Text = FormatValue(reader["ContactNumber"]);
 
-                            lblCompleteAddressValue.Text =
-                                FormatValue(reader["Address"]);
+                            lblCompleteAddressValue.Text = FormatValue(reader["Address"]);
 
-                            lblPurokValue.Text =
-                                FormatValue(reader["Purok"]);
+                            lblPurokValue.Text = FormatValue(reader["Purok"]);
 
-                            lblResidencyStartValue.Text =
-                                FormatDate(reader["ResidencyStart"]);
+                            lblResidencyStartValue.Text = FormatDate(reader["ResidencyStart"]);
 
                             // ACCOUNT INFORMATION
-                            lblRegistrationDateValue.Text =
-                                FormatDate(reader["CreatedAt"]);
+                            lblRegistrationDateValue.Text = FormatDate(reader["CreatedAt"]);
 
                             if (reader["IsProfileComplete"] != DBNull.Value &&
                                 Convert.ToBoolean(reader["IsProfileComplete"]))
                             {
-                                lblProfileCompletionStatusValue.Text =
-                                    "Complete";
+                                lblProfileCompletionStatusValue.Text = "Complete";
                             }
                             else
                             {
-                                lblProfileCompletionStatusValue.Text =
-                                    "Incomplete";
+                                lblProfileCompletionStatusValue.Text = "Incomplete";
                             }
 
-                            isActive =
-                                Convert.ToBoolean(reader["IsActive"]);
+                            isActive = Convert.ToBoolean(reader["IsActive"]);
 
                             UpdateAccountStatusDisplay();
                         }
@@ -147,16 +125,14 @@ namespace Barangay_E_Service_System.FORMS.Admin
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to load resident details: " + ex.Message);
+                MessageBox.Show("Unable to load resident details: " + ex.Message);
             }
         }
 
         // FORMAT EMPTY VALUES
         private string FormatValue(object value)
         {
-            if (value == DBNull.Value ||
-                string.IsNullOrWhiteSpace(value.ToString()))
+            if (value == DBNull.Value || string.IsNullOrWhiteSpace(value.ToString()))
             {
                 return "Not provided";
             }
@@ -172,8 +148,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 return "Not provided";
             }
 
-            return Convert.ToDateTime(value)
-                .ToString("MMMM d, yyyy");
+            return Convert.ToDateTime(value).ToString("MMMM d, yyyy");
         }
 
         // CALCULATE RESIDENT AGE
@@ -184,8 +159,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 return "Not provided";
             }
 
-            DateTime birthDate =
-                Convert.ToDateTime(value).Date;
+            DateTime birthDate = Convert.ToDateTime(value).Date;
 
             DateTime today = DateTime.Today;
 
@@ -220,8 +194,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
         }
 
         // ACTIVATE OR DEACTIVATE ACCOUNT
-        private void btnToggleAccount_Click(
-            object sender, EventArgs e)
+        private void btnToggleAccount_Click(object sender, EventArgs e)
         {
             bool newStatus = !isActive;
 
@@ -252,8 +225,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             try
             {
-                using (SqlConnection connection =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
@@ -271,20 +243,15 @@ namespace Barangay_E_Service_System.FORMS.Admin
     AND U.Role = 'Resident'
     AND U.IsActive = @CurrentStatus";
 
-                    using (SqlCommand command =
-                        new SqlCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue(
-                            "@NewStatus", newStatus);
+                        command.Parameters.AddWithValue("@NewStatus", newStatus);
 
-                        command.Parameters.AddWithValue(
-                            "@CurrentStatus", isActive);
+                        command.Parameters.AddWithValue("@CurrentStatus", isActive);
 
-                        command.Parameters.AddWithValue(
-                            "@ResidentID", residentID);
+                        command.Parameters.AddWithValue("@ResidentID", residentID);
 
-                        int affectedRows =
-                            command.ExecuteNonQuery();
+                        int affectedRows = command.ExecuteNonQuery();
 
                         if (affectedRows != 1)
                         {
@@ -307,8 +274,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to update account status: " + ex.Message);
+                MessageBox.Show("Unable to update account status: " + ex.Message);
             }
 
             LoadResidentDetails();

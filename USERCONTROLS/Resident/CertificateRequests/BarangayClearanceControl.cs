@@ -54,17 +54,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         {
                             if (reader.Read())
                             {
-                                cmbCivilStatus.SelectedItem =
-                                    reader["CivilStatus"].ToString();
+                                cmbCivilStatus.SelectedItem = reader["CivilStatus"].ToString();
 
-                                txtOccupation.Text =
-                                    reader["Occupation"].ToString();
+                                txtOccupation.Text = reader["Occupation"].ToString();
 
-                                txtRemarks.Text =
-                                    reader["AdditionalRemarks"].ToString();
+                                txtRemarks.Text = reader["AdditionalRemarks"].ToString();
 
-                                string citizenship =
-                                    reader["Citizenship"].ToString();
+                                string citizenship = reader["Citizenship"].ToString();
 
                                 if (cmbCitizenship.Items.Contains(citizenship))
                                 {
@@ -76,8 +72,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                                     txtOtherCitizenship.Text = citizenship;
                                 }
 
-                                string purpose =
-                                    reader["Purpose"].ToString();
+                                string purpose = reader["Purpose"].ToString();
 
                                 if (cmbPurpose.Items.Contains(purpose))
                                 {
@@ -273,8 +268,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 return;
             }
 
-            if (cmbCitizenship.Text == "Other" &&
-                string.IsNullOrWhiteSpace(txtOtherCitizenship.Text))
+            if (cmbCitizenship.Text == "Other" && string.IsNullOrWhiteSpace(txtOtherCitizenship.Text))
             {
                 MessageBox.Show("Please specify your citizenship.");
                 txtOtherCitizenship.Focus();
@@ -288,8 +282,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 return;
             }
 
-            if (cmbPurpose.Text == "Other" &&
-                string.IsNullOrWhiteSpace(txtOtherPurpose.Text))
+            if (cmbPurpose.Text == "Other" && string.IsNullOrWhiteSpace(txtOtherPurpose.Text))
             {
                 MessageBox.Show("Please specify your purpose of request.");
                 txtOtherPurpose.Focus();
@@ -418,13 +411,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 if (editReferenceID != "")
                 {
-                    mainForm.ShowResidentDashboardContent(
-                        new ResidentHomeContentControl(residentID.ToString()));
+                    mainForm.ShowResidentDashboardContent(new ResidentHomeContentControl(residentID.ToString()));
                 }
                 else
                 {
-                    mainForm.ShowResidentDashboardContent(
-                        new ResidentCertificateControl(residentID.ToString()));
+                    mainForm.ShowResidentDashboardContent(new ResidentCertificateControl(residentID.ToString()));
                 }
             }
         }

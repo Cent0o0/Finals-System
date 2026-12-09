@@ -34,7 +34,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
             dtpResidencyStart_ValueChanged(this, EventArgs.Empty);
         }
-        public CertificateOfFirstTimeJobSeekerControl(int residentID, string referenceID): this(residentID)
+        public CertificateOfFirstTimeJobSeekerControl(int residentID, string referenceID) : this(residentID)
         {
             editReferenceID = referenceID;
 
@@ -85,12 +85,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                                 if (reader["ResidencyStart"] != DBNull.Value)
                                 {
-                                    dtpResidencyStart.Value =
-                                        Convert.ToDateTime(reader["ResidencyStart"]);
+                                    dtpResidencyStart.Value = Convert.ToDateTime(reader["ResidencyStart"]);
                                 }
 
-                                string education =
-                                    reader["EducationalAttainment"].ToString();
+                                string education = reader["EducationalAttainment"].ToString();
 
                                 if (education == "")
                                 {
@@ -106,8 +104,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                                     txtOtherEducationalAttainment.Text = education;
                                 }
 
-                                txtRemarks.Text =
-                                    reader["AdditionalRemarks"].ToString();
+                                txtRemarks.Text = reader["AdditionalRemarks"].ToString();
                             }
                             else
                             {
@@ -132,11 +129,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         {
                             while (reader.Read())
                             {
-                                existingDocumentIDs.Add(
-                                    Convert.ToInt32(reader["DocumentID"]));
+                                existingDocumentIDs.Add(Convert.ToInt32(reader["DocumentID"]));
 
-                                lstSupportingDocuments.Items.Add(
-                                    reader["FileName"].ToString());
+                                lstSupportingDocuments.Items.Add(reader["FileName"].ToString());
                             }
                         }
                     }
@@ -302,8 +297,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                                 command.Parameters.AddWithValue("@RequestID", editRequestID);
                                 command.Parameters.AddWithValue("@FileName", fileName);
 
-                                command.Parameters.Add(
-                                    "@FileData", SqlDbType.VarBinary, -1).Value = fileData;
+                                command.Parameters.Add("@FileData", SqlDbType.VarBinary, -1).Value = fileData;
 
                                 command.ExecuteNonQuery();
                             }
@@ -354,8 +348,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 using (OpenFileDialog openFileDialog = new OpenFileDialog())
                 {
-                    openFileDialog.Filter =
-                        "Supporting Documents|*.pdf;*.jpg;*.jpeg;*.png";
+                    openFileDialog.Filter = "Supporting Documents|*.pdf;*.jpg;*.jpeg;*.png";
 
                     openFileDialog.Multiselect = true;
 
@@ -386,8 +379,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                             {
                                 selectedFiles.Add(file);
 
-                                lstSupportingDocuments.Items.Add(
-                                    Path.GetFileName(file));
+                                lstSupportingDocuments.Items.Add(Path.GetFileName(file));
                             }
                         }
                     }
@@ -398,7 +390,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 MessageBox.Show("Could not select documents: " + ex.Message);
             }
         }
-
 
         private void btnSubmit_Click(object sender, EventArgs e)
         {
@@ -432,8 +423,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // Validate residency date
             DateTime residencyStart = dtpResidencyStart.Value.Date;
 
-            if (residencyStart > DateTime.Today ||
-                residencyStart < birthDate.Date)
+            if (residencyStart > DateTime.Today || residencyStart < birthDate.Date)
             {
                 MessageBox.Show("Please enter a valid residency start date.");
                 dtpResidencyStart.Focus();
@@ -569,8 +559,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                                 command.Parameters.AddWithValue("@RequestID", requestID);
                                 command.Parameters.AddWithValue("@FileName", fileName);
 
-                                command.Parameters.Add(
-                                    "@FileData", SqlDbType.VarBinary, -1).Value = fileData;
+                                command.Parameters.Add("@FileData", SqlDbType.VarBinary, -1).Value = fileData;
 
                                 command.ExecuteNonQuery();
                             }
@@ -598,8 +587,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         btnBrowseDocuments.Enabled = false;
                         btnRemoveDocument.Enabled = false;
 
-                        MessageBox.Show("Request submitted successfully!\nReference ID: "
-                                        + referenceID);
+                        MessageBox.Show("Request submitted successfully!\nReference ID: " + referenceID);
 
                         ReturnAfterSuccess();
                     }
@@ -610,7 +598,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 MessageBox.Show("Could not submit request: " + ex.Message);
             }
         }
-
 
         private void btnBack_Click(object sender, EventArgs e)
         {
@@ -625,13 +612,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 if (editReferenceID != "")
                 {
-                    mainForm.ShowResidentDashboardContent(
-                        new ResidentHomeContentControl(residentID.ToString()));
+                    mainForm.ShowResidentDashboardContent(new ResidentHomeContentControl(residentID.ToString()));
                 }
                 else
                 {
-                    mainForm.ShowResidentDashboardContent(
-                        new ResidentCertificateControl(residentID.ToString()));
+                    mainForm.ShowResidentDashboardContent(new ResidentCertificateControl(residentID.ToString()));
                 }
             }
         }
@@ -687,16 +672,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
             DateTime anniversary = startDate.AddYears(years);
 
-            int months = (today.Year - anniversary.Year) * 12
-                         + today.Month - anniversary.Month;
+            int months = (today.Year - anniversary.Year) * 12 + today.Month - anniversary.Month;
 
             if (anniversary.AddMonths(months) > today)
             {
                 months--;
             }
 
-            txtLengthOfResidency.Text = years + " year(s), "
-                                        + months + " month(s)";
+            txtLengthOfResidency.Text = years + " year(s), " + months + " month(s)";
         }
     }
 }

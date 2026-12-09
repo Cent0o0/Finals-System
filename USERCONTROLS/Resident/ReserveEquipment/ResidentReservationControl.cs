@@ -59,11 +59,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue(
-                            "@ReferenceID", editReferenceID);
+                        command.Parameters.AddWithValue("@ReferenceID", editReferenceID);
 
-                        command.Parameters.AddWithValue(
-                            "@ResidentID", Convert.ToInt32(residentID));
+                        command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
 
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
@@ -71,34 +69,27 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             {
                                 btnSubmit.Enabled = false;
 
-                                MessageBox.Show(
-                                    "Only pending reservations can be edited.");
+                                MessageBox.Show("Only pending reservations can be edited.");
 
                                 return;
                             }
 
-                            reservationID =
-                                Convert.ToInt32(reader["ReservationID"]);
+                            reservationID = Convert.ToInt32(reader["ReservationID"]);
 
-                            txtEventName.Text =
-                                reader["EventName"].ToString();
+                            txtEventName.Text = reader["EventName"].ToString();
 
-                            txtEventLocation.Text =
-                                reader["EventLocation"].ToString();
+                            txtEventLocation.Text = reader["EventLocation"].ToString();
 
-                            borrowingDate =
-                                Convert.ToDateTime(reader["EventDate"]).Date;
+                            borrowingDate = Convert.ToDateTime(reader["EventDate"]).Date;
 
                             returnDate = borrowingDate;
 
                             if (reader["ReturnDate"] != DBNull.Value)
                             {
-                                returnDate =
-                                    Convert.ToDateTime(reader["ReturnDate"]).Date;
+                                returnDate = Convert.ToDateTime(reader["ReturnDate"]).Date;
                             }
 
-                            txtRemarks.Text =
-                                reader["AdditionalRemarks"].ToString();
+                            txtRemarks.Text = reader["AdditionalRemarks"].ToString();
                         }
                     }
 
@@ -107,8 +98,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     {
                         borrowingDate = DateTime.Today;
 
-                        MessageBox.Show(
-                            "The previous borrowing date has passed. Please select new dates.");
+                        MessageBox.Show("The previous borrowing date has passed. Please select new dates.");
                     }
 
                     if (returnDate < borrowingDate)
@@ -126,31 +116,25 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                  FROM dbo.EquipmentReservationItems
                                  WHERE ReservationID = @ReservationID";
 
-                    using (SqlCommand command =
-                        new SqlCommand(itemQuery, connection))
+                    using (SqlCommand command = new SqlCommand(itemQuery, connection))
                     {
-                        command.Parameters.AddWithValue(
-                            "@ReservationID", reservationID);
+                        command.Parameters.AddWithValue("@ReservationID", reservationID);
 
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
                             {
-                                int equipmentID =
-                                    Convert.ToInt32(reader["EquipmentID"]);
+                                int equipmentID = Convert.ToInt32(reader["EquipmentID"]);
 
-                                int quantity =
-                                    Convert.ToInt32(reader["Quantity"]);
+                                int quantity = Convert.ToInt32(reader["Quantity"]);
 
                                 foreach (DataGridViewRow row in dgvEquipment.Rows)
                                 {
-                                    int rowEquipmentID = Convert.ToInt32(
-                                        row.Cells["colEquipmentID"].Value);
+                                    int rowEquipmentID = Convert.ToInt32(row.Cells["colEquipmentID"].Value);
 
                                     if (rowEquipmentID == equipmentID)
                                     {
-                                        row.Cells["colRequestedQuantity"].Value =
-                                            quantity;
+                                        row.Cells["colRequestedQuantity"].Value = quantity;
                                     }
                                 }
                             }
@@ -162,8 +146,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             {
                 btnSubmit.Enabled = false;
 
-                MessageBox.Show(
-                    "Unable to load reservation: " + ex.Message);
+                MessageBox.Show("Unable to load reservation: " + ex.Message);
             }
         }
 
@@ -188,14 +171,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         {
                             if (reader.Read())
                             {
-                                txtFullName.Text =
-                                    reader["FullName"].ToString();
+                                txtFullName.Text = reader["FullName"].ToString();
 
-                                txtAddress.Text =
-                                    reader["Address"].ToString();
+                                txtAddress.Text = reader["Address"].ToString();
 
-                                txtContactNumber.Text =
-                                    reader["ContactNumber"].ToString();
+                                txtContactNumber.Text = reader["ContactNumber"].ToString();
                             }
                         }
                     }
@@ -203,8 +183,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Unable to load resident information: "
-                                + ex.Message);
+                MessageBox.Show("Unable to load resident information: " + ex.Message);
             }
         }
 
@@ -228,8 +207,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 ON i.ReservationID = r.ReservationID
                 WHERE r.Status IN ('Approved', 'Borrowed')";
 
-                    using (SqlDataAdapter adapter =
-                        new SqlDataAdapter(reservationQuery, connection))
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(reservationQuery, connection))
                     {
                         adapter.Fill(reservations);
                     }
@@ -246,30 +224,21 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         {
                             while (reader.Read())
                             {
-                                int equipmentID =
-                                    Convert.ToInt32(reader["EquipmentID"]);
+                                int equipmentID = Convert.ToInt32(reader["EquipmentID"]);
 
-                                int totalQuantity =
-                                    Convert.ToInt32(reader["TotalQuantity"]);
+                                int totalQuantity = Convert.ToInt32(reader["TotalQuantity"]);
 
-                                int availableQuantity = GetAvailableQuantity(
-                                    reservations, equipmentID, totalQuantity);
+                                int availableQuantity = GetAvailableQuantity(reservations, equipmentID, totalQuantity);
 
                                 int index = dgvEquipment.Rows.Add();
 
-                                dgvEquipment.Rows[index]
-                                    .Cells["colEquipmentID"].Value = equipmentID;
+                                dgvEquipment.Rows[index].Cells["colEquipmentID"].Value = equipmentID;
 
-                                dgvEquipment.Rows[index]
-                                    .Cells["colEquipmentName"].Value =
-                                    reader["EquipmentName"];
+                                dgvEquipment.Rows[index].Cells["colEquipmentName"].Value = reader["EquipmentName"];
 
-                                dgvEquipment.Rows[index]
-                                    .Cells["colAvailableQuantity"].Value =
-                                    availableQuantity;
+                                dgvEquipment.Rows[index].Cells["colAvailableQuantity"].Value = availableQuantity;
 
-                                dgvEquipment.Rows[index]
-                                    .Cells["colRequestedQuantity"].Value = 0;
+                                dgvEquipment.Rows[index].Cells["colRequestedQuantity"].Value = 0;
                             }
                         }
                     }
@@ -299,27 +268,23 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 {
                     if (Convert.ToInt32(row["EquipmentID"]) == equipmentID)
                     {
-                        DateTime startDate =
-                            Convert.ToDateTime(row["EventDate"]).Date;
+                        DateTime startDate = Convert.ToDateTime(row["EventDate"]).Date;
 
                         DateTime endDate = startDate;
 
                         if (row["ReturnDate"] != DBNull.Value)
                         {
-                            endDate =
-                                Convert.ToDateTime(row["ReturnDate"]).Date;
+                            endDate = Convert.ToDateTime(row["ReturnDate"]).Date;
                         }
 
-                        if (row["Status"].ToString() == "Borrowed"
-                            && endDate < DateTime.Today)
+                        if (row["Status"].ToString() == "Borrowed" && endDate < DateTime.Today)
                         {
                             endDate = returnDate;
                         }
 
                         if (date >= startDate && date <= endDate)
                         {
-                            reservedQuantity +=
-                                Convert.ToInt32(row["Quantity"]);
+                            reservedQuantity += Convert.ToInt32(row["Quantity"]);
                         }
                     }
                 }
@@ -396,8 +361,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             foreach (DataGridViewRow row in dgvEquipment.Rows)
             {
-                string input = Convert.ToString(
-                    row.Cells["colRequestedQuantity"].Value);
+                string input = Convert.ToString(row.Cells["colRequestedQuantity"].Value);
 
                 int requestedQuantity = 0;
 
@@ -410,8 +374,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     }
                 }
 
-                int availableQuantity = Convert.ToInt32(
-                    row.Cells["colAvailableQuantity"].Value);
+                int availableQuantity = Convert.ToInt32(row.Cells["colAvailableQuantity"].Value);
 
                 if (requestedQuantity < 0)
                 {
@@ -441,8 +404,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             return true;
         }
-        private bool CheckAvailability(
-    SqlConnection connection, SqlTransaction transaction)
+        private bool CheckAvailability(SqlConnection connection, SqlTransaction transaction)
         {
             DataTable reservations = new DataTable();
 
@@ -454,8 +416,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         ON i.ReservationID = r.ReservationID
         WHERE r.Status IN ('Approved', 'Borrowed')";
 
-            using (SqlCommand command =
-                new SqlCommand(query, connection, transaction))
+            using (SqlCommand command = new SqlCommand(query, connection, transaction))
             {
                 using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                 {
@@ -465,23 +426,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             foreach (DataGridViewRow row in dgvEquipment.Rows)
             {
-                int quantity = Convert.ToInt32(
-                    row.Cells["colRequestedQuantity"].Value);
+                int quantity = Convert.ToInt32(row.Cells["colRequestedQuantity"].Value);
 
                 if (quantity > 0)
                 {
-                    int equipmentID = Convert.ToInt32(
-                        row.Cells["colEquipmentID"].Value);
+                    int equipmentID = Convert.ToInt32(row.Cells["colEquipmentID"].Value);
 
                     string equipmentQuery = @"SELECT TotalQuantity
                                       FROM dbo.Equipment
                                       WHERE EquipmentID = @EquipmentID";
 
-                    using (SqlCommand command =
-                        new SqlCommand(equipmentQuery, connection, transaction))
+                    using (SqlCommand command = new SqlCommand(equipmentQuery, connection, transaction))
                     {
-                        command.Parameters.AddWithValue(
-                            "@EquipmentID", equipmentID);
+                        command.Parameters.AddWithValue("@EquipmentID", equipmentID);
 
                         object result = command.ExecuteScalar();
 
@@ -492,8 +449,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                         int totalQuantity = Convert.ToInt32(result);
 
-                        int availableQuantity = GetAvailableQuantity(
-                            reservations, equipmentID, totalQuantity);
+                        int availableQuantity = GetAvailableQuantity(reservations, equipmentID, totalQuantity);
 
                         if (quantity > availableQuantity)
                         {
@@ -510,21 +466,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         {
             try
             {
-                using (SqlConnection connection =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
-                    using (SqlTransaction transaction =
-                        connection.BeginTransaction())
+                    using (SqlTransaction transaction = connection.BeginTransaction())
                     {
                         // Check equipment availability
                         if (!CheckAvailability(connection, transaction))
                         {
                             transaction.Rollback();
 
-                            MessageBox.Show(
-                                "Equipment availability has changed. Please select your quantities again.");
+                            MessageBox.Show("Equipment availability has changed. Please select your quantities again.");
 
                             LoadEquipment();
                             return;
@@ -546,32 +499,23 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     AND ResidentID = @ResidentID
                     AND Status = 'Pending'";
 
-                        using (SqlCommand command =
-                            new SqlCommand(query, connection, transaction))
+                        using (SqlCommand command = new SqlCommand(query, connection, transaction))
                         {
-                            command.Parameters.AddWithValue(
-                                "@EventName", txtEventName.Text.Trim());
+                            command.Parameters.AddWithValue("@EventName", txtEventName.Text.Trim());
 
-                            command.Parameters.AddWithValue(
-                                "@EventLocation", txtEventLocation.Text.Trim());
+                            command.Parameters.AddWithValue("@EventLocation", txtEventLocation.Text.Trim());
 
-                            command.Parameters.AddWithValue(
-                                "@EventDate", dtpBorrowingDate.Value.Date);
+                            command.Parameters.AddWithValue("@EventDate", dtpBorrowingDate.Value.Date);
 
-                            command.Parameters.AddWithValue(
-                                "@ReturnDate", dtpReturnDate.Value.Date);
+                            command.Parameters.AddWithValue("@ReturnDate", dtpReturnDate.Value.Date);
 
-                            command.Parameters.AddWithValue(
-                                "@Purpose", txtEventName.Text.Trim());
+                            command.Parameters.AddWithValue("@Purpose", txtEventName.Text.Trim());
 
-                            command.Parameters.AddWithValue(
-                                "@AdditionalRemarks", txtRemarks.Text.Trim());
+                            command.Parameters.AddWithValue("@AdditionalRemarks", txtRemarks.Text.Trim());
 
-                            command.Parameters.AddWithValue(
-                                "@ReferenceID", editReferenceID);
+                            command.Parameters.AddWithValue("@ReferenceID", editReferenceID);
 
-                            command.Parameters.AddWithValue(
-                                "@ResidentID", Convert.ToInt32(residentID));
+                            command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
 
                             object result = command.ExecuteScalar();
 
@@ -579,8 +523,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             {
                                 transaction.Rollback();
 
-                                MessageBox.Show(
-                                    "Only pending reservations can be edited.");
+                                MessageBox.Show("Only pending reservations can be edited.");
 
                                 return;
                             }
@@ -593,11 +536,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     DELETE FROM dbo.EquipmentReservationItems
                     WHERE ReservationID = @ReservationID";
 
-                        using (SqlCommand command =
-                            new SqlCommand(deleteQuery, connection, transaction))
+                        using (SqlCommand command = new SqlCommand(deleteQuery, connection, transaction))
                         {
-                            command.Parameters.AddWithValue(
-                                "@ReservationID", reservationID);
+                            command.Parameters.AddWithValue("@ReservationID", reservationID);
 
                             command.ExecuteNonQuery();
                         }
@@ -605,11 +546,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         // Save updated equipment selections
                         foreach (DataGridViewRow row in dgvEquipment.Rows)
                         {
-                            int equipmentID = Convert.ToInt32(
-                                row.Cells["colEquipmentID"].Value);
+                            int equipmentID = Convert.ToInt32(row.Cells["colEquipmentID"].Value);
 
-                            int quantity = Convert.ToInt32(
-                                row.Cells["colRequestedQuantity"].Value);
+                            int quantity = Convert.ToInt32(row.Cells["colRequestedQuantity"].Value);
 
                             if (quantity > 0)
                             {
@@ -619,17 +558,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             VALUES
                             (@ReservationID, @EquipmentID, @Quantity)";
 
-                                using (SqlCommand command =
-                                    new SqlCommand(itemQuery, connection, transaction))
+                                using (SqlCommand command = new SqlCommand(itemQuery, connection, transaction))
                                 {
-                                    command.Parameters.AddWithValue(
-                                        "@ReservationID", reservationID);
+                                    command.Parameters.AddWithValue("@ReservationID", reservationID);
 
-                                    command.Parameters.AddWithValue(
-                                        "@EquipmentID", equipmentID);
+                                    command.Parameters.AddWithValue("@EquipmentID", equipmentID);
 
-                                    command.Parameters.AddWithValue(
-                                        "@Quantity", quantity);
+                                    command.Parameters.AddWithValue("@Quantity", quantity);
 
                                     command.ExecuteNonQuery();
                                 }
@@ -646,8 +581,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to update reservation: " + ex.Message);
+                MessageBox.Show("Unable to update reservation: " + ex.Message);
             }
         }
         private void dtpBorrowingDate_ValueChanged(object sender, EventArgs e)
@@ -666,8 +600,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             if (mainForm != null)
             {
-                mainForm.ShowResidentDashboardContent(
-                    new ResidentHomeContentControl(residentID));
+                mainForm.ShowResidentDashboardContent(new ResidentHomeContentControl(residentID));
             }
         }
 
@@ -698,13 +631,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             try
             {
-                using (SqlConnection connection =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
-                    using (SqlTransaction transaction =
-                        connection.BeginTransaction())
+                    using (SqlTransaction transaction = connection.BeginTransaction())
                     {
                         // Check resident profile
                         string residentQuery = @"SELECT COUNT(*)
@@ -712,11 +643,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     WHERE ResidentID = @ResidentID
                     AND IsProfileComplete = 1";
 
-                        using (SqlCommand command =
-                            new SqlCommand(residentQuery, connection, transaction))
+                        using (SqlCommand command = new SqlCommand(residentQuery, connection, transaction))
                         {
-                            command.Parameters.AddWithValue(
-                                "@ResidentID", Convert.ToInt32(residentID));
+                            command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
 
                             if (Convert.ToInt32(command.ExecuteScalar()) == 0)
                             {
@@ -732,8 +661,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         {
                             transaction.Rollback();
 
-                            MessageBox.Show(
-                                "Equipment availability has changed. Please select your quantities again.");
+                            MessageBox.Show("Equipment availability has changed. Please select your quantities again.");
 
                             LoadEquipment();
                             return;
@@ -767,32 +695,23 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         'Pending'
                     )";
 
-                        using (SqlCommand command =
-                            new SqlCommand(query, connection, transaction))
+                        using (SqlCommand command = new SqlCommand(query, connection, transaction))
                         {
-                            command.Parameters.AddWithValue(
-                                "@ResidentID", Convert.ToInt32(residentID));
+                            command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
 
-                            command.Parameters.AddWithValue(
-                                "@EventName", txtEventName.Text.Trim());
+                            command.Parameters.AddWithValue("@EventName", txtEventName.Text.Trim());
 
-                            command.Parameters.AddWithValue(
-                                "@EventLocation", txtEventLocation.Text.Trim());
+                            command.Parameters.AddWithValue("@EventLocation", txtEventLocation.Text.Trim());
 
-                            command.Parameters.AddWithValue(
-                                "@EventDate", dtpBorrowingDate.Value.Date);
+                            command.Parameters.AddWithValue("@EventDate", dtpBorrowingDate.Value.Date);
 
-                            command.Parameters.AddWithValue(
-                                "@ReturnDate", dtpReturnDate.Value.Date);
+                            command.Parameters.AddWithValue("@ReturnDate", dtpReturnDate.Value.Date);
 
-                            command.Parameters.AddWithValue(
-                                "@Purpose", txtEventName.Text.Trim());
+                            command.Parameters.AddWithValue("@Purpose", txtEventName.Text.Trim());
 
-                            command.Parameters.AddWithValue(
-                                "@AdditionalRemarks", txtRemarks.Text.Trim());
+                            command.Parameters.AddWithValue("@AdditionalRemarks", txtRemarks.Text.Trim());
 
-                            reservationID =
-                                Convert.ToInt32(command.ExecuteScalar());
+                            reservationID = Convert.ToInt32(command.ExecuteScalar());
                         }
 
                         // Generate reference ID
@@ -803,14 +722,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     SET ReferenceID = @ReferenceID
                     WHERE ReservationID = @ReservationID";
 
-                        using (SqlCommand command =
-                            new SqlCommand(referenceQuery, connection, transaction))
+                        using (SqlCommand command = new SqlCommand(referenceQuery, connection, transaction))
                         {
-                            command.Parameters.AddWithValue(
-                                "@ReferenceID", referenceID);
+                            command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
-                            command.Parameters.AddWithValue(
-                                "@ReservationID", reservationID);
+                            command.Parameters.AddWithValue("@ReservationID", reservationID);
 
                             command.ExecuteNonQuery();
                         }
@@ -818,11 +734,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         // Save selected equipment
                         foreach (DataGridViewRow row in dgvEquipment.Rows)
                         {
-                            int equipmentID = Convert.ToInt32(
-                                row.Cells["colEquipmentID"].Value);
+                            int equipmentID = Convert.ToInt32(row.Cells["colEquipmentID"].Value);
 
-                            int quantity = Convert.ToInt32(
-                                row.Cells["colRequestedQuantity"].Value);
+                            int quantity = Convert.ToInt32(row.Cells["colRequestedQuantity"].Value);
 
                             if (quantity > 0)
                             {
@@ -840,17 +754,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 @Quantity
                             )";
 
-                                using (SqlCommand command =
-                                    new SqlCommand(itemQuery, connection, transaction))
+                                using (SqlCommand command = new SqlCommand(itemQuery, connection, transaction))
                                 {
-                                    command.Parameters.AddWithValue(
-                                        "@ReservationID", reservationID);
+                                    command.Parameters.AddWithValue("@ReservationID", reservationID);
 
-                                    command.Parameters.AddWithValue(
-                                        "@EquipmentID", equipmentID);
+                                    command.Parameters.AddWithValue("@EquipmentID", equipmentID);
 
-                                    command.Parameters.AddWithValue(
-                                        "@Quantity", quantity);
+                                    command.Parameters.AddWithValue("@Quantity", quantity);
 
                                     command.ExecuteNonQuery();
                                 }
@@ -874,11 +784,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         'Pending'
                     )";
 
-                        using (SqlCommand command =
-                            new SqlCommand(trackingQuery, connection, transaction))
+                        using (SqlCommand command = new SqlCommand(trackingQuery, connection, transaction))
                         {
-                            command.Parameters.AddWithValue(
-                                "@ReferenceID", referenceID);
+                            command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
                             command.ExecuteNonQuery();
                         }
@@ -893,9 +801,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return;
             }
 
-            MessageBox.Show(
-                "Reservation submitted successfully!\nReference ID: "
-                + referenceID);
+            MessageBox.Show("Reservation submitted successfully!\nReference ID: " + referenceID);
 
             txtEventName.Clear();
             txtEventLocation.Clear();
@@ -903,5 +809,5 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             LoadEquipment();
         }
-    }  
+    }
 }

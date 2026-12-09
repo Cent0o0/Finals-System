@@ -31,17 +31,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             DateSubmitted.ReadOnly = true;
             Status.ReadOnly = true;
 
-            dgvAllActivities.CurrentCellDirtyStateChanged +=
-                dgvAllActivities_CurrentCellDirtyStateChanged;
+            dgvAllActivities.CurrentCellDirtyStateChanged += dgvAllActivities_CurrentCellDirtyStateChanged;
 
-            dgvAllActivities.CellValueChanged +=
-                dgvAllActivities_CellValueChanged;
+            dgvAllActivities.CellValueChanged += dgvAllActivities_CellValueChanged;
 
-            dgvAllActivities.CellContentClick +=
-                dgvAllActivities_CellContentClick;
+            dgvAllActivities.CellContentClick += dgvAllActivities_CellContentClick;
 
-            txtSearchActivities.TextChanged +=
-                txtSearchActivities_TextChanged;
+            txtSearchActivities.TextChanged += txtSearchActivities_TextChanged;
 
             LoadAllActivities();
         }
@@ -53,8 +49,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
             try
             {
-                using (SqlConnection connection =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
@@ -82,22 +77,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                         ORDER BY DateSubmitted DESC";
 
-                    using (SqlCommand command =
-                        new SqlCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue(
-                            "@Search", "%" + searchTerm + "%");
+                        command.Parameters.AddWithValue("@Search", "%" + searchTerm + "%");
 
-                        command.Parameters.AddWithValue(
-                            "@IsArchived", chkShowArchived.Checked);
+                        command.Parameters.AddWithValue("@IsArchived", chkShowArchived.Checked);
 
-                        command.Parameters.AddWithValue(
-                            "@Filter", currentFilter);
+                        command.Parameters.AddWithValue("@Filter", currentFilter);
 
                         DataTable dt = new DataTable();
 
-                        using (SqlDataAdapter adapter =
-                            new SqlDataAdapter(command))
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                         {
                             adapter.Fill(dt);
                         }
@@ -106,8 +96,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                         ConfigureArchiveButtons();
 
-                        lblNoActivitiesFound.Visible =
-                            dt.Rows.Count == 0;
+                        lblNoActivitiesFound.Visible = dt.Rows.Count == 0;
 
                         lblNoActivitiesFound.BringToFront();
                     }
@@ -115,8 +104,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to load activities: " + ex.Message);
+                MessageBox.Show("Unable to load activities: " + ex.Message);
             }
             finally
             {
@@ -125,8 +113,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         }
 
         // GET AVAILABLE ACTIONS
-        private string[] GetAvailableActions(
-            string referenceID, string status)
+        private string[] GetAvailableActions(string referenceID, string status)
         {
             if (referenceID.StartsWith("CRT-"))
             {
@@ -177,8 +164,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         {
             foreach (DataGridViewRow row in dgvAllActivities.Rows)
             {
-                string status =
-                    Convert.ToString(row.Cells["Status"].Value);
+                string status = Convert.ToString(row.Cells["Status"].Value);
 
                 if (chkShowArchived.Checked)
                 {
@@ -206,34 +192,28 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         }
 
         // SEARCH ACTIVITIES
-        private void txtSearchActivities_TextChanged(
-            object sender, EventArgs e)
+        private void txtSearchActivities_TextChanged(object sender, EventArgs e)
         {
             LoadAllActivities(txtSearchActivities.Text.Trim());
         }
 
         // SHOW ARCHIVED ACTIVITIES
-        private void chkShowArchived_CheckedChanged(
-            object sender, EventArgs e)
+        private void chkShowArchived_CheckedChanged(object sender, EventArgs e)
         {
             LoadAllActivities(txtSearchActivities.Text.Trim());
         }
 
         // COMMIT COMBOBOX CHANGES
-        private void dgvAllActivities_CurrentCellDirtyStateChanged(
-            object sender, EventArgs e)
+        private void dgvAllActivities_CurrentCellDirtyStateChanged(object sender, EventArgs e)
         {
-            if (dgvAllActivities.IsCurrentCellDirty &&
-                dgvAllActivities.CurrentCell is DataGridViewComboBoxCell)
+            if (dgvAllActivities.IsCurrentCellDirty && dgvAllActivities.CurrentCell is DataGridViewComboBoxCell)
             {
-                dgvAllActivities.CommitEdit(
-                    DataGridViewDataErrorContexts.Commit);
+                dgvAllActivities.CommitEdit(DataGridViewDataErrorContexts.Commit);
             }
         }
 
         // HANDLE SELECTED ACTION
-        private void dgvAllActivities_CellValueChanged(
-            object sender, DataGridViewCellEventArgs e)
+        private void dgvAllActivities_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
             if (isLoadingActivities || isProcessingAction)
             {
@@ -245,8 +225,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 return;
             }
 
-            if (dgvAllActivities.Columns[e.ColumnIndex].Name
-                != "cmbAction")
+            if (dgvAllActivities.Columns[e.ColumnIndex].Name != "cmbAction")
             {
                 return;
             }
@@ -256,20 +235,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 return;
             }
 
-            DataGridViewRow row =
-                dgvAllActivities.Rows[e.RowIndex];
+            DataGridViewRow row = dgvAllActivities.Rows[e.RowIndex];
 
-            string referenceID =
-                Convert.ToString(row.Cells["ReferenceID"].Value);
+            string referenceID = Convert.ToString(row.Cells["ReferenceID"].Value);
 
-            string currentStatus =
-                Convert.ToString(row.Cells["Status"].Value);
+            string currentStatus = Convert.ToString(row.Cells["Status"].Value);
 
-            string selectedAction =
-                Convert.ToString(row.Cells["cmbAction"].Value);
+            string selectedAction = Convert.ToString(row.Cells["cmbAction"].Value);
 
-            if (string.IsNullOrEmpty(referenceID) ||
-                string.IsNullOrEmpty(selectedAction))
+            if (string.IsNullOrEmpty(referenceID) || string.IsNullOrEmpty(selectedAction))
             {
                 return;
             }
@@ -278,18 +252,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
             BeginInvoke(new Action(() =>
             {
-                ProcessAction(
-                    referenceID,
-                    currentStatus,
-                    selectedAction);
+                ProcessAction(referenceID, currentStatus, selectedAction);
             }));
         }
 
         // PROCESS REQUEST ACTION
-        private void ProcessAction(
-            string referenceID,
-            string currentStatus,
-            string selectedAction)
+        private void ProcessAction(string referenceID, string currentStatus, string selectedAction)
         {
             try
             {
@@ -297,8 +265,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 bool validAction = false;
 
-                foreach (string action in GetAvailableActions(
-                    referenceID, currentStatus))
+                foreach (string action in GetAvailableActions(referenceID, currentStatus))
                 {
                     if (action == selectedAction)
                     {
@@ -316,7 +283,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 // Equipment processing will be implemented next
                 if (referenceID.StartsWith("RSV-"))
                 {
-                    ProcessEquipmentAction( referenceID, currentStatus, selectedAction);
+                    ProcessEquipmentAction(referenceID, currentStatus, selectedAction);
 
                     return;
                 }
@@ -361,8 +328,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     return;
                 }
 
-                UpdateRequestStatus(
-                    referenceID, currentStatus, newStatus);
+                UpdateRequestStatus(referenceID, currentStatus, newStatus);
 
                 MessageBox.Show(
                     "Request status updated successfully.",
@@ -372,8 +338,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to update request: " + ex.Message);
+                MessageBox.Show("Unable to update request: " + ex.Message);
             }
             finally
             {
@@ -382,30 +347,23 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 isProcessingAction = false;
             }
         }
-        private void ProcessEquipmentAction(
-    string referenceID,
-    string currentStatus,
-    string selectedAction)
+        private void ProcessEquipmentAction(string referenceID, string currentStatus, string selectedAction)
         {
             string newStatus = "";
 
-            if (selectedAction == "Approve" &&
-                currentStatus == "Pending")
+            if (selectedAction == "Approve" && currentStatus == "Pending")
             {
                 newStatus = "Approved";
             }
-            else if (selectedAction == "Reject" &&
-                     currentStatus == "Pending")
+            else if (selectedAction == "Reject" && currentStatus == "Pending")
             {
                 newStatus = "Rejected";
             }
-            else if (selectedAction == "Release" &&
-                     currentStatus == "Approved")
+            else if (selectedAction == "Release" && currentStatus == "Approved")
             {
                 newStatus = "Borrowed";
             }
-            else if (selectedAction == "Return" &&
-                     currentStatus == "Borrowed")
+            else if (selectedAction == "Return" && currentStatus == "Borrowed")
             {
                 newStatus = "Returned";
             }
@@ -426,21 +384,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 return;
             }
 
-            using (SqlConnection connection =
-                DatabaseConnection.GetConnection())
+            using (SqlConnection connection = DatabaseConnection.GetConnection())
             {
                 connection.Open();
 
-                using (SqlTransaction transaction =
-                    connection.BeginTransaction(IsolationLevel.Serializable))
+                using (SqlTransaction transaction = connection.BeginTransaction(IsolationLevel.Serializable))
                 {
                     // Prevent simultaneous inventory changes
                     string lockQuery = @"
                 SELECT COUNT(*)
                 FROM dbo.Equipment WITH (TABLOCKX, HOLDLOCK)";
 
-                    using (SqlCommand command =
-                        new SqlCommand(lockQuery, connection, transaction))
+                    using (SqlCommand command = new SqlCommand(lockQuery, connection, transaction))
                     {
                         command.ExecuteScalar();
                     }
@@ -458,29 +413,22 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 WHERE ReferenceID = @ReferenceID
                 AND Status = @CurrentStatus";
 
-                    using (SqlCommand command =
-                        new SqlCommand(query, connection, transaction))
+                    using (SqlCommand command = new SqlCommand(query, connection, transaction))
                     {
-                        command.Parameters.AddWithValue(
-                            "@ReferenceID", referenceID);
+                        command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
-                        command.Parameters.AddWithValue(
-                            "@CurrentStatus", currentStatus);
+                        command.Parameters.AddWithValue("@CurrentStatus", currentStatus);
 
-                        using (SqlDataReader reader =
-                            command.ExecuteReader())
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
                             if (!reader.Read())
                             {
-                                throw new Exception(
-                                    "Reservation status has already changed.");
+                                throw new Exception("Reservation status has already changed.");
                             }
 
-                            reservationID =
-                                Convert.ToInt32(reader["ReservationID"]);
+                            reservationID = Convert.ToInt32(reader["ReservationID"]);
 
-                            borrowingDate =
-                                Convert.ToDateTime(reader["EventDate"]).Date;
+                            borrowingDate = Convert.ToDateTime(reader["EventDate"]).Date;
 
                             returnDate =
                                 reader["ReturnDate"] == DBNull.Value
@@ -494,16 +442,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     {
                         if (borrowingDate < today)
                         {
-                            throw new Exception(
-                                "The borrowing date has already passed.");
+                            throw new Exception("The borrowing date has already passed.");
                         }
 
-                        CheckEquipmentApproval(
-                            connection,
-                            transaction,
-                            reservationID,
-                            borrowingDate,
-                            returnDate);
+                        CheckEquipmentApproval(connection, transaction, reservationID, borrowingDate, returnDate);
                     }
 
                     // RELEASE EQUIPMENT
@@ -511,25 +453,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     {
                         if (today < borrowingDate || today > returnDate)
                         {
-                            throw new Exception(
-                                "Equipment can only be released within the reserved dates.");
+                            throw new Exception("Equipment can only be released within the reserved dates.");
                         }
 
-                        UpdateEquipmentStock(
-                            connection,
-                            transaction,
-                            reservationID,
-                            false);
+                        UpdateEquipmentStock(connection, transaction, reservationID, false);
                     }
 
                     // RETURN EQUIPMENT
                     else if (selectedAction == "Return")
                     {
-                        UpdateEquipmentStock(
-                            connection,
-                            transaction,
-                            reservationID,
-                            true);
+                        UpdateEquipmentStock(connection, transaction, reservationID, true);
                     }
 
                     // UPDATE RESERVATION STATUS
@@ -545,25 +478,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 WHERE ReservationID = @ReservationID
                 AND Status = @CurrentStatus";
 
-                    using (SqlCommand command =
-                        new SqlCommand(updateQuery, connection, transaction))
+                    using (SqlCommand command = new SqlCommand(updateQuery, connection, transaction))
                     {
-                        command.Parameters.AddWithValue(
-                            "@NewStatus", newStatus);
+                        command.Parameters.AddWithValue("@NewStatus", newStatus);
 
-                        command.Parameters.AddWithValue(
-                            "@Today", today);
+                        command.Parameters.AddWithValue("@Today", today);
 
-                        command.Parameters.AddWithValue(
-                            "@ReservationID", reservationID);
+                        command.Parameters.AddWithValue("@ReservationID", reservationID);
 
-                        command.Parameters.AddWithValue(
-                            "@CurrentStatus", currentStatus);
+                        command.Parameters.AddWithValue("@CurrentStatus", currentStatus);
 
                         if (command.ExecuteNonQuery() != 1)
                         {
-                            throw new Exception(
-                                "Unable to update reservation status.");
+                            throw new Exception("Unable to update reservation status.");
                         }
                     }
 
@@ -575,22 +502,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 AND Status = @CurrentStatus
                 AND IsArchived = 0";
 
-                    using (SqlCommand command =
-                        new SqlCommand(trackingQuery, connection, transaction))
+                    using (SqlCommand command = new SqlCommand(trackingQuery, connection, transaction))
                     {
-                        command.Parameters.AddWithValue(
-                            "@NewStatus", newStatus);
+                        command.Parameters.AddWithValue("@NewStatus", newStatus);
 
-                        command.Parameters.AddWithValue(
-                            "@ReferenceID", referenceID);
+                        command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
-                        command.Parameters.AddWithValue(
-                            "@CurrentStatus", currentStatus);
+                        command.Parameters.AddWithValue("@CurrentStatus", currentStatus);
 
                         if (command.ExecuteNonQuery() != 1)
                         {
-                            throw new Exception(
-                                "Unable to update request tracking.");
+                            throw new Exception("Unable to update request tracking.");
                         }
                     }
 
@@ -598,13 +520,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 }
             }
 
-            MessageBox.Show(
-                "Reservation successfully updated to " + newStatus + ".");
+            MessageBox.Show("Reservation successfully updated to " + newStatus + ".");
         }
-        private DataTable GetReservedEquipment(
-    SqlConnection connection,
-    SqlTransaction transaction,
-    int reservationID)
+        private DataTable GetReservedEquipment(SqlConnection connection, SqlTransaction transaction, int reservationID)
         {
             DataTable equipment = new DataTable();
 
@@ -621,14 +539,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
         WHERE I.ReservationID = @ReservationID";
 
-            using (SqlCommand command =
-                new SqlCommand(query, connection, transaction))
+            using (SqlCommand command = new SqlCommand(query, connection, transaction))
             {
-                command.Parameters.AddWithValue(
-                    "@ReservationID", reservationID);
+                command.Parameters.AddWithValue("@ReservationID", reservationID);
 
-                using (SqlDataAdapter adapter =
-                    new SqlDataAdapter(command))
+                using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                 {
                     adapter.Fill(equipment);
                 }
@@ -636,8 +551,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
             if (equipment.Rows.Count == 0)
             {
-                throw new Exception(
-                    "No equipment items found in this reservation.");
+                throw new Exception("No equipment items found in this reservation.");
             }
 
             return equipment;
@@ -654,8 +568,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 throw new Exception("Invalid reservation dates.");
             }
 
-            DataTable requestedItems = GetReservedEquipment(
-                connection, transaction, reservationID);
+            DataTable requestedItems = GetReservedEquipment(connection, transaction, reservationID);
 
             DataTable existingReservations = new DataTable();
 
@@ -674,14 +587,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         WHERE R.Status IN ('Approved', 'Borrowed')
         AND R.ReservationID != @ReservationID";
 
-            using (SqlCommand command =
-                new SqlCommand(query, connection, transaction))
+            using (SqlCommand command = new SqlCommand(query, connection, transaction))
             {
-                command.Parameters.AddWithValue(
-                    "@ReservationID", reservationID);
+                command.Parameters.AddWithValue("@ReservationID", reservationID);
 
-                using (SqlDataAdapter adapter =
-                    new SqlDataAdapter(command))
+                using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                 {
                     adapter.Fill(existingReservations);
                 }
@@ -689,17 +599,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
             foreach (DataRow item in requestedItems.Rows)
             {
-                int equipmentID =
-                    Convert.ToInt32(item["EquipmentID"]);
+                int equipmentID = Convert.ToInt32(item["EquipmentID"]);
 
-                int requestedQuantity =
-                    Convert.ToInt32(item["Quantity"]);
+                int requestedQuantity = Convert.ToInt32(item["Quantity"]);
 
-                int totalQuantity =
-                    Convert.ToInt32(item["TotalQuantity"]);
+                int totalQuantity = Convert.ToInt32(item["TotalQuantity"]);
 
-                string equipmentName =
-                    item["EquipmentName"].ToString();
+                string equipmentName = item["EquipmentName"].ToString();
 
                 DateTime date = borrowingDate.Date;
 
@@ -709,15 +615,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                     foreach (DataRow reservation in existingReservations.Rows)
                     {
-                        if (Convert.ToInt32(
-                            reservation["EquipmentID"]) != equipmentID)
+                        if (Convert.ToInt32(reservation["EquipmentID"]) != equipmentID)
                         {
                             continue;
                         }
 
-                        DateTime existingStart =
-                            Convert.ToDateTime(
-                                reservation["EventDate"]).Date;
+                        DateTime existingStart = Convert.ToDateTime(reservation["EventDate"]).Date;
 
                         DateTime existingEnd =
                             reservation["ReturnDate"] == DBNull.Value
@@ -725,21 +628,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                             : Convert.ToDateTime(
                                 reservation["ReturnDate"]).Date;
 
-                        string status =
-                            reservation["Status"].ToString();
+                        string status = reservation["Status"].ToString();
 
                         // Overdue equipment is still unavailable
-                        if (status == "Borrowed" &&
-                            existingEnd < DateTime.Today)
+                        if (status == "Borrowed" && existingEnd < DateTime.Today)
                         {
                             existingEnd = returnDate.Date;
                         }
 
-                        if (date >= existingStart &&
-                            date <= existingEnd)
+                        if (date >= existingStart && date <= existingEnd)
                         {
-                            reservedQuantity +=
-                                Convert.ToInt32(reservation["Quantity"]);
+                            reservedQuantity += Convert.ToInt32(reservation["Quantity"]);
                         }
                     }
 
@@ -765,19 +664,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
     int reservationID,
     bool isReturning)
         {
-            DataTable equipment = GetReservedEquipment(
-                connection, transaction, reservationID);
+            DataTable equipment = GetReservedEquipment(connection, transaction, reservationID);
 
             foreach (DataRow item in equipment.Rows)
             {
-                int equipmentID =
-                    Convert.ToInt32(item["EquipmentID"]);
+                int equipmentID = Convert.ToInt32(item["EquipmentID"]);
 
-                int quantity =
-                    Convert.ToInt32(item["Quantity"]);
+                int quantity = Convert.ToInt32(item["Quantity"]);
 
-                string equipmentName =
-                    item["EquipmentName"].ToString();
+                string equipmentName = item["EquipmentName"].ToString();
 
                 int quantityChange;
 
@@ -802,14 +697,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             AND AvailableQuantity + @QuantityChange
                 <= TotalQuantity";
 
-                using (SqlCommand command =
-                    new SqlCommand(query, connection, transaction))
+                using (SqlCommand command = new SqlCommand(query, connection, transaction))
                 {
-                    command.Parameters.AddWithValue(
-                        "@QuantityChange", quantityChange);
+                    command.Parameters.AddWithValue("@QuantityChange", quantityChange);
 
-                    command.Parameters.AddWithValue(
-                        "@EquipmentID", equipmentID);
+                    command.Parameters.AddWithValue("@EquipmentID", equipmentID);
 
                     if (command.ExecuteNonQuery() != 1)
                     {
@@ -822,10 +714,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             }
         }
         // UPDATE CERTIFICATE OR COMPLAINT STATUS
-        private void UpdateRequestStatus(
-            string referenceID,
-            string currentStatus,
-            string newStatus)
+        private void UpdateRequestStatus(string referenceID, string currentStatus, string newStatus)
         {
             string tableName;
 
@@ -842,35 +731,28 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 throw new Exception("Invalid request type.");
             }
 
-            using (SqlConnection connection =
-                DatabaseConnection.GetConnection())
+            using (SqlConnection connection = DatabaseConnection.GetConnection())
             {
                 connection.Open();
 
-                using (SqlTransaction transaction =
-                    connection.BeginTransaction())
+                using (SqlTransaction transaction = connection.BeginTransaction())
                 {
                     string query = "UPDATE " + tableName + @"
                         SET Status = @NewStatus
                         WHERE ReferenceID = @ReferenceID
                         AND Status = @CurrentStatus";
 
-                    using (SqlCommand command =
-                        new SqlCommand(query, connection, transaction))
+                    using (SqlCommand command = new SqlCommand(query, connection, transaction))
                     {
-                        command.Parameters.AddWithValue(
-                            "@NewStatus", newStatus);
+                        command.Parameters.AddWithValue("@NewStatus", newStatus);
 
-                        command.Parameters.AddWithValue(
-                            "@ReferenceID", referenceID);
+                        command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
-                        command.Parameters.AddWithValue(
-                            "@CurrentStatus", currentStatus);
+                        command.Parameters.AddWithValue("@CurrentStatus", currentStatus);
 
                         if (command.ExecuteNonQuery() != 1)
                         {
-                            throw new Exception(
-                                "Request status has already changed.");
+                            throw new Exception("Request status has already changed.");
                         }
                     }
 
@@ -882,23 +764,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                         AND Status = @CurrentStatus
                         AND IsArchived = 0";
 
-                    using (SqlCommand command =
-                        new SqlCommand(
-                            trackingQuery, connection, transaction))
+                    using (SqlCommand command = new SqlCommand(trackingQuery, connection, transaction))
                     {
-                        command.Parameters.AddWithValue(
-                            "@NewStatus", newStatus);
+                        command.Parameters.AddWithValue("@NewStatus", newStatus);
 
-                        command.Parameters.AddWithValue(
-                            "@ReferenceID", referenceID);
+                        command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
-                        command.Parameters.AddWithValue(
-                            "@CurrentStatus", currentStatus);
+                        command.Parameters.AddWithValue("@CurrentStatus", currentStatus);
 
                         if (command.ExecuteNonQuery() != 1)
                         {
-                            throw new Exception(
-                                "Unable to update request tracking.");
+                            throw new Exception("Unable to update request tracking.");
                         }
                     }
 
@@ -908,8 +784,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         }
 
         // VIEW AND ARCHIVE BUTTONS
-        private void dgvAllActivities_CellContentClick(
-            object sender, DataGridViewCellEventArgs e)
+        private void dgvAllActivities_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0 ||
                 isProcessingAction)
@@ -917,17 +792,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 return;
             }
 
-            string columnName =
-                dgvAllActivities.Columns[e.ColumnIndex].Name;
+            string columnName = dgvAllActivities.Columns[e.ColumnIndex].Name;
 
-            DataGridViewRow row =
-                dgvAllActivities.Rows[e.RowIndex];
+            DataGridViewRow row = dgvAllActivities.Rows[e.RowIndex];
 
-            string referenceID =
-                Convert.ToString(row.Cells["ReferenceID"].Value);
+            string referenceID = Convert.ToString(row.Cells["ReferenceID"].Value);
 
-            string status =
-                Convert.ToString(row.Cells["Status"].Value);
+            string status = Convert.ToString(row.Cells["Status"].Value);
 
             if (string.IsNullOrEmpty(referenceID))
             {
@@ -942,8 +813,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             {
                 if (!chkShowArchived.Checked && !CanArchive(status))
                 {
-                    MessageBox.Show(
-                        "Only completed requests can be archived.");
+                    MessageBox.Show("Only completed requests can be archived.");
 
                     return;
                 }
@@ -955,8 +825,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         // VIEW REQUEST DETAILS
         private void LoadActivityDetails(string referenceID)
         {
-            using (AdminRequestDetailsForm form =
-                new AdminRequestDetailsForm(referenceID))
+            using (AdminRequestDetailsForm form = new AdminRequestDetailsForm(referenceID))
             {
                 form.ShowDialog(this);
             }
@@ -982,8 +851,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
             try
             {
-                using (SqlConnection connection =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
@@ -1010,16 +878,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                             AND IsArchived = 1";
                     }
 
-                    using (SqlCommand command =
-                        new SqlCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue(
-                            "@ReferenceID", referenceID);
+                        command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
                         if (command.ExecuteNonQuery() != 1)
                         {
-                            throw new Exception(
-                                "Unable to change archive status.");
+                            throw new Exception("Unable to change archive status.");
                         }
                     }
                 }
@@ -1033,15 +898,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to " + action.ToLower() +
-                    " request: " + ex.Message);
+                MessageBox.Show("Unable to " + action.ToLower() + " request: " + ex.Message);
             }
         }
 
         // ALL FILTER
-        private void btnAll_Click_1(
-            object sender, EventArgs e)
+        private void btnAll_Click_1(object sender, EventArgs e)
         {
             currentFilter = "All";
 
@@ -1049,8 +911,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         }
 
         // CERTIFICATE FILTER
-        private void btnCertificate_Click_1(
-            object sender, EventArgs e)
+        private void btnCertificate_Click_1(object sender, EventArgs e)
         {
             currentFilter = "Certificate";
 
@@ -1058,8 +919,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         }
 
         // EQUIPMENT FILTER
-        private void btnEquipment_Click_1(
-            object sender, EventArgs e)
+        private void btnEquipment_Click_1(object sender, EventArgs e)
         {
             currentFilter = "Equipment";
 
@@ -1067,8 +927,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         }
 
         // COMPLAINT FILTER
-        private void btnComplaint_Click_1(
-            object sender, EventArgs e)
+        private void btnComplaint_Click_1(object sender, EventArgs e)
         {
             currentFilter = "Complaint";
 
@@ -1082,6 +941,5 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 dashboard.ShowDashboardContent();
             }
         }
-
     }
 }

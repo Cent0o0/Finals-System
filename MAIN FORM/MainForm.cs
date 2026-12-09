@@ -7,7 +7,6 @@ using System.Windows.Forms;
 
 namespace Barangay_E_Service_System //TEST GITHUB //test2
 {
-
     public partial class MainForm : Form
     {
         public MainForm()
@@ -116,7 +115,6 @@ namespace Barangay_E_Service_System //TEST GITHUB //test2
 
         private void pnlContent_Paint(object sender, PaintEventArgs e)
         {
-
         }
     }
 }

@@ -26,7 +26,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         {
             residentID = resident;
         }
-        public ResidentComplaintControl(string residentID, string referenceID): this(residentID)
+        public ResidentComplaintControl(string residentID, string referenceID) : this(residentID)
         {
             editReferenceID = referenceID;
 
@@ -41,8 +41,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             if (mainForm != null)
             {
-                mainForm.ShowResidentDashboardContent(
-                    new ResidentHomeContentControl(residentID));
+                mainForm.ShowResidentDashboardContent(new ResidentHomeContentControl(residentID));
             }
         }
 
@@ -63,27 +62,21 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue(
-                            "@ReferenceID", editReferenceID);
+                        command.Parameters.AddWithValue("@ReferenceID", editReferenceID);
 
-                        command.Parameters.AddWithValue(
-                            "@ResidentID", Convert.ToInt32(residentID));
+                        command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
 
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             if (reader.Read())
                             {
-                                cmbCategory.SelectedItem =
-                                    reader["Category"].ToString();
+                                cmbCategory.SelectedItem = reader["Category"].ToString();
 
-                                txtIncidentLocation.Text =
-                                    reader["IncidentLocation"].ToString();
+                                txtIncidentLocation.Text = reader["IncidentLocation"].ToString();
 
-                                txtDescription.Text =
-                                    reader["Description"].ToString();
+                                txtDescription.Text = reader["Description"].ToString();
 
-                                DateTime incidentDate =
-                                    Convert.ToDateTime(reader["IncidentDate"]);
+                                DateTime incidentDate = Convert.ToDateTime(reader["IncidentDate"]);
 
                                 dtpIncidentDate.Value = incidentDate.Date;
                                 dtpIncidentTime.Value = incidentDate;
@@ -92,8 +85,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             {
                                 btnSubmitComplaint.Enabled = false;
 
-                                MessageBox.Show(
-                                    "Only pending complaints can be edited.");
+                                MessageBox.Show("Only pending complaints can be edited.");
                             }
                         }
                     }
@@ -103,8 +95,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             {
                 btnSubmitComplaint.Enabled = false;
 
-                MessageBox.Show(
-                    "Unable to load complaint: " + ex.Message);
+                MessageBox.Show("Unable to load complaint: " + ex.Message);
             }
         }
         private void UpdateComplaint()
@@ -126,33 +117,25 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                  AND ResidentID = @ResidentID
                                  AND Status = 'Pending'";
 
-                        using (SqlCommand command =
-                            new SqlCommand(query, connection, transaction))
+                        using (SqlCommand command = new SqlCommand(query, connection, transaction))
                         {
-                            command.Parameters.AddWithValue(
-                                "@Category", cmbCategory.Text.Trim());
+                            command.Parameters.AddWithValue("@Category", cmbCategory.Text.Trim());
 
-                            command.Parameters.AddWithValue(
-                                "@IncidentLocation", txtIncidentLocation.Text.Trim());
+                            command.Parameters.AddWithValue("@IncidentLocation", txtIncidentLocation.Text.Trim());
 
-                            command.Parameters.AddWithValue(
-                                "@Description", txtDescription.Text.Trim());
+                            command.Parameters.AddWithValue("@Description", txtDescription.Text.Trim());
 
-                            command.Parameters.AddWithValue(
-                                "@IncidentDate", GetIncidentDateTime());
+                            command.Parameters.AddWithValue("@IncidentDate", GetIncidentDateTime());
 
-                            command.Parameters.AddWithValue(
-                                "@ReferenceID", editReferenceID);
+                            command.Parameters.AddWithValue("@ReferenceID", editReferenceID);
 
-                            command.Parameters.AddWithValue(
-                                "@ResidentID", Convert.ToInt32(residentID));
+                            command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
 
                             if (command.ExecuteNonQuery() != 1)
                             {
                                 transaction.Rollback();
 
-                                MessageBox.Show(
-                                    "Only pending complaints can be edited.");
+                                MessageBox.Show("Only pending complaints can be edited.");
 
                                 return;
                             }
@@ -164,14 +147,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                          WHERE ReferenceID = @ReferenceID
                                          AND Status = 'Pending'";
 
-                        using (SqlCommand command =
-                            new SqlCommand(trackingQuery, connection, transaction))
+                        using (SqlCommand command = new SqlCommand(trackingQuery, connection, transaction))
                         {
-                            command.Parameters.AddWithValue(
-                                "@RequestType", "Complaint: " + cmbCategory.Text);
+                            command.Parameters.AddWithValue("@RequestType", "Complaint: " + cmbCategory.Text);
 
-                            command.Parameters.AddWithValue(
-                                "@ReferenceID", editReferenceID);
+                            command.Parameters.AddWithValue("@ReferenceID", editReferenceID);
 
                             if (command.ExecuteNonQuery() != 1)
                             {
@@ -192,8 +172,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to update complaint: " + ex.Message);
+                MessageBox.Show("Unable to update complaint: " + ex.Message);
             }
         }
         // COMBINE INCIDENT DATE AND TIME
@@ -240,8 +219,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             if (GetIncidentDateTime() > DateTime.Now)
             {
-                MessageBox.Show(
-                    "Incident date and time cannot be in the future.");
+                MessageBox.Show("Incident date and time cannot be in the future.");
 
                 return false;
             }
@@ -292,28 +270,22 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             try
             {
-                using (SqlConnection connection =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
-                    using (SqlTransaction transaction =
-                        connection.BeginTransaction())
+                    using (SqlTransaction transaction = connection.BeginTransaction())
                     {
                         // GENERATE REFERENCE ID
                         string referenceQuery = @"
                             SELECT NEXT VALUE FOR
                             dbo.ComplaintReferenceSequence";
 
-                        using (SqlCommand command =
-                            new SqlCommand(referenceQuery,
-                                connection, transaction))
+                        using (SqlCommand command = new SqlCommand(referenceQuery, connection, transaction))
                         {
-                            int nextNumber =
-                                Convert.ToInt32(command.ExecuteScalar());
+                            int nextNumber = Convert.ToInt32(command.ExecuteScalar());
 
-                            referenceID =
-                                "CMP-" + nextNumber.ToString("D3");
+                            referenceID = "CMP-" + nextNumber.ToString("D3");
                         }
 
                         // SAVE COMPLAINT
@@ -337,32 +309,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 @IncidentDate
                             )";
 
-                        using (SqlCommand command =
-                            new SqlCommand(query,
-                                connection, transaction))
+                        using (SqlCommand command = new SqlCommand(query, connection, transaction))
                         {
-                            command.Parameters.AddWithValue(
-                                "@ReferenceID", referenceID);
+                            command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
-                            command.Parameters.AddWithValue(
-                                "@ResidentID",
-                                Convert.ToInt32(residentID));
+                            command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
 
-                            command.Parameters.AddWithValue(
-                                "@Category",
-                                cmbCategory.Text.Trim());
+                            command.Parameters.AddWithValue("@Category", cmbCategory.Text.Trim());
 
-                            command.Parameters.AddWithValue(
-                                "@IncidentLocation",
-                                txtIncidentLocation.Text.Trim());
+                            command.Parameters.AddWithValue("@IncidentLocation", txtIncidentLocation.Text.Trim());
 
-                            command.Parameters.AddWithValue(
-                                "@Description",
-                                txtDescription.Text.Trim());
+                            command.Parameters.AddWithValue("@Description", txtDescription.Text.Trim());
 
-                            command.Parameters.AddWithValue(
-                                "@IncidentDate",
-                                GetIncidentDateTime());
+                            command.Parameters.AddWithValue("@IncidentDate", GetIncidentDateTime());
 
                             command.ExecuteNonQuery();
                         }
@@ -383,12 +342,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             FROM dbo.Complaints
                             WHERE ReferenceID = @ReferenceID";
 
-                        using (SqlCommand command =
-                            new SqlCommand(trackingQuery,
-                                connection, transaction))
+                        using (SqlCommand command = new SqlCommand(trackingQuery, connection, transaction))
                         {
-                            command.Parameters.AddWithValue(
-                                "@ReferenceID", referenceID);
+                            command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
                             command.ExecuteNonQuery();
                         }
@@ -408,8 +364,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to submit complaint: " + ex.Message);
+                MessageBox.Show("Unable to submit complaint: " + ex.Message);
             }
             finally
             {

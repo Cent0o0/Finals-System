@@ -23,16 +23,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         public ResidentHomeContentControl(string residentID) : this()
         {
-
             this.residentID = residentID;
             LoadResidentRequests(residentID);
         }
-        private void dgvRecentRequests_DataBindingComplete( object sender, DataGridViewBindingCompleteEventArgs e)
+        private void dgvRecentRequests_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
             foreach (DataGridViewRow row in dgvRecentRequests.Rows)
             {
-                string status = Convert.ToString(
-                    row.Cells["colStatus"].Value);
+                string status = Convert.ToString(row.Cells["colStatus"].Value);
 
                 if (status == "Pending")
                 {
@@ -298,24 +296,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dgvRecentRequests.AutoGenerateColumns = false;
             dgvRecentRequests.DataSource = sortedRequests.ToTable();
         }
-        private void dgvRecentRequests_CellContentClick(
-     object sender, DataGridViewCellEventArgs e)
+        private void dgvRecentRequests_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0)
             {
                 return;
             }
 
-            string columnName =
-                dgvRecentRequests.Columns[e.ColumnIndex].Name;
+            string columnName = dgvRecentRequests.Columns[e.ColumnIndex].Name;
 
-            string referenceID = Convert.ToString(
-                dgvRecentRequests.Rows[e.RowIndex]
-                .Cells["ReferenceID"].Value);
+            string referenceID = Convert.ToString(dgvRecentRequests.Rows[e.RowIndex].Cells["ReferenceID"].Value);
 
-            string status = Convert.ToString(
-                dgvRecentRequests.Rows[e.RowIndex]
-                .Cells["colStatus"].Value);
+            string status = Convert.ToString(dgvRecentRequests.Rows[e.RowIndex].Cells["colStatus"].Value);
 
             if (string.IsNullOrEmpty(referenceID))
             {
@@ -328,16 +320,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return;
             }
 
-            if (columnName != "btnEdit" &&
-                columnName != "btnCancel")
+            if (columnName != "btnEdit" && columnName != "btnCancel")
             {
                 return;
             }
 
             if (status != "Pending")
             {
-                MessageBox.Show(
-                    "Only pending requests can be edited or cancelled.");
+                MessageBox.Show("Only pending requests can be edited or cancelled.");
                 return;
             }
 
@@ -350,8 +340,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 CancelRequest(referenceID);
             }
         }
-
-
 
         private void EditRequest(string referenceID)
         {
@@ -420,7 +408,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 new CertificateOfFirstTimeJobSeekerControl(
                                     Convert.ToInt32(residentID), referenceID));
                         }
-
                     }
                 }
                 catch (Exception ex)
@@ -434,8 +421,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                 if (mainForm != null)
                 {
-                    mainForm.ShowResidentDashboardContent(
-                        new ResidentReservationControl(residentID, referenceID));
+                    mainForm.ShowResidentDashboardContent(new ResidentReservationControl(residentID, referenceID));
                 }
             }
             else if (referenceID.StartsWith("CMP-"))
@@ -444,8 +430,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                 if (mainForm != null)
                 {
-                    mainForm.ShowResidentDashboardContent(
-                        new ResidentComplaintControl(residentID, referenceID));
+                    mainForm.ShowResidentDashboardContent(new ResidentComplaintControl(residentID, referenceID));
                 }
             }
         }
@@ -571,8 +556,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     return;
                 }
 
-                using (SqlConnection connection =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
@@ -580,14 +564,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 WHERE ReferenceID = @ReferenceID
                 AND ResidentID = @ResidentID";
 
-                    using (SqlCommand command =
-                        new SqlCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue(
-                            "@ReferenceID", referenceID);
+                        command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
-                        command.Parameters.AddWithValue(
-                            "@ResidentID", residentID);
+                        command.Parameters.AddWithValue("@ResidentID", residentID);
 
                         if (Convert.ToInt32(command.ExecuteScalar()) == 0)
                         {
@@ -597,16 +578,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     }
                 }
 
-                using (AdminRequestDetailsForm form =
-                    new AdminRequestDetailsForm(referenceID))
+                using (AdminRequestDetailsForm form = new AdminRequestDetailsForm(referenceID))
                 {
                     form.ShowDialog(this);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to view request: " + ex.Message);
+                MessageBox.Show("Unable to view request: " + ex.Message);
             }
         }
         private void ShowRequestStatusUpdates()
@@ -615,8 +594,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             {
                 DataTable updates = new DataTable();
 
-                using (SqlConnection connection =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
@@ -659,14 +637,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                 ORDER BY LastUpdated DESC";
 
-                    using (SqlCommand command =
-                        new SqlCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue(
-                            "@ResidentID", Convert.ToInt32(residentID));
+                        command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
 
-                        using (SqlDataAdapter adapter =
-                            new SqlDataAdapter(command))
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                         {
                             adapter.Fill(updates);
                         }
@@ -675,18 +650,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                 foreach (DataRow row in updates.Rows)
                 {
-                    string referenceID =
-                        row["ReferenceID"].ToString();
+                    string referenceID = row["ReferenceID"].ToString();
 
-                    string requestType =
-                        row["RequestType"].ToString();
+                    string requestType = row["RequestType"].ToString();
 
-                    string status =
-                        row["Status"].ToString();
+                    string status = row["Status"].ToString();
                     string rejectionReason = row["RejectionReason"].ToString() ?? "";
 
-                    DateTime lastUpdated =
-                        Convert.ToDateTime(row["LastUpdated"]);
+                    DateTime lastUpdated = Convert.ToDateTime(row["LastUpdated"]);
 
                     using (RequestStatusPopupForm form =
                         new RequestStatusPopupForm(
@@ -694,8 +665,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     {
                         if (form.ShowDialog(this) == DialogResult.OK)
                         {
-                            AcknowledgeRequestUpdate(
-                                referenceID, status, lastUpdated);
+                            AcknowledgeRequestUpdate(referenceID, status, lastUpdated);
                         }
                         else
                         {
@@ -706,12 +676,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to load request status updates: " +
-                    ex.Message);
+                MessageBox.Show("Unable to load request status updates: " + ex.Message);
             }
         }
-        private void AcknowledgeRequestUpdate(string referenceID,string status,DateTime lastUpdated)
+        private void AcknowledgeRequestUpdate(string referenceID, string status, DateTime lastUpdated)
         {
             using (SqlConnection connection = DatabaseConnection.GetConnection())
             {
@@ -727,18 +695,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             AND LastUpdated = @LastUpdated
             AND IsAcknowledged = 0";
 
-                using (SqlCommand command =
-                    new SqlCommand(query, connection))
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    command.Parameters.AddWithValue(
-                        "@ReferenceID", referenceID);
+                    command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
-                    command.Parameters.AddWithValue(
-                        "@Status", status);
+                    command.Parameters.AddWithValue("@Status", status);
 
-                    command.Parameters.Add(
-                        "@LastUpdated", SqlDbType.DateTime2).Value =
-                        lastUpdated;
+                    command.Parameters.Add("@LastUpdated", SqlDbType.DateTime2).Value = lastUpdated;
 
                     command.ExecuteNonQuery();
                 }

@@ -102,17 +102,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                             {
                                 editRequestID = Convert.ToInt32(reader["RequestID"]);
 
-                                txtBusinessName.Text =
-                                    reader["BusinessName"].ToString();
+                                txtBusinessName.Text = reader["BusinessName"].ToString();
 
-                                txtBusinessAddress.Text =
-                                    reader["BusinessAddress"].ToString();
+                                txtBusinessAddress.Text = reader["BusinessAddress"].ToString();
 
-                                cmbApplicationType.SelectedItem =
-                                    reader["ApplicationType"].ToString();
+                                cmbApplicationType.SelectedItem = reader["ApplicationType"].ToString();
 
-                                string businessNature =
-                                    reader["BusinessNature"].ToString();
+                                string businessNature = reader["BusinessNature"].ToString();
 
                                 if (cmbBusinessNature.Items.Contains(businessNature))
                                 {
@@ -124,8 +120,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                                     txtOtherBusinessNature.Text = businessNature;
                                 }
 
-                                string ownershipType =
-                                    reader["OwnershipType"].ToString();
+                                string ownershipType = reader["OwnershipType"].ToString();
 
                                 if (cmbOwnershipType.Items.Contains(ownershipType))
                                 {
@@ -137,8 +132,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                                     txtOtherOwnershipType.Text = ownershipType;
                                 }
 
-                                txtRemarks.Text =
-                                    reader["AdditionalRemarks"].ToString();
+                                txtRemarks.Text = reader["AdditionalRemarks"].ToString();
                             }
                             else
                             {
@@ -163,11 +157,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         {
                             while (reader.Read())
                             {
-                                existingDocumentIDs.Add(
-                                    Convert.ToInt32(reader["DocumentID"]));
+                                existingDocumentIDs.Add(Convert.ToInt32(reader["DocumentID"]));
 
-                                lstSupportingDocuments.Items.Add(
-                                    reader["FileName"].ToString());
+                                lstSupportingDocuments.Items.Add(reader["FileName"].ToString());
                             }
                         }
                     }
@@ -285,8 +277,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                                 command.Parameters.AddWithValue("@RequestID", editRequestID);
                                 command.Parameters.AddWithValue("@FileName", fileName);
 
-                                command.Parameters.Add(
-                                    "@FileData", SqlDbType.VarBinary, -1).Value = fileData;
+                                command.Parameters.Add("@FileData", SqlDbType.VarBinary, -1).Value = fileData;
 
                                 command.ExecuteNonQuery();
                             }
@@ -309,7 +300,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 MessageBox.Show("Unable to update request: " + ex.Message);
             }
         }
-
 
         private void btnSubmit_Click(object sender, EventArgs e)
         {
@@ -346,8 +336,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 return;
             }
 
-            if (cmbBusinessNature.Text == "Other" &&
-                string.IsNullOrWhiteSpace(txtOtherBusinessNature.Text))
+            if (cmbBusinessNature.Text == "Other" && string.IsNullOrWhiteSpace(txtOtherBusinessNature.Text))
             {
                 MessageBox.Show("Please specify the nature of your business.");
                 txtOtherBusinessNature.Focus();
@@ -370,8 +359,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 return;
             }
 
-            if (cmbOwnershipType.Text == "Other" &&
-                string.IsNullOrWhiteSpace(txtOtherOwnershipType.Text))
+            if (cmbOwnershipType.Text == "Other" && string.IsNullOrWhiteSpace(txtOtherOwnershipType.Text))
             {
                 MessageBox.Show("Please specify your ownership type.");
                 txtOtherOwnershipType.Focus();
@@ -512,8 +500,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                                 command.Parameters.AddWithValue("@RequestID", requestID);
                                 command.Parameters.AddWithValue("@FileName", fileName);
 
-                                command.Parameters.Add(
-                                    "@FileData", SqlDbType.VarBinary, -1).Value = fileData;
+                                command.Parameters.Add("@FileData", SqlDbType.VarBinary, -1).Value = fileData;
 
                                 command.ExecuteNonQuery();
                             }
@@ -541,8 +528,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         btnBrowseDocuments.Enabled = false;
                         btnRemoveDocument.Enabled = false;
 
-                        MessageBox.Show("Request submitted successfully!\nReference ID: "
-                                        + referenceID);
+                        MessageBox.Show("Request submitted successfully!\nReference ID: " + referenceID);
 
                         ReturnAfterSuccess();
                     }
@@ -553,7 +539,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 MessageBox.Show("Could not submit request: " + ex.Message);
             }
         }
-
 
         private void btnRemoveDocument_Click(object sender, EventArgs e)
         {
@@ -577,8 +562,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             lstSupportingDocuments.Items.RemoveAt(index);
         }
 
-
-
         private void btnBack_Click(object sender, EventArgs e)
         {
             ReturnAfterSuccess();
@@ -592,13 +575,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 if (editReferenceID != "")
                 {
-                    mainForm.ShowResidentDashboardContent(
-                        new ResidentHomeContentControl(residentID.ToString()));
+                    mainForm.ShowResidentDashboardContent(new ResidentHomeContentControl(residentID.ToString()));
                 }
                 else
                 {
-                    mainForm.ShowResidentDashboardContent(
-                        new ResidentCertificateControl(residentID.ToString()));
+                    mainForm.ShowResidentDashboardContent(new ResidentCertificateControl(residentID.ToString()));
                 }
             }
         }
@@ -639,8 +620,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 using (OpenFileDialog openFileDialog = new OpenFileDialog())
                 {
-                    openFileDialog.Filter =
-                        "Supporting Documents|*.pdf;*.jpg;*.jpeg;*.png";
+                    openFileDialog.Filter = "Supporting Documents|*.pdf;*.jpg;*.jpeg;*.png";
 
                     openFileDialog.Multiselect = true;
 
@@ -671,8 +651,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                             {
                                 selectedFiles.Add(file);
 
-                                lstSupportingDocuments.Items.Add(
-                                    Path.GetFileName(file));
+                                lstSupportingDocuments.Items.Add(Path.GetFileName(file));
                             }
                         }
                     }

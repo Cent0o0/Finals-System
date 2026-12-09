@@ -18,8 +18,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         {
             try
             {
-                using (SqlConnection conn =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection conn = DatabaseConnection.GetConnection())
                 {
                     string query = @"
                 SELECT r.ResidentID,
@@ -50,11 +49,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
-                        cmd.Parameters.AddWithValue(
-                            "@SearchTerm", "%" + searchTerm + "%");
+                        cmd.Parameters.AddWithValue("@SearchTerm", "%" + searchTerm + "%");
 
-                        using (SqlDataAdapter adapter =
-                            new SqlDataAdapter(cmd))
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
                         {
                             DataTable dt = new DataTable();
 
@@ -75,7 +72,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             }
         }
 
-        private void dgvResidents_CellContentClick( object sender, DataGridViewCellEventArgs e)
+        private void dgvResidents_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0)
             {
@@ -112,6 +109,5 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 dashboard.ShowDashboardContent();
             }
         }
-
     }
 }

@@ -19,8 +19,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             if (mainForm != null)
             {
-                mainForm.ShowResidentDashboardContent(
-                    new ResidentHomeContentControl(residentID));
+                mainForm.ShowResidentDashboardContent(new ResidentHomeContentControl(residentID));
             }
         }
 
@@ -30,8 +29,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             if (mainForm != null)
             {
-                mainForm.ShowResidentDashboardContent(
-                    new BarangayClearanceControl(Convert.ToInt32(residentID)));
+                mainForm.ShowResidentDashboardContent(new BarangayClearanceControl(Convert.ToInt32(residentID)));
             }
         }
 
@@ -41,8 +39,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             if (mainForm != null)
             {
-                mainForm.ShowResidentDashboardContent(
-                    new CertificateOfResidencyControl(Convert.ToInt32(residentID)));
+                mainForm.ShowResidentDashboardContent(new CertificateOfResidencyControl(Convert.ToInt32(residentID)));
             }
         }
 
@@ -52,8 +49,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             if (mainForm != null)
             {
-                mainForm.ShowResidentDashboardContent(
-                    new CertificateOfIndigencyControl(Convert.ToInt32(residentID)));
+                mainForm.ShowResidentDashboardContent(new CertificateOfIndigencyControl(Convert.ToInt32(residentID)));
             }
         }
 
@@ -75,9 +71,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             if (mainForm != null)
             {
-                mainForm.ShowResidentDashboardContent(
-                    new CertificateForBusinessControl(
-                        Convert.ToInt32(residentID)));
+                mainForm.ShowResidentDashboardContent(new CertificateForBusinessControl(Convert.ToInt32(residentID)));
             }
         }
 
@@ -95,7 +89,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void pnlFirstTimeJobSeeker_Paint(object sender, PaintEventArgs e)
         {
-
         }
     }
 }

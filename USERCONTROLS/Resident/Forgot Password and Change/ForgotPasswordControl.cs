@@ -19,7 +19,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             if (string.IsNullOrWhiteSpace(identifier))
             {
-                MessageBox.Show( "Enter your registered email or contact number.");
+                MessageBox.Show("Enter your registered email or contact number.");
                 return;
             }
 
@@ -37,12 +37,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     {
                         command.Parameters.AddWithValue("@Identifier", identifier);
 
-                        using (SqlDataReader reader =
-                            command.ExecuteReader())
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
                             if (!reader.Read())
                             {
-                                MessageBox.Show( "No matching account found.");
+                                MessageBox.Show("No matching account found.");
                                 return;
                             }
 
@@ -50,7 +49,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                             if (reader.Read())
                             {
-                                MessageBox.Show( "Multiple accounts matched. " + "Please use your registered email.");
+                                MessageBox.Show("Multiple accounts matched. " + "Please use your registered email.");
                                 return;
                             }
                         }
@@ -66,11 +65,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             }
             catch (Exception ex)
             {
-                MessageBox.Show( "Unable to find your account: " + ex.Message);
+                MessageBox.Show("Unable to find your account: " + ex.Message);
             }
         }
 
-        private void btnBackToLogin_Click( object sender, EventArgs e)
+        private void btnBackToLogin_Click(object sender, EventArgs e)
         {
             MainForm main = FindForm() as MainForm;
 

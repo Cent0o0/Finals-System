@@ -165,7 +165,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 MessageBox.Show("Your profile information has not loaded. Please return and try again.");
                 return;
             }
-        
+
             if (string.IsNullOrWhiteSpace(txtFirstName.Text) ||
                 string.IsNullOrWhiteSpace(txtLastName.Text) ||
                 string.IsNullOrWhiteSpace(txtAddress.Text) ||
@@ -231,8 +231,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return;
             }
             string suffix = cmbSuffix.Text.Trim();
-            if (suffix.Length > 0 &&
-                !System.Text.RegularExpressions.Regex.IsMatch(suffix, @"^[a-zA-Z0-9. ]+$"))
+            if (suffix.Length > 0 && !System.Text.RegularExpressions.Regex.IsMatch(suffix, @"^[a-zA-Z0-9. ]+$"))
             {
                 MessageBox.Show("Suffix may contain letters, numbers, spaces, and periods only.");
                 cmbSuffix.Focus();
@@ -264,7 +263,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return;
             }
 
-            DialogResult confirmation = MessageBox.Show("Save these changes to your profile?", "Confirm Profile Changes", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+            DialogResult confirmation = MessageBox.Show(
+                "Save these changes to your profile?",
+                "Confirm Profile Changes",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2);
             if (confirmation != DialogResult.Yes)
             {
                 return;
@@ -278,7 +282,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     string fullName;
                     using (SqlTransaction transaction = connection.BeginTransaction())
                     {
-
                         const string checkQuery = @"SELECT COUNT(*) FROM dbo.Users WHERE LoginIdentifier = @Email
                             AND UserID <> (SELECT UserID FROM dbo.Residents WHERE ResidentID = @ResidentID)";
                         using (SqlCommand checkCommand = new SqlCommand(checkQuery, connection, transaction))
@@ -296,7 +299,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         }
 
                         string contactCheckQuery = "SELECT COUNT(*) FROM dbo.Residents WHERE LTRIM(RTRIM(ContactNumber)) = @ContactNumber AND ResidentID <> @ResidentID";
-                        using (SqlCommand contactCheckCommand = new SqlCommand(contactCheckQuery, connection, transaction))
+                        using (SqlCommand contactCheckCommand = new SqlCommand(
+                            contactCheckQuery,
+                            connection,
+                            transaction))
                         {
                             contactCheckCommand.Parameters.AddWithValue("@ContactNumber", txtContactNumber.Text.Trim());
                             contactCheckCommand.Parameters.AddWithValue("@ResidentID", residentID);
@@ -382,7 +388,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             updateCommand.Parameters.AddWithValue("@ResidentID", residentID);
                             if (updateCommand.ExecuteNonQuery() != 1)
                                 throw new InvalidOperationException("The resident profile could not be found.");
-
                         }
 
                         transaction.Commit();
@@ -426,7 +431,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void ResidentEditProfileControl_Load(object sender, EventArgs e)
         {
-
         }
 
         private void btnChoosePicture_Click(object sender, EventArgs e)

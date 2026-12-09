@@ -46,11 +46,9 @@ namespace Barangay_E_Service_System.FORMS.Admin
                         {
                             if (reader.Read())
                             {
-                                txtEquipmentName.Text =
-                                    reader["EquipmentName"].ToString();
+                                txtEquipmentName.Text = reader["EquipmentName"].ToString();
 
-                                nudTotalQuantity.Value =
-                                    Convert.ToInt32(reader["TotalQuantity"]);
+                                nudTotalQuantity.Value = Convert.ToInt32(reader["TotalQuantity"]);
                             }
                             else
                             {
@@ -67,7 +65,6 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 MessageBox.Show("Unable to load equipment: " + ex.Message);
             }
         }
-
 
         private void UpdateEquipment()
         {
@@ -226,6 +223,5 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 MessageBox.Show("Unable to add equipment: " + ex.Message);
             }
         }
-
     }
 }

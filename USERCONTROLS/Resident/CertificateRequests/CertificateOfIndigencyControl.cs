@@ -102,8 +102,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         {
                             if (reader.Read())
                             {
-                                string employmentStatus =
-                                    reader["EmploymentStatus"].ToString();
+                                string employmentStatus = reader["EmploymentStatus"].ToString();
 
                                 if (employmentStatus == "")
                                 {
@@ -131,8 +130,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                                     txtOtherPurpose.Text = purpose;
                                 }
 
-                                txtRemarks.Text =
-                                    reader["AdditionalRemarks"].ToString();
+                                txtRemarks.Text = reader["AdditionalRemarks"].ToString();
                             }
                             else
                             {
@@ -221,7 +219,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
         }
 
-
         private void cmbPurpose_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cmbPurpose.Text == "Other")
@@ -250,13 +247,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 if (editReferenceID != "")
                 {
-                    mainForm.ShowResidentDashboardContent(
-                        new ResidentHomeContentControl(residentID.ToString()));
+                    mainForm.ShowResidentDashboardContent(new ResidentHomeContentControl(residentID.ToString()));
                 }
                 else
                 {
-                    mainForm.ShowResidentDashboardContent(
-                        new ResidentCertificateControl(residentID.ToString()));
+                    mainForm.ShowResidentDashboardContent(new ResidentCertificateControl(residentID.ToString()));
                 }
             }
         }
@@ -274,8 +269,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
 
             // Validate other employment status
-            if (cmbEmploymentStatus.Text == "Other" &&
-                string.IsNullOrWhiteSpace(txtOtherEmploymentStatus.Text))
+            if (cmbEmploymentStatus.Text == "Other" && string.IsNullOrWhiteSpace(txtOtherEmploymentStatus.Text))
             {
                 MessageBox.Show("Please specify your employment status.");
                 txtOtherEmploymentStatus.Focus();
@@ -290,8 +284,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 return;
             }
 
-            if (cmbPurpose.Text == "Other" &&
-                string.IsNullOrWhiteSpace(txtOtherPurpose.Text))
+            if (cmbPurpose.Text == "Other" && string.IsNullOrWhiteSpace(txtOtherPurpose.Text))
             {
                 MessageBox.Show("Please specify your purpose of request.");
                 txtOtherPurpose.Focus();
@@ -400,8 +393,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                         btnSubmit.Enabled = false;
 
-                        MessageBox.Show("Request submitted successfully!\nReference ID: "
-                                        + referenceID);
+                        MessageBox.Show("Request submitted successfully!\nReference ID: " + referenceID);
 
                         ReturnAfterSuccess();
                     }

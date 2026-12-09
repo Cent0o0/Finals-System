@@ -68,13 +68,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             {
                 string search = txtSearch.Text.Trim().Replace("'", "''");
 
-                equipmentTable.DefaultView.RowFilter =
-                    "EquipmentName LIKE '%" + search + "%'";
+                equipmentTable.DefaultView.RowFilter = "EquipmentName LIKE '%" + search + "%'";
             }
         }
 
-        private void dgvEquipment_CellContentClick(
-    object sender, DataGridViewCellEventArgs e)
+        private void dgvEquipment_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0)
             {
@@ -83,9 +81,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
             if (dgvEquipment.Columns[e.ColumnIndex].Name == "btnEdit")
             {
-                int equipmentID = Convert.ToInt32(
-                    dgvEquipment.Rows[e.RowIndex]
-                    .Cells["colEquipmentID"].Value);
+                int equipmentID = Convert.ToInt32(dgvEquipment.Rows[e.RowIndex].Cells["colEquipmentID"].Value);
 
                 using (AddEquipmentForm form = new AddEquipmentForm(equipmentID))
                 {
@@ -104,6 +100,5 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 dashboard.ShowDashboardContent();
             }
         }
-
     }
 }

@@ -66,13 +66,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                         if (updatedResidents != 1)
                         {
-                            MessageBox.Show("The account could not be found. Please start password recovery again.", "Password Reset");
+                            MessageBox.Show(
+                                "The account could not be found. Please start password recovery again.",
+                                "Password Reset");
                             return;
                         }
                     }
                 }
 
-                MessageBox.Show("Your password has been changed. You can now log in with your new password.", "Password Changed", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(
+                    "Your password has been changed. You can now log in with your new password.",
+                    "Password Changed",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
                 MainForm main = (MainForm)this.FindForm();
                 main.ShowResidentLoginControl();
             }
@@ -90,7 +96,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void ChangePasswordControl_Load(object sender, EventArgs e)
         {
-
         }
 
         private void chkShowPassword_CheckedChanged(object sender, EventArgs e)

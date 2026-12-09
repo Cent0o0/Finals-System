@@ -54,15 +54,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             string address = purok + ", Barangay Ragasa";
 
             string middleName = txtMiddleName.Text.Trim();
-            if (middleName.Length > 50 || (middleName.Length > 0 && !Regex.IsMatch(middleName, @"^[A-Za-zÑñ]+([ '-][A-Za-zÑñ]+)*$")))
+            if (middleName.Length > 50 || (middleName.Length > 0 && !Regex.IsMatch(
+                middleName,
+                @"^[A-Za-zÑñ]+([ '-][A-Za-zÑñ]+)*$")))
             {
                 MessageBox.Show("Middle name must be 50 characters or fewer. Use letters, spaces, apostrophes, or hyphens.");
                 txtMiddleName.Focus();
                 return;
             }
             string suffix = cmbSuffix.Text.Trim();
-            if (suffix.Length > 0 &&
-                !Regex.IsMatch(suffix, @"^[a-zA-Z0-9. ]+$"))
+            if (suffix.Length > 0 && !Regex.IsMatch(suffix, @"^[a-zA-Z0-9. ]+$"))
             {
                 MessageBox.Show("Suffix may contain letters, numbers, spaces, and periods only.");
                 cmbSuffix.Focus();

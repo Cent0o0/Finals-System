@@ -33,8 +33,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
 
             if (mainForm != null)
             {
-                mainForm.ShowResidentDashboardContent(
-                    new ResidentHomeContentControl(residentID));
+                mainForm.ShowResidentDashboardContent(new ResidentHomeContentControl(residentID));
             }
         }
 
@@ -42,30 +41,24 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
         {
             try
             {
-                using (SqlConnection connection =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
                     DataTable requestRows = CreateRequestTable();
 
-                    LoadCertificateRequests(
-                        connection, residentID, requestRows);
+                    LoadCertificateRequests(connection, residentID, requestRows);
 
-                    LoadComplaintRequests(
-                        connection, residentID, requestRows);
+                    LoadComplaintRequests(connection, residentID, requestRows);
 
-                    LoadEquipmentRequests(
-                        connection, residentID, requestRows);
+                    LoadEquipmentRequests(connection, residentID, requestRows);
 
                     DisplayTrackRequests(requestRows);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to load your requests: " + ex.Message,
-                    "Track Request");
+                MessageBox.Show("Unable to load your requests: " + ex.Message, "Track Request");
             }
         }
 
@@ -74,29 +67,21 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
         {
             DataTable requestTable = new DataTable();
 
-            requestTable.Columns.Add(
-                "ReferenceID", typeof(string));
+            requestTable.Columns.Add("ReferenceID", typeof(string));
 
-            requestTable.Columns.Add(
-                "RequestType", typeof(string));
+            requestTable.Columns.Add("RequestType", typeof(string));
 
-            DataColumn dateColumn =
-                requestTable.Columns.Add(
-                    "DateRequested", typeof(DateTime));
+            DataColumn dateColumn = requestTable.Columns.Add("DateRequested", typeof(DateTime));
 
             dateColumn.AllowDBNull = true;
 
-            requestTable.Columns.Add(
-                "Status", typeof(string));
+            requestTable.Columns.Add("Status", typeof(string));
 
             return requestTable;
         }
 
         // LOAD CERTIFICATE REQUESTS
-        private void LoadCertificateRequests(
-            SqlConnection connection,
-            string residentID,
-            DataTable requestTable)
+        private void LoadCertificateRequests(SqlConnection connection, string residentID, DataTable requestTable)
         {
             string query = @"
                 SELECT ReferenceID,
@@ -107,23 +92,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
                 WHERE ResidentID = @ResidentID
                 ORDER BY DateRequested DESC";
 
-            using (SqlCommand command =
-                new SqlCommand(query, connection))
+            using (SqlCommand command = new SqlCommand(query, connection))
             {
-                command.Parameters.AddWithValue(
-                    "@ResidentID",
-                    Convert.ToInt32(residentID));
+                command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
 
-                AddRowsToRequestTable(
-                    command, requestTable, "");
+                AddRowsToRequestTable(command, requestTable, "");
             }
         }
 
         // LOAD COMPLAINT REQUESTS
-        private void LoadComplaintRequests(
-            SqlConnection connection,
-            string residentID,
-            DataTable requestTable)
+        private void LoadComplaintRequests(SqlConnection connection, string residentID, DataTable requestTable)
         {
             string query = @"
                 SELECT ReferenceID,
@@ -134,25 +112,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
                 WHERE ResidentID = @ResidentID
                 ORDER BY DateSubmitted DESC";
 
-            using (SqlCommand command =
-                new SqlCommand(query, connection))
+            using (SqlCommand command = new SqlCommand(query, connection))
             {
-                command.Parameters.AddWithValue(
-                    "@ResidentID",
-                    Convert.ToInt32(residentID));
+                command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
 
-                AddRowsToRequestTable(
-                    command,
-                    requestTable,
-                    "Complaint: ");
+                AddRowsToRequestTable(command, requestTable, "Complaint: ");
             }
         }
 
         // LOAD EQUIPMENT REQUESTS
-        private void LoadEquipmentRequests(
-            SqlConnection connection,
-            string residentID,
-            DataTable requestTable)
+        private void LoadEquipmentRequests(SqlConnection connection, string residentID, DataTable requestTable)
         {
             string query = @"
                 SELECT ReferenceID,
@@ -163,58 +132,40 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
                 WHERE ResidentID = @ResidentID
                 ORDER BY DateRequested DESC";
 
-            using (SqlCommand command =
-                new SqlCommand(query, connection))
+            using (SqlCommand command = new SqlCommand(query, connection))
             {
-                command.Parameters.AddWithValue(
-                    "@ResidentID",
-                    Convert.ToInt32(residentID));
+                command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
 
-                AddRowsToRequestTable(
-                    command,
-                    requestTable,
-                    "Equipment: ");
+                AddRowsToRequestTable(command, requestTable, "Equipment: ");
             }
         }
 
         // ADD DATABASE ROWS TO REQUEST TABLE
-        private void AddRowsToRequestTable(
-            SqlCommand command,
-            DataTable requestTable,
-            string requestTypePrefix)
+        private void AddRowsToRequestTable(SqlCommand command, DataTable requestTable, string requestTypePrefix)
         {
-            using (SqlDataReader reader =
-                command.ExecuteReader())
+            using (SqlDataReader reader = command.ExecuteReader())
             {
                 while (reader.Read())
                 {
-                    string referenceID =
-                        GetReaderText(reader, 0);
+                    string referenceID = GetReaderText(reader, 0);
 
-                    string requestType =
-                        GetReaderText(reader, 1);
+                    string requestType = GetReaderText(reader, 1);
 
-                    string status =
-                        GetReaderText(reader, 3);
+                    string status = GetReaderText(reader, 3);
 
-                    DataRow requestRow =
-                        requestTable.NewRow();
+                    DataRow requestRow = requestTable.NewRow();
 
-                    requestRow["ReferenceID"] =
-                        referenceID;
+                    requestRow["ReferenceID"] = referenceID;
 
-                    requestRow["RequestType"] =
-                        requestTypePrefix + requestType;
+                    requestRow["RequestType"] = requestTypePrefix + requestType;
 
                     if (reader[2] != DBNull.Value)
                     {
-                        requestRow["DateRequested"] =
-                            Convert.ToDateTime(reader[2]);
+                        requestRow["DateRequested"] = Convert.ToDateTime(reader[2]);
                     }
                     else
                     {
-                        requestRow["DateRequested"] =
-                            DBNull.Value;
+                        requestRow["DateRequested"] = DBNull.Value;
                     }
 
                     requestRow["Status"] = status;
@@ -225,9 +176,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
         }
 
         // READ DATABASE TEXT
-        private string GetReaderText(
-            SqlDataReader reader,
-            int columnIndex)
+        private string GetReaderText(SqlDataReader reader, int columnIndex)
         {
             object value = reader.GetValue(columnIndex);
 
@@ -240,33 +189,27 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
         }
 
         // DISPLAY REQUESTS IN DATAGRIDVIEW
-        private void DisplayTrackRequests(
-            DataTable requestTable)
+        private void DisplayTrackRequests(DataTable requestTable)
         {
-            DataView sortedRequests =
-                new DataView(requestTable);
+            DataView sortedRequests = new DataView(requestTable);
 
             sortedRequests.Sort = "DateRequested DESC";
 
             dgvTrackRequests.AutoGenerateColumns = false;
 
-            dgvTrackRequests.DataSource =
-                sortedRequests.ToTable();
+            dgvTrackRequests.DataSource = sortedRequests.ToTable();
 
-            lblNoResults.Visible =
-                dgvTrackRequests.Rows.Count == 0;
+            lblNoResults.Visible = dgvTrackRequests.Rows.Count == 0;
 
             lblNoResults.BringToFront();
         }
 
         // SEARCH REQUESTS
-        private void txtSearchRequest_TextChanged(
-            object sender, EventArgs e)
+        private void txtSearchRequest_TextChanged(object sender, EventArgs e)
         {
             if (dgvTrackRequests.DataSource is DataTable dt)
             {
-                string search =
-                    txtSearchRequest.Text.Trim();
+                string search = txtSearchRequest.Text.Trim();
 
                 string filterText = "";
 
@@ -295,8 +238,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
                     "RequestType LIKE '%" +
                     filterText + "%'";
 
-                lblNoResults.Visible =
-                    dt.DefaultView.Count == 0;
+                lblNoResults.Visible = dt.DefaultView.Count == 0;
             }
         }
         // VIEW REQUEST DETAILS
@@ -312,9 +254,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
                 return;
             }
 
-            string referenceID = Convert.ToString(
-                dgvTrackRequests.Rows[e.RowIndex]
-                .Cells["ReferenceID"].Value);
+            string referenceID = Convert.ToString(dgvTrackRequests.Rows[e.RowIndex].Cells["ReferenceID"].Value);
 
             if (string.IsNullOrEmpty(referenceID))
             {
@@ -346,7 +286,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
                     return;
                 }
 
-                using (SqlConnection connection =  DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
@@ -354,14 +294,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
                 WHERE ReferenceID = @ReferenceID
                 AND ResidentID = @ResidentID";
 
-                    using (SqlCommand command =
-                        new SqlCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue(
-                            "@ReferenceID", referenceID);
+                        command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
-                        command.Parameters.AddWithValue(
-                            "@ResidentID", residentID);
+                        command.Parameters.AddWithValue("@ResidentID", residentID);
 
                         if (Convert.ToInt32(command.ExecuteScalar()) == 0)
                         {
@@ -377,8 +314,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to view request: " + ex.Message);
+                MessageBox.Show("Unable to view request: " + ex.Message);
             }
         }
     }

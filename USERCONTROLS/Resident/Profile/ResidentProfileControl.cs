@@ -28,8 +28,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             if (mainForm != null)
             {
-                mainForm.ShowResidentDashboardContent(
-                    new ResidentHomeContentControl(residentID));
+                mainForm.ShowResidentDashboardContent(new ResidentHomeContentControl(residentID));
             }
         }
 
@@ -140,8 +139,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             try
             {
-                using (SqlConnection connection =
-                    DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
@@ -157,19 +155,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 AND U.Role = 'resident'
                 AND U.IsActive = 1";
 
-                    using (SqlCommand command =
-                        new SqlCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue(
-                            "@ResidentID", Convert.ToInt32(residentID));
+                        command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
 
-                        command.Parameters.AddWithValue(
-                            "@UserID", UserSession.UserID);
+                        command.Parameters.AddWithValue("@UserID", UserSession.UserID);
 
                         if (command.ExecuteNonQuery() != 1)
                         {
-                            MessageBox.Show(
-                                "Unable to deactivate your account.");
+                            MessageBox.Show("Unable to deactivate your account.");
                             return;
                         }
                     }
@@ -192,14 +186,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Unable to deactivate account: " + ex.Message);
+                MessageBox.Show("Unable to deactivate account: " + ex.Message);
             }
         }
 
         private void ResidentProfileControl_Load(object sender, EventArgs e)
         {
-
         }
     }
 }

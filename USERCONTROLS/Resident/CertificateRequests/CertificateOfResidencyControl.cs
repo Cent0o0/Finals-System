@@ -15,7 +15,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
         {
             InitializeComponent();
         }
-        public CertificateOfResidencyControl(int residentID, string referenceID): this(residentID)
+        public CertificateOfResidencyControl(int residentID, string referenceID) : this(residentID)
         {
             editReferenceID = referenceID;
 
@@ -50,8 +50,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                             {
                                 if (reader["ResidencyStart"] != DBNull.Value)
                                 {
-                                    dtpResidencyStart.Value =
-                                        Convert.ToDateTime(reader["ResidencyStart"]);
+                                    dtpResidencyStart.Value = Convert.ToDateTime(reader["ResidencyStart"]);
                                 }
 
                                 string purpose = reader["Purpose"].ToString();
@@ -66,8 +65,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                                     txtOtherPurpose.Text = purpose;
                                 }
 
-                                txtRemarks.Text =
-                                    reader["AdditionalRemarks"].ToString();
+                                txtRemarks.Text = reader["AdditionalRemarks"].ToString();
                             }
                             else
                             {
@@ -84,7 +82,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 MessageBox.Show("Unable to load request: " + ex.Message);
             }
         }
-
 
         private void UpdateRequest()
         {
@@ -194,13 +191,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 if (editReferenceID != "")
                 {
-                    mainForm.ShowResidentDashboardContent(
-                        new ResidentHomeContentControl(residentID.ToString()));
+                    mainForm.ShowResidentDashboardContent(new ResidentHomeContentControl(residentID.ToString()));
                 }
                 else
                 {
-                    mainForm.ShowResidentDashboardContent(
-                        new ResidentCertificateControl(residentID.ToString()));
+                    mainForm.ShowResidentDashboardContent(new ResidentCertificateControl(residentID.ToString()));
                 }
             }
         }
@@ -232,8 +227,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 return;
             }
 
-            if (cmbPurpose.Text == "Other" &&
-                string.IsNullOrWhiteSpace(txtOtherPurpose.Text))
+            if (cmbPurpose.Text == "Other" && string.IsNullOrWhiteSpace(txtOtherPurpose.Text))
             {
                 MessageBox.Show("Please specify your purpose of request.");
                 txtOtherPurpose.Focus();
@@ -335,8 +329,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                         btnSubmit.Enabled = false;
 
-                        MessageBox.Show("Request submitted successfully!\nReference ID: "
-                                        + referenceID);
+                        MessageBox.Show("Request submitted successfully!\nReference ID: " + referenceID);
 
                         ReturnAfterSuccess();
                     }
@@ -368,16 +361,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
             DateTime anniversary = startDate.AddYears(years);
 
-            int months = (today.Year - anniversary.Year) * 12
-                         + today.Month - anniversary.Month;
+            int months = (today.Year - anniversary.Year) * 12 + today.Month - anniversary.Month;
 
             if (anniversary.AddMonths(months) > today)
             {
                 months--;
             }
 
-            txtLengthOfResidency.Text = years + " year(s), "
-                                        + months + " month(s)";
+            txtLengthOfResidency.Text = years + " year(s), " + months + " month(s)";
         }
 
         private void cmbPurpose_SelectedIndexChanged(object sender, EventArgs e)

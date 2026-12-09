@@ -189,7 +189,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             }
         }
 
-
         private void btnLogout_Click(object sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show("Are you sure you want to log out?", "Confirm Logout", MessageBoxButtons.YesNo, MessageBoxIcon.Question
@@ -209,7 +208,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             trackRequestControl.Dock = DockStyle.Fill;
             pnlDashboardContent.Controls.Add(trackRequestControl);
         }
-
 
         private void btnTrackRequest_Click(object sender, EventArgs e)
         {

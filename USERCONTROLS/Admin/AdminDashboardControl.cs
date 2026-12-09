@@ -53,7 +53,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             }
         }
 
-
         private void btnResident_Click(object sender, EventArgs e)
         {
             ShowResidentManagementControl();
@@ -92,12 +91,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
         private void pnlSidebar_Paint(object sender, PaintEventArgs e)
         {
-
         }
 
         private void guna2HtmlLabel2_Click(object sender, EventArgs e)
         {
-
         }
     }
 }

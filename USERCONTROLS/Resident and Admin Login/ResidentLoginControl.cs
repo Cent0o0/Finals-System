@@ -101,7 +101,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                     if (!Regex.IsMatch(identifier, pattern, RegexOptions.IgnoreCase))
                     {
-                        MessageBox.Show("Please enter a valid Gmail address.", "Invalid Email", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        MessageBox.Show(
+                            "Please enter a valid Gmail address.",
+                            "Invalid Email",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
                         return;
                     }
 
@@ -110,7 +114,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     {
                         if (deactivatedBy != "Resident")
                         {
-                            MessageBox.Show("Your account has been deactivated. Please contact the barangay administrator.", "Account Inactive", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            MessageBox.Show(
+                                "Your account has been deactivated. Please contact the barangay administrator.",
+                                "Account Inactive",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
                             return;
                         }
 
@@ -135,7 +143,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             }
                         }
 
-                        MessageBox.Show("Your account has been successfully reactivated.", "Account Reactivated", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show(
+                            "Your account has been successfully reactivated.",
+                            "Account Reactivated",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
                     }
 
                     // Resident login

@@ -25,12 +25,9 @@ namespace Barangay_E_Service_System.FORMS
 
             lblTitle.Text = "Request " + status;
 
-            lblMessage.Text =
-                "Your " + requestType +
-                " request is now " + status + ".";
+            lblMessage.Text = "Your " + requestType + " request is now " + status + ".";
 
-            picStatusIcon.Image =
-                SystemIcons.Information.ToBitmap();
+            picStatusIcon.Image = SystemIcons.Information.ToBitmap();
 
             // CERTIFICATE REQUEST
             if (referenceID.StartsWith("CRT-"))
@@ -47,9 +44,7 @@ namespace Barangay_E_Service_System.FORMS
                 {
                     lblTitle.Text = "Certificate Released";
 
-                    lblMessage.Text =
-                        "Your " + requestType +
-                        " has been recorded as released.";
+                    lblMessage.Text = "Your " + requestType + " has been recorded as released.";
                 }
             }
 
@@ -77,9 +72,7 @@ namespace Barangay_E_Service_System.FORMS
                 {
                     lblTitle.Text = "Equipment Returned";
 
-                    lblMessage.Text =
-                        "Your borrowed equipment has been " +
-                        "successfully recorded as returned.";
+                    lblMessage.Text = "Your borrowed equipment has been " + "successfully recorded as returned.";
                 }
             }
 
@@ -90,17 +83,13 @@ namespace Barangay_E_Service_System.FORMS
                 {
                     lblTitle.Text = "Complaint In Progress";
 
-                    lblMessage.Text =
-                        "Your submitted complaint is now being " +
-                        "processed by the barangay office.";
+                    lblMessage.Text = "Your submitted complaint is now being " + "processed by the barangay office.";
                 }
                 else if (status == "Resolved")
                 {
                     lblTitle.Text = "Complaint Resolved";
 
-                    lblMessage.Text =
-                        "Your complaint has been marked as resolved " +
-                        "by the barangay office.";
+                    lblMessage.Text = "Your complaint has been marked as resolved " + "by the barangay office.";
                 }
             }
 
