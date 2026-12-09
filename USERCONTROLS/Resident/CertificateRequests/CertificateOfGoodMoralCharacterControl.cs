@@ -2,9 +2,9 @@ using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using System.Windows.Forms;
-using System.Data;
 
 namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 {
@@ -226,15 +226,48 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             lstSupportingDocuments.Items.RemoveAt(index);
         }
 
-        private void UpdateRequest()
+        // SAVE SUPPORTING DOCUMENTS
+        private void SaveSupportingDocuments(SqlConnection connection,
+            SqlTransaction transaction, int requestID)
         {
-            string purpose = cmbPurpose.Text;
+            string query = @"
+                INSERT INTO dbo.CertificateSupportingDocuments
+                (RequestID, FileName, FileData)
+                VALUES (@RequestID, @FileName, @FileData)";
 
-            if (purpose == "Other")
+            foreach (string file in selectedFiles)
             {
-                purpose = txtOtherPurpose.Text.Trim();
-            }
+                FileInfo fileInfo = new FileInfo(file);
 
+                if (fileInfo.Length > 5 * 1024 * 1024)
+                {
+                    throw new Exception("Each file must not exceed 5 MB.");
+                }
+
+                string fileName = Path.GetFileName(file);
+                byte[] fileData = File.ReadAllBytes(file);
+
+                if (fileData.Length > 5 * 1024 * 1024)
+                {
+                    throw new Exception("Each file must not exceed 5 MB.");
+                }
+
+                using (SqlCommand command = new SqlCommand(
+                    query, connection, transaction))
+                {
+                    command.Parameters.AddWithValue("@RequestID", requestID);
+                    command.Parameters.AddWithValue("@FileName", fileName);
+
+                    command.Parameters.Add("@FileData",
+                        SqlDbType.VarBinary, -1).Value = fileData;
+
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
+        private void UpdateRequest(string purpose)
+        {
             try
             {
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
@@ -290,38 +323,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         }
 
                         // Save newly selected supporting documents
-                        foreach (string file in selectedFiles)
-                        {
-                            FileInfo fileInfo = new FileInfo(file);
-
-                            if (fileInfo.Length > 5 * 1024 * 1024)
-                            {
-                                throw new Exception("Each file must not exceed 5 MB.");
-                            }
-
-                            string fileName = Path.GetFileName(file);
-                            byte[] fileData = File.ReadAllBytes(file);
-
-                            if (fileData.Length > 5 * 1024 * 1024)
-                            {
-                                throw new Exception("Each file must not exceed 5 MB.");
-                            }
-
-                            string documentQuery = @"INSERT INTO dbo.CertificateSupportingDocuments
-                                            (RequestID, FileName, FileData)
-                                            VALUES
-                                            (@RequestID, @FileName, @FileData)";
-
-                            using (SqlCommand command = new SqlCommand(documentQuery, connection, transaction))
-                            {
-                                command.Parameters.AddWithValue("@RequestID", editRequestID);
-                                command.Parameters.AddWithValue("@FileName", fileName);
-
-                                command.Parameters.Add("@FileData", SqlDbType.VarBinary, -1).Value = fileData;
-
-                                command.ExecuteNonQuery();
-                            }
-                        }
+                        SaveSupportingDocuments(connection, transaction, editRequestID);
 
                         transaction.Commit();
 
@@ -366,21 +368,26 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 txtOtherPurpose.Focus();
                 return;
             }
-            if (editReferenceID != "")
-            {
-                UpdateRequest();
-                return;
-            }
+
             // Prepare request values
-            string certificateType = "Certificate of Good Moral Character";
             string purpose = cmbPurpose.Text;
-            string remarks = txtRemarks.Text.Trim();
-            string status = "Pending";
 
             if (purpose == "Other")
             {
                 purpose = txtOtherPurpose.Text.Trim();
             }
+
+            // Edit existing request
+            if (editReferenceID != "")
+            {
+                UpdateRequest(purpose);
+                return;
+            }
+
+            // Prepare new request
+            string certificateType = "Certificate of Good Moral Character";
+            string remarks = txtRemarks.Text.Trim();
+            string status = "Pending";
 
             try
             {
@@ -441,36 +448,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         }
 
                         // Save supporting documents
-                        foreach (string file in selectedFiles)
-                        {
-                            FileInfo fileInfo = new FileInfo(file);
-
-                            if (fileInfo.Length > 5 * 1024 * 1024)
-                            {
-                                throw new Exception("Each file must not exceed 5 MB.");
-                            }
-
-                            string fileName = Path.GetFileName(file);
-                            byte[] fileData = File.ReadAllBytes(file);
-
-                            if (fileData.Length > 5 * 1024 * 1024)
-                            {
-                                throw new Exception("Each file must not exceed 5 MB.");
-                            }
-
-                            string documentQuery = @"INSERT INTO dbo.CertificateSupportingDocuments
-                                (RequestID, FileName, FileData)
-                                VALUES (@RequestID, @FileName, @FileData)";
-
-                            using (SqlCommand command = new SqlCommand(documentQuery, connection, transaction))
-                            {
-                                command.Parameters.AddWithValue("@RequestID", requestID);
-                                command.Parameters.AddWithValue("@FileName", fileName);
-                                command.Parameters.AddWithValue("@FileData", fileData);
-
-                                command.ExecuteNonQuery();
-                            }
-                        }
+                        SaveSupportingDocuments(connection, transaction, requestID);
 
                         // Save to request tracking
                         string trackingQuery = @"INSERT INTO dbo.AllResidentRequests

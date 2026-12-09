@@ -53,18 +53,24 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
-                    const string query = @"UPDATE u SET PasswordHash = @PasswordHash
-                        FROM dbo.Users AS u JOIN dbo.Residents AS r ON r.UserID = u.UserID
-                        WHERE r.ResidentID = @ResidentID AND u.Role = 'resident' AND u.IsActive = 1
+                    const string query = @"
+                        UPDATE u
+                        SET PasswordHash = @PasswordHash
+                        FROM dbo.Users AS u
+                        INNER JOIN dbo.Residents AS r
+                            ON r.UserID = u.UserID
+                        WHERE r.ResidentID = @ResidentID
+                        AND u.Role = 'resident'
+                        AND u.IsActive = 1
                         AND u.PasswordHash NOT LIKE 'pbkdf2-sha256$%'";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@PasswordHash", newPassword);
                         command.Parameters.AddWithValue("@ResidentID", residentID);
-                        int updatedResidents = command.ExecuteNonQuery();
+                        int updatedAccounts = command.ExecuteNonQuery();
 
-                        if (updatedResidents != 1)
+                        if (updatedAccounts != 1)
                         {
                             MessageBox.Show(
                                 "The account could not be found. Please start password recovery again.",
@@ -100,7 +106,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkShowPassword.Checked == true)
+            if (chkShowPassword.Checked)
             {
                 txtConfirmPassword.PasswordChar = '\0';
             }

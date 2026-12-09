@@ -26,7 +26,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
             LoadTrackRequests(residentID);
         }
 
-        // LOAD RESIDENT REQUESTS
         private void btnBackToDashboard_Click(object sender, EventArgs e)
         {
             MainForm mainForm = FindForm() as MainForm;
@@ -37,6 +36,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
             }
         }
 
+        // LOAD RESIDENT REQUESTS
         private void LoadTrackRequests(string residentID)
         {
             try
@@ -45,147 +45,55 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
                 {
                     connection.Open();
 
-                    DataTable requestRows = CreateRequestTable();
+                    string query = @"
+                        SELECT ReferenceID,
+                               CertificateType AS RequestType,
+                               DateRequested,
+                               Status
+                        FROM dbo.CertificateRequests
+                        WHERE ResidentID = @ResidentID
 
-                    LoadCertificateRequests(connection, residentID, requestRows);
+                        UNION ALL
 
-                    LoadComplaintRequests(connection, residentID, requestRows);
+                        SELECT ReferenceID,
+                               'Complaint: ' + ISNULL(Category, ''),
+                               DateSubmitted AS DateRequested,
+                               Status
+                        FROM dbo.Complaints
+                        WHERE ResidentID = @ResidentID
 
-                    LoadEquipmentRequests(connection, residentID, requestRows);
+                        UNION ALL
 
-                    DisplayTrackRequests(requestRows);
+                        SELECT ReferenceID,
+                               'Equipment: ' + ISNULL(EventName, ''),
+                               DateRequested,
+                               Status
+                        FROM dbo.EquipmentReservations
+                        WHERE ResidentID = @ResidentID
+
+                        ORDER BY DateRequested DESC";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@ResidentID",
+                            Convert.ToInt32(residentID));
+
+                        DataTable requestTable = new DataTable();
+
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                        {
+                            adapter.Fill(requestTable);
+                        }
+
+                        DisplayTrackRequests(requestTable);
+                    }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Unable to load your requests: " + ex.Message, "Track Request");
+                MessageBox.Show("Unable to load your requests: " + ex.Message,
+                    "Track Request");
             }
-        }
-
-        // CREATE REQUEST TABLE
-        private DataTable CreateRequestTable()
-        {
-            DataTable requestTable = new DataTable();
-
-            requestTable.Columns.Add("ReferenceID", typeof(string));
-
-            requestTable.Columns.Add("RequestType", typeof(string));
-
-            DataColumn dateColumn = requestTable.Columns.Add("DateRequested", typeof(DateTime));
-
-            dateColumn.AllowDBNull = true;
-
-            requestTable.Columns.Add("Status", typeof(string));
-
-            return requestTable;
-        }
-
-        // LOAD CERTIFICATE REQUESTS
-        private void LoadCertificateRequests(SqlConnection connection, string residentID, DataTable requestTable)
-        {
-            string query = @"
-                SELECT ReferenceID,
-                       CertificateType AS RequestType,
-                       DateRequested,
-                       Status
-                FROM dbo.CertificateRequests
-                WHERE ResidentID = @ResidentID
-                ORDER BY DateRequested DESC";
-
-            using (SqlCommand command = new SqlCommand(query, connection))
-            {
-                command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
-
-                AddRowsToRequestTable(command, requestTable, "");
-            }
-        }
-
-        // LOAD COMPLAINT REQUESTS
-        private void LoadComplaintRequests(SqlConnection connection, string residentID, DataTable requestTable)
-        {
-            string query = @"
-                SELECT ReferenceID,
-                       Category,
-                       DateSubmitted AS DateRequested,
-                       Status
-                FROM dbo.Complaints
-                WHERE ResidentID = @ResidentID
-                ORDER BY DateSubmitted DESC";
-
-            using (SqlCommand command = new SqlCommand(query, connection))
-            {
-                command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
-
-                AddRowsToRequestTable(command, requestTable, "Complaint: ");
-            }
-        }
-
-        // LOAD EQUIPMENT REQUESTS
-        private void LoadEquipmentRequests(SqlConnection connection, string residentID, DataTable requestTable)
-        {
-            string query = @"
-                SELECT ReferenceID,
-                       EventName,
-                       DateRequested,
-                       Status
-                FROM dbo.EquipmentReservations
-                WHERE ResidentID = @ResidentID
-                ORDER BY DateRequested DESC";
-
-            using (SqlCommand command = new SqlCommand(query, connection))
-            {
-                command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
-
-                AddRowsToRequestTable(command, requestTable, "Equipment: ");
-            }
-        }
-
-        // ADD DATABASE ROWS TO REQUEST TABLE
-        private void AddRowsToRequestTable(SqlCommand command, DataTable requestTable, string requestTypePrefix)
-        {
-            using (SqlDataReader reader = command.ExecuteReader())
-            {
-                while (reader.Read())
-                {
-                    string referenceID = GetReaderText(reader, 0);
-
-                    string requestType = GetReaderText(reader, 1);
-
-                    string status = GetReaderText(reader, 3);
-
-                    DataRow requestRow = requestTable.NewRow();
-
-                    requestRow["ReferenceID"] = referenceID;
-
-                    requestRow["RequestType"] = requestTypePrefix + requestType;
-
-                    if (reader[2] != DBNull.Value)
-                    {
-                        requestRow["DateRequested"] = Convert.ToDateTime(reader[2]);
-                    }
-                    else
-                    {
-                        requestRow["DateRequested"] = DBNull.Value;
-                    }
-
-                    requestRow["Status"] = status;
-
-                    requestTable.Rows.Add(requestRow);
-                }
-            }
-        }
-
-        // READ DATABASE TEXT
-        private string GetReaderText(SqlDataReader reader, int columnIndex)
-        {
-            object value = reader.GetValue(columnIndex);
-
-            if (value == DBNull.Value)
-            {
-                return "";
-            }
-
-            return value.ToString();
         }
 
         // DISPLAY REQUESTS IN DATAGRIDVIEW

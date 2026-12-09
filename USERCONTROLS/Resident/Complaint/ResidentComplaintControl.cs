@@ -98,6 +98,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 MessageBox.Show("Unable to load complaint: " + ex.Message);
             }
         }
+
+        // ADD COMPLAINT PARAMETERS
+        private void AddComplaintParameters(SqlCommand command)
+        {
+            command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
+            command.Parameters.AddWithValue("@Category", cmbCategory.Text.Trim());
+            command.Parameters.AddWithValue("@IncidentLocation", txtIncidentLocation.Text.Trim());
+            command.Parameters.AddWithValue("@Description", txtDescription.Text.Trim());
+            command.Parameters.AddWithValue("@IncidentDate", GetIncidentDateTime());
+        }
+
         private void UpdateComplaint()
         {
             try
@@ -119,17 +130,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                         using (SqlCommand command = new SqlCommand(query, connection, transaction))
                         {
-                            command.Parameters.AddWithValue("@Category", cmbCategory.Text.Trim());
-
-                            command.Parameters.AddWithValue("@IncidentLocation", txtIncidentLocation.Text.Trim());
-
-                            command.Parameters.AddWithValue("@Description", txtDescription.Text.Trim());
-
-                            command.Parameters.AddWithValue("@IncidentDate", GetIncidentDateTime());
-
                             command.Parameters.AddWithValue("@ReferenceID", editReferenceID);
 
-                            command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
+                            AddComplaintParameters(command);
 
                             if (command.ExecuteNonQuery() != 1)
                             {
@@ -313,15 +316,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         {
                             command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
-                            command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
-
-                            command.Parameters.AddWithValue("@Category", cmbCategory.Text.Trim());
-
-                            command.Parameters.AddWithValue("@IncidentLocation", txtIncidentLocation.Text.Trim());
-
-                            command.Parameters.AddWithValue("@Description", txtDescription.Text.Trim());
-
-                            command.Parameters.AddWithValue("@IncidentDate", GetIncidentDateTime());
+                            AddComplaintParameters(command);
 
                             command.ExecuteNonQuery();
                         }

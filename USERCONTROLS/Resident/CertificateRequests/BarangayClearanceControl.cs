@@ -100,51 +100,42 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
         }
 
-        private void UpdateRequest()
+        // UPDATE EXISTING REQUEST
+        private void UpdateRequest(string civilStatus, string citizenship,
+            string occupation, string purpose, string remarks)
         {
-            string citizenship = cmbCitizenship.Text;
-            string purpose = cmbPurpose.Text;
-
-            if (citizenship == "Other")
-            {
-                citizenship = txtOtherCitizenship.Text.Trim();
-            }
-
-            if (purpose == "Other")
-            {
-                purpose = txtOtherPurpose.Text.Trim();
-            }
-
             try
             {
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
-                    string query = @"UPDATE dbo.CertificateRequests
-                             SET CivilStatus = @CivilStatus,
-                                 Citizenship = @Citizenship,
-                                 Occupation = @Occupation,
-                                 Purpose = @Purpose,
-                                 AdditionalRemarks = @AdditionalRemarks
-                             WHERE ReferenceID = @ReferenceID
-                             AND ResidentID = @ResidentID
-                             AND CertificateType = 'Barangay Clearance'
-                             AND Status = 'Pending'";
+                    string query = @"
+                        UPDATE dbo.CertificateRequests
+                        SET CivilStatus = @CivilStatus,
+                            Citizenship = @Citizenship,
+                            Occupation = @Occupation,
+                            Purpose = @Purpose,
+                            AdditionalRemarks = @AdditionalRemarks
+                        WHERE ReferenceID = @ReferenceID
+                        AND ResidentID = @ResidentID
+                        AND CertificateType = 'Barangay Clearance'
+                        AND Status = 'Pending'";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@CivilStatus", cmbCivilStatus.Text);
+                        command.Parameters.AddWithValue("@CivilStatus", civilStatus);
                         command.Parameters.AddWithValue("@Citizenship", citizenship);
-                        command.Parameters.AddWithValue("@Occupation", txtOccupation.Text.Trim());
+                        command.Parameters.AddWithValue("@Occupation", occupation);
                         command.Parameters.AddWithValue("@Purpose", purpose);
-                        command.Parameters.AddWithValue("@AdditionalRemarks", txtRemarks.Text.Trim());
+                        command.Parameters.AddWithValue("@AdditionalRemarks", remarks);
                         command.Parameters.AddWithValue("@ReferenceID", editReferenceID);
                         command.Parameters.AddWithValue("@ResidentID", residentID);
 
                         if (command.ExecuteNonQuery() == 1)
                         {
                             btnSubmit.Enabled = false;
+
                             MessageBox.Show("Request updated successfully.");
 
                             ReturnAfterSuccess();
@@ -288,19 +279,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 txtOtherPurpose.Focus();
                 return;
             }
-            if (editReferenceID != "")
-            {
-                UpdateRequest();
-                return;
-            }
 
-            string certificateType = "Barangay Clearance";
+            // Prepare request values
             string civilStatus = cmbCivilStatus.Text;
             string citizenship = cmbCitizenship.Text;
             string occupation = txtOccupation.Text.Trim();
             string purpose = cmbPurpose.Text;
             string remarks = txtRemarks.Text.Trim();
-            string status = "Pending";
 
             if (citizenship == "Other")
             {
@@ -311,6 +296,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 purpose = txtOtherPurpose.Text.Trim();
             }
+
+            // Edit existing request
+            if (editReferenceID != "")
+            {
+                UpdateRequest(civilStatus, citizenship, occupation, purpose, remarks);
+                return;
+            }
+
+            // Prepare new request
+            string certificateType = "Barangay Clearance";
+            string status = "Pending";
+
             try
             {
                 using (SqlConnection connection = DatabaseConnection.GetConnection())

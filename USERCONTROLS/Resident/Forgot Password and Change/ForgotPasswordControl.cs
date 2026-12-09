@@ -31,7 +31,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 {
                     connection.Open();
 
-                    string query = @"SELECT r.ResidentID FROM dbo.Residents AS r INNER JOIN dbo.Users AS u ON u.UserID = r.UserID  WHERE ( u.LoginIdentifier = @Identifier OR r.ContactNumber = @Identifier ) AND u.Role = 'Resident' AND u.IsActive = 1";
+                    string query = @"
+                        SELECT r.ResidentID
+                        FROM dbo.Residents AS r
+                        INNER JOIN dbo.Users AS u
+                            ON u.UserID = r.UserID
+                        WHERE (u.LoginIdentifier = @Identifier
+                            OR r.ContactNumber = @Identifier)
+                        AND u.Role = 'Resident'
+                        AND u.IsActive = 1";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -49,7 +57,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                             if (reader.Read())
                             {
-                                MessageBox.Show("Multiple accounts matched. " + "Please use your registered email.");
+                                MessageBox.Show("Multiple accounts matched. Please use your registered email.");
                                 return;
                             }
                         }

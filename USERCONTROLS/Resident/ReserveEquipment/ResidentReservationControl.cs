@@ -462,6 +462,39 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             return true;
         }
 
+        // SAVE SELECTED EQUIPMENT
+        private void SaveEquipmentItems(SqlConnection connection,
+            SqlTransaction transaction, int reservationID)
+        {
+            string query = @"
+                INSERT INTO dbo.EquipmentReservationItems
+                (ReservationID, EquipmentID, Quantity)
+                VALUES
+                (@ReservationID, @EquipmentID, @Quantity)";
+
+            foreach (DataGridViewRow row in dgvEquipment.Rows)
+            {
+                int equipmentID = Convert.ToInt32(
+                    row.Cells["colEquipmentID"].Value);
+
+                int quantity = Convert.ToInt32(
+                    row.Cells["colRequestedQuantity"].Value);
+
+                if (quantity > 0)
+                {
+                    using (SqlCommand command = new SqlCommand(
+                        query, connection, transaction))
+                    {
+                        command.Parameters.AddWithValue("@ReservationID", reservationID);
+                        command.Parameters.AddWithValue("@EquipmentID", equipmentID);
+                        command.Parameters.AddWithValue("@Quantity", quantity);
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+        }
+
         private void UpdateReservation()
         {
             try
@@ -544,32 +577,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         }
 
                         // Save updated equipment selections
-                        foreach (DataGridViewRow row in dgvEquipment.Rows)
-                        {
-                            int equipmentID = Convert.ToInt32(row.Cells["colEquipmentID"].Value);
-
-                            int quantity = Convert.ToInt32(row.Cells["colRequestedQuantity"].Value);
-
-                            if (quantity > 0)
-                            {
-                                string itemQuery = @"
-                            INSERT INTO dbo.EquipmentReservationItems
-                            (ReservationID, EquipmentID, Quantity)
-                            VALUES
-                            (@ReservationID, @EquipmentID, @Quantity)";
-
-                                using (SqlCommand command = new SqlCommand(itemQuery, connection, transaction))
-                                {
-                                    command.Parameters.AddWithValue("@ReservationID", reservationID);
-
-                                    command.Parameters.AddWithValue("@EquipmentID", equipmentID);
-
-                                    command.Parameters.AddWithValue("@Quantity", quantity);
-
-                                    command.ExecuteNonQuery();
-                                }
-                            }
-                        }
+                        SaveEquipmentItems(connection, transaction, reservationID);
 
                         transaction.Commit();
                     }
@@ -732,40 +740,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         }
 
                         // Save selected equipment
-                        foreach (DataGridViewRow row in dgvEquipment.Rows)
-                        {
-                            int equipmentID = Convert.ToInt32(row.Cells["colEquipmentID"].Value);
-
-                            int quantity = Convert.ToInt32(row.Cells["colRequestedQuantity"].Value);
-
-                            if (quantity > 0)
-                            {
-                                string itemQuery = @"
-                            INSERT INTO dbo.EquipmentReservationItems
-                            (
-                                ReservationID,
-                                EquipmentID,
-                                Quantity
-                            )
-                            VALUES
-                            (
-                                @ReservationID,
-                                @EquipmentID,
-                                @Quantity
-                            )";
-
-                                using (SqlCommand command = new SqlCommand(itemQuery, connection, transaction))
-                                {
-                                    command.Parameters.AddWithValue("@ReservationID", reservationID);
-
-                                    command.Parameters.AddWithValue("@EquipmentID", equipmentID);
-
-                                    command.Parameters.AddWithValue("@Quantity", quantity);
-
-                                    command.ExecuteNonQuery();
-                                }
-                            }
-                        }
+                        SaveEquipmentItems(connection, transaction, reservationID);
 
                         // Save request for tracking
                         string trackingQuery = @"

@@ -189,61 +189,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
                                 && (status == "Approved" || status == "Ready for Pickup" || status == "Released");
 
                             // REQUEST INFORMATION
-                            for (int i = 4; i < reader.FieldCount; i++)
-                            {
-                                if (reader.IsDBNull(i))
-                                {
-                                    continue;
-                                }
-
-                                string fieldName = reader.GetName(i);
-
-                                string value = reader[i].ToString();
-
-                                if (string.IsNullOrWhiteSpace(value))
-                                {
-                                    continue;
-                                }
-
-                                // FORMAT DATE VALUES
-                                if (reader[i] is DateTime)
-                                {
-                                    DateTime date = Convert.ToDateTime(reader[i]);
-
-                                    if (fieldName == "Incident Date")
-                                    {
-                                        AddRequestRow("Incident Date", date.ToString("MMMM d, yyyy"));
-
-                                        AddRequestRow("Incident Time", date.ToString("hh:mm tt"));
-
-                                        continue;
-                                    }
-
-                                    if (fieldName == "Date Requested" || fieldName == "Date Submitted")
-                                    {
-                                        value = date.ToString("MMMM d, yyyy hh:mm tt");
-                                    }
-                                    else
-                                    {
-                                        value = date.ToString("MMMM d, yyyy");
-                                    }
-                                }
-
-                                // FORMAT YES OR NO VALUES
-                                if (reader[i] is bool)
-                                {
-                                    if (Convert.ToBoolean(reader[i]))
-                                    {
-                                        value = "Yes";
-                                    }
-                                    else
-                                    {
-                                        value = "No";
-                                    }
-                                }
-
-                                AddRequestRow(fieldName, value);
-                            }
+                            DisplayRequestInformation(reader);
                         }
                     }
                 }
@@ -265,6 +211,65 @@ namespace Barangay_E_Service_System.FORMS.Admin
             catch (Exception ex)
             {
                 MessageBox.Show("Unable to load request details: " + ex.Message);
+            }
+        }
+
+        // DISPLAY REQUEST INFORMATION
+        private void DisplayRequestInformation(SqlDataReader reader)
+        {
+            for (int i = 4; i < reader.FieldCount; i++)
+            {
+                if (reader.IsDBNull(i))
+                {
+                    continue;
+                }
+
+                string fieldName = reader.GetName(i);
+                string value = reader[i].ToString();
+
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    continue;
+                }
+
+                if (reader[i] is DateTime)
+                {
+                    DateTime date = Convert.ToDateTime(reader[i]);
+
+                    if (fieldName == "Incident Date")
+                    {
+                        AddRequestRow("Incident Date",
+                            date.ToString("MMMM d, yyyy"));
+
+                        AddRequestRow("Incident Time",
+                            date.ToString("hh:mm tt"));
+
+                        continue;
+                    }
+
+                    if (fieldName == "Date Requested" ||
+                        fieldName == "Date Submitted")
+                    {
+                        value = date.ToString("MMMM d, yyyy hh:mm tt");
+                    }
+                    else
+                    {
+                        value = date.ToString("MMMM d, yyyy");
+                    }
+                }
+                else if (reader[i] is bool)
+                {
+                    if (Convert.ToBoolean(reader[i]))
+                    {
+                        value = "Yes";
+                    }
+                    else
+                    {
+                        value = "No";
+                    }
+                }
+
+                AddRequestRow(fieldName, value);
             }
         }
 
@@ -869,29 +874,25 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 float y = bounds.Top;
                 float width = bounds.Width;
 
-                graphics.DrawString(
+                // DRAW CERTIFICATE HEADER
+                string[] headerLines =
+                {
                     "Republic of the Philippines",
-                    headerFont,
-                    Brushes.Black,
-                    new RectangleF(x, y, width, 25),
-                    center);
-                y += 25;
-
-                graphics.DrawString(
                     "Province of Tarlac",
-                    headerFont,
-                    Brushes.Black,
-                    new RectangleF(x, y, width, 25),
-                    center);
-                y += 25;
+                    "City of Tarlac"
+                };
 
-                graphics.DrawString(
-                    "City of Tarlac",
-                    headerFont,
-                    Brushes.Black,
-                    new RectangleF(x, y, width, 25),
-                    center);
-                y += 25;
+                foreach (string header in headerLines)
+                {
+                    graphics.DrawString(
+                        header,
+                        headerFont,
+                        Brushes.Black,
+                        new RectangleF(x, y, width, 25),
+                        center);
+
+                    y += 25;
+                }
 
                 graphics.DrawString(
                     "BARANGAY RAGASA",

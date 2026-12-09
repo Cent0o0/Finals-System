@@ -51,7 +51,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             GridActionColors.SetButtonColors(cell.Style, backgroundColor, textColor);
             cell.Value = text;
         }
-
         private void LoadResidentRequests(string residentID)
         {
             try
@@ -60,43 +59,50 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 {
                     connection.Open();
 
-                    string reservationTableName = FindEquipmentReservationTable(connection);
-                    LoadRequestCounts(connection, residentID, reservationTableName);
+                    LoadRequestCounts(connection, residentID);
 
-                    DataTable requestRows = CreateRequestTable();
-                    LoadCertificateRequests(connection, residentID, requestRows);
-                    LoadComplaintRequests(connection, residentID, requestRows);
+                    DataTable requestTable = CreateRequestTable();
 
-                    if (reservationTableName.Length > 0)
-                    {
-                        LoadEquipmentRequests(connection, residentID, requestRows, reservationTableName);
-                    }
+                    LoadCertificateRequests(connection, residentID, requestTable);
+                    LoadComplaintRequests(connection, residentID, requestTable);
+                    LoadEquipmentRequests(connection, residentID, requestTable);
 
-                    DisplayRecentRequests(requestRows);
+                    DisplayRecentRequests(requestTable);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Could not load your dashboard requests: " + ex.Message, "Resident Dashboard");
+                MessageBox.Show("Could not load your dashboard requests: " + ex.Message,"Resident Dashboard");
             }
         }
 
-        private void LoadRequestCounts(SqlConnection connection, string residentID, string reservationTableName)
+        // LOAD DASHBOARD COUNTS
+        private void LoadRequestCounts(SqlConnection connection, string residentID)
         {
-            string equipmentQuery = "";
+            string query = @"
+        SELECT COUNT(*) AS TotalCount,
+        COUNT(CASE WHEN Status = 'Pending' THEN 1 END) AS PendingCount,
+        COUNT(CASE WHEN Status IN
+            ('Approved', 'Ready for Pickup', 'Borrowed', 'In Progress')
+            THEN 1 END) AS OngoingCount,
+        COUNT(CASE WHEN Status IN
+            ('Released', 'Returned', 'Resolved')
+            THEN 1 END) AS CompletedCount
+        FROM
+        (
+            SELECT Status FROM dbo.CertificateRequests
+            WHERE ResidentID = @ResidentID
 
-            if (reservationTableName.Length > 0)
-            {
-                string safeTableName = "dbo.[" + reservationTableName.Replace("]", "]]") + "]";
-                equipmentQuery = " UNION ALL SELECT Status FROM " + safeTableName + " WHERE ResidentID = @ResidentID";
-            }
+            UNION ALL
 
-            string query = @"SELECT COUNT(*) AS TotalCount,
-                COUNT(CASE WHEN Status = 'Pending' THEN 1 END) AS PendingCount,
-                COUNT(CASE WHEN Status IN ('Approved', 'Ready for Pickup', 'Borrowed', 'In Progress') THEN 1 END) AS OngoingCount,
-                COUNT(CASE WHEN Status IN ('Released', 'Returned', 'Resolved') THEN 1 END) AS CompletedCount
-                FROM (SELECT Status FROM dbo.CertificateRequests WHERE ResidentID = @ResidentID
-                      UNION ALL SELECT Status FROM dbo.Complaints WHERE ResidentID = @ResidentID" + equipmentQuery + ") AS ResidentRequests";
+            SELECT Status FROM dbo.Complaints
+            WHERE ResidentID = @ResidentID
+
+            UNION ALL
+
+            SELECT Status FROM dbo.EquipmentReservations
+            WHERE ResidentID = @ResidentID
+        ) AS ResidentRequests";
 
             using (SqlCommand command = new SqlCommand(query, connection))
             {
@@ -114,137 +120,59 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 }
             }
         }
-
+        // CREATE REQUEST TABLE
         private DataTable CreateRequestTable()
         {
             DataTable requestTable = new DataTable();
+
             requestTable.Columns.Add("ReferenceID", typeof(string));
             requestTable.Columns.Add("RequestType", typeof(string));
-
-            DataColumn requestedDateColumn = requestTable.Columns.Add("DateRequested", typeof(DateTime));
-            requestedDateColumn.AllowDBNull = true;
-
+            requestTable.Columns.Add("DateRequested", typeof(DateTime));
             requestTable.Columns.Add("Status", typeof(string));
 
             return requestTable;
         }
 
-        private void LoadCertificateRequests(SqlConnection connection, string residentID, DataTable requestTable)
+        // LOAD CERTIFICATE REQUESTS
+        private void LoadCertificateRequests(SqlConnection connection,
+            string residentID, DataTable requestTable)
         {
-            string query = @"SELECT ReferenceID, CertificateType AS RequestType, DateRequested, Status
-                             FROM dbo.CertificateRequests
-                             WHERE ResidentID = @ResidentID
-                             ORDER BY DateRequested DESC, RequestID DESC";
+            string query = @" SELECT ReferenceID, CertificateType AS RequestType, DateRequested, Status FROM dbo.CertificateRequests WHERE ResidentID = @ResidentID ORDER BY DateRequested DESC, RequestID DESC";
 
             using (SqlCommand command = new SqlCommand(query, connection))
             {
                 command.Parameters.AddWithValue("@ResidentID", residentID);
+
                 AddRowsToRequestTable(command, requestTable, "");
             }
         }
 
+        // LOAD COMPLAINT REQUESTS
         private void LoadComplaintRequests(SqlConnection connection, string residentID, DataTable requestTable)
         {
-            string query = @"SELECT ReferenceID, Category, DateSubmitted AS DateRequested, Status
-                             FROM dbo.Complaints
-                             WHERE ResidentID = @ResidentID
-                             ORDER BY DateSubmitted DESC, ComplaintID DESC";
+            string query = @"
+        SELECT ReferenceID, Category, DateSubmitted AS DateRequested, Status FROM dbo.Complaints WHERE ResidentID = @ResidentID ORDER BY DateSubmitted DESC, ComplaintID DESC";
 
             using (SqlCommand command = new SqlCommand(query, connection))
             {
                 command.Parameters.AddWithValue("@ResidentID", residentID);
+
                 AddRowsToRequestTable(command, requestTable, "Complaint: ");
             }
         }
 
-        private void LoadEquipmentRequests(SqlConnection connection, string residentID, DataTable requestTable, string tableName)
+        // LOAD EQUIPMENT RESERVATIONS
+        private void LoadEquipmentRequests(SqlConnection connection,string residentID, DataTable requestTable)
         {
-            string requestDateColumn = FindEquipmentRequestDateColumn(connection, tableName);
-            string safeTableName = "dbo.[" + tableName.Replace("]", "]]") + "]";
-            string query;
-
-            if (requestDateColumn.Length > 0)
-            {
-                string safeDateColumn = "[" + requestDateColumn.Replace("]", "]]") + "]";
-                query = "SELECT ReferenceID, EventName, " + safeDateColumn + " AS DateRequested, Status FROM " + safeTableName + " WHERE ResidentID = @ResidentID ORDER BY " + safeDateColumn + " DESC";
-            }
-            else
-            {
-                query = "SELECT ReferenceID, EventName, CAST(NULL AS datetime2) AS DateRequested, Status FROM " + safeTableName + " WHERE ResidentID = @ResidentID";
-            }
+            string query = @"SELECT ReferenceID, EventName, DateRequested, Status FROM dbo.EquipmentReservations WHERE ResidentID = @ResidentID ORDER BY DateRequested DESC";
 
             using (SqlCommand command = new SqlCommand(query, connection))
             {
                 command.Parameters.AddWithValue("@ResidentID", residentID);
+
                 AddRowsToRequestTable(command, requestTable, "Equipment: ");
             }
         }
-
-        private string FindEquipmentReservationTable(SqlConnection connection)
-        {
-            string query = @"SELECT TOP (1) TABLE_NAME
-                             FROM INFORMATION_SCHEMA.TABLES
-                             WHERE TABLE_SCHEMA = 'dbo'
-                               AND TABLE_NAME IN ('EquipmentReservation', 'EquipmentReservations')
-                             ORDER BY CASE TABLE_NAME
-                                 WHEN 'EquipmentReservation' THEN 0
-                                 WHEN 'EquipmentReservations' THEN 1
-                                 ELSE 2
-                             END";
-
-            using (SqlCommand command = new SqlCommand(query, connection))
-            {
-                object result = command.ExecuteScalar();
-
-                if (result == null || result == DBNull.Value)
-                {
-                    return "";
-                }
-
-                return (string)result;
-            }
-        }
-
-        private string FindEquipmentRequestDateColumn(SqlConnection connection, string tableName)
-        {
-            string query = @"SELECT TOP (1) COLUMN_NAME
-                             FROM INFORMATION_SCHEMA.COLUMNS
-                             WHERE TABLE_SCHEMA = 'dbo'
-                               AND TABLE_NAME = @TableName
-                               AND COLUMN_NAME IN ('DateRequested', 'DateSubmitted', 'CreatedAt', 'CreatedDate', 'RequestDate', 'RequestedAt', 'SubmittedAt')
-                               AND DATA_TYPE IN ('date', 'datetime', 'datetime2', 'smalldatetime', 'datetimeoffset')
-                             ORDER BY CASE COLUMN_NAME
-                                 WHEN 'DateRequested' THEN 0
-                                 WHEN 'DateSubmitted' THEN 1
-                                 WHEN 'CreatedAt' THEN 2
-                                 WHEN 'CreatedDate' THEN 3
-                                 WHEN 'RequestDate' THEN 4
-                                 WHEN 'RequestedAt' THEN 5
-                                 WHEN 'SubmittedAt' THEN 6
-                                 ELSE 7
-                             END";
-
-            using (SqlCommand command = new SqlCommand(query, connection))
-            {
-                command.Parameters.AddWithValue("@TableName", tableName);
-                object result = command.ExecuteScalar();
-
-                if (result == null || result == DBNull.Value)
-                {
-                    return "";
-                }
-
-                string columnName = (string)result;
-
-                if (columnName == null)
-                {
-                    return "";
-                }
-
-                return columnName;
-            }
-        }
-
         private void AddRowsToRequestTable(SqlCommand command, DataTable requestTable, string requestTypePrefix)
         {
             using (SqlDataReader reader = command.ExecuteReader())
@@ -353,11 +281,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     {
                         connection.Open();
 
-                        string query = @"SELECT CertificateType
-                                 FROM dbo.CertificateRequests
-                                 WHERE ReferenceID = @ReferenceID
-                                 AND ResidentID = @ResidentID
-                                 AND Status = 'Pending'";
+                        string query = @"SELECT CertificateType  FROM dbo.CertificateRequests WHERE ReferenceID = @ReferenceID AND ResidentID = @ResidentID AND Status = 'Pending'";
 
                         using (SqlCommand command = new SqlCommand(query, connection))
                         {
@@ -434,14 +358,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 }
             }
         }
-
         private void CancelRequest(string referenceID)
         {
-            DialogResult confirmation = MessageBox.Show(
-                "Are you sure you want to cancel this request?",
-                "Cancel Request",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+            DialogResult confirmation = MessageBox.Show( "Are you sure you want to cancel this request?", "Cancel Request", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (confirmation != DialogResult.Yes)
             {
@@ -560,9 +479,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 {
                     connection.Open();
 
-                    string query = "SELECT COUNT(*) FROM " + tableName + @"
-                WHERE ReferenceID = @ReferenceID
-                AND ResidentID = @ResidentID";
+                    string query = "SELECT COUNT(*) FROM " + tableName + @" WHERE ReferenceID = @ReferenceID AND ResidentID = @ResidentID";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {

@@ -1,7 +1,6 @@
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System;
-using System.Data;
 using System.Collections.Generic;
 using System.IO;
 using System.Windows.Forms;
@@ -250,38 +249,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         }
 
                         // Save newly selected supporting documents
-                        foreach (string file in selectedFiles)
-                        {
-                            FileInfo fileInfo = new FileInfo(file);
-
-                            if (fileInfo.Length > 5 * 1024 * 1024)
-                            {
-                                throw new Exception("Each file must not exceed 5 MB.");
-                            }
-
-                            string fileName = Path.GetFileName(file);
-                            byte[] fileData = File.ReadAllBytes(file);
-
-                            if (fileData.Length > 5 * 1024 * 1024)
-                            {
-                                throw new Exception("Each file must not exceed 5 MB.");
-                            }
-
-                            string documentQuery = @"INSERT INTO dbo.CertificateSupportingDocuments
-                                            (RequestID, FileName, FileData)
-                                            VALUES
-                                            (@RequestID, @FileName, @FileData)";
-
-                            using (SqlCommand command = new SqlCommand(documentQuery, connection, transaction))
-                            {
-                                command.Parameters.AddWithValue("@RequestID", editRequestID);
-                                command.Parameters.AddWithValue("@FileName", fileName);
-
-                                command.Parameters.Add("@FileData", SqlDbType.VarBinary, -1).Value = fileData;
-
-                                command.ExecuteNonQuery();
-                            }
-                        }
+                        CertificateDocumentStorage.SaveSupportingDocuments(
+                            connection, transaction, editRequestID, selectedFiles);
 
                         transaction.Commit();
 
@@ -474,37 +443,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         }
 
                         // Save supporting documents
-                        foreach (string file in selectedFiles)
-                        {
-                            FileInfo fileInfo = new FileInfo(file);
-
-                            if (fileInfo.Length > 5 * 1024 * 1024)
-                            {
-                                throw new Exception("Each file must not exceed 5 MB.");
-                            }
-
-                            string fileName = Path.GetFileName(file);
-                            byte[] fileData = File.ReadAllBytes(file);
-
-                            if (fileData.Length > 5 * 1024 * 1024)
-                            {
-                                throw new Exception("Each file must not exceed 5 MB.");
-                            }
-
-                            string documentQuery = @"INSERT INTO dbo.CertificateSupportingDocuments
-                        (RequestID, FileName, FileData)
-                        VALUES (@RequestID, @FileName, @FileData)";
-
-                            using (SqlCommand command = new SqlCommand(documentQuery, connection, transaction))
-                            {
-                                command.Parameters.AddWithValue("@RequestID", requestID);
-                                command.Parameters.AddWithValue("@FileName", fileName);
-
-                                command.Parameters.Add("@FileData", SqlDbType.VarBinary, -1).Value = fileData;
-
-                                command.ExecuteNonQuery();
-                            }
-                        }
+                        CertificateDocumentStorage.SaveSupportingDocuments(
+                            connection, transaction, requestID, selectedFiles);
 
                         // Save to request tracking
                         string trackingQuery = @"INSERT INTO dbo.AllResidentRequests

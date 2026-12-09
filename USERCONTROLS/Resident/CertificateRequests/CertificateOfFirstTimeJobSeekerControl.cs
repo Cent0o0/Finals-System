@@ -196,21 +196,48 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
         }
 
-        private void UpdateRequest()
+        // SAVE SUPPORTING DOCUMENTS
+        private void SaveSupportingDocuments(SqlConnection connection,
+            SqlTransaction transaction, int requestID)
         {
-            string citizenship = cmbCitizenship.Text;
-            string education = cmbEducationalAttainment.Text;
+            string query = @"
+                INSERT INTO dbo.CertificateSupportingDocuments
+                (RequestID, FileName, FileData)
+                VALUES (@RequestID, @FileName, @FileData)";
 
-            if (citizenship == "Other")
+            foreach (string file in selectedFiles)
             {
-                citizenship = txtOtherCitizenship.Text.Trim();
-            }
+                FileInfo fileInfo = new FileInfo(file);
 
-            if (education == "Other")
-            {
-                education = txtOtherEducationalAttainment.Text.Trim();
-            }
+                if (fileInfo.Length > 5 * 1024 * 1024)
+                {
+                    throw new Exception("Each file must not exceed 5 MB.");
+                }
 
+                string fileName = Path.GetFileName(file);
+                byte[] fileData = File.ReadAllBytes(file);
+
+                if (fileData.Length > 5 * 1024 * 1024)
+                {
+                    throw new Exception("Each file must not exceed 5 MB.");
+                }
+
+                using (SqlCommand command = new SqlCommand(
+                    query, connection, transaction))
+                {
+                    command.Parameters.AddWithValue("@RequestID", requestID);
+                    command.Parameters.AddWithValue("@FileName", fileName);
+
+                    command.Parameters.Add("@FileData",
+                        SqlDbType.VarBinary, -1).Value = fileData;
+
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
+        private void UpdateRequest(string citizenship, string education)
+        {
             try
             {
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
@@ -270,38 +297,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         }
 
                         // Save newly selected supporting documents
-                        foreach (string file in selectedFiles)
-                        {
-                            FileInfo fileInfo = new FileInfo(file);
-
-                            if (fileInfo.Length > 5 * 1024 * 1024)
-                            {
-                                throw new Exception("Each file must not exceed 5 MB.");
-                            }
-
-                            string fileName = Path.GetFileName(file);
-                            byte[] fileData = File.ReadAllBytes(file);
-
-                            if (fileData.Length > 5 * 1024 * 1024)
-                            {
-                                throw new Exception("Each file must not exceed 5 MB.");
-                            }
-
-                            string documentQuery = @"INSERT INTO dbo.CertificateSupportingDocuments
-                                            (RequestID, FileName, FileData)
-                                            VALUES
-                                            (@RequestID, @FileName, @FileData)";
-
-                            using (SqlCommand command = new SqlCommand(documentQuery, connection, transaction))
-                            {
-                                command.Parameters.AddWithValue("@RequestID", editRequestID);
-                                command.Parameters.AddWithValue("@FileName", fileName);
-
-                                command.Parameters.Add("@FileData", SqlDbType.VarBinary, -1).Value = fileData;
-
-                                command.ExecuteNonQuery();
-                            }
-                        }
+                        SaveSupportingDocuments(connection, transaction, editRequestID);
 
                         transaction.Commit();
 
@@ -465,7 +461,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
             if (editReferenceID != "")
             {
-                UpdateRequest();
+                UpdateRequest(citizenship, education);
                 return;
             }
 
@@ -533,37 +529,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         }
 
                         // Save supporting documents
-                        foreach (string file in selectedFiles)
-                        {
-                            FileInfo fileInfo = new FileInfo(file);
-
-                            if (fileInfo.Length > 5 * 1024 * 1024)
-                            {
-                                throw new Exception("Each file must not exceed 5 MB.");
-                            }
-
-                            string fileName = Path.GetFileName(file);
-                            byte[] fileData = File.ReadAllBytes(file);
-
-                            if (fileData.Length > 5 * 1024 * 1024)
-                            {
-                                throw new Exception("Each file must not exceed 5 MB.");
-                            }
-
-                            string documentQuery = @"INSERT INTO dbo.CertificateSupportingDocuments
-                                (RequestID, FileName, FileData)
-                                VALUES (@RequestID, @FileName, @FileData)";
-
-                            using (SqlCommand command = new SqlCommand(documentQuery, connection, transaction))
-                            {
-                                command.Parameters.AddWithValue("@RequestID", requestID);
-                                command.Parameters.AddWithValue("@FileName", fileName);
-
-                                command.Parameters.Add("@FileData", SqlDbType.VarBinary, -1).Value = fileData;
-
-                                command.ExecuteNonQuery();
-                            }
-                        }
+                        SaveSupportingDocuments(connection, transaction, requestID);
 
                         // Save to request tracking
                         string trackingQuery = @"INSERT INTO dbo.AllResidentRequests

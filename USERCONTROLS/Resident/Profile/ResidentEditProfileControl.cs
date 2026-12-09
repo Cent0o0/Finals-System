@@ -158,108 +158,150 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             return false;
         }
 
-        private void btnSaveChanges_Click(object? sender, EventArgs e)
+        // GENERATE FULL NAME
+        private string GetFullName(string middleName, string suffix)
+        {
+            string fullName = txtFirstName.Text.Trim();
+
+            if (middleName != "")
+            {
+                fullName += " " + middleName;
+            }
+
+            fullName += " " + txtLastName.Text.Trim();
+
+            if (suffix != "")
+            {
+                fullName += " " + suffix;
+            }
+
+            return fullName;
+        }
+
+        // VALIDATE PROFILE INFORMATION
+        private bool ValidateProfile(string email, string middleName, string suffix)
         {
             if (!profileLoaded)
             {
                 MessageBox.Show("Your profile information has not loaded. Please return and try again.");
-                return;
+                return false;
             }
 
             if (string.IsNullOrWhiteSpace(txtFirstName.Text) ||
                 string.IsNullOrWhiteSpace(txtLastName.Text) ||
                 string.IsNullOrWhiteSpace(txtAddress.Text) ||
                 string.IsNullOrWhiteSpace(txtContactNumber.Text) ||
-                string.IsNullOrWhiteSpace(txtEmail.Text))
+                string.IsNullOrWhiteSpace(email))
             {
-                MessageBox.Show("Please fill in your first name, last name, address, contact number, and email.");
-                return;
+                MessageBox.Show("Please complete all required fields.");
+                return false;
             }
 
-            if (!System.Text.RegularExpressions.Regex.IsMatch(txtFirstName.Text.Trim(), @"^[a-zA-Z ]+$"))
+            if (!Regex.IsMatch(txtFirstName.Text.Trim(), @"^[a-zA-Z ]+$"))
             {
                 MessageBox.Show("First name must contain letters only.");
                 txtFirstName.Focus();
-                return;
+                return false;
             }
 
-            if (!System.Text.RegularExpressions.Regex.IsMatch(txtLastName.Text.Trim(), @"^[a-zA-Z ]+$"))
+            if (!Regex.IsMatch(txtLastName.Text.Trim(), @"^[a-zA-Z ]+$"))
             {
                 MessageBox.Show("Last name must contain letters only.");
                 txtLastName.Focus();
-                return;
+                return false;
             }
 
-            string email = txtEmail.Text.Trim();
             if (email.Length > MaxEmailLength)
             {
-                MessageBox.Show($"Email address must be {MaxEmailLength} characters or fewer.");
+                MessageBox.Show("Email address must be 50 characters or fewer.");
                 txtEmail.Focus();
-                return;
-            }
-            if (!Regex.IsMatch(email, @"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$"))
-            {
-                MessageBox.Show("Enter a valid email address, such as you@example.com.");
-                txtEmail.Focus();
-                return;
+                return false;
             }
 
-            if (txtFirstName.Text.Trim().Length > 50 || txtLastName.Text.Trim().Length > 50)
+            if (!Regex.IsMatch(email, @"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$"))
+            {
+                MessageBox.Show("Please enter a valid email address.");
+                txtEmail.Focus();
+                return false;
+            }
+
+            if (txtFirstName.Text.Trim().Length > 50 ||
+                txtLastName.Text.Trim().Length > 50)
             {
                 MessageBox.Show("First name and last name must be 50 characters or fewer.");
-                return;
+                return false;
             }
+
             if (txtContactNumber.Text.Trim().Length > 20)
             {
                 MessageBox.Show("Contact number must be 20 characters or fewer.");
                 txtContactNumber.Focus();
-                return;
+                return false;
             }
+
             if (txtAddress.Text.Trim().Length > 200)
             {
                 MessageBox.Show("Address must be 200 characters or fewer.");
                 txtAddress.Focus();
-                return;
+                return false;
             }
 
-            string middleName = txtMiddleName.Text.Trim();
+
             if (middleName.Length > 50 ||
-                (middleName.Length > 0 && !Regex.IsMatch(middleName, @"^[A-Za-zÑñ]+([ '-][A-Za-zÑñ]+)*$")))
+                (middleName.Length > 0 &&
+                !Regex.IsMatch(middleName, @"^[A-Za-zÑñ]+([ '-][A-Za-zÑñ]+)*$")))
             {
-                MessageBox.Show("Middle name must be 50 characters or fewer. Use letters, spaces, apostrophes, or hyphens.");
+                MessageBox.Show("Invalid middle name. Use letters, spaces, apostrophes, or hyphens, up to 50 characters.");
                 txtMiddleName.Focus();
-                return;
+                return false;
             }
-            string suffix = cmbSuffix.Text.Trim();
-            if (suffix.Length > 0 && !System.Text.RegularExpressions.Regex.IsMatch(suffix, @"^[a-zA-Z0-9. ]+$"))
+
+            if (suffix.Length > 0 &&
+                !Regex.IsMatch(suffix, @"^[a-zA-Z0-9. ]+$"))
             {
                 MessageBox.Show("Suffix may contain letters, numbers, spaces, and periods only.");
                 cmbSuffix.Focus();
-                return;
+                return false;
             }
+
             if (suffix.Length > 10)
             {
                 MessageBox.Show("Suffix must be 10 characters or fewer.");
                 cmbSuffix.Focus();
-                return;
+                return false;
             }
+
             if (cmbSex.SelectedIndex == -1)
             {
                 MessageBox.Show("Please select your sex.");
                 cmbSex.Focus();
-                return;
+                return false;
             }
 
-            if (dtpDateOfBirth.Checked == false)
+            if (!dtpDateOfBirth.Checked)
             {
                 MessageBox.Show("Please select your date of birth.");
                 dtpDateOfBirth.Focus();
-                return;
+                return false;
             }
 
             if (dtpDateOfBirth.Value.Date >= DateTime.Today)
             {
                 MessageBox.Show("Please enter a valid date of birth.");
+                return false;
+            }
+
+            return true;
+        }
+
+        private void btnSaveChanges_Click(object? sender, EventArgs e)
+        {
+            string email = txtEmail.Text.Trim();
+            string middleName = txtMiddleName.Text.Trim();
+            string suffix = cmbSuffix.Text.Trim();
+
+            if (!ValidateProfile(email, middleName, suffix))
+            {
                 return;
             }
 
@@ -316,16 +358,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             }
                         }
 
-                        fullName = txtFirstName.Text.Trim() + " ";
-                        if (middleName.Length > 0)
-                        {
-                            fullName = fullName + middleName + " ";
-                        }
-                        fullName = fullName + txtLastName.Text.Trim();
-                        if (suffix.Length > 0)
-                        {
-                            fullName = fullName + " " + suffix;
-                        }
+                        fullName = GetFullName(middleName, suffix);
 
                         if (fullName.Length > 100)
                         {

@@ -19,120 +19,156 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             MainForm main = (MainForm)this.FindForm();
             main.ShowResidentLoginControl();
         }
-        private void btnRegister_Click(object sender, EventArgs e)
+
+        // VALIDATE REGISTRATION
+        private bool ValidateRegistration(string firstName,
+            string lastName, string middleName, string suffix,
+            string email, string contactNumber)
         {
-            // Check required fields
-            if (string.IsNullOrWhiteSpace(txtFirstName.Text) ||
-                string.IsNullOrWhiteSpace(txtLastName.Text) ||
-                string.IsNullOrWhiteSpace(txtContactNumber.Text) ||
-                string.IsNullOrWhiteSpace(txtEmail.Text) ||
+            // Required fields
+            if (string.IsNullOrWhiteSpace(firstName) ||
+                string.IsNullOrWhiteSpace(lastName) ||
+                string.IsNullOrWhiteSpace(contactNumber) ||
+                string.IsNullOrWhiteSpace(email) ||
                 string.IsNullOrWhiteSpace(txtPassword.Text) ||
                 string.IsNullOrWhiteSpace(txtConfirmPassword.Text))
             {
                 MessageBox.Show("Please fill in all fields.");
-                return;
+                return false;
             }
-            if (!Regex.IsMatch(txtFirstName.Text.Trim(), @"^[a-zA-Z ]+$"))
+
+            // Validate names
+            if (!Regex.IsMatch(firstName, @"^[a-zA-Z ]+$"))
             {
                 MessageBox.Show("First name must contain letters only.");
                 txtFirstName.Focus();
-                return;
+                return false;
             }
-            if (!Regex.IsMatch(txtLastName.Text.Trim(), @"^[a-zA-Z ]+$"))
+
+            if (!Regex.IsMatch(lastName, @"^[a-zA-Z ]+$"))
             {
                 MessageBox.Show("Last name must contain letters only.");
                 txtLastName.Focus();
-                return;
+                return false;
             }
+
+            // Validate address
             if (cmbPurokStreet.SelectedIndex == -1)
             {
                 MessageBox.Show("Please select your Purok / Street.");
                 cmbPurokStreet.Focus();
-                return;
+                return false;
             }
-            string purok = cmbPurokStreet.Text.Trim();
-            string address = purok + ", Barangay Ragasa";
 
-            string middleName = txtMiddleName.Text.Trim();
-            if (middleName.Length > 50 || (middleName.Length > 0 && !Regex.IsMatch(
-                middleName,
-                @"^[A-Za-zÑñ]+([ '-][A-Za-zÑñ]+)*$")))
+            // Validate middle name
+            if (middleName.Length > 50 ||
+                (middleName.Length > 0 &&
+                !Regex.IsMatch(middleName, @"^[A-Za-zÑñ]+([ '-][A-Za-zÑñ]+)*$")))
             {
                 MessageBox.Show("Middle name must be 50 characters or fewer. Use letters, spaces, apostrophes, or hyphens.");
                 txtMiddleName.Focus();
-                return;
+                return false;
             }
-            string suffix = cmbSuffix.Text.Trim();
-            if (suffix.Length > 0 && !Regex.IsMatch(suffix, @"^[a-zA-Z0-9. ]+$"))
+
+            // Validate suffix
+            if (suffix.Length > 0 &&
+                !Regex.IsMatch(suffix, @"^[a-zA-Z0-9. ]+$"))
             {
                 MessageBox.Show("Suffix may contain letters, numbers, spaces, and periods only.");
                 cmbSuffix.Focus();
-                return;
+                return false;
             }
-            string email = txtEmail.Text.Trim();
 
+            // Validate email
             if (email.Length > 50)
             {
                 MessageBox.Show("Email address must be 50 characters or fewer.");
                 txtEmail.Focus();
-                return;
+                return false;
             }
+
             if (!Regex.IsMatch(email, @"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$"))
             {
                 MessageBox.Show("Enter a valid email address, such as you@example.com.");
                 txtEmail.Focus();
-                return;
+                return false;
             }
-            string contactNumber = txtContactNumber.Text.Trim();
 
+            // Validate contact number
             if (contactNumber.Length != 11)
             {
                 MessageBox.Show("Contact number must contain exactly 11 digits.");
                 txtContactNumber.Focus();
-                return;
+                return false;
             }
-            else if (!contactNumber.StartsWith("09"))
+
+            if (!contactNumber.StartsWith("09"))
             {
                 MessageBox.Show("Contact number must start with 09.");
                 txtContactNumber.Focus();
-                return;
+                return false;
             }
-            else if (!Regex.IsMatch(contactNumber, @"^[0-9]+$"))
+
+            if (!Regex.IsMatch(contactNumber, @"^[0-9]+$"))
             {
                 MessageBox.Show("Contact number must contain numbers only.");
                 txtContactNumber.Focus();
-                return;
+                return false;
             }
+
+            // Validate password
             if (txtPassword.Text.Length < 8)
             {
                 MessageBox.Show("Password must be at least 8 characters.");
                 txtPassword.Focus();
-                return;
+                return false;
             }
+
             if (!Regex.IsMatch(txtPassword.Text, @"[^a-zA-Z0-9]"))
             {
                 MessageBox.Show("Password must contain at least one symbol");
                 txtPassword.Focus();
-                return;
+                return false;
             }
-            // Check passwords
             if (txtPassword.Text != txtConfirmPassword.Text)
             {
                 MessageBox.Show("Passwords do not match.");
-                return;
+                return false;
             }
-            string firstName = txtFirstName.Text.Trim();
-            string lastName = txtLastName.Text.Trim();
 
+            // Validate field lengths
             if (firstName.Length > 50 || lastName.Length > 50)
             {
                 MessageBox.Show("First name and last name must be 50 characters or fewer.");
-                return;
+                return false;
             }
+
             if (suffix.Length > 10)
             {
                 MessageBox.Show("Suffix must be 10 characters or fewer.");
                 cmbSuffix.Focus();
+                return false;
+            }
+
+            return true;
+        }
+
+        private void btnRegister_Click(object sender, EventArgs e)
+        {
+            // Prepare registration values
+            string firstName = txtFirstName.Text.Trim();
+            string lastName = txtLastName.Text.Trim();
+            string middleName = txtMiddleName.Text.Trim();
+            string suffix = cmbSuffix.Text.Trim();
+            string email = txtEmail.Text.Trim();
+            string contactNumber = txtContactNumber.Text.Trim();
+            string purok = cmbPurokStreet.Text.Trim();
+            string address = purok + ", Barangay Ragasa";
+
+            // Validate registration
+            if (!ValidateRegistration(firstName, lastName,
+                middleName, suffix, email, contactNumber))
+            {
                 return;
             }
 

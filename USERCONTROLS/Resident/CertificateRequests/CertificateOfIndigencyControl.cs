@@ -147,21 +147,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 MessageBox.Show("Unable to load request: " + ex.Message);
             }
         }
-        private void UpdateRequest()
+        private void UpdateRequest(string employmentStatus, string purpose)
         {
-            string employmentStatus = cmbEmploymentStatus.Text;
-            string purpose = cmbPurpose.Text;
-
-            if (employmentStatus == "Other")
-            {
-                employmentStatus = txtOtherEmploymentStatus.Text.Trim();
-            }
-
-            if (purpose == "Other")
-            {
-                purpose = txtOtherPurpose.Text.Trim();
-            }
-
             try
             {
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
@@ -290,19 +277,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 txtOtherPurpose.Focus();
                 return;
             }
-            // Check if editing an existing request
-            if (editReferenceID != "")
-            {
-                UpdateRequest();
-                return;
-            }
 
             // Prepare request values
-            string certificateType = "Certificate of Indigency";
             string employmentStatus = cmbEmploymentStatus.Text;
             string purpose = cmbPurpose.Text;
-            string remarks = txtRemarks.Text.Trim();
-            string status = "Pending";
 
             if (employmentStatus == "Other")
             {
@@ -313,6 +291,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 purpose = txtOtherPurpose.Text.Trim();
             }
+
+            // Edit existing request
+            if (editReferenceID != "")
+            {
+                UpdateRequest(employmentStatus, purpose);
+                return;
+            }
+
+            // Prepare new request
+            string certificateType = "Certificate of Indigency";
+            string remarks = txtRemarks.Text.Trim();
+            string status = "Pending";
 
             try
             {

@@ -83,41 +83,38 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
         }
 
-        private void UpdateRequest()
+        // UPDATE EXISTING REQUEST
+        private void UpdateRequest(DateTime residencyStart,
+            string purpose, string remarks)
         {
-            string purpose = cmbPurpose.Text;
-
-            if (purpose == "Other")
-            {
-                purpose = txtOtherPurpose.Text.Trim();
-            }
-
             try
             {
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
-                    string query = @"UPDATE dbo.CertificateRequests
-                             SET ResidencyStart = @ResidencyStart,
-                                 Purpose = @Purpose,
-                                 AdditionalRemarks = @AdditionalRemarks
-                             WHERE ReferenceID = @ReferenceID
-                             AND ResidentID = @ResidentID
-                             AND CertificateType = 'Certificate of Residency'
-                             AND Status = 'Pending'";
+                    string query = @"
+                        UPDATE dbo.CertificateRequests
+                        SET ResidencyStart = @ResidencyStart,
+                            Purpose = @Purpose,
+                            AdditionalRemarks = @AdditionalRemarks
+                        WHERE ReferenceID = @ReferenceID
+                        AND ResidentID = @ResidentID
+                        AND CertificateType = 'Certificate of Residency'
+                        AND Status = 'Pending'";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@ResidencyStart", dtpResidencyStart.Value.Date);
+                        command.Parameters.AddWithValue("@ResidencyStart", residencyStart);
                         command.Parameters.AddWithValue("@Purpose", purpose);
-                        command.Parameters.AddWithValue("@AdditionalRemarks", txtRemarks.Text.Trim());
+                        command.Parameters.AddWithValue("@AdditionalRemarks", remarks);
                         command.Parameters.AddWithValue("@ReferenceID", editReferenceID);
                         command.Parameters.AddWithValue("@ResidentID", residentID);
 
                         if (command.ExecuteNonQuery() == 1)
                         {
                             btnSubmit.Enabled = false;
+
                             MessageBox.Show("Request updated successfully.");
 
                             ReturnAfterSuccess();
@@ -233,22 +230,27 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 txtOtherPurpose.Focus();
                 return;
             }
-            if (editReferenceID != "")
-            {
-                UpdateRequest();
-                return;
-            }
+
             // Prepare request values
-            string certificateType = "Certificate of Residency";
             DateTime residencyStart = dtpResidencyStart.Value.Date;
             string purpose = cmbPurpose.Text;
             string remarks = txtRemarks.Text.Trim();
-            string status = "Pending";
 
             if (purpose == "Other")
             {
                 purpose = txtOtherPurpose.Text.Trim();
             }
+
+            // Edit existing request
+            if (editReferenceID != "")
+            {
+                UpdateRequest(residencyStart, purpose, remarks);
+                return;
+            }
+
+            // Prepare new request
+            string certificateType = "Certificate of Residency";
+            string status = "Pending";
 
             try
             {

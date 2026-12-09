@@ -65,12 +65,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 {
                                     txtDateOfBirthValue.Text = Convert.ToDateTime(reader["DateOfBirth"]).ToLongDateString();
                                 }
+
+                                // LOAD PROFILE PICTURE
                                 if (reader["ProfilePicture"] != DBNull.Value)
                                 {
                                     byte[] imageData = (byte[])reader["ProfilePicture"];
 
-                                    MemoryStream stream = new MemoryStream(imageData);
-                                    picProfile.Image = Image.FromStream(stream);
+                                    using (MemoryStream stream = new MemoryStream(imageData))
+                                    {
+                                        using (Image image = Image.FromStream(stream))
+                                        {
+                                            picProfile.Image = new Bitmap(image);
+                                        }
+                                    }
                                 }
                                 else
                                 {
@@ -80,12 +87,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 if (string.IsNullOrWhiteSpace(txtFirstNameValue.Text) ||
                                     string.IsNullOrWhiteSpace(txtLastNameValue.Text))
                                 {
-                                    string fullName = "";
-                                    int fullNameColumn = reader.GetOrdinal("FullName");
-                                    if (!reader.IsDBNull(fullNameColumn))
-                                    {
-                                        fullName = reader.GetString(fullNameColumn);
-                                    }
+                                    string fullName = reader["FullName"].ToString() ?? "";
                                     LoadNameFromFullName(fullName);
                                 }
                             }

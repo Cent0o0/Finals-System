@@ -269,30 +269,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 return;
             }
 
-            if (dgvRecentActivities.Columns[e.ColumnIndex].Name != "cmbAction")
+            if (dgvRecentActivities.Columns[e.ColumnIndex].Name == "cmbAction")
             {
-                return;
+                ProcessSelectedAction(dgvRecentActivities.Rows[e.RowIndex]);
             }
-
-            DataGridViewRow row = dgvRecentActivities.Rows[e.RowIndex];
-
-            string referenceID = Convert.ToString(row.Cells["ReferenceID"].Value);
-
-            string currentStatus = Convert.ToString(row.Cells["Status"].Value);
-
-            string selectedAction = Convert.ToString(row.Cells["cmbAction"].Value);
-
-            if (string.IsNullOrEmpty(referenceID) || string.IsNullOrEmpty(selectedAction))
-            {
-                return;
-            }
-
-            isProcessingAction = true;
-
-            BeginInvoke(new Action(() =>
-            {
-                ProcessDashboardAction(referenceID, currentStatus, selectedAction);
-            }));
         }
         private void ProcessDashboardAction(string referenceID, string currentStatus, string selectedAction)
         {
@@ -403,36 +383,30 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
         private void dgvRecentActivities_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0)
-            {
-                return;
-            }
-
             if (isLoadingActivities || isProcessingAction)
             {
                 return;
             }
 
+            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+            {
+                return;
+            }
+
             DataGridViewRow row = dgvRecentActivities.Rows[e.RowIndex];
+
             string columnName = dgvRecentActivities.Columns[e.ColumnIndex].Name;
-            string referenceID = Convert.ToString(row.Cells["ReferenceID"].Value) ?? "";
+            string referenceID = Convert.ToString(row.Cells["ReferenceID"].Value);
 
             if (string.IsNullOrEmpty(referenceID))
             {
                 return;
             }
 
-            if (columnName == "cmbAction" && row.Cells["cmbAction"] is DataGridViewButtonCell)
+            if (columnName == "cmbAction" &&
+                row.Cells["cmbAction"] is DataGridViewButtonCell)
             {
-                string currentStatus = Convert.ToString(row.Cells["Status"].Value) ?? "";
-                string selectedAction = Convert.ToString(row.Cells["cmbAction"].Value) ?? "";
-
-                isProcessingAction = true;
-
-                BeginInvoke(new Action(() =>
-                {
-                    ProcessDashboardAction(referenceID, currentStatus, selectedAction);
-                }));
+                ProcessSelectedAction(row);
             }
             else if (columnName == "btnView")
             {
@@ -441,6 +415,26 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     form.ShowDialog(this);
                 }
             }
+        }
+        // PROCESS SELECTED ACTION
+        private void ProcessSelectedAction(DataGridViewRow row)
+        {
+            string referenceID = Convert.ToString(row.Cells["ReferenceID"].Value);
+            string currentStatus = Convert.ToString(row.Cells["Status"].Value);
+            string selectedAction = Convert.ToString(row.Cells["cmbAction"].Value);
+
+            if (string.IsNullOrEmpty(referenceID) ||
+                string.IsNullOrEmpty(selectedAction))
+            {
+                return;
+            }
+
+            isProcessingAction = true;
+
+            BeginInvoke(new Action(() =>
+            {
+                ProcessDashboardAction(referenceID, currentStatus, selectedAction);
+            }));
         }
         private void LoadDashboardStatistics()
         {
@@ -529,10 +523,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                         }
                     }
 
-                    string query = "UPDATE " + tableName + @"
-                        SET Status = @NewStatus
-                        WHERE ReferenceID = @ReferenceID
-                        AND Status = @CurrentStatus";
+                    string query = "UPDATE " + tableName + @" SET Status = @NewStatus  WHERE ReferenceID = @ReferenceID  AND Status = @CurrentStatus";
 
                     using (SqlCommand command = new SqlCommand(query, connection, transaction))
                     {
@@ -548,14 +539,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                         }
                     }
 
-                    UpdateTrackingStatus(
-                        connection,
-                        transaction,
-                        referenceID,
-                        currentStatus,
-                        newStatus,
-                        rejectionReason);
-
+                    UpdateTrackingStatus( connection, transaction, referenceID,  currentStatus,  newStatus, rejectionReason);
                     transaction.Commit();
                 }
             }
@@ -587,11 +571,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 throw new Exception("Invalid equipment action.");
             }
 
-            DialogResult confirmation = MessageBox.Show(
-                selectedAction + " reservation " + referenceID + "?",
-                "Confirm Equipment Action",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+            DialogResult confirmation = MessageBox.Show( selectedAction + " reservation " + referenceID + "?", "Confirm Equipment Action",  MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (confirmation != DialogResult.Yes)
             {
@@ -604,10 +584,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 using (SqlTransaction transaction = connection.BeginTransaction(IsolationLevel.Serializable))
                 {
-                    string lockQuery = @"
-                SELECT COUNT(*)
-                FROM dbo.Equipment
-                WITH (TABLOCKX, HOLDLOCK)";
+                    string lockQuery = @"SELECT COUNT(*) FROM dbo.Equipment WITH (TABLOCKX, HOLDLOCK)";
 
                     using (SqlCommand command = new SqlCommand(lockQuery, connection, transaction))
                     {
@@ -619,14 +596,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     DateTime returnDate;
                     DateTime today = DateTime.Today;
 
-                    string query = @"
-                SELECT ReservationID,
-                       EventDate,
-                       ReturnDate
-                FROM dbo.EquipmentReservations
-                WITH (UPDLOCK, HOLDLOCK)
-                WHERE ReferenceID = @ReferenceID
-                AND Status = @CurrentStatus";
+                    string query = @" SELECT ReservationID,  EventDate,  ReturnDate FROM dbo.EquipmentReservations  WITH (UPDLOCK, HOLDLOCK) WHERE ReferenceID = @ReferenceID AND Status = @CurrentStatus";
 
                     using (SqlCommand command = new SqlCommand(query, connection, transaction))
                     {
@@ -709,14 +679,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                         }
                     }
 
-                    UpdateTrackingStatus(
-                        connection,
-                        transaction,
-                        referenceID,
-                        currentStatus,
-                        newStatus,
-                        rejectionReason);
-
+                    UpdateTrackingStatus( connection,  transaction,  referenceID, currentStatus, newStatus,  rejectionReason);
                     transaction.Commit();
                 }
             }
@@ -762,12 +725,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         }
 
         // CHECK EQUIPMENT AVAILABILITY
-        private void CheckEquipmentApproval(
-            SqlConnection connection,
-            SqlTransaction transaction,
-            int reservationID,
-            DateTime borrowingDate,
-            DateTime returnDate)
+        private void CheckEquipmentApproval( SqlConnection connection,SqlTransaction transaction,int reservationID,DateTime borrowingDate,DateTime returnDate)
         {
             if (returnDate < borrowingDate)
             {
@@ -828,11 +786,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                         DateTime existingStart = Convert.ToDateTime(reservation["EventDate"]).Date;
 
-                        DateTime existingEnd =
-                            reservation["ReturnDate"] == DBNull.Value
-                            ? existingStart
-                            : Convert.ToDateTime(
-                                reservation["ReturnDate"]).Date;
+                        DateTime existingEnd = reservation["ReturnDate"] == DBNull.Value ? existingStart : Convert.ToDateTime(reservation["ReturnDate"]).Date;
 
                         string status = reservation["Status"].ToString();
 
@@ -850,9 +804,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                     if (reservedQuantity + requestedQuantity > totalQuantity)
                     {
-                        throw new Exception(
-                            "Insufficient " + equipmentName +
-                            " on " + date.ToString("MMMM d, yyyy") + ".");
+                        throw new Exception("Insufficient " + equipmentName +  " on " + date.ToString("MMMM d, yyyy") + ".");
                     }
 
                     if (date == returnDate.Date)
@@ -920,13 +872,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         }
 
         // UPDATE REQUEST TRACKING
-        private void UpdateTrackingStatus(
-            SqlConnection connection,
-            SqlTransaction transaction,
-            string referenceID,
-            string currentStatus,
-            string newStatus,
-            string rejectionReason)
+        private void UpdateTrackingStatus( SqlConnection connection, SqlTransaction transaction,string referenceID, string currentStatus, string newStatus,string rejectionReason)
         {
             if (newStatus == "Rejected" && (string.IsNullOrWhiteSpace(rejectionReason) || rejectionReason.Length > 500))
             {

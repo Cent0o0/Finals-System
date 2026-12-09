@@ -73,50 +73,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
                                 return;
                             }
 
-                            // PERSONAL INFORMATION
-                            lblResidentIDValue.Text = reader["ResidentID"].ToString();
-
-                            lblFullNameValue.Text = FormatValue(reader["FullName"]);
-
-                            lblDateOfBirthValue.Text = FormatDate(reader["DateOfBirth"]);
-
-                            lblAgeValue.Text = CalculateAge(reader["DateOfBirth"]);
-
-                            lblSexValue.Text = FormatValue(reader["Sex"]);
-
-                            lblCivilStatusValue.Text = FormatValue(reader["CivilStatus"]);
-
-                            lblCitizenshipValue.Text = FormatValue(reader["Citizenship"]);
-
-                            lblOccupationValue.Text = FormatValue(reader["Occupation"]);
-
-                            // CONTACT AND RESIDENCY INFORMATION
-                            lblEmailValue.Text = FormatValue(reader["Email"]);
-
-                            lblContactNumberValue.Text = FormatValue(reader["ContactNumber"]);
-
-                            lblCompleteAddressValue.Text = FormatValue(reader["Address"]);
-
-                            lblPurokValue.Text = FormatValue(reader["Purok"]);
-
-                            lblResidencyStartValue.Text = FormatDate(reader["ResidencyStart"]);
-
-                            // ACCOUNT INFORMATION
-                            lblRegistrationDateValue.Text = FormatDate(reader["CreatedAt"]);
-
-                            if (reader["IsProfileComplete"] != DBNull.Value &&
-                                Convert.ToBoolean(reader["IsProfileComplete"]))
-                            {
-                                lblProfileCompletionStatusValue.Text = "Complete";
-                            }
-                            else
-                            {
-                                lblProfileCompletionStatusValue.Text = "Incomplete";
-                            }
-
-                            isActive = Convert.ToBoolean(reader["IsActive"]);
-
-                            UpdateAccountStatusDisplay();
+                            DisplayResidentInformation(reader);
                         }
                     }
                 }
@@ -127,6 +84,44 @@ namespace Barangay_E_Service_System.FORMS.Admin
             {
                 MessageBox.Show("Unable to load resident details: " + ex.Message);
             }
+        }
+
+        // DISPLAY RESIDENT INFORMATION
+        private void DisplayResidentInformation(SqlDataReader reader)
+        {
+            // PERSONAL INFORMATION
+            lblResidentIDValue.Text = reader["ResidentID"].ToString();
+            lblFullNameValue.Text = FormatValue(reader["FullName"]);
+            lblDateOfBirthValue.Text = FormatDate(reader["DateOfBirth"]);
+            lblAgeValue.Text = CalculateAge(reader["DateOfBirth"]);
+            lblSexValue.Text = FormatValue(reader["Sex"]);
+            lblCivilStatusValue.Text = FormatValue(reader["CivilStatus"]);
+            lblCitizenshipValue.Text = FormatValue(reader["Citizenship"]);
+            lblOccupationValue.Text = FormatValue(reader["Occupation"]);
+
+            // CONTACT AND RESIDENCY INFORMATION
+            lblEmailValue.Text = FormatValue(reader["Email"]);
+            lblContactNumberValue.Text = FormatValue(reader["ContactNumber"]);
+            lblCompleteAddressValue.Text = FormatValue(reader["Address"]);
+            lblPurokValue.Text = FormatValue(reader["Purok"]);
+            lblResidencyStartValue.Text = FormatDate(reader["ResidencyStart"]);
+
+            // ACCOUNT INFORMATION
+            lblRegistrationDateValue.Text = FormatDate(reader["CreatedAt"]);
+
+            if (reader["IsProfileComplete"] != DBNull.Value &&
+                Convert.ToBoolean(reader["IsProfileComplete"]))
+            {
+                lblProfileCompletionStatusValue.Text = "Complete";
+            }
+            else
+            {
+                lblProfileCompletionStatusValue.Text = "Incomplete";
+            }
+
+            isActive = Convert.ToBoolean(reader["IsActive"]);
+
+            UpdateAccountStatusDisplay();
         }
 
         // FORMAT EMPTY VALUES
@@ -230,18 +225,18 @@ namespace Barangay_E_Service_System.FORMS.Admin
                     connection.Open();
 
                     string query = @"
-    UPDATE U
-    SET IsActive = @NewStatus,
-        DeactivatedBy = CASE
-            WHEN @NewStatus = 0 THEN 'Admin'
-            ELSE NULL
-        END
-    FROM dbo.Users U
-    INNER JOIN dbo.Residents R
-    ON U.UserID = R.UserID
-    WHERE R.ResidentID = @ResidentID
-    AND U.Role = 'Resident'
-    AND U.IsActive = @CurrentStatus";
+                        UPDATE U
+                        SET IsActive = @NewStatus,
+                            DeactivatedBy = CASE
+                                WHEN @NewStatus = 0 THEN 'Admin'
+                                ELSE NULL
+                            END
+                        FROM dbo.Users U
+                        INNER JOIN dbo.Residents R
+                            ON U.UserID = R.UserID
+                        WHERE R.ResidentID = @ResidentID
+                        AND U.Role = 'Resident'
+                        AND U.IsActive = @CurrentStatus";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {

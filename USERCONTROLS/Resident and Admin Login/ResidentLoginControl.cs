@@ -112,42 +112,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     // Account reactivation
                     if (!isActive)
                     {
-                        if (deactivatedBy != "Resident")
-                        {
-                            MessageBox.Show(
-                                "Your account has been deactivated. Please contact the barangay administrator.",
-                                "Account Inactive",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Warning);
-                            return;
-                        }
-
-                        DialogResult confirmation = MessageBox.Show("Your account is currently deactivated.\n\nAre you sure you want to reactivate your account?", "Reactivate Account", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
-
-                        if (confirmation != DialogResult.Yes)
+                        if (!ReactivateAccount(connection, userID, deactivatedBy))
                         {
                             return;
                         }
-
-                        string reactivateQuery = @"UPDATE dbo.Users SET IsActive = 1, DeactivatedBy = NULL
-                            WHERE UserID = @UserID AND Role = 'resident' AND IsActive = 0 AND DeactivatedBy = 'Resident'";
-
-                        using (SqlCommand command = new SqlCommand(reactivateQuery, connection))
-                        {
-                            command.Parameters.AddWithValue("@UserID", userID);
-
-                            if (command.ExecuteNonQuery() != 1)
-                            {
-                                MessageBox.Show("Unable to reactivate your account. Please try again.");
-                                return;
-                            }
-                        }
-
-                        MessageBox.Show(
-                            "Your account has been successfully reactivated.",
-                            "Account Reactivated",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Information);
                     }
 
                     // Resident login
@@ -159,6 +127,60 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             {
                 MessageBox.Show("Unable to log in. " + ex.Message);
             }
+        }
+
+        // REACTIVATE RESIDENT ACCOUNT
+        private bool ReactivateAccount(SqlConnection connection,
+            int userID, string deactivatedBy)
+        {
+            if (deactivatedBy != "Resident")
+            {
+                MessageBox.Show(
+                    "Your account has been deactivated. Please contact the barangay administrator.",
+                    "Account Inactive",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return false;
+            }
+
+            DialogResult confirmation = MessageBox.Show(
+                "Your account is currently deactivated.\n\nAre you sure you want to reactivate your account?",
+                "Reactivate Account",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2);
+
+            if (confirmation != DialogResult.Yes)
+            {
+                return false;
+            }
+
+            string query = @"UPDATE dbo.Users
+                SET IsActive = 1, DeactivatedBy = NULL
+                WHERE UserID = @UserID
+                AND Role = 'resident'
+                AND IsActive = 0
+                AND DeactivatedBy = 'Resident'";
+
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@UserID", userID);
+
+                if (command.ExecuteNonQuery() != 1)
+                {
+                    MessageBox.Show("Unable to reactivate your account. Please try again.");
+                    return false;
+                }
+            }
+
+            MessageBox.Show(
+                "Your account has been successfully reactivated.",
+                "Account Reactivated",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+
+            return true;
         }
 
         private void btnRegister_Click(object sender, EventArgs e)

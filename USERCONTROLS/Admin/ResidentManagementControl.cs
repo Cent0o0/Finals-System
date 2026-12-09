@@ -14,53 +14,50 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvResidents.CellFormatting += GridActionColors.FormatViewButton;
             LoadResidents();
         }
+
+        // LOAD RESIDENT RECORDS
         private void LoadResidents(string searchTerm = "")
         {
             try
             {
-                using (SqlConnection conn = DatabaseConnection.GetConnection())
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     string query = @"
-                SELECT r.ResidentID,
-                       r.FullName,
-                       u.LoginIdentifier AS Email,
-                       r.ContactNumber,
-                       r.Address,
-                       r.CreatedAt AS RegistrationDate,
-                       CASE
-                           WHEN u.IsActive = 1 THEN 'Active'
-                           ELSE 'Inactive'
-                       END AS AccountStatus
+                        SELECT r.ResidentID,
+                               r.FullName,
+                               u.LoginIdentifier AS Email,
+                               r.ContactNumber,
+                               r.Address,
+                               r.CreatedAt AS RegistrationDate,
+                               CASE
+                                   WHEN u.IsActive = 1 THEN 'Active'
+                                   ELSE 'Inactive'
+                               END AS AccountStatus
+                        FROM dbo.Residents AS r
+                        INNER JOIN dbo.Users AS u
+                            ON u.UserID = r.UserID
+                        WHERE (
+                            CAST(r.ResidentID AS VARCHAR(50)) LIKE @SearchTerm
+                            OR r.FullName LIKE @SearchTerm
+                            OR u.LoginIdentifier LIKE @SearchTerm
+                            OR r.ContactNumber LIKE @SearchTerm
+                            OR r.Address LIKE @SearchTerm
+                        )
+                        ORDER BY r.CreatedAt DESC";
 
-                FROM dbo.Residents AS r
-
-                INNER JOIN dbo.Users AS u
-                ON u.UserID = r.UserID
-
-                WHERE (
-                    CAST(r.ResidentID AS VARCHAR(50)) LIKE @SearchTerm
-                    OR r.FullName LIKE @SearchTerm
-                    OR u.LoginIdentifier LIKE @SearchTerm
-                    OR r.ContactNumber LIKE @SearchTerm
-                    OR r.Address LIKE @SearchTerm
-                )
-
-                ORDER BY r.CreatedAt DESC";
-
-                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        cmd.Parameters.AddWithValue("@SearchTerm", "%" + searchTerm + "%");
+                        command.Parameters.AddWithValue("@SearchTerm", "%" + searchTerm + "%");
 
-                        using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                         {
-                            DataTable dt = new DataTable();
-
-                            adapter.Fill(dt);
+                            DataTable residentTable = new DataTable();
+                            adapter.Fill(residentTable);
 
                             dgvResidents.AutoGenerateColumns = false;
-                            dgvResidents.DataSource = dt;
+                            dgvResidents.DataSource = residentTable;
 
-                            lblNoResults.Visible = dt.Rows.Count == 0;
+                            lblNoResults.Visible = residentTable.Rows.Count == 0;
                             lblNoResults.BringToFront();
                         }
                     }
