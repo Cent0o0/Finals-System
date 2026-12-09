@@ -51,7 +51,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnBackToDashboard = new Guna.UI2.WinForms.Guna2Button();
             lblWelcome = new Guna.UI2.WinForms.Guna2HtmlLabel();
             txtSearchActivities = new Guna.UI2.WinForms.Guna2TextBox();
-            chkShowArchived = new CheckBox();
+            btnShowArchived = new Guna.UI2.WinForms.Guna2Button();
             dgvAllActivities = new Guna.UI2.WinForms.Guna2DataGridView();
             ReferenceID = new DataGridViewTextBoxColumn();
             RequestType = new DataGridViewTextBoxColumn();
@@ -134,20 +134,20 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             txtSearchActivities.Size = new Size(958, 30);
             txtSearchActivities.TabIndex = 18;
             // 
-            // chkShowArchived
-            // 
-            chkShowArchived.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            chkShowArchived.BackColor = Color.Transparent;
-            chkShowArchived.Font = new Font("Arial Rounded MT Bold", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            chkShowArchived.Location = new Point(865, 170);
-            chkShowArchived.Margin = new Padding(3, 2, 3, 2);
-            chkShowArchived.Name = "chkShowArchived";
-            chkShowArchived.Size = new Size(113, 27);
-            chkShowArchived.TabIndex = 19;
-            chkShowArchived.Text = "Show archived";
-            chkShowArchived.UseVisualStyleBackColor = false;
-            chkShowArchived.CheckedChanged += chkShowArchived_CheckedChanged;
-            // 
+            // btnShowArchived
+            //
+            btnShowArchived.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnShowArchived.BorderRadius = 5;
+            btnShowArchived.FillColor = Color.FromArgb(18, 52, 86);
+            btnShowArchived.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            btnShowArchived.ForeColor = Color.White;
+            btnShowArchived.Location = new Point(822, 167);
+            btnShowArchived.Name = "btnShowArchived";
+            btnShowArchived.Size = new Size(156, 30);
+            btnShowArchived.TabIndex = 19;
+            btnShowArchived.Text = "Show Archived";
+            btnShowArchived.Click += btnShowArchived_Click;
+            //
             // dgvAllActivities
             // 
             dgvAllActivities.AllowUserToAddRows = false;
@@ -365,7 +365,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             Controls.Add(btnAll);
             Controls.Add(lblNoActivitiesFound);
             Controls.Add(dgvAllActivities);
-            Controls.Add(chkShowArchived);
+            Controls.Add(btnShowArchived);
             Controls.Add(txtSearchActivities);
             Controls.Add(pnlWelcome);
             Name = "AdminAllActivitiesControl";
@@ -382,7 +382,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         private Guna.UI2.WinForms.Guna2Button btnBackToDashboard;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblWelcome;
         private Guna.UI2.WinForms.Guna2TextBox txtSearchActivities;
-        private CheckBox chkShowArchived;
+        private Guna.UI2.WinForms.Guna2Button btnShowArchived;
         private Guna.UI2.WinForms.Guna2DataGridView dgvAllActivities;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblNoActivitiesFound;
         private Guna.UI2.WinForms.Guna2Button btnAll;

@@ -59,11 +59,15 @@ namespace Barangay_E_Service_System.FORMS.Admin
             dgvRequestedEquipment = new Guna2DataGridView();
             colEquipmentName = new DataGridViewTextBoxColumn();
             colQuantity = new DataGridViewTextBoxColumn();
+            colGoodReturned = new DataGridViewTextBoxColumn();
+            colDamagedReturned = new DataGridViewTextBoxColumn();
+            colDamageRemarks = new DataGridViewTextBoxColumn();
             lblRequestedEquipment = new Label();
             pnlSupportingDocuments = new Panel();
             lstDocuments = new ListBox();
             lblNoDocuments = new Label();
             btnOpenDocument = new Guna2Button();
+            btnDownloadEvidence = new Guna2Button();
             lblSupportingDocuments = new Label();
             pnlFooter = new Panel();
             btnGenerateCertificate = new Guna2Button();
@@ -572,7 +576,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvRequestedEquipment.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvRequestedEquipment.ColumnHeadersHeight = 32;
-            dgvRequestedEquipment.Columns.AddRange(new DataGridViewColumn[] { colEquipmentName, colQuantity });
+            dgvRequestedEquipment.Columns.AddRange(new DataGridViewColumn[] { colEquipmentName, colQuantity, colGoodReturned, colDamagedReturned, colDamageRemarks });
             dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle5.BackColor = Color.White;
             dataGridViewCellStyle5.Font = new Font("Arial Rounded MT Bold", 10F);
@@ -623,6 +627,35 @@ namespace Barangay_E_Service_System.FORMS.Admin
             colQuantity.ReadOnly = true;
             colQuantity.Resizable = DataGridViewTriState.False;
             colQuantity.Width = 105;
+            //
+            // colGoodReturned
+            //
+            colGoodReturned.HeaderText = "Good Returned";
+            colGoodReturned.DefaultCellStyle = dataGridViewCellStyle4;
+            colGoodReturned.Name = "colGoodReturned";
+            colGoodReturned.Width = 113;
+            colGoodReturned.ReadOnly = true;
+            colGoodReturned.Visible = false;
+            //
+            // colDamagedReturned
+            //
+            colDamagedReturned.HeaderText = "Damaged";
+            colDamagedReturned.DefaultCellStyle = dataGridViewCellStyle4;
+            colDamagedReturned.Name = "colDamagedReturned";
+            colDamagedReturned.Width = 90;
+            colDamagedReturned.ReadOnly = true;
+            colDamagedReturned.Visible = false;
+            //
+            // colDamageRemarks
+            //
+            colDamageRemarks.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colDamageRemarks.FillWeight = 125;
+            colDamageRemarks.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            colDamageRemarks.HeaderText = "Damage Remarks";
+            colDamageRemarks.MinimumWidth = 150;
+            colDamageRemarks.Name = "colDamageRemarks";
+            colDamageRemarks.ReadOnly = true;
+            colDamageRemarks.Visible = false;
             // 
             // lblRequestedEquipment
             // 
@@ -644,6 +677,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             pnlSupportingDocuments.Controls.Add(lstDocuments);
             pnlSupportingDocuments.Controls.Add(lblNoDocuments);
             pnlSupportingDocuments.Controls.Add(btnOpenDocument);
+            pnlSupportingDocuments.Controls.Add(btnDownloadEvidence);
             pnlSupportingDocuments.Controls.Add(lblSupportingDocuments);
             pnlSupportingDocuments.Dock = DockStyle.Top;
             pnlSupportingDocuments.Location = new Point(0, 558);
@@ -694,6 +728,23 @@ namespace Barangay_E_Service_System.FORMS.Admin
             btnOpenDocument.Size = new Size(160, 40);
             btnOpenDocument.TabIndex = 1;
             btnOpenDocument.Text = "Save and Open";
+            //
+            // btnDownloadEvidence
+            //
+            btnDownloadEvidence.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnDownloadEvidence.BorderRadius = 5;
+            btnDownloadEvidence.DisabledState.FillColor = Color.FromArgb(226, 232, 240);
+            btnDownloadEvidence.DisabledState.ForeColor = Color.FromArgb(71, 85, 105);
+            btnDownloadEvidence.Enabled = false;
+            btnDownloadEvidence.FillColor = Color.FromArgb(18, 52, 86);
+            btnDownloadEvidence.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            btnDownloadEvidence.ForeColor = Color.White;
+            btnDownloadEvidence.Location = new Point(431, 139);
+            btnDownloadEvidence.Name = "btnDownloadEvidence";
+            btnDownloadEvidence.Size = new Size(160, 40);
+            btnDownloadEvidence.TabIndex = 2;
+            btnDownloadEvidence.Text = "Download";
+            btnDownloadEvidence.Visible = false;
             // 
             // lblSupportingDocuments
             // 
@@ -829,11 +880,15 @@ namespace Barangay_E_Service_System.FORMS.Admin
         private Guna2DataGridView dgvRequestedEquipment;
         private DataGridViewTextBoxColumn colEquipmentName;
         private DataGridViewTextBoxColumn colQuantity;
+        private DataGridViewTextBoxColumn colGoodReturned;
+        private DataGridViewTextBoxColumn colDamagedReturned;
+        private DataGridViewTextBoxColumn colDamageRemarks;
         private Panel pnlSupportingDocuments;
         private Label lblSupportingDocuments;
         private ListBox lstDocuments;
         private Label lblNoDocuments;
         private Guna2Button btnOpenDocument;
+        private Guna2Button btnDownloadEvidence;
         private Panel pnlFooter;
         private Guna2Button btnGenerateCertificate;
         private Guna2Button btnClose;

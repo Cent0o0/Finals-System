@@ -40,10 +40,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges21 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges22 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges19 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges23 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges24 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges25 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
@@ -68,10 +64,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtSuffixValue = new Guna.UI2.WinForms.Guna2TextBox();
             txtLastNameValue = new Guna.UI2.WinForms.Guna2TextBox();
             txtFirstNameValue = new Guna.UI2.WinForms.Guna2TextBox();
-            pnlDeleteAccount = new Guna.UI2.WinForms.Guna2Panel();
-            btnDeleteAccount = new Guna.UI2.WinForms.Guna2Button();
-            lblDeleteAccountDescription = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            lblDeleteAccountTitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             picProfile = new Guna.UI2.WinForms.Guna2PictureBox();
             lblPersonalInformation = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblSex = new Guna.UI2.WinForms.Guna2HtmlLabel();
@@ -79,7 +71,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtSexValue = new Guna.UI2.WinForms.Guna2TextBox();
             txtDateOfBirthValue = new Guna.UI2.WinForms.Guna2TextBox();
             pnlHeader.SuspendLayout();
-            pnlDeleteAccount.SuspendLayout();
             ((ISupportInitialize)picProfile).BeginInit();
             SuspendLayout();
             // 
@@ -206,7 +197,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // btnSaveChanges
             // 
-            btnSaveChanges.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnSaveChanges.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnSaveChanges.BackColor = Color.Transparent;
             btnSaveChanges.BorderRadius = 5;
             btnSaveChanges.CustomizableEdges = customizableEdges3;
@@ -349,71 +340,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtFirstNameValue.TabIndex = 20;
             txtFirstNameValue.TabStop = false;
             // 
-            // pnlDeleteAccount
-            // 
-            pnlDeleteAccount.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            pnlDeleteAccount.BorderColor = Color.Red;
-            pnlDeleteAccount.BorderRadius = 5;
-            pnlDeleteAccount.BorderThickness = 1;
-            pnlDeleteAccount.Controls.Add(btnDeleteAccount);
-            pnlDeleteAccount.Controls.Add(lblDeleteAccountDescription);
-            pnlDeleteAccount.Controls.Add(lblDeleteAccountTitle);
-            pnlDeleteAccount.CustomizableEdges = customizableEdges21;
-            pnlDeleteAccount.FillColor = Color.Transparent;
-            pnlDeleteAccount.Location = new Point(25, 678);
-            pnlDeleteAccount.Margin = new Padding(3, 4, 3, 4);
-            pnlDeleteAccount.Name = "pnlDeleteAccount";
-            pnlDeleteAccount.ShadowDecoration.CustomizableEdges = customizableEdges22;
-            pnlDeleteAccount.Size = new Size(940, 69);
-            pnlDeleteAccount.TabIndex = 12;
-            // 
-            // btnDeleteAccount
-            // 
-            btnDeleteAccount.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnDeleteAccount.BackColor = Color.Transparent;
-            btnDeleteAccount.BorderColor = Color.Red;
-            btnDeleteAccount.BorderRadius = 5;
-            btnDeleteAccount.BorderThickness = 1;
-            btnDeleteAccount.CustomizableEdges = customizableEdges19;
-            btnDeleteAccount.DisabledState.BorderColor = Color.DarkGray;
-            btnDeleteAccount.DisabledState.CustomBorderColor = Color.DarkGray;
-            btnDeleteAccount.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
-            btnDeleteAccount.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            btnDeleteAccount.FillColor = Color.Transparent;
-            btnDeleteAccount.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnDeleteAccount.ForeColor = Color.Red;
-            btnDeleteAccount.Location = new Point(776, 14);
-            btnDeleteAccount.Margin = new Padding(3, 4, 3, 4);
-            btnDeleteAccount.Name = "btnDeleteAccount";
-            btnDeleteAccount.ShadowDecoration.CustomizableEdges = customizableEdges20;
-            btnDeleteAccount.Size = new Size(150, 40);
-            btnDeleteAccount.TabIndex = 13;
-            btnDeleteAccount.Text = "Deactivate Account";
-            btnDeleteAccount.Click += btnDeleteAccount_Click;
-            // 
-            // lblDeleteAccountDescription
-            // 
-            lblDeleteAccountDescription.AutoSize = false;
-            lblDeleteAccountDescription.BackColor = Color.Transparent;
-            lblDeleteAccountDescription.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblDeleteAccountDescription.Location = new Point(23, 40);
-            lblDeleteAccountDescription.Margin = new Padding(3, 4, 3, 4);
-            lblDeleteAccountDescription.Name = "lblDeleteAccountDescription";
-            lblDeleteAccountDescription.Size = new Size(518, 23);
-            lblDeleteAccountDescription.TabIndex = 1;
-            lblDeleteAccountDescription.Text = "Permanently delete your account and all related records. This action cannot be undone.";
-            // 
-            // lblDeleteAccountTitle
-            // 
-            lblDeleteAccountTitle.BackColor = Color.Transparent;
-            lblDeleteAccountTitle.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblDeleteAccountTitle.Location = new Point(23, 12);
-            lblDeleteAccountTitle.Margin = new Padding(3, 4, 3, 4);
-            lblDeleteAccountTitle.Name = "lblDeleteAccountTitle";
-            lblDeleteAccountTitle.Size = new Size(237, 20);
-            lblDeleteAccountTitle.TabIndex = 0;
-            lblDeleteAccountTitle.Text = "Deactivate Personal Account";
-            // 
             // picProfile
             // 
             picProfile.BorderStyle = BorderStyle.FixedSingle;
@@ -508,7 +434,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             Controls.Add(txtSexValue);
             Controls.Add(txtDateOfBirthValue);
             Controls.Add(picProfile);
-            Controls.Add(pnlDeleteAccount);
             Controls.Add(txtFirstNameValue);
             Controls.Add(txtLastNameValue);
             Controls.Add(txtMiddleNameValue);
@@ -531,8 +456,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             Load += ResidentProfileControl_Load;
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
-            pnlDeleteAccount.ResumeLayout(false);
-            pnlDeleteAccount.PerformLayout();
             ((ISupportInitialize)picProfile).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -553,10 +476,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private Guna.UI2.WinForms.Guna2TextBox txtSuffixValue;
         private Guna.UI2.WinForms.Guna2TextBox txtLastNameValue;
         private Guna.UI2.WinForms.Guna2TextBox txtFirstNameValue;
-        private Guna.UI2.WinForms.Guna2Panel pnlDeleteAccount;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblDeleteAccountDescription;
-        private Guna.UI2.WinForms.Guna2HtmlLabel lblDeleteAccountTitle;
-        private Guna.UI2.WinForms.Guna2Button btnDeleteAccount;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblPersonalInformation;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblSex;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblDateOfBirth;

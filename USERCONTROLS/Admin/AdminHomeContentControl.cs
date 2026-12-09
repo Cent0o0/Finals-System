@@ -587,9 +587,22 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 throw new Exception("Invalid equipment action.");
             }
 
-            DialogResult confirmation = MessageBox.Show( selectedAction + " reservation " + referenceID + "?", "Confirm Equipment Action",  MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DataTable? returnItems = null;
 
-            if (confirmation != DialogResult.Yes)
+            if (selectedAction == "Return")
+            {
+                using (EquipmentReturnForm form = new EquipmentReturnForm(referenceID, LoadBorrowedEquipment(referenceID)))
+                {
+                    if (form.ShowDialog(this) != DialogResult.OK)
+                    {
+                        return;
+                    }
+
+                    returnItems = form.ReturnItems;
+                }
+            }
+            else if (MessageBox.Show(selectedAction + " reservation " + referenceID + "?",
+                "Confirm Equipment Action", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
             {
                 return;
             }
@@ -657,7 +670,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                             throw new Exception("Equipment can only be released " + "within the reserved dates.");
                         }
 
-                        UpdateEquipmentStock(connection, transaction, reservationID, false);
+                        ReleaseEquipmentStock(connection, transaction, reservationID);
                     }
 
                     // CANCEL EXPIRED RESERVATION
@@ -667,9 +680,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     }
 
                     // RETURN
-                    else if (selectedAction == "Return")
+                    else if (returnItems != null)
                     {
-                        UpdateEquipmentStock(connection, transaction, reservationID, true);
+                        SaveEquipmentReturn(connection, transaction, reservationID, returnItems);
                     }
 
                     string updateQuery = @"
@@ -709,8 +722,31 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             MessageBox.Show("Reservation successfully updated to " + newStatus + ".");
         }
 
+        private DataTable LoadBorrowedEquipment(string referenceID)
+        {
+            using (SqlConnection connection = DatabaseConnection.GetConnection())
+            {
+                connection.Open();
+
+                const string query = @"SELECT ReservationID FROM dbo.EquipmentReservations
+                                       WHERE ReferenceID = @ReferenceID AND Status = 'Borrowed'";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@ReferenceID", referenceID);
+
+                    if (command.ExecuteScalar() is not int reservationID)
+                    {
+                        throw new InvalidOperationException("Only borrowed reservations can be returned.");
+                    }
+
+                    return GetReservedEquipment(connection, null, reservationID);
+                }
+            }
+        }
+
         // GET REQUESTED EQUIPMENT
-        private DataTable GetReservedEquipment(SqlConnection connection, SqlTransaction transaction, int reservationID)
+        private DataTable GetReservedEquipment(SqlConnection connection, SqlTransaction? transaction, int reservationID)
         {
             DataTable equipment = new DataTable();
 
@@ -718,15 +754,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         SELECT I.EquipmentID,
                I.Quantity,
                E.EquipmentName,
-               E.TotalQuantity,
-               E.AvailableQuantity
+               E.TotalQuantity - E.DamagedQuantity AS UsableQuantity,
+               I.DamagedQuantity,
+               I.DamageRemarks
 
         FROM dbo.EquipmentReservationItems I
 
         INNER JOIN dbo.Equipment E
         ON I.EquipmentID = E.EquipmentID
 
-        WHERE I.ReservationID = @ReservationID";
+        WHERE I.ReservationID = @ReservationID
+        ORDER BY E.EquipmentName, I.EquipmentID";
 
             using (SqlCommand command = new SqlCommand(query, connection, transaction))
             {
@@ -743,6 +781,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 throw new Exception("No equipment items found.");
             }
 
+            equipment.PrimaryKey = new[] { equipment.Columns["EquipmentID"]! };
             return equipment;
         }
 
@@ -789,7 +828,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 int requestedQuantity = Convert.ToInt32(item["Quantity"]);
 
-                int totalQuantity = Convert.ToInt32(item["TotalQuantity"]);
+                int usableQuantity = Convert.ToInt32(item["UsableQuantity"]);
 
                 string equipmentName = item["EquipmentName"].ToString();
 
@@ -824,7 +863,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                         }
                     }
 
-                    if (reservedQuantity + requestedQuantity > totalQuantity)
+                    if (reservedQuantity + requestedQuantity > usableQuantity)
                     {
                         throw new Exception("Insufficient " + equipmentName +  " on " + date.ToString("MMMM d, yyyy") + ".");
                     }
@@ -839,55 +878,97 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             }
         }
 
-        // UPDATE EQUIPMENT INVENTORY
-        private void UpdateEquipmentStock(
-            SqlConnection connection,
-            SqlTransaction transaction,
-            int reservationID,
-            bool isReturning)
+        // DEDUCT EQUIPMENT RELEASED TO THE RESIDENT
+        private void ReleaseEquipmentStock(SqlConnection connection, SqlTransaction transaction, int reservationID)
         {
             DataTable equipment = GetReservedEquipment(connection, transaction, reservationID);
 
+            const string query = @"UPDATE dbo.Equipment
+                                   SET AvailableQuantity = AvailableQuantity - @Quantity
+                                   WHERE EquipmentID = @EquipmentID
+                                   AND AvailableQuantity >= @Quantity
+                                   AND AvailableQuantity <= TotalQuantity - DamagedQuantity";
+
             foreach (DataRow item in equipment.Rows)
             {
-                int equipmentID = Convert.ToInt32(item["EquipmentID"]);
-
-                int quantity = Convert.ToInt32(item["Quantity"]);
-
-                string equipmentName = item["EquipmentName"].ToString();
-
-                int quantityChange;
-
-                if (isReturning)
-                {
-                    quantityChange = quantity;
-                }
-                else
-                {
-                    quantityChange = -quantity;
-                }
-
-                string query = @"
-            UPDATE dbo.Equipment
-            SET AvailableQuantity =
-                AvailableQuantity + @QuantityChange
-
-            WHERE EquipmentID = @EquipmentID
-
-            AND AvailableQuantity + @QuantityChange >= 0
-
-            AND AvailableQuantity + @QuantityChange
-                <= TotalQuantity";
-
                 using (SqlCommand command = new SqlCommand(query, connection, transaction))
                 {
-                    command.Parameters.AddWithValue("@QuantityChange", quantityChange);
-
-                    command.Parameters.AddWithValue("@EquipmentID", equipmentID);
+                    command.Parameters.AddWithValue("@Quantity", item["Quantity"]);
+                    command.Parameters.AddWithValue("@EquipmentID", item["EquipmentID"]);
 
                     if (command.ExecuteNonQuery() != 1)
                     {
-                        throw new Exception("Unable to update inventory for " + equipmentName + ".");
+                        throw new InvalidOperationException("Not enough usable stock to release " + item["EquipmentName"] + ".");
+                    }
+                }
+            }
+        }
+
+        private void SaveEquipmentReturn(SqlConnection connection, SqlTransaction transaction,
+            int reservationID, DataTable returnItems)
+        {
+            DataTable borrowedItems = GetReservedEquipment(connection, transaction, reservationID);
+
+            if (borrowedItems.Rows.Count != returnItems.Rows.Count)
+            {
+                throw new InvalidOperationException("The equipment list has changed. Reopen the return and try again.");
+            }
+
+            const string itemQuery = @"UPDATE dbo.EquipmentReservationItems
+                                       SET DamagedQuantity = @DamagedQuantity, DamageRemarks = @DamageRemarks
+                                       WHERE ReservationID = @ReservationID AND EquipmentID = @EquipmentID
+                                       AND Quantity = @BorrowedQuantity";
+
+            const string stockQuery = @"UPDATE dbo.Equipment
+                                        SET AvailableQuantity = AvailableQuantity + @GoodQuantity,
+                                            DamagedQuantity = DamagedQuantity + @DamagedQuantity
+                                        WHERE EquipmentID = @EquipmentID
+                                        AND @BorrowedQuantity <= TotalQuantity - AvailableQuantity - DamagedQuantity";
+
+            foreach (DataRow item in borrowedItems.Rows)
+            {
+                int equipmentID = (int)item["EquipmentID"];
+                int borrowed = (int)item["Quantity"];
+                DataRow? returned = returnItems.Rows.Find(equipmentID);
+
+                if (returned == null || (int)returned["Quantity"] != borrowed)
+                {
+                    throw new InvalidOperationException("The equipment list has changed. Reopen the return and try again.");
+                }
+
+                int damaged = (int)returned["DamagedQuantity"];
+                string remarks = Convert.ToString(returned["DamageRemarks"])?.Trim() ?? "";
+                if (damaged < 0 || damaged > borrowed ||
+                    (damaged > 0 && (remarks.Length == 0 || remarks.Length > EquipmentReturnForm.MaxRemarksLength)))
+                {
+                    throw new InvalidOperationException("Invalid damage details for " + item["EquipmentName"] + ".");
+                }
+
+                using (SqlCommand command = new SqlCommand(itemQuery, connection, transaction))
+                {
+                    command.Parameters.AddWithValue("@ReservationID", reservationID);
+                    command.Parameters.AddWithValue("@EquipmentID", equipmentID);
+                    command.Parameters.AddWithValue("@BorrowedQuantity", borrowed);
+                    command.Parameters.AddWithValue("@DamagedQuantity", damaged);
+                    command.Parameters.Add("@DamageRemarks", SqlDbType.NVarChar, EquipmentReturnForm.MaxRemarksLength).Value =
+                        damaged > 0 ? remarks : DBNull.Value;
+
+                    if (command.ExecuteNonQuery() != 1)
+                    {
+                        throw new InvalidOperationException("Unable to save the return details for " + item["EquipmentName"] + ".");
+                    }
+                }
+
+                using (SqlCommand command = new SqlCommand(stockQuery, connection, transaction))
+                {
+                    command.Parameters.AddWithValue("@EquipmentID", equipmentID);
+                    command.Parameters.AddWithValue("@BorrowedQuantity", borrowed);
+                    command.Parameters.AddWithValue("@GoodQuantity", borrowed - damaged);
+                    command.Parameters.AddWithValue("@DamagedQuantity", damaged);
+
+                    if (command.ExecuteNonQuery() != 1)
+                    {
+                        throw new InvalidOperationException("Unable to update returned stock for " + item["EquipmentName"] + ".");
                     }
                 }
             }

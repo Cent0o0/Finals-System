@@ -1,6 +1,5 @@
 using Barangay_E_Service_System.DATA;
 using Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq;
-using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -38,40 +37,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnCertificate_Click(object sender, EventArgs e)
         {
-            try
-            {
-                using (SqlConnection connection = DatabaseConnection.GetConnection())
-                {
-                    connection.Open();
-
-                    string query = "SELECT IsProfileComplete FROM dbo.Residents WHERE ResidentID = @ResidentID";
-
-                    using (SqlCommand command = new SqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@ResidentID", residentID);
-
-                        object result = command.ExecuteScalar();
-
-                        if (result == null || Convert.ToBoolean(result) == false)
-                        {
-                            MessageBox.Show("Please complete your profile first.");
-
-                            ShowEditProfileControl();
-                            return;
-                        }
-                    }
-                }
-
-                ResidentCertificateControl certificatePage = new ResidentCertificateControl(residentID);
-                certificatePage.Dock = DockStyle.Fill;
-
-                pnlDashboardContent.Controls.Clear();
-                pnlDashboardContent.Controls.Add(certificatePage);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Unable to check profile: " + ex.Message);
-            }
+            ShowDashboardControl(new ResidentCertificateControl(residentID));
         }
 
         private void ShowDashboardContent()
@@ -115,78 +81,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnReservation_Click(object sender, EventArgs e)
         {
-            try
-            {
-                using (SqlConnection connection = DatabaseConnection.GetConnection())
-                {
-                    connection.Open();
-
-                    string query = "SELECT IsProfileComplete FROM dbo.Residents WHERE ResidentID = @ResidentID";
-
-                    using (SqlCommand command = new SqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@ResidentID", residentID);
-
-                        object result = command.ExecuteScalar();
-
-                        if (result == null || Convert.ToBoolean(result) == false)
-                        {
-                            MessageBox.Show("Please complete your profile first.");
-                            ShowEditProfileControl();
-                            return;
-                        }
-                    }
-                }
-
-                pnlDashboardContent.Controls.Clear();
-
-                ResidentReservationControl reservationPage = new ResidentReservationControl(residentID);
-
-                reservationPage.Dock = DockStyle.Fill;
-                pnlDashboardContent.Controls.Add(reservationPage);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Unable to check profile: " + ex.Message);
-            }
+            ShowDashboardControl(new ResidentReservationControl(residentID));
         }
 
         private void btnComplaints_Click(object sender, EventArgs e)
         {
-            try
-            {
-                using (SqlConnection connection = DatabaseConnection.GetConnection())
-                {
-                    connection.Open();
-
-                    string query = "SELECT IsProfileComplete FROM dbo.Residents WHERE ResidentID = @ResidentID";
-
-                    using (SqlCommand command = new SqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@ResidentID", residentID);
-
-                        object result = command.ExecuteScalar();
-
-                        if (result == null || Convert.ToBoolean(result) == false)
-                        {
-                            MessageBox.Show("Please complete your profile first.");
-                            ShowEditProfileControl();
-                            return;
-                        }
-                    }
-                }
-
-                pnlDashboardContent.Controls.Clear();
-
-                ResidentComplaintControl residentComplaintControl = new ResidentComplaintControl(residentID);
-
-                residentComplaintControl.Dock = DockStyle.Fill;
-                pnlDashboardContent.Controls.Add(residentComplaintControl);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Unable to check profile: " + ex.Message);
-            }
+            ShowDashboardControl(new ResidentComplaintControl(residentID));
         }
 
         private void btnLogout_Click(object sender, EventArgs e)

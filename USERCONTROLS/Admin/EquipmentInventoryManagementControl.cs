@@ -25,7 +25,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     string query = @"SELECT EquipmentID,
                                     EquipmentName,
                                     TotalQuantity,
-                                    AvailableQuantity
+                                    AvailableQuantity,
+                                    DamagedQuantity
                              FROM dbo.Equipment
                              ORDER BY EquipmentName";
 
@@ -79,9 +80,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 return;
             }
 
-            if (dgvEquipment.Columns[e.ColumnIndex].Name == "btnEdit")
+            DataGridViewRow row = dgvEquipment.Rows[e.RowIndex];
+            string column = dgvEquipment.Columns[e.ColumnIndex].Name;
+
+            if (column == "btnEdit")
             {
-                int equipmentID = Convert.ToInt32(dgvEquipment.Rows[e.RowIndex].Cells["colEquipmentID"].Value);
+                int equipmentID = Convert.ToInt32(row.Cells["colEquipmentID"].Value);
 
                 using (AddEquipmentForm form = new AddEquipmentForm(equipmentID))
                 {
@@ -89,6 +93,72 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     {
                         LoadEquipment();
                     }
+                }
+            }
+            else if (column == "btnManageDamage")
+            {
+                ManageDamagedEquipment(row);
+            }
+        }
+
+        private void ManageDamagedEquipment(DataGridViewRow row)
+        {
+            int damagedQuantity = Convert.ToInt32(row.Cells["colDamagedQuantity"].Value);
+
+            if (damagedQuantity == 0)
+            {
+                MessageBox.Show("This equipment has no damaged units.");
+                return;
+            }
+
+            int equipmentID = Convert.ToInt32(row.Cells["colEquipmentID"].Value);
+            string equipmentName = Convert.ToString(row.Cells["colEquipmentName"].Value) ?? "";
+
+            using (ManageDamagedEquipmentForm form = new ManageDamagedEquipmentForm(equipmentName, damagedQuantity))
+            {
+                if (form.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+
+                try
+                {
+                    using (SqlConnection connection = DatabaseConnection.GetConnection())
+                    {
+                        connection.Open();
+
+                        string query = form.IsRepair
+                            ? @"UPDATE dbo.Equipment
+                                SET DamagedQuantity = DamagedQuantity - @Quantity,
+                                    AvailableQuantity = AvailableQuantity + @Quantity
+                                WHERE EquipmentID = @EquipmentID
+                                AND @Quantity > 0 AND DamagedQuantity >= @Quantity"
+                            : @"UPDATE dbo.Equipment
+                                SET DamagedQuantity = DamagedQuantity - @Quantity,
+                                    TotalQuantity = TotalQuantity - @Quantity
+                                WHERE EquipmentID = @EquipmentID
+                                AND @Quantity > 0 AND DamagedQuantity >= @Quantity";
+
+                        using (SqlCommand command = new SqlCommand(query, connection))
+                        {
+                            command.Parameters.AddWithValue("@EquipmentID", equipmentID);
+                            command.Parameters.AddWithValue("@Quantity", form.Quantity);
+
+                            if (command.ExecuteNonQuery() != 1)
+                            {
+                                MessageBox.Show("The damaged stock has changed. Review the updated quantity and try again.");
+                                LoadEquipment();
+                                return;
+                            }
+                        }
+                    }
+
+                    LoadEquipment();
+                    MessageBox.Show(form.IsRepair ? "Equipment marked as repaired." : "Damaged units permanently removed from stock.");
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Unable to update damaged stock: " + ex.Message);
                 }
             }
         }

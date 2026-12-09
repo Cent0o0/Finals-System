@@ -9,6 +9,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
     public partial class AddEquipmentForm : Form
     {
         private int equipmentID = 0;
+        private int originalTotalQuantity;
 
         public AddEquipmentForm()
         {
@@ -22,6 +23,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             Text = "Edit Equipment";
             lblTitle.Text = "Edit Equipment";
             btnSave.Text = "Save Changes";
+            nudTotalQuantity.Minimum = 0;
 
             LoadEquipmentDetails();
         }
@@ -48,7 +50,8 @@ namespace Barangay_E_Service_System.FORMS.Admin
                             {
                                 txtEquipmentName.Text = reader["EquipmentName"].ToString();
 
-                                nudTotalQuantity.Value = Convert.ToInt32(reader["TotalQuantity"]);
+                                originalTotalQuantity = Convert.ToInt32(reader["TotalQuantity"]);
+                                nudTotalQuantity.Value = originalTotalQuantity;
                             }
                             else
                             {
@@ -102,6 +105,8 @@ namespace Barangay_E_Service_System.FORMS.Admin
                                              + (@TotalQuantity - TotalQuantity),
                                          TotalQuantity = @TotalQuantity
                                      WHERE EquipmentID = @EquipmentID
+                                     AND TotalQuantity = @OriginalTotalQuantity
+                                     AND @TotalQuantity >= DamagedQuantity
                                      AND AvailableQuantity
                                          + (@TotalQuantity - TotalQuantity) >= 0
                                      AND
@@ -122,11 +127,12 @@ namespace Barangay_E_Service_System.FORMS.Admin
                     {
                         command.Parameters.AddWithValue("@EquipmentName", equipmentName);
                         command.Parameters.AddWithValue("@TotalQuantity", totalQuantity);
+                        command.Parameters.AddWithValue("@OriginalTotalQuantity", originalTotalQuantity);
                         command.Parameters.AddWithValue("@EquipmentID", equipmentID);
 
                         if (command.ExecuteNonQuery() != 1)
                         {
-                            MessageBox.Show("Cannot update equipment quantity. Check existing reservations.");
+                            MessageBox.Show("Cannot update equipment quantity. Stock may have changed, or the quantity is below damaged or reserved stock.");
                             return;
                         }
                     }
@@ -161,7 +167,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 return;
             }
 
-            if (totalQuantity <= 0)
+            if (equipmentID == 0 && totalQuantity <= 0)
             {
                 MessageBox.Show("Quantity must be greater than zero.");
                 return;

@@ -69,6 +69,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2CustomGradientPanel1 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             chkShowPassword = new Guna.UI2.WinForms.Guna2CheckBox();
             cmbPurokStreet = new ComboBox();
+            lblDateOfBirth = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            dtpDateOfBirth = new DateTimePicker();
+            lblSex = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            cmbSex = new ComboBox();
             guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2HtmlLabel6 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblWelcome = new Guna.UI2.WinForms.Guna2HtmlLabel();
@@ -201,7 +205,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtPassword.SelectedText = "";
             txtPassword.ShadowDecoration.CustomizableEdges = customizableEdges10;
             txtPassword.Size = new Size(300, 40);
-            txtPassword.TabIndex = 9;
+            txtPassword.TabIndex = 12;
             // 
             // txtConfirmPassword
             // 
@@ -227,7 +231,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtConfirmPassword.SelectedText = "";
             txtConfirmPassword.ShadowDecoration.CustomizableEdges = customizableEdges12;
             txtConfirmPassword.Size = new Size(296, 40);
-            txtConfirmPassword.TabIndex = 10;
+            txtConfirmPassword.TabIndex = 13;
             // 
             // btnRegister
             // 
@@ -249,7 +253,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnRegister.Name = "btnRegister";
             btnRegister.ShadowDecoration.CustomizableEdges = customizableEdges14;
             btnRegister.Size = new Size(639, 45);
-            btnRegister.TabIndex = 11;
+            btnRegister.TabIndex = 15;
             btnRegister.Text = "Create Account";
             btnRegister.Click += btnRegister_Click;
             // 
@@ -272,7 +276,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnBack.Name = "btnBack";
             btnBack.ShadowDecoration.CustomizableEdges = customizableEdges16;
             btnBack.Size = new Size(206, 31);
-            btnBack.TabIndex = 12;
+            btnBack.TabIndex = 16;
             btnBack.Text = "Log in";
             btnBack.Click += btnBack_Click;
             // 
@@ -414,6 +418,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2CustomGradientPanel1.BorderThickness = 1;
             guna2CustomGradientPanel1.Controls.Add(chkShowPassword);
             guna2CustomGradientPanel1.Controls.Add(cmbPurokStreet);
+            guna2CustomGradientPanel1.Controls.Add(lblDateOfBirth);
+            guna2CustomGradientPanel1.Controls.Add(dtpDateOfBirth);
+            guna2CustomGradientPanel1.Controls.Add(lblSex);
+            guna2CustomGradientPanel1.Controls.Add(cmbSex);
             guna2CustomGradientPanel1.Controls.Add(guna2HtmlLabel2);
             guna2CustomGradientPanel1.Controls.Add(txtConfirmPassword);
             guna2CustomGradientPanel1.Controls.Add(txtEmail);
@@ -459,7 +467,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             chkShowPassword.Location = new Point(371, 504);
             chkShowPassword.Name = "chkShowPassword";
             chkShowPassword.Size = new Size(111, 16);
-            chkShowPassword.TabIndex = 23;
+            chkShowPassword.TabIndex = 14;
             chkShowPassword.Text = "Show Password";
             chkShowPassword.UncheckedState.BorderColor = Color.FromArgb(125, 137, 149);
             chkShowPassword.UncheckedState.BorderRadius = 0;
@@ -481,7 +489,56 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             cmbPurokStreet.Margin = new Padding(3, 4, 3, 4);
             cmbPurokStreet.Name = "cmbPurokStreet";
             cmbPurokStreet.Size = new Size(300, 23);
-            cmbPurokStreet.TabIndex = 21;
+            cmbPurokStreet.TabIndex = 9;
+            //
+            // lblDateOfBirth
+            //
+            lblDateOfBirth.Anchor = AnchorStyles.None;
+            lblDateOfBirth.BackColor = Color.Transparent;
+            lblDateOfBirth.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            lblDateOfBirth.Location = new Point(371, 349);
+            lblDateOfBirth.Name = "lblDateOfBirth";
+            lblDateOfBirth.Size = new Size(81, 17);
+            lblDateOfBirth.TabStop = false;
+            lblDateOfBirth.Text = "Date of Birth";
+            //
+            // dtpDateOfBirth
+            //
+            dtpDateOfBirth.AccessibleName = "Date of Birth";
+            dtpDateOfBirth.Anchor = AnchorStyles.None;
+            dtpDateOfBirth.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            dtpDateOfBirth.Format = DateTimePickerFormat.Short;
+            dtpDateOfBirth.Location = new Point(371, 379);
+            dtpDateOfBirth.Name = "dtpDateOfBirth";
+            dtpDateOfBirth.ShowCheckBox = true;
+            dtpDateOfBirth.Size = new Size(169, 23);
+            dtpDateOfBirth.TabIndex = 10;
+            //
+            // lblSex
+            //
+            lblSex.Anchor = AnchorStyles.None;
+            lblSex.BackColor = Color.Transparent;
+            lblSex.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            lblSex.Location = new Point(565, 349);
+            lblSex.Name = "lblSex";
+            lblSex.Size = new Size(26, 17);
+            lblSex.TabStop = false;
+            lblSex.Text = "Sex";
+            //
+            // cmbSex
+            //
+            cmbSex.AccessibleName = "Sex";
+            cmbSex.Anchor = AnchorStyles.None;
+            cmbSex.BackColor = Color.White;
+            cmbSex.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbSex.Font = new Font("Arial Rounded MT Bold", 9.75F);
+            cmbSex.ForeColor = Color.Black;
+            cmbSex.FormattingEnabled = true;
+            cmbSex.Items.AddRange(new object[] { "Male", "Female" });
+            cmbSex.Location = new Point(565, 379);
+            cmbSex.Name = "cmbSex";
+            cmbSex.Size = new Size(106, 23);
+            cmbSex.TabIndex = 11;
             // 
             // guna2HtmlLabel2
             // 
@@ -562,6 +619,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel6;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblWelcome;
         private ComboBox cmbPurokStreet;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblDateOfBirth;
+        private DateTimePicker dtpDateOfBirth;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblSex;
+        private ComboBox cmbSex;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel2;
         private Guna.UI2.WinForms.Guna2CheckBox chkShowPassword;
     }

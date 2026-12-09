@@ -117,4 +117,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="lblComplaintWarning.Text" xml:space="preserve">
+    <value>Warning: False complaints, fabricated evidence, spam, and intentional misuse are prohibited. Confirmed violations may result in account suspension, deactivation, or appropriate action by barangay authorities, subject to applicable policies and laws. An administrator reviews account violations.</value>
+  </data>
 </root>

@@ -1,15 +1,22 @@
 
 using Barangay_E_Service_System.DATA;
+using Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests;
 using Microsoft.Data.SqlClient;
 using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Windows.Forms;
 
 namespace Barangay_E_Service_System.USERCONTROLS.Resident
 {
     public partial class ResidentComplaintControl : UserControl
     {
-        private string residentID;
+        private string residentID = "";
+        private readonly List<string> selectedFiles = new List<string>();
+        private readonly List<int> existingEvidenceIDs = new List<int>();
+        private readonly List<int> removedEvidenceIDs = new List<int>();
         private bool isSubmitting;
+        private bool canEditComplaint = true;
         private string editReferenceID = "";
 
         public ResidentComplaintControl()
@@ -53,7 +60,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 {
                     connection.Open();
 
-                    string query = @"SELECT Category, IncidentLocation,
+                    int complaintID;
+                    string query = @"SELECT ComplaintID, Category, IncidentLocation,
                                     Description, IncidentDate
                              FROM dbo.Complaints
                              WHERE ReferenceID = @ReferenceID
@@ -70,7 +78,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         {
                             if (reader.Read())
                             {
-                                cmbCategory.SelectedItem = reader["Category"].ToString();
+                                complaintID = reader.GetInt32(0);
+                                LoadComplaintCategory(reader.GetString(reader.GetOrdinal("Category")));
 
                                 txtIncidentLocation.Text = reader["IncidentLocation"].ToString();
 
@@ -83,27 +92,209 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             }
                             else
                             {
-                                btnSubmitComplaint.Enabled = false;
+                                DisableComplaintEditing();
 
                                 MessageBox.Show("Only pending complaints can be edited.");
+                                return;
                             }
                         }
                     }
+
+                    LoadExistingEvidence(connection, complaintID);
                 }
             }
             catch (Exception ex)
             {
-                btnSubmitComplaint.Enabled = false;
+                DisableComplaintEditing();
 
                 MessageBox.Show("Unable to load complaint: " + ex.Message);
             }
+        }
+
+        private bool IsOtherCategorySelected => Equals(cmbCategory.SelectedItem, "Other");
+
+        private void cmbCategory_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            bool showOther = IsOtherCategorySelected;
+            tlpCategory.SetColumnSpan(cmbCategory, showOther ? 1 : 2);
+            cmbCategory.Margin = showOther ? new Padding(0, 0, 8, 0) : Padding.Empty;
+            lblOtherCategory.Visible = showOther;
+            txtOtherCategory.Visible = showOther;
+        }
+
+        private void LoadComplaintCategory(string category)
+        {
+            if (cmbCategory.Items.Contains(category))
+            {
+                cmbCategory.SelectedItem = category;
+                return;
+            }
+
+            cmbCategory.SelectedItem = "Other";
+            txtOtherCategory.Text = category;
+        }
+
+        private string GetComplaintCategory()
+        {
+            return IsOtherCategorySelected ? txtOtherCategory.Text.Trim() : (string?)cmbCategory.SelectedItem ?? string.Empty;
+        }
+
+        private bool HasEvidence => selectedFiles.Count > 0 || existingEvidenceIDs.Count > 0;
+
+        private void UpdateSubmitButton()
+        {
+            btnSubmitComplaint.Enabled =
+                canEditComplaint && !isSubmitting && chkAcknowledgment.Checked && HasEvidence;
+        }
+
+        private void chkAcknowledgment_CheckedChanged(object? sender, EventArgs e)
+        {
+            UpdateSubmitButton();
+        }
+
+        private void LoadExistingEvidence(SqlConnection connection, int complaintID)
+        {
+            string query = @"SELECT EvidenceID, FileName FROM dbo.ComplaintEvidence
+                             WHERE ComplaintID = @ComplaintID ORDER BY EvidenceID";
+
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@ComplaintID", complaintID);
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        existingEvidenceIDs.Add(reader.GetInt32(0));
+                        lstEvidence.Items.Add(reader.GetString(1));
+                    }
+                }
+            }
+
+            UpdateSubmitButton();
+        }
+
+        private void btnAttachEvidence_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog dialog = new OpenFileDialog())
+            {
+                dialog.Title = "Attach Evidence";
+                dialog.Filter = "Evidence Files|*.jpg;*.jpeg;*.png;*.pdf";
+                dialog.Multiselect = true;
+
+                if (dialog.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+
+                List<string> rejectedFiles = new List<string>();
+
+                foreach (string file in dialog.FileNames)
+                {
+                    if (selectedFiles.Contains(file, StringComparer.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    string fileName = Path.GetFileName(file);
+                    try
+                    {
+                        CertificateDocumentStorage.ReadEvidenceFile(file);
+                        selectedFiles.Add(file);
+                        lstEvidence.Items.Add(fileName);
+                    }
+                    catch (Exception ex)
+                    {
+                        rejectedFiles.Add(fileName + " - " + ex.Message);
+                    }
+                }
+
+                UpdateSubmitButton();
+
+                if (rejectedFiles.Count > 0)
+                {
+                    MessageBox.Show(this, string.Join(Environment.NewLine, rejectedFiles), "Could not attach evidence");
+                }
+            }
+        }
+
+        private void lstEvidence_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            btnRemoveEvidence.Enabled = btnAttachEvidence.Enabled && lstEvidence.SelectedIndex >= 0;
+        }
+
+        private void btnRemoveEvidence_Click(object sender, EventArgs e)
+        {
+            int index = lstEvidence.SelectedIndex;
+            if (index < 0)
+            {
+                return;
+            }
+
+            if (index < existingEvidenceIDs.Count)
+            {
+                removedEvidenceIDs.Add(existingEvidenceIDs[index]);
+                existingEvidenceIDs.RemoveAt(index);
+            }
+            else
+            {
+                selectedFiles.RemoveAt(index - existingEvidenceIDs.Count);
+            }
+
+            lstEvidence.Items.RemoveAt(index);
+            UpdateSubmitButton();
+        }
+
+        private void RemoveMarkedEvidence(SqlConnection connection, SqlTransaction transaction, int complaintID)
+        {
+            string query = @"DELETE FROM dbo.ComplaintEvidence
+                             WHERE ComplaintID = @ComplaintID AND EvidenceID = @EvidenceID";
+
+            foreach (int evidenceID in removedEvidenceIDs)
+            {
+                using (SqlCommand command = new SqlCommand(query, connection, transaction))
+                {
+                    command.Parameters.AddWithValue("@ComplaintID", complaintID);
+                    command.Parameters.AddWithValue("@EvidenceID", evidenceID);
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
+        private void SaveRequiredEvidence(SqlConnection connection, SqlTransaction transaction, int complaintID)
+        {
+            RemoveMarkedEvidence(connection, transaction, complaintID);
+            CertificateDocumentStorage.SaveComplaintEvidence(connection, transaction, complaintID, selectedFiles);
+
+            // Check the rows in this transaction in case another edit changed the saved evidence.
+            string query = @"SELECT COUNT(*) FROM dbo.ComplaintEvidence
+                             WHERE ComplaintID = @ComplaintID";
+
+            using (SqlCommand command = new SqlCommand(query, connection, transaction))
+            {
+                command.Parameters.AddWithValue("@ComplaintID", complaintID);
+
+                if (Convert.ToInt32(command.ExecuteScalar()) == 0)
+                {
+                    throw new InvalidOperationException("Attach at least one supporting evidence file.");
+                }
+            }
+        }
+
+        private void DisableComplaintEditing()
+        {
+            canEditComplaint = false;
+            chkAcknowledgment.Checked = false;
+            chkAcknowledgment.Enabled = false;
+            btnAttachEvidence.Enabled = false;
+            btnRemoveEvidence.Enabled = false;
+            UpdateSubmitButton();
         }
 
         // ADD COMPLAINT PARAMETERS
         private void AddComplaintParameters(SqlCommand command)
         {
             command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
-            command.Parameters.AddWithValue("@Category", cmbCategory.Text.Trim());
+            command.Parameters.AddWithValue("@Category", GetComplaintCategory());
             command.Parameters.AddWithValue("@IncidentLocation", txtIncidentLocation.Text.Trim());
             command.Parameters.AddWithValue("@Description", txtDescription.Text.Trim());
             command.Parameters.AddWithValue("@IncidentDate", GetIncidentDateTime());
@@ -124,35 +315,40 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                      IncidentLocation = @IncidentLocation,
                                      Description = @Description,
                                      IncidentDate = @IncidentDate
+                                 OUTPUT INSERTED.ComplaintID
                                  WHERE ReferenceID = @ReferenceID
                                  AND ResidentID = @ResidentID
                                  AND Status = 'Pending'";
 
+                        int complaintID;
                         using (SqlCommand command = new SqlCommand(query, connection, transaction))
                         {
                             command.Parameters.AddWithValue("@ReferenceID", editReferenceID);
 
                             AddComplaintParameters(command);
 
-                            if (command.ExecuteNonQuery() != 1)
+                            object? result = command.ExecuteScalar();
+                            if (result == null)
                             {
                                 transaction.Rollback();
+                                DisableComplaintEditing();
 
                                 MessageBox.Show("Only pending complaints can be edited.");
-
                                 return;
                             }
+
+                            complaintID = Convert.ToInt32(result);
                         }
 
                         // Update complaint category in request tracking
                         string trackingQuery = @"UPDATE dbo.AllResidentRequests
-                                         SET RequestType = @RequestType
+                                         SET RequestType = CAST(@RequestType AS varchar(100))
                                          WHERE ReferenceID = @ReferenceID
                                          AND Status = 'Pending'";
 
                         using (SqlCommand command = new SqlCommand(trackingQuery, connection, transaction))
                         {
-                            command.Parameters.AddWithValue("@RequestType", "Complaint: " + cmbCategory.Text);
+                            command.Parameters.AddWithValue("@RequestType", "Complaint: " + GetComplaintCategory());
 
                             command.Parameters.AddWithValue("@ReferenceID", editReferenceID);
 
@@ -165,11 +361,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             }
                         }
 
+                        SaveRequiredEvidence(connection, transaction, complaintID);
+
                         transaction.Commit();
                     }
                 }
 
-                btnSubmitComplaint.Enabled = false;
+                DisableComplaintEditing();
 
                 MessageBox.Show("Complaint updated successfully.");
             }
@@ -206,6 +404,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return false;
             }
 
+            if (IsOtherCategorySelected && string.IsNullOrWhiteSpace(txtOtherCategory.Text))
+            {
+                MessageBox.Show("Please specify the complaint category.");
+                txtOtherCategory.Focus();
+                return false;
+            }
+
             if (string.IsNullOrWhiteSpace(txtIncidentLocation.Text))
             {
                 MessageBox.Show("Please enter the incident location.");
@@ -227,13 +432,32 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return false;
             }
 
+            return ValidateSubmissionRequirements();
+        }
+
+        private bool ValidateSubmissionRequirements()
+        {
+            if (!HasEvidence)
+            {
+                MessageBox.Show("Attach at least one supporting evidence file.");
+                btnAttachEvidence.Focus();
+                return false;
+            }
+
+            if (!chkAcknowledgment.Checked)
+            {
+                MessageBox.Show("Confirm that your information and evidence are truthful.");
+                chkAcknowledgment.Focus();
+                return false;
+            }
+
             return true;
         }
 
         // SUBMIT COMPLAINT
         private void btnSubmitComplaint_Click(object sender, EventArgs e)
         {
-            if (isSubmitting)
+            if (!canEditComplaint || isSubmitting)
             {
                 return;
             }
@@ -255,24 +479,24 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question);
 
-            if (confirmation != DialogResult.Yes)
+            if (confirmation != DialogResult.Yes || !ValidateSubmissionRequirements())
             {
-                return;
-            }
-
-            if (editReferenceID != "")
-            {
-                UpdateComplaint();
                 return;
             }
 
             isSubmitting = true;
-            btnSubmitComplaint.Enabled = false;
+            UpdateSubmitButton();
 
             string referenceID = "";
 
             try
             {
+                if (editReferenceID != "")
+                {
+                    UpdateComplaint();
+                    return;
+                }
+
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
@@ -302,6 +526,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 Description,
                                 IncidentDate
                             )
+                            OUTPUT INSERTED.ComplaintID
                             VALUES
                             (
                                 @ReferenceID,
@@ -312,14 +537,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 @IncidentDate
                             )";
 
+                        int complaintID;
                         using (SqlCommand command = new SqlCommand(query, connection, transaction))
                         {
                             command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
                             AddComplaintParameters(command);
 
-                            command.ExecuteNonQuery();
+                            complaintID = Convert.ToInt32(command.ExecuteScalar());
                         }
+
+                        SaveRequiredEvidence(connection, transaction, complaintID);
 
                         // SAVE TO REQUEST TRACKING
                         string trackingQuery = @"
@@ -331,7 +559,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 Status
                             )
                             SELECT ReferenceID,
-                                   'Complaint: ' + Category,
+                                   CAST('Complaint: ' + Category AS varchar(100)),
                                    DateSubmitted,
                                    Status
                             FROM dbo.Complaints
@@ -364,7 +592,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             finally
             {
                 isSubmitting = false;
-                btnSubmitComplaint.Enabled = true;
+                UpdateSubmitButton();
             }
         }
 
@@ -372,8 +600,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private void ClearFields()
         {
             cmbCategory.SelectedIndex = -1;
+            txtOtherCategory.Clear();
             txtIncidentLocation.Clear();
             txtDescription.Clear();
+            selectedFiles.Clear();
+            lstEvidence.Items.Clear();
+            chkAcknowledgment.Checked = false;
+            UpdateSubmitButton();
 
             dtpIncidentDate.MaxDate = DateTime.Today;
             dtpIncidentDate.Value = DateTime.Today;

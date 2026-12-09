@@ -1,5 +1,6 @@
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
+using System.Data;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -47,8 +48,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                     string query = @"SELECT FullName, Address, ContactNumber
                              FROM dbo.Residents
-                             WHERE ResidentID = @ResidentID
-                             AND IsProfileComplete = 1";
+                             WHERE ResidentID = @ResidentID";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -277,7 +277,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 string.IsNullOrWhiteSpace(txtAddress.Text) ||
                 string.IsNullOrWhiteSpace(txtContactNumber.Text))
             {
-                MessageBox.Show("Resident information is incomplete.");
+                MessageBox.Show("Your name, address, and contact number are required for this certificate.");
                 return;
             }
 
@@ -384,21 +384,30 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                     using (SqlTransaction transaction = connection.BeginTransaction())
                     {
+                        DateTime? dateRequested = CertificateRequestLimit.GetSubmissionTime(
+                            connection, transaction, residentID, certificateType);
+
+                        if (!dateRequested.HasValue)
+                        {
+                            transaction.Rollback();
+                            CertificateRequestLimit.ShowLimitWarning(this, certificateType);
+                            return;
+                        }
+
                         string insertQuery = @"INSERT INTO dbo.CertificateRequests
-                    (ResidentID, CertificateType, Status,
+                    (ResidentID, CertificateType, DateRequested, Status,
                     Purpose, AdditionalRemarks, BusinessName,
                     BusinessAddress, BusinessNature,
                     ApplicationType, OwnershipType)
 
                     OUTPUT INSERTED.RequestID
 
-                    SELECT ResidentID, @CertificateType, @Status,
+                    SELECT ResidentID, @CertificateType, @DateRequested, @Status,
                     @Purpose, @AdditionalRemarks, @BusinessName,
                     @BusinessAddress, @BusinessNature,
                     @ApplicationType, @OwnershipType
                     FROM dbo.Residents
-                    WHERE ResidentID = @ResidentID
-                    AND IsProfileComplete = 1";
+                    WHERE ResidentID = @ResidentID";
 
                         int requestID;
 
@@ -406,6 +415,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         {
                             command.Parameters.AddWithValue("@ResidentID", residentID);
                             command.Parameters.AddWithValue("@CertificateType", certificateType);
+                            command.Parameters.Add("@DateRequested", SqlDbType.DateTime2).Value = dateRequested.Value;
                             command.Parameters.AddWithValue("@Status", status);
                             command.Parameters.AddWithValue("@Purpose", purpose);
                             command.Parameters.AddWithValue("@AdditionalRemarks", remarks);
@@ -419,7 +429,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                             if (result == null)
                             {
-                                MessageBox.Show("Please complete your profile first.");
+                                MessageBox.Show("Resident record not found. Please sign in again.");
                                 return;
                             }
 

@@ -73,11 +73,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             colEquipmentID = new DataGridViewTextBoxColumn();
             colEquipmentName = new DataGridViewTextBoxColumn();
             colAvailableQuantity = new DataGridViewTextBoxColumn();
+            colAvailabilityStatus = new DataGridViewTextBoxColumn();
             colRequestedQuantity = new DataGridViewTextBoxColumn();
             lblRemarks = new Label();
             txtRemarks = new Guna2TextBox();
             btnBack = new Guna2Button();
             btnSubmit = new Guna2Button();
+            lblRequestedTotal = new Label();
+            lblBorrowingAgreement = new Label();
+            chkAgreement = new Guna2CheckBox();
             flpEquipmentContainer = new FlowLayoutPanel();
             pnlWelcome.SuspendLayout();
             pnlForm.SuspendLayout();
@@ -147,8 +151,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlForm.Controls.Add(lblReturnDate);
             pnlForm.Controls.Add(dtpReturnDate);
             pnlForm.Controls.Add(dgvEquipment);
+            pnlForm.Controls.Add(lblRequestedTotal);
             pnlForm.Controls.Add(lblRemarks);
             pnlForm.Controls.Add(txtRemarks);
+            pnlForm.Controls.Add(lblBorrowingAgreement);
+            pnlForm.Controls.Add(chkAgreement);
             pnlForm.Controls.Add(btnBack);
             pnlForm.Controls.Add(btnSubmit);
             pnlForm.Dock = DockStyle.Fill;
@@ -195,7 +202,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblAdditional.AutoSize = true;
             lblAdditional.Font = new Font("Arial Rounded MT Bold", 12F);
             lblAdditional.ForeColor = Color.FromArgb(18, 52, 86);
-            lblAdditional.Location = new Point(34, 672);
+            lblAdditional.Location = new Point(34, 688);
             lblAdditional.Name = "lblAdditional";
             lblAdditional.Size = new Size(183, 18);
             lblAdditional.TabIndex = 3;
@@ -423,7 +430,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvEquipment.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvEquipment.ColumnHeadersHeight = 34;
-            dgvEquipment.Columns.AddRange(new DataGridViewColumn[] { colEquipmentID, colEquipmentName, colAvailableQuantity, colRequestedQuantity });
+            dgvEquipment.Columns.AddRange(new DataGridViewColumn[] { colEquipmentID, colEquipmentName, colAvailableQuantity, colAvailabilityStatus, colRequestedQuantity });
             dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle7.BackColor = Color.White;
             dataGridViewCellStyle7.Font = new Font("Arial Rounded MT Bold", 10F);
@@ -454,6 +461,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dgvEquipment.ThemeStyle.RowsStyle.Height = 30;
             dgvEquipment.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(201, 221, 240);
             dgvEquipment.ThemeStyle.RowsStyle.SelectionForeColor = Color.FromArgb(18, 52, 86);
+            dgvEquipment.CellValidating += dgvEquipment_CellValidating;
+            dgvEquipment.CellEndEdit += dgvEquipment_CellEndEdit;
+            dgvEquipment.CellValueChanged += dgvEquipment_CellValueChanged;
             // 
             // colEquipmentID
             // 
@@ -469,7 +479,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
             colEquipmentName.DefaultCellStyle = dataGridViewCellStyle4;
-            colEquipmentName.FillWeight = 40F;
+            colEquipmentName.FillWeight = 35F;
             colEquipmentName.HeaderText = "Equipment Name";
             colEquipmentName.MinimumWidth = 155;
             colEquipmentName.Name = "colEquipmentName";
@@ -481,23 +491,35 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
             colAvailableQuantity.DefaultCellStyle = dataGridViewCellStyle5;
-            colAvailableQuantity.FillWeight = 30F;
+            colAvailableQuantity.FillWeight = 22F;
             colAvailableQuantity.HeaderText = "Available Quantity";
             colAvailableQuantity.MinimumWidth = 166;
             colAvailableQuantity.Name = "colAvailableQuantity";
             colAvailableQuantity.ReadOnly = true;
             colAvailableQuantity.Resizable = DataGridViewTriState.False;
             colAvailableQuantity.SortMode = DataGridViewColumnSortMode.NotSortable;
+            //
+            // colAvailabilityStatus
+            //
+            colAvailabilityStatus.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colAvailabilityStatus.FillWeight = 20F;
+            colAvailabilityStatus.HeaderText = "Availability Status";
+            colAvailabilityStatus.MinimumWidth = 165;
+            colAvailabilityStatus.Name = "colAvailabilityStatus";
+            colAvailabilityStatus.ReadOnly = true;
+            colAvailabilityStatus.Resizable = DataGridViewTriState.False;
+            colAvailabilityStatus.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // colRequestedQuantity
             // 
             dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle6.BackColor = Color.LightYellow;
             colRequestedQuantity.DefaultCellStyle = dataGridViewCellStyle6;
-            colRequestedQuantity.FillWeight = 30F;
+            colRequestedQuantity.FillWeight = 23F;
             colRequestedQuantity.HeaderText = "Requested Quantity";
             colRequestedQuantity.MinimumWidth = 175;
             colRequestedQuantity.Name = "colRequestedQuantity";
+            colRequestedQuantity.MaxInputLength = 10;
             colRequestedQuantity.Resizable = DataGridViewTriState.False;
             colRequestedQuantity.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
@@ -506,7 +528,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblRemarks.AutoSize = true;
             lblRemarks.Font = new Font("Arial Rounded MT Bold", 9.75F);
             lblRemarks.ForeColor = Color.FromArgb(18, 52, 86);
-            lblRemarks.Location = new Point(34, 706);
+            lblRemarks.Location = new Point(34, 722);
             lblRemarks.Name = "lblRemarks";
             lblRemarks.Size = new Size(201, 15);
             lblRemarks.TabIndex = 11;
@@ -521,7 +543,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtRemarks.FocusedState.BorderColor = Color.FromArgb(18, 52, 86);
             txtRemarks.Font = new Font("Arial Rounded MT Bold", 10F);
             txtRemarks.ForeColor = Color.Black;
-            txtRemarks.Location = new Point(34, 728);
+            txtRemarks.Location = new Point(34, 744);
             txtRemarks.Multiline = true;
             txtRemarks.Name = "txtRemarks";
             txtRemarks.PlaceholderText = "";
@@ -539,11 +561,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnBack.FillColor = Color.White;
             btnBack.Font = new Font("Arial Rounded MT Bold", 9.75F);
             btnBack.ForeColor = Color.FromArgb(18, 52, 86);
-            btnBack.Location = new Point(34, 836);
+            btnBack.Location = new Point(34, 933);
             btnBack.Name = "btnBack";
             btnBack.ShadowDecoration.CustomizableEdges = customizableEdges18;
             btnBack.Size = new Size(128, 42);
-            btnBack.TabIndex = 9;
+            btnBack.CausesValidation = false;
+            btnBack.TabIndex = 11;
             btnBack.Text = "Back";
             btnBack.Click += btnBack_Click;
             // 
@@ -553,16 +576,56 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnSubmit.BorderRadius = 5;
             btnSubmit.BorderThickness = 1;
             btnSubmit.CustomizableEdges = customizableEdges19;
+            btnSubmit.DisabledState.FillColor = Color.FromArgb(226, 232, 240);
+            btnSubmit.DisabledState.ForeColor = Color.FromArgb(71, 85, 105);
+            btnSubmit.Enabled = false;
             btnSubmit.FillColor = Color.FromArgb(18, 52, 86);
             btnSubmit.Font = new Font("Arial Rounded MT Bold", 9.75F);
             btnSubmit.ForeColor = Color.White;
-            btnSubmit.Location = new Point(776, 836);
+            btnSubmit.Location = new Point(776, 933);
             btnSubmit.Name = "btnSubmit";
             btnSubmit.ShadowDecoration.CustomizableEdges = customizableEdges20;
             btnSubmit.Size = new Size(190, 42);
             btnSubmit.TabIndex = 10;
             btnSubmit.Text = "Submit Reservation";
             btnSubmit.Click += btnSubmit_Click_1;
+            //
+            // lblRequestedTotal
+            //
+            lblRequestedTotal.Font = new Font("Arial Rounded MT Bold", 10F);
+            lblRequestedTotal.ForeColor = Color.FromArgb(18, 52, 86);
+            lblRequestedTotal.Location = new Point(34, 644);
+            lblRequestedTotal.Name = "lblRequestedTotal";
+            lblRequestedTotal.Size = new Size(932, 22);
+            lblRequestedTotal.Text = "Total Requested Quantity: 0";
+            lblRequestedTotal.TextAlign = ContentAlignment.MiddleRight;
+            //
+            // lblBorrowingAgreement
+            //
+            lblBorrowingAgreement.Font = new Font("Arial Rounded MT Bold", 10F);
+            lblBorrowingAgreement.ForeColor = Color.FromArgb(18, 52, 86);
+            lblBorrowingAgreement.Location = new Point(34, 846);
+            lblBorrowingAgreement.Name = "lblBorrowingAgreement";
+            lblBorrowingAgreement.Size = new Size(932, 46);
+            lblBorrowingAgreement.Text = "I agree to return all borrowed equipment on the scheduled return date and in good condition. " +
+                "I understand that any loss or damage may require repair, replacement, or compensation, subject to barangay policies.";
+            //
+            // chkAgreement
+            //
+            chkAgreement.AccessibleDescription = lblBorrowingAgreement.Text;
+            chkAgreement.AutoSize = true;
+            chkAgreement.CheckedState.BorderColor = Color.FromArgb(18, 52, 86);
+            chkAgreement.CheckedState.FillColor = Color.FromArgb(18, 52, 86);
+            chkAgreement.Font = new Font("Arial Rounded MT Bold", 10F);
+            chkAgreement.ForeColor = Color.FromArgb(18, 52, 86);
+            chkAgreement.Location = new Point(34, 896);
+            chkAgreement.Name = "chkAgreement";
+            chkAgreement.TabIndex = 9;
+            chkAgreement.Text = "I acknowledge the borrowing agreement.";
+            chkAgreement.UncheckedState.BorderColor = Color.FromArgb(125, 137, 149);
+            chkAgreement.UncheckedState.BorderThickness = 1;
+            chkAgreement.UncheckedState.FillColor = Color.White;
+            chkAgreement.CheckedChanged += chkAgreement_CheckedChanged;
             // 
             // flpEquipmentContainer
             // 
@@ -619,10 +682,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private Guna2TextBox txtRemarks;
         private Guna2Button btnBack;
         private Guna2Button btnSubmit;
+        private Label lblRequestedTotal;
+        private Label lblBorrowingAgreement;
+        private Guna2CheckBox chkAgreement;
         private FlowLayoutPanel flpEquipmentContainer;
         private DataGridViewTextBoxColumn colEquipmentID;
         private DataGridViewTextBoxColumn colEquipmentName;
         private DataGridViewTextBoxColumn colAvailableQuantity;
+        private DataGridViewTextBoxColumn colAvailabilityStatus;
         private DataGridViewTextBoxColumn colRequestedQuantity;
     }
 }

@@ -67,7 +67,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             txtRejectionReason.Font = new Font("Arial Rounded MT Bold", 10F);
             txtRejectionReason.ForeColor = Color.FromArgb(18, 52, 86);
             txtRejectionReason.Location = new Point(28, 43);
-            txtRejectionReason.MaxLength = 500;
+            txtRejectionReason.MaxLength = MaxReasonLength;
             txtRejectionReason.Multiline = true;
             txtRejectionReason.Name = "txtRejectionReason";
             txtRejectionReason.Size = new Size(448, 99);

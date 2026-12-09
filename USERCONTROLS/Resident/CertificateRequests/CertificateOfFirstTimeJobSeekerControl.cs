@@ -155,8 +155,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     string query = @"SELECT FullName, DateOfBirth,
                                      Address, ContactNumber
                                      FROM dbo.Residents
-                                     WHERE ResidentID = @ResidentID
-                                     AND IsProfileComplete = 1";
+                                     WHERE ResidentID = @ResidentID";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -172,18 +171,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                                 if (reader["DateOfBirth"] != DBNull.Value)
                                 {
-                                    birthDate = Convert.ToDateTime(reader["DateOfBirth"]);
-
+                                    SetBirthDate(Convert.ToDateTime(reader["DateOfBirth"]));
                                     txtDateOfBirth.Value = birthDate;
-
-                                    int age = DateTime.Today.Year - birthDate.Year;
-
-                                    if (birthDate.Date > DateTime.Today.AddYears(-age))
-                                    {
-                                        age--;
-                                    }
-
-                                    txtAge.Text = age.ToString();
+                                }
+                                else
+                                {
+                                    EnableBirthDateEntry();
                                 }
                             }
                         }
@@ -194,6 +187,38 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 MessageBox.Show("Could not load resident information: " + ex.Message);
             }
+        }
+
+        private void EnableBirthDateEntry()
+        {
+            txtDateOfBirth.Value = DateTime.Today;
+            txtDateOfBirth.MaxDate = DateTime.Today;
+            txtDateOfBirth.CustomFormat = "'Select date of birth'";
+            txtDateOfBirth.Format = DateTimePickerFormat.Custom;
+            txtDateOfBirth.Enabled = true;
+            txtDateOfBirth.TabStop = true;
+            txtDateOfBirth.ValueChanged += txtDateOfBirth_ValueChanged;
+        }
+
+        private void txtDateOfBirth_ValueChanged(object? sender, EventArgs e)
+        {
+            txtDateOfBirth.Format = DateTimePickerFormat.Short;
+            SetBirthDate(txtDateOfBirth.Value);
+            dtpResidencyStart_ValueChanged(this, EventArgs.Empty);
+        }
+
+        private void SetBirthDate(DateTime value)
+        {
+            birthDate = value.Date;
+            DateTime today = DateTime.Today;
+            int age = today.Year - birthDate.Year;
+
+            if (birthDate > today.AddYears(-age))
+            {
+                age--;
+            }
+
+            txtAge.Text = age.ToString();
         }
 
         // SAVE SUPPORTING DOCUMENTS
@@ -391,13 +416,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
         {
             // Validate personal information
             if (string.IsNullOrWhiteSpace(txtFullName.Text) ||
-                string.IsNullOrWhiteSpace(txtAge.Text) ||
-                birthDate == DateTime.MinValue ||
-                birthDate.Date > DateTime.Today ||
                 string.IsNullOrWhiteSpace(txtAddress.Text) ||
                 string.IsNullOrWhiteSpace(txtContactNumber.Text))
             {
-                MessageBox.Show("Resident information is incomplete.");
+                MessageBox.Show("Your name, address, and contact number are required for this certificate.");
+                return;
+            }
+
+            if (birthDate == DateTime.MinValue || birthDate > DateTime.Today)
+            {
+                MessageBox.Show("Please select a valid date of birth for this request.");
+                txtDateOfBirth.Focus();
                 return;
             }
 
@@ -473,20 +502,29 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                     using (SqlTransaction transaction = connection.BeginTransaction())
                     {
+                        DateTime? dateRequested = CertificateRequestLimit.GetSubmissionTime(
+                            connection, transaction, residentID, certificateType);
+
+                        if (!dateRequested.HasValue)
+                        {
+                            transaction.Rollback();
+                            CertificateRequestLimit.ShowLimitWarning(this, certificateType);
+                            return;
+                        }
+
                         // Insert certificate request
                         string insertQuery = @"INSERT INTO dbo.CertificateRequests
-                            (ResidentID, CertificateType, Status,
+                            (ResidentID, CertificateType, DateRequested, Status,
                             Purpose, AdditionalRemarks, Citizenship,
                             ResidencyStart, EducationalAttainment)
 
                             OUTPUT INSERTED.RequestID
 
-                            SELECT ResidentID, @CertificateType, @Status,
+                            SELECT ResidentID, @CertificateType, @DateRequested, @Status,
                             @Purpose, @AdditionalRemarks, @Citizenship,
                             @ResidencyStart, @EducationalAttainment
                             FROM dbo.Residents
-                            WHERE ResidentID = @ResidentID
-                            AND IsProfileComplete = 1";
+                            WHERE ResidentID = @ResidentID";
 
                         int requestID;
 
@@ -494,6 +532,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         {
                             command.Parameters.AddWithValue("@ResidentID", residentID);
                             command.Parameters.AddWithValue("@CertificateType", certificateType);
+                            command.Parameters.Add("@DateRequested", SqlDbType.DateTime2).Value = dateRequested.Value;
                             command.Parameters.AddWithValue("@Status", status);
                             command.Parameters.AddWithValue("@Purpose", purpose);
                             command.Parameters.AddWithValue("@AdditionalRemarks", remarks);
@@ -505,7 +544,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                             if (result == null)
                             {
-                                MessageBox.Show("Please complete your profile first.");
+                                MessageBox.Show("Resident record not found. Please sign in again.");
                                 return;
                             }
 

@@ -2,6 +2,7 @@ using Barangay_E_Service_System;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System;
+using System.Data;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
@@ -12,12 +13,37 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ResidentRegisterControl()
         {
             InitializeComponent();
+
+            dtpDateOfBirth.Value = DateTime.Today;
+            dtpDateOfBirth.MaxDate = DateTime.Today;
+            dtpDateOfBirth.Checked = false;
             txtConfirmPassword.PasswordChar = '●';
         }
         private void btnBack_Click(object sender, EventArgs e)
         {
             MainForm main = (MainForm)this.FindForm();
             main.ShowResidentLoginControl();
+        }
+
+        private static string? GetBirthDateError(bool dateSelected, DateTime birthDate, DateTime today)
+        {
+            if (!dateSelected)
+            {
+                return "Please select your date of birth.";
+            }
+
+            if (birthDate > today)
+            {
+                return "Date of birth cannot be in the future.";
+            }
+
+            int age = today.Year - birthDate.Year;
+            if (birthDate > today.AddYears(-age))
+            {
+                age--;
+            }
+
+            return age < 18 ? "You must be at least 18 years old to create an account." : null;
         }
 
         // VALIDATE REGISTRATION
@@ -57,6 +83,22 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             {
                 MessageBox.Show("Please select your Purok / Street.");
                 cmbPurokStreet.Focus();
+                return false;
+            }
+
+            // Validate date of birth and sex
+            string? birthDateError = GetBirthDateError(dtpDateOfBirth.Checked, dtpDateOfBirth.Value.Date, DateTime.Today);
+            if (birthDateError != null)
+            {
+                MessageBox.Show(birthDateError, "Registration", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                dtpDateOfBirth.Focus();
+                return false;
+            }
+
+            if (cmbSex.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select your sex.");
+                cmbSex.Focus();
                 return false;
             }
 
@@ -172,6 +214,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return;
             }
 
+            DateTime dateOfBirth = dtpDateOfBirth.Value.Date;
+            string sex = cmbSex.Text;
+
             string fullName = firstName + " ";
             if (middleName.Length > 0)
             {
@@ -248,9 +293,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                         // Insert into Residents table
                         string residentQuery = @"INSERT INTO dbo.Residents
-                            (FullName, Address, ContactNumber, FirstName, LastName, MiddleName, Suffix, UserID, Purok)
+                            (FullName, Address, ContactNumber, FirstName, LastName, MiddleName, Suffix,
+                             UserID, Purok, DateOfBirth, Sex)
                             VALUES
-                            (@FullName, @Address, @ContactNumber, @FirstName, @LastName, @MiddleName, @Suffix, @UserID, @Purok)";
+                            (@FullName, @Address, @ContactNumber, @FirstName, @LastName, @MiddleName, @Suffix,
+                             @UserID, @Purok, @DateOfBirth, @Sex)";
 
                         using (SqlCommand command = new SqlCommand(residentQuery, connection, transaction))
                         {
@@ -263,6 +310,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             command.Parameters.AddWithValue("@Suffix", suffix);
                             command.Parameters.AddWithValue("@UserID", userID);
                             command.Parameters.AddWithValue("@Purok", purok);
+                            command.Parameters.Add("@DateOfBirth", SqlDbType.Date).Value = dateOfBirth;
+                            command.Parameters.Add("@Sex", SqlDbType.VarChar, 10).Value = sex;
 
                             if (command.ExecuteNonQuery() != 1)
                             {

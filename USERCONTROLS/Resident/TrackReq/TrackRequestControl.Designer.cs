@@ -44,6 +44,7 @@
             colRequestType = new DataGridViewTextBoxColumn();
             colDateRequested = new DataGridViewTextBoxColumn();
             colStatus = new DataGridViewTextBoxColumn();
+            colCancellationReason = new DataGridViewTextBoxColumn();
             btnView = new DataGridViewButtonColumn();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvTrackRequests).BeginInit();
@@ -147,7 +148,7 @@
             dgvTrackRequests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvTrackRequests.ColumnHeadersHeight = 35;
             dgvTrackRequests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvTrackRequests.Columns.AddRange(new DataGridViewColumn[] { ReferenceID, colRequestType, colDateRequested, colStatus, btnView });
+            dgvTrackRequests.Columns.AddRange(new DataGridViewColumn[] { ReferenceID, colRequestType, colDateRequested, colStatus, colCancellationReason, btnView });
             dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = Color.White;
             dataGridViewCellStyle4.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -233,6 +234,17 @@
             colStatus.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             colStatus.Name = "colStatus";
             colStatus.ReadOnly = true;
+            //
+            // colCancellationReason
+            //
+            colCancellationReason.DataPropertyName = "CancellationReason";
+            colCancellationReason.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colCancellationReason.FillWeight = 90F;
+            colCancellationReason.MinimumWidth = 150;
+            colCancellationReason.HeaderText = "Cancellation Reason";
+            colCancellationReason.Resizable = DataGridViewTriState.False;
+            colCancellationReason.Name = "colCancellationReason";
+            colCancellationReason.ReadOnly = true;
             // 
             // btnView
             // 
@@ -275,6 +287,7 @@
         private DataGridViewTextBoxColumn colRequestType;
         private DataGridViewTextBoxColumn colDateRequested;
         private DataGridViewTextBoxColumn colStatus;
+        private DataGridViewTextBoxColumn colCancellationReason;
         private DataGridViewButtonColumn btnView;
     }
 }

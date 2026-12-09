@@ -28,6 +28,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             colEquipmentName = new DataGridViewTextBoxColumn();
             colTotalQuantity = new DataGridViewTextBoxColumn();
             colAvailableQuantity = new DataGridViewTextBoxColumn();
+            colDamagedQuantity = new DataGridViewTextBoxColumn();
+            btnManageDamage = new DataGridViewButtonColumn();
             btnEdit = new DataGridViewButtonColumn();
             pnlHeader.SuspendLayout();
             ((ISupportInitialize)dgvEquipment).BeginInit();
@@ -124,7 +126,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dataGridViewCellStyle2.SelectionForeColor = Color.White;
             dgvEquipment.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvEquipment.ColumnHeadersHeight = 42;
-            dgvEquipment.Columns.AddRange(new DataGridViewColumn[] { colEquipmentID, colEquipmentName, colTotalQuantity, colAvailableQuantity, btnEdit });
+            dgvEquipment.Columns.AddRange(new DataGridViewColumn[] { colEquipmentID, colEquipmentName, colTotalQuantity, colAvailableQuantity, colDamagedQuantity, btnEdit, btnManageDamage });
             dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle5.BackColor = Color.White;
             dataGridViewCellStyle5.Font = new Font("Arial Rounded MT Bold", 9F);
@@ -209,6 +211,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             colAvailableQuantity.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
             colAvailableQuantity.Name = "colAvailableQuantity";
             colAvailableQuantity.ReadOnly = true;
+            //
+            // colDamagedQuantity
+            //
+            colDamagedQuantity.DataPropertyName = "DamagedQuantity";
+            colDamagedQuantity.DefaultCellStyle = dataGridViewCellStyle4;
+            colDamagedQuantity.Width = 142;
+            colDamagedQuantity.HeaderText = "Damaged Quantity";
+            colDamagedQuantity.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colDamagedQuantity.Resizable = DataGridViewTriState.False;
+            colDamagedQuantity.Name = "colDamagedQuantity";
+            colDamagedQuantity.ReadOnly = true;
             // 
             // btnEdit
             // 
@@ -222,6 +235,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             btnEdit.ReadOnly = true;
             btnEdit.Text = "Edit";
             btnEdit.UseColumnTextForButtonValue = true;
+            //
+            // btnManageDamage
+            //
+            btnManageDamage.FlatStyle = FlatStyle.Flat;
+            btnManageDamage.Width = 130;
+            btnManageDamage.HeaderText = "Damage Actions";
+            btnManageDamage.Resizable = DataGridViewTriState.False;
+            btnManageDamage.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            btnManageDamage.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            btnManageDamage.Name = "btnManageDamage";
+            btnManageDamage.ReadOnly = true;
+            btnManageDamage.Text = "Manage Damage";
+            btnManageDamage.UseColumnTextForButtonValue = true;
             // 
             // EquipmentInventoryManagementControl
             // 
@@ -250,6 +276,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         private DataGridViewTextBoxColumn colEquipmentName;
         private DataGridViewTextBoxColumn colTotalQuantity;
         private DataGridViewTextBoxColumn colAvailableQuantity;
+        private DataGridViewTextBoxColumn colDamagedQuantity;
+        private DataGridViewButtonColumn btnManageDamage;
         private DataGridViewButtonColumn btnEdit;
     }
 }

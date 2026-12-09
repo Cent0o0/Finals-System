@@ -2,6 +2,7 @@ using Barangay_E_Service_System;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System;
+using System.Net;
 using System.Net.Mail;
 using System.Security.Cryptography;
 using System.Windows.Forms;
@@ -10,10 +11,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 {
     public partial class ForgotPasswordControl : UserControl
     {
-        int otp;
-        string residentID = "";
-        DateTime otpExpiration;
-        int attempts;
+        private int otp;
+        private string residentID = "";
+        private string verifiedEmail = "";
+        private DateTime otpExpiration;
+        private DateTime nextSendTime;
+        private int attempts;
 
         public ForgotPasswordControl()
         {
@@ -22,15 +25,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnBackToLogin_Click(object sender, EventArgs e)
         {
-            MainForm main = FindForm() as MainForm;
+            otp = 0;
 
-            if (main != null)
+            if (FindForm() is MainForm main)
             {
                 main.ShowResidentLoginControl();
             }
         }
 
-        private void btnCode_Click(object sender, EventArgs e)
+        // SEND OTP
+        private async void btnCode_Click(object sender, EventArgs e)
         {
             string email = txtEmail.Text.Trim();
 
@@ -40,83 +44,134 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return;
             }
 
+            if (DateTime.UtcNow < nextSendTime)
+            {
+                MessageBox.Show("Please wait before requesting another OTP.");
+                return;
+            }
+
+            string senderEmail =
+                Environment.GetEnvironmentVariable("SMTP_EMAIL") ?? "";
+
+            string appPassword =
+                Environment.GetEnvironmentVariable("SMTP_PASSWORD") ?? "";
+
+            appPassword = appPassword.Replace(" ", "");
+
+            if (string.IsNullOrWhiteSpace(senderEmail) ||
+                string.IsNullOrWhiteSpace(appPassword))
+            {
+                MessageBox.Show("Gmail SMTP is not configured.");
+                return;
+            }
+
             otp = 0;
             residentID = "";
+            verifiedEmail = "";
+
+            btnCode.Enabled = false;
+            btnBackToLogin.Enabled = false;
+            guna2Button1.Enabled = false;
+            txtEmail.Enabled = false;
+            nextSendTime = DateTime.UtcNow.AddSeconds(60);
 
             try
             {
-                string accountID = "";
+                string accountID;
 
                 // CHECK REGISTERED EMAIL
-                using (SqlConnection connection = DatabaseConnection.GetConnection())
+                using (SqlConnection connection =
+                    DatabaseConnection.GetConnection())
                 {
-                    connection.Open();
+                    await connection.OpenAsync();
 
-                    string query = @" SELECT R.ResidentID  FROM dbo.Residents R INNER JOIN dbo.Users U  ON R.UserID = U.UserID  WHERE U.LoginIdentifier = @Email AND U.Role = 'resident' AND U.IsActive = 1";
+                    string query = @"
+                        SELECT R.ResidentID
+                        FROM dbo.Residents R
+                        INNER JOIN dbo.Users U
+                            ON R.UserID = U.UserID
+                        WHERE U.LoginIdentifier = @Email
+                        AND U.Role = 'resident'
+                        AND U.IsActive = 1";
 
-                    using (SqlCommand command = new SqlCommand(query, connection))
+                    using (SqlCommand command =
+                        new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@Email", email);
 
-                        object result = command.ExecuteScalar();
+                        object? result = await command.ExecuteScalarAsync();
 
-                        if (result == null)
+                        if (result == null || result == DBNull.Value)
                         {
-                            MessageBox.Show("Email is not registered or account is inactive.");
+                            MessageBox.Show(
+                                "Email is not registered or account is inactive.");
                             return;
                         }
 
-                        accountID = result.ToString();
+                        accountID = result.ToString()!;
                     }
                 }
 
-                // GENERATE OTP
-                int code = RandomNumberGenerator.GetInt32(100000, 1000000);
+                // GENERATE SIX-DIGIT OTP
+                int code = RandomNumberGenerator.GetInt32(
+                    100000, 1000000);
 
-                string senderEmail =
-                    Environment.GetEnvironmentVariable("SMTP_EMAIL") ?? "";
+                // EMAIL CONTENT
+                string subject = "Barangay E-Service - Password Reset";
 
-                string fromPassword =
-                    Environment.GetEnvironmentVariable("SMTP_PASSWORD") ?? "";
+                string body =
+                    "Your verification code is: " + code +
+                    "\n\nThis code will expire in 5 minutes." +
+                    "\nDo not share this code with anyone." +
+                    "\n\nBarangay E-Service Management System";
 
-                var fromAddress = new MailAddress(senderEmail);
-                var toAddress = new MailAddress(email);
-
-                const string subject = "OTP Verification";
-                string body = code.ToString();
-
-                // SEND OTP
-                using var smtp = new SmtpClient
+                // GMAIL SMTP
+                using (SmtpClient smtp =
+                    new SmtpClient("smtp.gmail.com", 587))
                 {
-                    Host = "smtp.gmail.com",
-                    Port = 587,
-                    EnableSsl = true,
-                    DeliveryMethod = SmtpDeliveryMethod.Network,
-                    UseDefaultCredentials = false,
-                    Credentials = new System.Net.NetworkCredential(fromAddress.Address, fromPassword),
-                    Timeout = 20000
-                };
+                    smtp.EnableSsl = true;
+                    smtp.UseDefaultCredentials = false;
 
-                using (var message = new MailMessage(fromAddress, toAddress)
-                {
-                    Subject = subject,
-                    Body = body
-                })
-                {
-                    smtp.Send(message);
+                    smtp.Credentials = new NetworkCredential(
+                        senderEmail, appPassword);
+
+                    using (MailMessage message =
+                        new MailMessage(senderEmail, email))
+                    {
+                        message.Subject = subject;
+                        message.Body = body;
+
+                        await smtp.SendMailAsync(message);
+                    }
                 }
 
+                // STORE OTP AFTER SUCCESSFUL DELIVERY
                 otp = code;
                 residentID = accountID;
+                verifiedEmail = email;
                 otpExpiration = DateTime.UtcNow.AddMinutes(5);
                 attempts = 0;
 
+                guna2TextBox1.Clear();
+
                 MessageBox.Show(
-                    "OTP sent to your email. Please check your inbox.", "OTP Sent");
+                    "OTP sent successfully. Please check your email.",
+                    "OTP Sent");
+
+                guna2TextBox1.Focus();
             }
             catch (Exception ex)
             {
-                MessageBox.Show( "Error sending OTP. " + ex.Message,"Error");
+                MessageBox.Show(
+                    "Error sending OTP: " + ex.Message,
+                    "OTP Error");
+            }
+            finally
+            {
+                btnCode.Enabled = true;
+                btnBackToLogin.Enabled = true;
+                guna2Button1.Enabled = true;
+                txtEmail.Enabled = true;
             }
         }
 
@@ -125,17 +180,38 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         {
             if (otp == 0 || DateTime.UtcNow >= otpExpiration)
             {
-                MessageBox.Show("Please request a new OTP.");
+                otp = 0;
+
+                MessageBox.Show(
+                    "OTP is unavailable or expired. Request a new code.");
+
                 return;
             }
 
-            if (otp.ToString().Equals(guna2TextBox1.Text.Trim()))
+            if (!string.Equals(
+                txtEmail.Text.Trim(),
+                verifiedEmail,
+                StringComparison.OrdinalIgnoreCase))
             {
                 otp = 0;
 
-                MainForm main = FindForm() as MainForm;
+                MessageBox.Show(
+                    "Email was changed. Please request a new OTP.");
 
-                if (main != null)
+                return;
+            }
+
+            string enteredCode = guna2TextBox1.Text.Trim();
+
+            if (enteredCode == otp.ToString())
+            {
+                otp = 0;
+
+                MessageBox.Show(
+                    "OTP verified successfully.",
+                    "Verification Successful");
+
+                if (FindForm() is MainForm main)
                 {
                     main.ShowResidentChangePasswordControl(residentID);
                 }
@@ -147,11 +223,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 if (attempts >= 5)
                 {
                     otp = 0;
-                    MessageBox.Show("Too many attempts. Request a new OTP.");
+
+                    MessageBox.Show(
+                        "Too many incorrect attempts. Request a new OTP.");
+
                     return;
                 }
 
-                MessageBox.Show( "Invalid OTP. Please try again.","Invalid OTP");
+                MessageBox.Show(
+                    "Invalid OTP. Remaining attempts: " +
+                    (5 - attempts));
             }
         }
     }

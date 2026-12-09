@@ -1,6 +1,7 @@
 
 using System;
 using System.Data;
+using System.Drawing;
 using System.Windows.Forms;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
@@ -11,6 +12,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
     {
         private string residentID;
         private string editReferenceID = "";
+        private bool loadingEquipment;
 
         public ResidentReservationControl()
         {
@@ -67,7 +69,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         {
                             if (!reader.Read())
                             {
-                                btnSubmit.Enabled = false;
+                                DisableReservationSubmission();
 
                                 MessageBox.Show("Only pending reservations can be edited.");
 
@@ -111,7 +113,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                     LoadEquipment();
 
-                    // Load previously requested quantities
+                    // Load previously requested quantities that still fit the available stock.
+                    bool needsQuantityReview = false;
                     string itemQuery = @"SELECT EquipmentID, Quantity
                                  FROM dbo.EquipmentReservationItems
                                  WHERE ReservationID = @ReservationID";
@@ -128,26 +131,41 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                                 int quantity = Convert.ToInt32(reader["Quantity"]);
 
-                                foreach (DataGridViewRow row in dgvEquipment.Rows)
+                                if (!RestoreRequestedQuantity(equipmentID, quantity))
                                 {
-                                    int rowEquipmentID = Convert.ToInt32(row.Cells["colEquipmentID"].Value);
-
-                                    if (rowEquipmentID == equipmentID)
-                                    {
-                                        row.Cells["colRequestedQuantity"].Value = quantity;
-                                    }
+                                    needsQuantityReview = true;
                                 }
                             }
                         }
+                    }
+
+                    if (needsQuantityReview)
+                    {
+                        MessageBox.Show("Some saved quantities exceed the available stock. Review the equipment before saving.");
                     }
                 }
             }
             catch (Exception ex)
             {
-                btnSubmit.Enabled = false;
+                DisableReservationSubmission();
 
                 MessageBox.Show("Unable to load reservation: " + ex.Message);
             }
+        }
+
+        private bool RestoreRequestedQuantity(int equipmentID, int quantity)
+        {
+            foreach (DataGridViewRow row in dgvEquipment.Rows)
+            {
+                if (Convert.ToInt32(row.Cells["colEquipmentID"].Value) == equipmentID &&
+                    quantity >= 0 && quantity <= Convert.ToInt32(row.Cells["colAvailableQuantity"].Value))
+                {
+                    row.Cells["colRequestedQuantity"].Value = quantity;
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private void LoadResidentInformation()
@@ -160,8 +178,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                     string query = @"SELECT FullName, Address, ContactNumber
                                      FROM dbo.Residents
-                                     WHERE ResidentID = @ResidentID
-                                     AND IsProfileComplete = 1";
+                                     WHERE ResidentID = @ResidentID";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -189,6 +206,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void LoadEquipment()
         {
+            loadingEquipment = true;
+
             try
             {
                 dgvEquipment.Rows.Clear();
@@ -214,7 +233,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                     string query = @"SELECT EquipmentID,
                                     EquipmentName,
-                                    TotalQuantity
+                                    TotalQuantity - DamagedQuantity AS UsableQuantity
                              FROM dbo.Equipment
                              ORDER BY EquipmentName";
 
@@ -226,19 +245,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             {
                                 int equipmentID = Convert.ToInt32(reader["EquipmentID"]);
 
-                                int totalQuantity = Convert.ToInt32(reader["TotalQuantity"]);
+                                int usableQuantity = Convert.ToInt32(reader["UsableQuantity"]);
 
-                                int availableQuantity = GetAvailableQuantity(reservations, equipmentID, totalQuantity);
+                                int availableQuantity = GetAvailableQuantity(reservations, equipmentID, usableQuantity);
 
-                                int index = dgvEquipment.Rows.Add();
-
-                                dgvEquipment.Rows[index].Cells["colEquipmentID"].Value = equipmentID;
-
-                                dgvEquipment.Rows[index].Cells["colEquipmentName"].Value = reader["EquipmentName"];
-
-                                dgvEquipment.Rows[index].Cells["colAvailableQuantity"].Value = availableQuantity;
-
-                                dgvEquipment.Rows[index].Cells["colRequestedQuantity"].Value = 0;
+                                AddEquipmentRow(equipmentID, reader["EquipmentName"].ToString() ?? "", availableQuantity);
                             }
                         }
                     }
@@ -250,8 +261,37 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                 MessageBox.Show("Unable to load equipment: " + ex.Message);
             }
+            finally
+            {
+                loadingEquipment = false;
+                UpdateRequestedTotal();
+            }
         }
-        private int GetAvailableQuantity(DataTable reservations, int equipmentID, int totalQuantity)
+
+        private void AddEquipmentRow(int equipmentID, string equipmentName, int availableQuantity)
+        {
+            int index = dgvEquipment.Rows.Add();
+            DataGridViewCellCollection cells = dgvEquipment.Rows[index].Cells;
+            bool available = availableQuantity > 0;
+
+            cells["colEquipmentID"].Value = equipmentID;
+            cells["colEquipmentName"].Value = equipmentName;
+            cells["colAvailableQuantity"].Value = availableQuantity;
+            cells["colAvailabilityStatus"].Value = available ? "Available" : "Unavailable";
+
+            Color statusColor = available ? Color.FromArgb(22, 101, 52) : Color.FromArgb(185, 28, 28);
+            cells["colAvailabilityStatus"].Style.ForeColor = statusColor;
+            cells["colAvailabilityStatus"].Style.SelectionForeColor = statusColor;
+
+            cells["colRequestedQuantity"].Value = 0;
+            cells["colRequestedQuantity"].ReadOnly = !available;
+            if (!available)
+            {
+                cells["colRequestedQuantity"].Style.BackColor = Color.FromArgb(226, 232, 240);
+            }
+        }
+
+        private int GetAvailableQuantity(DataTable reservations, int equipmentID, int usableQuantity)
         {
             DateTime borrowingDate = dtpBorrowingDate.Value.Date;
             DateTime returnDate = dtpReturnDate.Value.Date;
@@ -295,7 +335,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 }
             }
 
-            int availableQuantity = totalQuantity - highestReserved;
+            int availableQuantity = usableQuantity - highestReserved;
 
             if (availableQuantity < 0)
             {
@@ -319,8 +359,102 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             LoadEquipment();
         }
+        private static string? GetRequestedQuantityError(string? input, int availableQuantity, out int requestedQuantity)
+        {
+            requestedQuantity = 0;
+            if (!string.IsNullOrWhiteSpace(input) && !int.TryParse(input, out requestedQuantity))
+            {
+                return "Please enter a whole number.";
+            }
+
+            if (requestedQuantity < 0)
+            {
+                return "Quantity cannot be negative.";
+            }
+
+            if (requestedQuantity > availableQuantity)
+            {
+                return "Requested quantity exceeds available quantity.";
+            }
+
+            return null;
+        }
+
+        private void dgvEquipment_CellValidating(object? sender, DataGridViewCellValidatingEventArgs e)
+        {
+            if (loadingEquipment || e.RowIndex < 0 || e.ColumnIndex != colRequestedQuantity.Index)
+            {
+                return;
+            }
+
+            DataGridViewCellCollection cells = dgvEquipment.Rows[e.RowIndex].Cells;
+            int availableQuantity = Convert.ToInt32(cells["colAvailableQuantity"].Value);
+            string? error = GetRequestedQuantityError(Convert.ToString(e.FormattedValue), availableQuantity, out _);
+            cells["colRequestedQuantity"].ErrorText = error ?? "";
+            e.Cancel = error != null;
+        }
+
+        private void dgvEquipment_CellEndEdit(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && e.ColumnIndex == colRequestedQuantity.Index)
+            {
+                dgvEquipment.Rows[e.RowIndex].Cells[e.ColumnIndex].ErrorText = "";
+            }
+        }
+
+        private void dgvEquipment_CellValueChanged(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (!loadingEquipment && e.RowIndex >= 0 && e.ColumnIndex == colRequestedQuantity.Index)
+            {
+                UpdateRequestedTotal();
+            }
+        }
+
+        private void UpdateRequestedTotal()
+        {
+            long total = 0;
+            foreach (DataGridViewRow row in dgvEquipment.Rows)
+            {
+                if (int.TryParse(Convert.ToString(row.Cells["colRequestedQuantity"].Value), out int quantity) && quantity > 0)
+                {
+                    total += quantity;
+                }
+            }
+
+            lblRequestedTotal.Text = "Total Requested Quantity: " + total;
+        }
+
+        private void chkAgreement_CheckedChanged(object? sender, EventArgs e)
+        {
+            btnSubmit.Enabled = chkAgreement.Enabled && chkAgreement.Checked;
+        }
+
+        private void DisableReservationSubmission()
+        {
+            chkAgreement.Checked = false;
+            chkAgreement.Enabled = false;
+            btnSubmit.Enabled = false;
+        }
+
+        private bool ValidateAgreement()
+        {
+            if (chkAgreement.Checked)
+            {
+                return true;
+            }
+
+            MessageBox.Show("Please acknowledge the borrowing agreement before continuing.");
+            chkAgreement.Focus();
+            return false;
+        }
+
         private bool ValidateReservation()
         {
+            if (!ValidateAgreement())
+            {
+                return false;
+            }
+
             if (string.IsNullOrWhiteSpace(txtEventName.Text))
             {
                 MessageBox.Show("Please enter the event name or purpose.");
@@ -357,34 +491,21 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             bool hasSelectedEquipment = false;
 
-            dgvEquipment.EndEdit();
+            if (!dgvEquipment.EndEdit())
+            {
+                MessageBox.Show("Please correct the requested quantity.");
+                return false;
+            }
 
             foreach (DataGridViewRow row in dgvEquipment.Rows)
             {
-                string input = Convert.ToString(row.Cells["colRequestedQuantity"].Value);
-
-                int requestedQuantity = 0;
-
-                if (!string.IsNullOrWhiteSpace(input))
-                {
-                    if (!int.TryParse(input, out requestedQuantity))
-                    {
-                        MessageBox.Show("Please enter a valid quantity.");
-                        return false;
-                    }
-                }
-
+                string? input = Convert.ToString(row.Cells["colRequestedQuantity"].Value);
                 int availableQuantity = Convert.ToInt32(row.Cells["colAvailableQuantity"].Value);
+                string? error = GetRequestedQuantityError(input, availableQuantity, out int requestedQuantity);
 
-                if (requestedQuantity < 0)
+                if (error != null)
                 {
-                    MessageBox.Show("Quantity cannot be negative.");
-                    return false;
-                }
-
-                if (requestedQuantity > availableQuantity)
-                {
-                    MessageBox.Show("Requested quantity exceeds available quantity.");
+                    MessageBox.Show(error);
                     return false;
                 }
 
@@ -406,6 +527,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         }
         private bool CheckAvailability(SqlConnection connection, SqlTransaction transaction)
         {
+            // Keep stock stable until the reservation is saved.
+            const string lockQuery = @"SELECT COUNT(*) FROM dbo.Equipment WITH (TABLOCK, HOLDLOCK)";
+            using (SqlCommand command = new SqlCommand(lockQuery, connection, transaction))
+            {
+                command.ExecuteScalar();
+            }
+
             DataTable reservations = new DataTable();
 
             string query = @"
@@ -432,7 +560,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 {
                     int equipmentID = Convert.ToInt32(row.Cells["colEquipmentID"].Value);
 
-                    string equipmentQuery = @"SELECT TotalQuantity
+                    string equipmentQuery = @"SELECT TotalQuantity - DamagedQuantity
                                       FROM dbo.Equipment
                                       WHERE EquipmentID = @EquipmentID";
 
@@ -447,9 +575,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             return false;
                         }
 
-                        int totalQuantity = Convert.ToInt32(result);
+                        int usableQuantity = Convert.ToInt32(result);
 
-                        int availableQuantity = GetAvailableQuantity(reservations, equipmentID, totalQuantity);
+                        int availableQuantity = GetAvailableQuantity(reservations, equipmentID, usableQuantity);
 
                         if (quantity > availableQuantity)
                         {
@@ -555,6 +683,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             if (result == null || result == DBNull.Value)
                             {
                                 transaction.Rollback();
+                                DisableReservationSubmission();
 
                                 MessageBox.Show("Only pending reservations can be edited.");
 
@@ -583,7 +712,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     }
                 }
 
-                btnSubmit.Enabled = false;
+                DisableReservationSubmission();
 
                 MessageBox.Show("Reservation updated successfully.");
             }
@@ -614,18 +743,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnSubmit_Click_1(object sender, EventArgs e)
         {
-            if (!ValidateReservation())
+            if (!chkAgreement.Enabled || !ValidateReservation())
             {
                 return;
             }
 
-            DialogResult confirmation = MessageBox.Show(
-                "Are you sure you want to submit this reservation?",
+            DialogResult confirmation = MessageBox.Show(this,
+                editReferenceID == "" ? "Are you sure you want to submit this reservation?"
+                    : "Are you sure you want to save these changes?",
                 "Confirm Reservation",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question);
 
-            if (confirmation != DialogResult.Yes)
+            if (confirmation != DialogResult.Yes || !ValidateAgreement())
             {
                 return;
             }
@@ -645,11 +775,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                     using (SqlTransaction transaction = connection.BeginTransaction())
                     {
-                        // Check resident profile
+                        // Check that the resident exists
                         string residentQuery = @"SELECT COUNT(*)
                     FROM dbo.Residents
-                    WHERE ResidentID = @ResidentID
-                    AND IsProfileComplete = 1";
+                    WHERE ResidentID = @ResidentID";
 
                         using (SqlCommand command = new SqlCommand(residentQuery, connection, transaction))
                         {
@@ -659,7 +788,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             {
                                 transaction.Rollback();
 
-                                MessageBox.Show("Please complete your resident profile.");
+                                MessageBox.Show("Resident record not found. Please sign in again.");
                                 return;
                             }
                         }
@@ -776,6 +905,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return;
             }
 
+            chkAgreement.Checked = false;
             MessageBox.Show("Reservation submitted successfully!\nReference ID: " + referenceID);
 
             txtEventName.Clear();

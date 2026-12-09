@@ -46,32 +46,37 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
                     connection.Open();
 
                     string query = @"
-                        SELECT ReferenceID,
-                               CertificateType AS RequestType,
-                               DateRequested,
-                               Status
-                        FROM dbo.CertificateRequests
-                        WHERE ResidentID = @ResidentID
+                        SELECT R.ReferenceID, R.RequestType, R.DateRequested, R.Status,
+                               CASE WHEN R.Status = 'Cancelled' THEN A.CancellationReason END AS CancellationReason
+                        FROM
+                        (
+                            SELECT ReferenceID,
+                                   CertificateType AS RequestType,
+                                   DateRequested,
+                                   Status
+                            FROM dbo.CertificateRequests
+                            WHERE ResidentID = @ResidentID
 
-                        UNION ALL
+                            UNION ALL
 
-                        SELECT ReferenceID,
-                               'Complaint: ' + ISNULL(Category, ''),
-                               DateSubmitted AS DateRequested,
-                               Status
-                        FROM dbo.Complaints
-                        WHERE ResidentID = @ResidentID
+                            SELECT ReferenceID,
+                                   'Complaint: ' + ISNULL(Category, ''),
+                                   DateSubmitted AS DateRequested,
+                                   Status
+                            FROM dbo.Complaints
+                            WHERE ResidentID = @ResidentID
 
-                        UNION ALL
+                            UNION ALL
 
-                        SELECT ReferenceID,
-                               'Equipment: ' + ISNULL(EventName, ''),
-                               DateRequested,
-                               Status
-                        FROM dbo.EquipmentReservations
-                        WHERE ResidentID = @ResidentID
-
-                        ORDER BY DateRequested DESC";
+                            SELECT ReferenceID,
+                                   'Equipment: ' + ISNULL(EventName, ''),
+                                   DateRequested,
+                                   Status
+                            FROM dbo.EquipmentReservations
+                            WHERE ResidentID = @ResidentID
+                        ) R
+                        LEFT JOIN dbo.AllResidentRequests A ON R.ReferenceID = A.ReferenceID
+                        ORDER BY R.DateRequested DESC";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {

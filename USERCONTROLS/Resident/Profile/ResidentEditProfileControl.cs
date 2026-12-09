@@ -1,6 +1,7 @@
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System;
+using System.Data;
 using System.Windows.Forms;
 using System.Drawing;
 using System.IO;
@@ -77,6 +78,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 {
                                     dtpDateOfBirth.Value = Convert.ToDateTime(reader["DateOfBirth"]);
                                     dtpDateOfBirth.Checked = true;
+                                    dtpDateOfBirth.Enabled = false;
+                                    dtpDateOfBirth.TabStop = false;
+                                    guna2HtmlLabel3.Text = "Date of Birth (read-only)";
                                 }
                                 else
                                 {
@@ -287,17 +291,21 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return false;
             }
 
-            if (!dtpDateOfBirth.Checked)
+            if (dtpDateOfBirth.Enabled)
             {
-                MessageBox.Show("Please select your date of birth.");
-                dtpDateOfBirth.Focus();
-                return false;
-            }
+                if (!dtpDateOfBirth.Checked)
+                {
+                    MessageBox.Show("Please select your date of birth.");
+                    dtpDateOfBirth.Focus();
+                    return false;
+                }
 
-            if (dtpDateOfBirth.Value.Date >= DateTime.Today)
-            {
-                MessageBox.Show("Please enter a valid date of birth.");
-                return false;
+                if (dtpDateOfBirth.Value.Date >= DateTime.Today)
+                {
+                    MessageBox.Show("Please enter a valid date of birth.");
+                    dtpDateOfBirth.Focus();
+                    return false;
+                }
             }
 
             return true;
@@ -395,7 +403,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                                 Address = @Address,
                                                 ContactNumber = @ContactNumber,
                                                 Sex = @Sex,
-                                                DateOfBirth = @DateOfBirth,
+                                                DateOfBirth = COALESCE(DateOfBirth, @DateOfBirth),
                                                 IsProfileComplete = 1";
                         if (profilePictureChanged)
                         {
@@ -413,7 +421,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             updateCommand.Parameters.AddWithValue("@Address", txtAddress.Text.Trim());
                             updateCommand.Parameters.AddWithValue("@ContactNumber", txtContactNumber.Text.Trim());
                             updateCommand.Parameters.AddWithValue("@Sex", cmbSex.Text);
-                            updateCommand.Parameters.AddWithValue("@DateOfBirth", dtpDateOfBirth.Value.Date);
+                            updateCommand.Parameters.Add("@DateOfBirth", SqlDbType.Date).Value =
+                                dtpDateOfBirth.Enabled ? dtpDateOfBirth.Value.Date : DBNull.Value;
                             if (profilePictureChanged)
                             {
                                 if (selectedProfilePicture == null)

@@ -10,6 +10,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
     public partial class AdminAllActivitiesControl : UserControl
     {
         private string currentFilter = "All";
+        private bool showArchived;
 
         public AdminAllActivitiesControl()
         {
@@ -36,8 +37,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         }
 
         // LOAD ALL ACTIVITIES
-        private void LoadAllActivities(string searchTerm = "")
+        private void LoadAllActivities(string searchTerm = "", bool? archiveView = null)
         {
+            bool requestedArchiveView = archiveView ?? showArchived;
+
             try
             {
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
@@ -72,7 +75,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     {
                         command.Parameters.AddWithValue("@Search", "%" + searchTerm + "%");
 
-                        command.Parameters.AddWithValue("@IsArchived", chkShowArchived.Checked);
+                        command.Parameters.AddWithValue("@IsArchived", requestedArchiveView);
 
                         command.Parameters.AddWithValue("@Filter", currentFilter);
 
@@ -83,13 +86,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                             adapter.Fill(dt);
                         }
 
-                        dgvAllActivities.DataSource = dt;
-
-                        ConfigureArchiveButtons();
-
-                        lblNoActivitiesFound.Visible = dt.Rows.Count == 0;
-
-                        lblNoActivitiesFound.BringToFront();
+                        DisplayActivities(dt, requestedArchiveView);
                     }
                 }
             }
@@ -99,24 +96,28 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             }
         }
 
+        private void DisplayActivities(DataTable activities, bool archived)
+        {
+            showArchived = archived;
+            btnShowArchived.Text = showArchived ? "Show Active" : "Show Archived";
+            btnArchive.Visible = !showArchived;
+            dgvAllActivities.DataSource = activities;
+
+            if (!showArchived)
+            {
+                ConfigureArchiveButtons();
+            }
+
+            lblNoActivitiesFound.Visible = activities.Rows.Count == 0;
+            lblNoActivitiesFound.BringToFront();
+        }
+
         private void ConfigureArchiveButtons()
         {
             foreach (DataGridViewRow row in dgvAllActivities.Rows)
             {
-                string status = Convert.ToString(row.Cells["Status"].Value);
-
-                if (chkShowArchived.Checked)
-                {
-                    row.Cells["btnArchive"].Value = "Restore";
-                }
-                else if (CanArchive(status))
-                {
-                    row.Cells["btnArchive"].Value = "Archive";
-                }
-                else
-                {
-                    row.Cells["btnArchive"].Value = "";
-                }
+                string status = Convert.ToString(row.Cells["Status"].Value) ?? "";
+                row.Cells["btnArchive"].Value = CanArchive(status) ? "Archive" : "";
             }
         }
 
@@ -136,10 +137,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             LoadAllActivities(txtSearchActivities.Text.Trim());
         }
 
-        // SHOW ARCHIVED ACTIVITIES
-        private void chkShowArchived_CheckedChanged(object sender, EventArgs e)
+        private void btnShowArchived_Click(object? sender, EventArgs e)
         {
-            LoadAllActivities(txtSearchActivities.Text.Trim());
+            LoadAllActivities(txtSearchActivities.Text.Trim(), !showArchived);
         }
 
         // VIEW AND ARCHIVE BUTTONS
@@ -155,7 +155,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             DataGridViewRow row = dgvAllActivities.Rows[e.RowIndex];
 
             string referenceID = Convert.ToString(row.Cells["ReferenceID"].Value);
-            string status = Convert.ToString(row.Cells["Status"].Value);
+            string status = Convert.ToString(row.Cells["Status"].Value) ?? "";
 
             if (string.IsNullOrEmpty(referenceID))
             {
@@ -166,9 +166,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             {
                 LoadActivityDetails(referenceID);
             }
-            else if (columnName == "btnArchive")
+            else if (columnName == "btnArchive" && !showArchived)
             {
-                if (!chkShowArchived.Checked && !CanArchive(status))
+                if (!CanArchive(status))
                 {
                     MessageBox.Show("Only completed requests can be archived.");
                     return;
@@ -187,14 +187,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             }
         }
 
-        // ARCHIVE OR RESTORE REQUEST
+        // ARCHIVE REQUEST
         private void ArchiveRequest(string referenceID)
         {
-            bool archive = !chkShowArchived.Checked;
-
-            string action = archive ? "Archive" : "Restore";
-
-            DialogResult confirmation = MessageBox.Show(action + " request " + referenceID + "?","Confirm " + action,  MessageBoxButtons.YesNo,MessageBoxIcon.Question);
+            DialogResult confirmation = MessageBox.Show(this, "Archive request " + referenceID + "?",
+                "Confirm Archive", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
 
             if (confirmation != DialogResult.Yes)
             {
@@ -207,28 +204,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 {
                     connection.Open();
 
-                    string query;
-
-                    if (archive)
-                    {
-                        query = @"
-                            UPDATE dbo.AllResidentRequests
-                            SET IsArchived = 1
-                            WHERE ReferenceID = @ReferenceID
-                            AND IsArchived = 0
-                            AND Status IN (
-                                'Released', 'Returned', 'Resolved',
-                                'Rejected', 'Cancelled'
-                            )";
-                    }
-                    else
-                    {
-                        query = @"
-                            UPDATE dbo.AllResidentRequests
-                            SET IsArchived = 0
-                            WHERE ReferenceID = @ReferenceID
-                            AND IsArchived = 1";
-                    }
+                    const string query = @"
+                        UPDATE dbo.AllResidentRequests
+                        SET IsArchived = 1
+                        WHERE ReferenceID = @ReferenceID
+                        AND IsArchived = 0
+                        AND Status IN ('Released', 'Returned', 'Resolved', 'Rejected', 'Cancelled')";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -236,18 +217,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                         if (command.ExecuteNonQuery() != 1)
                         {
-                            throw new Exception("Unable to change archive status.");
+                            throw new Exception("The request is already archived or cannot be archived.");
                         }
                     }
                 }
 
-                MessageBox.Show( archive  ? "Request archived successfully."  : "Request restored successfully.");
+                MessageBox.Show("Request archived successfully.");
 
                 LoadAllActivities(txtSearchActivities.Text.Trim());
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Unable to " + action.ToLower() + " request: " + ex.Message);
+                MessageBox.Show("Unable to archive request: " + ex.Message);
             }
         }
 

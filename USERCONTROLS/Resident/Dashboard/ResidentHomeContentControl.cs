@@ -360,10 +360,22 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         }
         private void CancelRequest(string referenceID)
         {
-            DialogResult confirmation = MessageBox.Show( "Are you sure you want to cancel this request?", "Cancel Request", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            string cancellationReason;
 
-            if (confirmation != DialogResult.Yes)
+            using (RejectionReasonForm form = RejectionReasonForm.ForCancellation(referenceID))
             {
+                if (form.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+
+                cancellationReason = form.Reason;
+            }
+
+            if (string.IsNullOrWhiteSpace(cancellationReason) ||
+                cancellationReason.Length > RejectionReasonForm.MaxReasonLength)
+            {
+                MessageBox.Show("Enter a cancellation reason of up to 500 characters.");
                 return;
             }
 
@@ -422,13 +434,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         }
 
                         string trackingQuery = @"UPDATE dbo.AllResidentRequests
-                                         SET Status = 'Cancelled'
+                                         SET Status = 'Cancelled',
+                                             CancellationReason = @CancellationReason
                                          WHERE ReferenceID = @ReferenceID
                                          AND Status = 'Pending'";
 
                         using (SqlCommand command = new SqlCommand(trackingQuery, connection, transaction))
                         {
                             command.Parameters.AddWithValue("@ReferenceID", referenceID);
+                            command.Parameters.Add("@CancellationReason", SqlDbType.NVarChar,
+                                RejectionReasonForm.MaxReasonLength).Value = cancellationReason;
 
                             if (command.ExecuteNonQuery() != 1)
                             {

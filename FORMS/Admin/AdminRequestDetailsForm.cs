@@ -25,6 +25,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             pnlSupportingDocuments.Visible = false;
 
             btnOpenDocument.Click += btnOpenDocument_Click;
+            btnDownloadEvidence.Click += btnDownloadEvidence_Click;
             btnGenerateCertificate.Click += btnGenerateCertificate_Click;
 
             lstDocuments.SelectedIndexChanged += lstDocuments_SelectedIndexChanged;
@@ -83,7 +84,10 @@ namespace Barangay_E_Service_System.FORMS.Admin
                            C.DateRequested AS [Date Requested],
                            CASE WHEN C.Status = 'Rejected' THEN COALESCE(
                                (SELECT RejectionReason FROM dbo.AllResidentRequests WHERE ReferenceID = @ReferenceID),
-                               'No reason was provided.') END AS [Rejection Reason]
+                               'No reason was provided.') END AS [Rejection Reason],
+                           CASE WHEN C.Status = 'Cancelled' THEN COALESCE(
+                               (SELECT CancellationReason FROM dbo.AllResidentRequests WHERE ReferenceID = @ReferenceID),
+                               'No reason was provided.') END AS [Cancellation Reason]
 
                     FROM dbo.CertificateRequests C
 
@@ -110,7 +114,10 @@ namespace Barangay_E_Service_System.FORMS.Admin
                            ER.DateRequested AS [Date Requested],
                            CASE WHEN ER.Status = 'Rejected' THEN COALESCE(
                                (SELECT RejectionReason FROM dbo.AllResidentRequests WHERE ReferenceID = @ReferenceID),
-                               'No reason was provided.') END AS [Rejection Reason]
+                               'No reason was provided.') END AS [Rejection Reason],
+                           CASE WHEN ER.Status = 'Cancelled' THEN COALESCE(
+                               (SELECT CancellationReason FROM dbo.AllResidentRequests WHERE ReferenceID = @ReferenceID),
+                               'No reason was provided.') END AS [Cancellation Reason]
 
                     FROM dbo.EquipmentReservations ER
 
@@ -135,7 +142,10 @@ namespace Barangay_E_Service_System.FORMS.Admin
                            C.DateSubmitted AS [Date Submitted],
                            CASE WHEN C.Status = 'Rejected' THEN COALESCE(
                                (SELECT RejectionReason FROM dbo.AllResidentRequests WHERE ReferenceID = @ReferenceID),
-                               'No reason was provided.') END AS [Rejection Reason]
+                               'No reason was provided.') END AS [Rejection Reason],
+                           CASE WHEN C.Status = 'Cancelled' THEN COALESCE(
+                               (SELECT CancellationReason FROM dbo.AllResidentRequests WHERE ReferenceID = @ReferenceID),
+                               'No reason was provided.') END AS [Cancellation Reason]
 
                     FROM dbo.Complaints C
 
@@ -205,7 +215,15 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 // SHOW SUPPORTING DOCUMENTS
                 if (referenceID.StartsWith("CRT-"))
                 {
-                    LoadSupportingDocuments();
+                    LoadSupportingDocuments(false);
+                }
+                else if (referenceID.StartsWith("CMP-") && UserSession.Role == UserRole.Admin)
+                {
+                    lblSupportingDocuments.Text = "Supporting Evidence";
+                    lstDocuments.AccessibleName = "Supporting evidence";
+                    btnOpenDocument.Text = "View Evidence";
+                    btnDownloadEvidence.Visible = true;
+                    LoadSupportingDocuments(true);
                 }
             }
             catch (Exception ex)
@@ -441,13 +459,22 @@ namespace Barangay_E_Service_System.FORMS.Admin
             {
                 dgvRequestedEquipment.Rows.Clear();
 
+                bool isAdmin = UserSession.Role == UserRole.Admin;
+                bool showReturnDetails = false;
+
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
 
                     string query = @"
                         SELECT E.EquipmentName,
-                               I.Quantity
+                               I.Quantity,
+                               CASE WHEN @IsAdmin = 1 AND R.Status = 'Returned'
+                                    THEN I.Quantity - I.DamagedQuantity END AS GoodReturned,
+                               CASE WHEN @IsAdmin = 1 AND R.Status = 'Returned'
+                                    THEN I.DamagedQuantity END AS DamagedReturned,
+                               CASE WHEN @IsAdmin = 1 AND R.Status = 'Returned'
+                                    THEN I.DamageRemarks END AS DamageRemarks
 
                         FROM dbo.EquipmentReservationItems I
 
@@ -464,6 +491,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@ReferenceID", referenceID);
+                        command.Parameters.AddWithValue("@IsAdmin", isAdmin);
 
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
@@ -476,9 +504,31 @@ namespace Barangay_E_Service_System.FORMS.Admin
                                     reader["EquipmentName"];
 
                                 dgvRequestedEquipment.Rows[rowIndex].Cells["colQuantity"].Value = reader["Quantity"];
+
+                                if (reader["GoodReturned"] != DBNull.Value)
+                                {
+                                    showReturnDetails = true;
+                                    DataGridViewCellCollection cells = dgvRequestedEquipment.Rows[rowIndex].Cells;
+                                    cells["colGoodReturned"].Value = reader["GoodReturned"];
+                                    cells["colDamagedReturned"].Value = reader["DamagedReturned"];
+                                    string remarks = Convert.ToString(reader["DamageRemarks"]) ?? "";
+                                    cells["colDamageRemarks"].Value = remarks;
+                                    cells["colDamageRemarks"].ToolTipText = remarks;
+                                }
                             }
                         }
                     }
+                }
+
+                colGoodReturned.Visible = showReturnDetails;
+                colDamagedReturned.Visible = showReturnDetails;
+                colDamageRemarks.Visible = showReturnDetails;
+                lblRequestedEquipment.Text = showReturnDetails ? "Returned Equipment" : "Requested Equipment";
+                if (showReturnDetails)
+                {
+                    dgvRequestedEquipment.Height = 200;
+                    pnlRequestedEquipment.Height = 240;
+                    dgvRequestedEquipment.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.DisplayedCellsExceptHeaders;
                 }
 
                 dgvRequestedEquipment.ClearSelection();
@@ -490,7 +540,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
         }
 
         // LOAD SUPPORTING DOCUMENTS
-        private void LoadSupportingDocuments()
+        private void LoadSupportingDocuments(bool isComplaint)
         {
             try
             {
@@ -498,7 +548,12 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 {
                     connection.Open();
 
-                    string query = @"
+                    string query = isComplaint ? @"
+                        SELECT E.EvidenceID AS DocumentID, E.FileName
+                        FROM dbo.ComplaintEvidence E
+                        INNER JOIN dbo.Complaints C ON E.ComplaintID = C.ComplaintID
+                        WHERE C.ReferenceID = @ReferenceID
+                        ORDER BY E.EvidenceID" : @"
                         SELECT D.DocumentID,
                                D.FileName
 
@@ -535,12 +590,14 @@ namespace Barangay_E_Service_System.FORMS.Admin
                         lblNoDocuments.Visible = documents.Rows.Count == 0;
 
                         btnOpenDocument.Enabled = false;
+                        btnDownloadEvidence.Enabled = false;
                     }
                 }
             }
             catch (Exception ex)
             {
                 btnOpenDocument.Enabled = false;
+                btnDownloadEvidence.Enabled = false;
 
                 lblNoDocuments.Text = "Unable to load supporting documents.";
 
@@ -553,12 +610,28 @@ namespace Barangay_E_Service_System.FORMS.Admin
         // SELECT DOCUMENT
         private void lstDocuments_SelectedIndexChanged(object sender, EventArgs e)
         {
-            btnOpenDocument.Enabled =
-                lstDocuments.SelectedIndex >= 0;
+            btnOpenDocument.Enabled = lstDocuments.SelectedIndex >= 0;
+            btnDownloadEvidence.Enabled = btnOpenDocument.Enabled;
         }
 
         private void btnOpenDocument_Click(object sender, EventArgs e)
         {
+            OpenOrDownloadDocument(false);
+        }
+
+        private void btnDownloadEvidence_Click(object? sender, EventArgs e)
+        {
+            OpenOrDownloadDocument(true);
+        }
+
+        private void OpenOrDownloadDocument(bool download)
+        {
+            bool isComplaint = referenceID.StartsWith("CMP-");
+            if (isComplaint && UserSession.Role != UserRole.Admin)
+            {
+                return;
+            }
+
             if (lstDocuments.SelectedIndex == -1)
             {
                 MessageBox.Show("Please select a document.");
@@ -575,7 +648,12 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 {
                     connection.Open();
 
-                    string query = @"
+                    string query = isComplaint ? @"
+                        SELECT E.FileName, E.FileData
+                        FROM dbo.ComplaintEvidence E
+                        INNER JOIN dbo.Complaints C ON E.ComplaintID = C.ComplaintID
+                        WHERE E.EvidenceID = @DocumentID
+                        AND C.ReferenceID = @ReferenceID" : @"
                         SELECT D.FileName, D.FileData
                         FROM dbo.CertificateSupportingDocuments D
                         INNER JOIN dbo.CertificateRequests C ON D.RequestID = C.RequestID
@@ -615,6 +693,12 @@ namespace Barangay_E_Service_System.FORMS.Admin
                     return;
                 }
 
+                if (download)
+                {
+                    SaveEvidenceFile(fileName, extension, fileData);
+                    return;
+                }
+
                 string folderPath = Path.Combine(Path.GetTempPath(), "BarangayEServices");
                 Directory.CreateDirectory(folderPath);
 
@@ -632,7 +716,30 @@ namespace Barangay_E_Service_System.FORMS.Admin
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Unable to open document: " + ex.Message);
+                string action = download ? "download" : "open";
+                MessageBox.Show("Unable to " + action + " document: " + ex.Message);
+            }
+        }
+
+        private void SaveEvidenceFile(string fileName, string extension, byte[] fileData)
+        {
+            using (SaveFileDialog dialog = new SaveFileDialog())
+            {
+                dialog.Title = "Download Evidence";
+                dialog.FileName = fileName;
+                dialog.DefaultExt = extension.TrimStart('.');
+                dialog.Filter = "Evidence File|*" + extension;
+
+                if (dialog.ShowDialog(this) == DialogResult.OK)
+                {
+                    if (!string.Equals(Path.GetExtension(dialog.FileName), extension, StringComparison.OrdinalIgnoreCase))
+                    {
+                        MessageBox.Show("Keep the original " + extension + " file extension.");
+                        return;
+                    }
+
+                    File.WriteAllBytes(dialog.FileName, fileData);
+                }
             }
         }
 

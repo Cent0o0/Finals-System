@@ -31,7 +31,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 mainForm.ShowResidentDashboardContent(new ResidentHomeContentControl(residentID));
             }
         }
-
         private void LoadProfile()
         {
             try
@@ -121,74 +120,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             if (dashboardControl != null)
             {
                 dashboardControl.ShowEditProfileControl();
-            }
-        }
-
-        private void btnDeleteAccount_Click(object sender, EventArgs e)
-        {
-            DialogResult confirmation = MessageBox.Show(
-                "Are you sure you want to deactivate your account?\n\n" +
-                "You can reactivate your account by logging in again.",
-                "Confirm Account Deactivation",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question,
-                MessageBoxDefaultButton.Button2);
-
-            if (confirmation != DialogResult.Yes)
-            {
-                return;
-            }
-
-            try
-            {
-                using (SqlConnection connection = DatabaseConnection.GetConnection())
-                {
-                    connection.Open();
-
-                    string query = @"
-                UPDATE U
-                SET IsActive = 0,
-                    DeactivatedBy = 'Resident'
-                FROM dbo.Users U
-                INNER JOIN dbo.Residents R
-                ON U.UserID = R.UserID
-                WHERE R.ResidentID = @ResidentID
-                AND U.UserID = @UserID
-                AND U.Role = 'resident'
-                AND U.IsActive = 1";
-
-                    using (SqlCommand command = new SqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@ResidentID", Convert.ToInt32(residentID));
-
-                        command.Parameters.AddWithValue("@UserID", UserSession.UserID);
-
-                        if (command.ExecuteNonQuery() != 1)
-                        {
-                            MessageBox.Show("Unable to deactivate your account.");
-                            return;
-                        }
-                    }
-                }
-
-                MessageBox.Show(
-                    "Your account has been deactivated successfully.",
-                    "Account Deactivated",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-
-                UserSession.ClearSession();
-
-                MainForm mainForm = FindForm() as MainForm;
-
-                if (mainForm != null)
-                {
-                    mainForm.ShowResidentLoginControl();
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Unable to deactivate account: " + ex.Message);
             }
         }
 

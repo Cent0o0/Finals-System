@@ -120,7 +120,12 @@ BEGIN TRY
         EquipmentID int IDENTITY(1, 1) NOT NULL PRIMARY KEY,
         EquipmentName nvarchar(100) NOT NULL,
         TotalQuantity int NOT NULL DEFAULT (0),
-        AvailableQuantity int NOT NULL DEFAULT (0)
+        AvailableQuantity int NOT NULL DEFAULT (0),
+        DamagedQuantity int NOT NULL CONSTRAINT DF_Equipment_DamagedQuantity DEFAULT (0),
+
+        CONSTRAINT CK_Equipment_StockQuantities
+            CHECK (AvailableQuantity >= 0 AND DamagedQuantity >= 0
+                   AND CONVERT(bigint, AvailableQuantity) + DamagedQuantity <= TotalQuantity)
     );
 
     -- EQUIPMENT RESERVATIONS TABLE
@@ -153,12 +158,18 @@ BEGIN TRY
         ReservationID int NOT NULL,
         EquipmentID int NOT NULL,
         Quantity int NOT NULL,
+        DamagedQuantity int NOT NULL CONSTRAINT DF_EquipmentReservationItems_DamagedQuantity DEFAULT (0),
+        DamageRemarks nvarchar(500) NULL,
 
         CONSTRAINT UQ_EquipmentReservationItems_Reservation_Equipment
             UNIQUE (ReservationID, EquipmentID),
 
         CONSTRAINT CK_EquipmentReservationItems_Quantity
             CHECK (Quantity > 0),
+
+        CONSTRAINT CK_EquipmentReservationItems_Damage
+            CHECK (DamagedQuantity >= 0 AND DamagedQuantity <= Quantity
+                   AND (DamagedQuantity = 0 OR NULLIF(LTRIM(RTRIM(DamageRemarks)), N'') IS NOT NULL)),
 
         CONSTRAINT FK_EquipmentReservationItems_Equipment
             FOREIGN KEY (EquipmentID)
@@ -188,6 +199,26 @@ BEGIN TRY
             REFERENCES dbo.Residents (ResidentID)
     );
 
+    -- COMPLAINT EVIDENCE TABLE
+
+    CREATE TABLE dbo.ComplaintEvidence
+    (
+        EvidenceID int IDENTITY(1, 1) NOT NULL PRIMARY KEY,
+        ComplaintID int NOT NULL,
+        FileName nvarchar(255) NOT NULL,
+        FileData varbinary(max) NOT NULL,
+        UploadedAt datetime2(7) NOT NULL DEFAULT (sysdatetime()),
+
+        CONSTRAINT FK_ComplaintEvidence_Complaints
+            FOREIGN KEY (ComplaintID)
+            REFERENCES dbo.Complaints (ComplaintID),
+
+        CONSTRAINT CK_ComplaintEvidence_FileSize
+            CHECK (DATALENGTH(FileData) BETWEEN 1 AND 5242880),
+
+        INDEX IX_ComplaintEvidence_ComplaintID NONCLUSTERED (ComplaintID)
+    );
+
     -- ALL RESIDENT REQUESTS TABLE
 
     CREATE TABLE dbo.AllResidentRequests
@@ -199,7 +230,8 @@ BEGIN TRY
         IsArchived bit NOT NULL DEFAULT (0),
         LastUpdated datetime2(7) NULL,
         IsAcknowledged bit NOT NULL DEFAULT (1),
-        RejectionReason nvarchar(500) NULL
+        RejectionReason nvarchar(500) NULL,
+        CancellationReason nvarchar(500) NULL
     );
 
     -- UNIQUE REFERENCE NUMBERS
@@ -216,8 +248,29 @@ BEGIN TRY
         ON dbo.EquipmentReservations (ReferenceID)
         WHERE ReferenceID IS NOT NULL;
 
-    -- DEFAULT DEMO ADMINISTRATOR
-    -- For classroom use only
+CREATE TABLE dbo.ComplaintEvidence
+(
+    EvidenceID int IDENTITY(1,1) PRIMARY KEY,
+    ComplaintID int NOT NULL,
+    FileName nvarchar(255) NOT NULL,
+    FileData varbinary(max) NOT NULL,
+    UploadedAt datetime2 NOT NULL DEFAULT SYSDATETIME(),
+
+    CONSTRAINT FK_ComplaintEvidence_Complaints
+        FOREIGN KEY (ComplaintID)
+        REFERENCES dbo.Complaints(ComplaintID)
+);
+
+ALTER TABLE dbo.AllResidentRequests
+ADD CancellationReason nvarchar(500) NULL;
+
+ALTER TABLE dbo.Equipment
+ADD DamagedQuantity int NOT NULL DEFAULT (0);
+
+ALTER TABLE dbo.EquipmentReservationItems
+ADD DamagedQuantity int NOT NULL DEFAULT (0),
+    DamageRemarks nvarchar(500) NULL;
+
 
     INSERT INTO dbo.Users
     (UserID, LoginIdentifier, PasswordHash, Role, IsActive, DeactivatedBy)
