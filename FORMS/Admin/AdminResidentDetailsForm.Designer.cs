@@ -29,12 +29,6 @@ namespace Barangay_E_Service_System.FORMS.Admin
             lblAgeValue = new Label();
             lblSex = new Label();
             lblSexValue = new Label();
-            lblCivilStatus = new Label();
-            lblCivilStatusValue = new Label();
-            lblCitizenship = new Label();
-            lblCitizenshipValue = new Label();
-            lblOccupation = new Label();
-            lblOccupationValue = new Label();
             lblResidencyInformation = new Label();
             tlpResidencyInformation = new TableLayoutPanel();
             lblEmail = new Label();
@@ -45,8 +39,6 @@ namespace Barangay_E_Service_System.FORMS.Admin
             lblCompleteAddressValue = new Label();
             lblPurok = new Label();
             lblPurokValue = new Label();
-            lblResidencyStart = new Label();
-            lblResidencyStartValue = new Label();
             lblAccountInformation = new Label();
             tlpAccountInformation = new TableLayoutPanel();
             lblRegistrationDate = new Label();
@@ -120,14 +112,11 @@ namespace Barangay_E_Service_System.FORMS.Admin
             tlpPersonalInformation.ForeColor = primaryColor;
             tlpPersonalInformation.Margin = new Padding(0, 4, 0, 16);
             tlpPersonalInformation.Name = "tlpPersonalInformation";
-            tlpPersonalInformation.RowCount = 8;
+            tlpPersonalInformation.RowCount = 5;
             tlpPersonalInformation.TabIndex = 0;
 
             tlpPersonalInformation.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35F));
             tlpPersonalInformation.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 65F));
-            tlpPersonalInformation.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            tlpPersonalInformation.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            tlpPersonalInformation.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             tlpPersonalInformation.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             tlpPersonalInformation.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             tlpPersonalInformation.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -219,57 +208,6 @@ namespace Barangay_E_Service_System.FORMS.Admin
             lblSexValue.TextAlign = ContentAlignment.MiddleLeft;
             lblSexValue.UseMnemonic = false;
 
-            lblCivilStatus.AutoSize = true;
-            lblCivilStatus.Dock = DockStyle.Fill;
-            lblCivilStatus.Margin = new Padding(10, 0, 10, 0);
-            lblCivilStatus.MinimumSize = new Size(0, 28);
-            lblCivilStatus.Name = "lblCivilStatus";
-            lblCivilStatus.Text = "Civil Status";
-            lblCivilStatus.TextAlign = ContentAlignment.MiddleLeft;
-
-            lblCivilStatusValue.AutoSize = true;
-            lblCivilStatusValue.Dock = DockStyle.Fill;
-            lblCivilStatusValue.Font = valueFont;
-            lblCivilStatusValue.Margin = new Padding(0, 0, 10, 0);
-            lblCivilStatusValue.MinimumSize = new Size(0, 28);
-            lblCivilStatusValue.Name = "lblCivilStatusValue";
-            lblCivilStatusValue.TextAlign = ContentAlignment.MiddleLeft;
-            lblCivilStatusValue.UseMnemonic = false;
-
-            lblCitizenship.AutoSize = true;
-            lblCitizenship.Dock = DockStyle.Fill;
-            lblCitizenship.Margin = new Padding(10, 0, 10, 0);
-            lblCitizenship.MinimumSize = new Size(0, 28);
-            lblCitizenship.Name = "lblCitizenship";
-            lblCitizenship.Text = "Citizenship";
-            lblCitizenship.TextAlign = ContentAlignment.MiddleLeft;
-
-            lblCitizenshipValue.AutoSize = true;
-            lblCitizenshipValue.Dock = DockStyle.Fill;
-            lblCitizenshipValue.Font = valueFont;
-            lblCitizenshipValue.Margin = new Padding(0, 0, 10, 0);
-            lblCitizenshipValue.MinimumSize = new Size(0, 28);
-            lblCitizenshipValue.Name = "lblCitizenshipValue";
-            lblCitizenshipValue.TextAlign = ContentAlignment.MiddleLeft;
-            lblCitizenshipValue.UseMnemonic = false;
-
-            lblOccupation.AutoSize = true;
-            lblOccupation.Dock = DockStyle.Fill;
-            lblOccupation.Margin = new Padding(10, 0, 10, 0);
-            lblOccupation.MinimumSize = new Size(0, 28);
-            lblOccupation.Name = "lblOccupation";
-            lblOccupation.Text = "Occupation";
-            lblOccupation.TextAlign = ContentAlignment.MiddleLeft;
-
-            lblOccupationValue.AutoSize = true;
-            lblOccupationValue.Dock = DockStyle.Fill;
-            lblOccupationValue.Font = valueFont;
-            lblOccupationValue.Margin = new Padding(0, 0, 10, 0);
-            lblOccupationValue.MinimumSize = new Size(0, 28);
-            lblOccupationValue.Name = "lblOccupationValue";
-            lblOccupationValue.TextAlign = ContentAlignment.MiddleLeft;
-            lblOccupationValue.UseMnemonic = false;
-
             tlpPersonalInformation.Controls.Add(lblResidentID, 0, 0);
             tlpPersonalInformation.Controls.Add(lblResidentIDValue, 1, 0);
             tlpPersonalInformation.Controls.Add(lblFullName, 0, 1);
@@ -280,12 +218,6 @@ namespace Barangay_E_Service_System.FORMS.Admin
             tlpPersonalInformation.Controls.Add(lblAgeValue, 1, 3);
             tlpPersonalInformation.Controls.Add(lblSex, 0, 4);
             tlpPersonalInformation.Controls.Add(lblSexValue, 1, 4);
-            tlpPersonalInformation.Controls.Add(lblCivilStatus, 0, 5);
-            tlpPersonalInformation.Controls.Add(lblCivilStatusValue, 1, 5);
-            tlpPersonalInformation.Controls.Add(lblCitizenship, 0, 6);
-            tlpPersonalInformation.Controls.Add(lblCitizenshipValue, 1, 6);
-            tlpPersonalInformation.Controls.Add(lblOccupation, 0, 7);
-            tlpPersonalInformation.Controls.Add(lblOccupationValue, 1, 7);
 
             lblResidencyInformation.BackColor = sectionColor;
             lblResidencyInformation.Dock = DockStyle.Top;
@@ -306,12 +238,11 @@ namespace Barangay_E_Service_System.FORMS.Admin
             tlpResidencyInformation.ForeColor = primaryColor;
             tlpResidencyInformation.Margin = new Padding(0, 4, 0, 16);
             tlpResidencyInformation.Name = "tlpResidencyInformation";
-            tlpResidencyInformation.RowCount = 5;
+            tlpResidencyInformation.RowCount = 4;
             tlpResidencyInformation.TabIndex = 1;
 
             tlpResidencyInformation.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35F));
             tlpResidencyInformation.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 65F));
-            tlpResidencyInformation.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             tlpResidencyInformation.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             tlpResidencyInformation.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             tlpResidencyInformation.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -385,22 +316,6 @@ namespace Barangay_E_Service_System.FORMS.Admin
             lblPurokValue.TextAlign = ContentAlignment.MiddleLeft;
             lblPurokValue.UseMnemonic = false;
 
-            lblResidencyStart.AutoSize = true;
-            lblResidencyStart.Dock = DockStyle.Fill;
-            lblResidencyStart.Margin = new Padding(10, 0, 10, 0);
-            lblResidencyStart.MinimumSize = new Size(0, 28);
-            lblResidencyStart.Name = "lblResidencyStart";
-            lblResidencyStart.Text = "Residency Start";
-            lblResidencyStart.TextAlign = ContentAlignment.MiddleLeft;
-
-            lblResidencyStartValue.AutoSize = true;
-            lblResidencyStartValue.Dock = DockStyle.Fill;
-            lblResidencyStartValue.Font = valueFont;
-            lblResidencyStartValue.Margin = new Padding(0, 0, 10, 0);
-            lblResidencyStartValue.MinimumSize = new Size(0, 28);
-            lblResidencyStartValue.Name = "lblResidencyStartValue";
-            lblResidencyStartValue.TextAlign = ContentAlignment.MiddleLeft;
-            lblResidencyStartValue.UseMnemonic = false;
 
             tlpResidencyInformation.Controls.Add(lblEmail, 0, 0);
             tlpResidencyInformation.Controls.Add(lblEmailValue, 1, 0);
@@ -410,8 +325,6 @@ namespace Barangay_E_Service_System.FORMS.Admin
             tlpResidencyInformation.Controls.Add(lblCompleteAddressValue, 1, 2);
             tlpResidencyInformation.Controls.Add(lblPurok, 0, 3);
             tlpResidencyInformation.Controls.Add(lblPurokValue, 1, 3);
-            tlpResidencyInformation.Controls.Add(lblResidencyStart, 0, 4);
-            tlpResidencyInformation.Controls.Add(lblResidencyStartValue, 1, 4);
 
             lblAccountInformation.BackColor = sectionColor;
             lblAccountInformation.Dock = DockStyle.Top;
@@ -593,12 +506,6 @@ namespace Barangay_E_Service_System.FORMS.Admin
         private Label lblAgeValue;
         private Label lblSex;
         private Label lblSexValue;
-        private Label lblCivilStatus;
-        private Label lblCivilStatusValue;
-        private Label lblCitizenship;
-        private Label lblCitizenshipValue;
-        private Label lblOccupation;
-        private Label lblOccupationValue;
         private Label lblResidencyInformation;
         private TableLayoutPanel tlpResidencyInformation;
         private Label lblEmail;
@@ -609,8 +516,6 @@ namespace Barangay_E_Service_System.FORMS.Admin
         private Label lblCompleteAddressValue;
         private Label lblPurok;
         private Label lblPurokValue;
-        private Label lblResidencyStart;
-        private Label lblResidencyStartValue;
         private Label lblAccountInformation;
         private TableLayoutPanel tlpAccountInformation;
         private Label lblRegistrationDate;

@@ -247,15 +247,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         }
 
                         // Insert into Residents table
-                        string residentQuery = @"INSERT INTO dbo.Residents (FullName, Address, ContactNumber, Email, PasswordHash, FirstName, LastName, MiddleName, Suffix, UserID, Purok)
-                                               VALUES (@FullName, @Address, @ContactNumber, @Email, '', @FirstName, @LastName, @MiddleName, @Suffix, @UserID, @Purok)";
+                        string residentQuery = @"INSERT INTO dbo.Residents
+                            (FullName, Address, ContactNumber, FirstName, LastName, MiddleName, Suffix, UserID, Purok)
+                            VALUES
+                            (@FullName, @Address, @ContactNumber, @FirstName, @LastName, @MiddleName, @Suffix, @UserID, @Purok)";
 
                         using (SqlCommand command = new SqlCommand(residentQuery, connection, transaction))
                         {
                             command.Parameters.AddWithValue("@FullName", fullName);
                             command.Parameters.AddWithValue("@Address", address);
                             command.Parameters.AddWithValue("@ContactNumber", contactNumber);
-                            command.Parameters.AddWithValue("@Email", email);
                             command.Parameters.AddWithValue("@FirstName", firstName);
                             command.Parameters.AddWithValue("@LastName", lastName);
                             command.Parameters.AddWithValue("@MiddleName", middleName);

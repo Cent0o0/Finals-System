@@ -40,14 +40,10 @@ namespace Barangay_E_Service_System.FORMS.Admin
                                R.FullName,
                                R.DateOfBirth,
                                R.Sex,
-                               R.CivilStatus,
-                               R.Citizenship,
-                               R.Occupation,
                                U.LoginIdentifier AS Email,
                                R.ContactNumber,
                                R.Address,
                                R.Purok,
-                               R.ResidencyStart,
                                R.CreatedAt,
                                R.IsProfileComplete,
                                U.IsActive
@@ -95,16 +91,12 @@ namespace Barangay_E_Service_System.FORMS.Admin
             lblDateOfBirthValue.Text = FormatDate(reader["DateOfBirth"]);
             lblAgeValue.Text = CalculateAge(reader["DateOfBirth"]);
             lblSexValue.Text = FormatValue(reader["Sex"]);
-            lblCivilStatusValue.Text = FormatValue(reader["CivilStatus"]);
-            lblCitizenshipValue.Text = FormatValue(reader["Citizenship"]);
-            lblOccupationValue.Text = FormatValue(reader["Occupation"]);
 
             // CONTACT AND RESIDENCY INFORMATION
             lblEmailValue.Text = FormatValue(reader["Email"]);
             lblContactNumberValue.Text = FormatValue(reader["ContactNumber"]);
             lblCompleteAddressValue.Text = FormatValue(reader["Address"]);
             lblPurokValue.Text = FormatValue(reader["Purok"]);
-            lblResidencyStartValue.Text = FormatDate(reader["ResidencyStart"]);
 
             // ACCOUNT INFORMATION
             lblRegistrationDateValue.Text = FormatDate(reader["CreatedAt"]);

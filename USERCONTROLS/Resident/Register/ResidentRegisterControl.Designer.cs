@@ -409,7 +409,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // guna2CustomGradientPanel1
             // 
             guna2CustomGradientPanel1.Anchor = AnchorStyles.None;
-            guna2CustomGradientPanel1.BorderColor = Color.White;
+            guna2CustomGradientPanel1.BorderColor = Color.Black;
             guna2CustomGradientPanel1.BorderRadius = 10;
             guna2CustomGradientPanel1.BorderThickness = 1;
             guna2CustomGradientPanel1.Controls.Add(chkShowPassword);
@@ -435,9 +435,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             guna2CustomGradientPanel1.Controls.Add(lblContactNumber);
             guna2CustomGradientPanel1.Controls.Add(lblEmail);
             guna2CustomGradientPanel1.Controls.Add(guna2HtmlLabel1);
+            guna2CustomGradientPanel1.CustomBorderColor = Color.Transparent;
             guna2CustomGradientPanel1.CustomizableEdges = customizableEdges19;
             guna2CustomGradientPanel1.FillColor2 = SystemColors.ActiveCaption;
-            guna2CustomGradientPanel1.Location = new Point(519, 25);
+            guna2CustomGradientPanel1.Location = new Point(289, 22);
             guna2CustomGradientPanel1.Margin = new Padding(3, 4, 3, 4);
             guna2CustomGradientPanel1.Name = "guna2CustomGradientPanel1";
             guna2CustomGradientPanel1.ShadowDecoration.CustomizableEdges = customizableEdges20;
@@ -527,7 +528,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             AutoScaleDimensions = new SizeF(8F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(18, 52, 86);
+            BackColor = Color.White;
             Controls.Add(guna2CustomGradientPanel1);
             Margin = new Padding(3, 4, 3, 4);
             Name = "ResidentRegisterControl";

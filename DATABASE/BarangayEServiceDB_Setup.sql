@@ -1,3 +1,5 @@
+-- Barangay E-Service Management System
+-- Fresh database installation only.
 
 CREATE DATABASE BarangayEServiceDB;
 GO
@@ -5,7 +7,6 @@ GO
 USE BarangayEServiceDB;
 GO
 
--- Required settings for filtered indexes.
 SET ANSI_NULLS ON;
 SET ANSI_PADDING ON;
 SET ANSI_WARNINGS ON;
@@ -18,18 +19,12 @@ SET XACT_ABORT ON;
 BEGIN TRY
     BEGIN TRANSACTION;
 
-    -- Reference number sequences
-
-    CREATE SEQUENCE dbo.CertificateReferenceSequence AS int
-        START WITH 1 INCREMENT BY 1 NO CYCLE CACHE;
+    -- COMPLAINT REFERENCE SEQUENCE
 
     CREATE SEQUENCE dbo.ComplaintReferenceSequence AS int
         START WITH 1 INCREMENT BY 1 NO CYCLE CACHE;
 
-    CREATE SEQUENCE dbo.ReservationReferenceSequence AS int
-        START WITH 1 INCREMENT BY 1 NO CYCLE CACHE;
-
-    -- Tables and constraints
+    -- USERS TABLE
 
     CREATE TABLE dbo.Users
     (
@@ -39,9 +34,15 @@ BEGIN TRY
         Role varchar(20) NOT NULL DEFAULT ('resident'),
         IsActive bit NOT NULL DEFAULT (1),
         DeactivatedBy varchar(10) NULL,
-        CONSTRAINT UQ_Users_LoginIdentifier UNIQUE (LoginIdentifier),
-        CONSTRAINT CK_Users_Role CHECK (Role IN ('resident', 'admin'))
+
+        CONSTRAINT UQ_Users_LoginIdentifier
+            UNIQUE (LoginIdentifier),
+
+        CONSTRAINT CK_Users_Role
+            CHECK (Role IN ('resident', 'admin'))
     );
+
+    -- RESIDENTS TABLE
 
     CREATE TABLE dbo.Residents
     (
@@ -49,8 +50,6 @@ BEGIN TRY
         FullName varchar(100) NOT NULL,
         Address varchar(200) NULL,
         ContactNumber varchar(20) NOT NULL,
-        Email varchar(50) NOT NULL,
-        PasswordHash varchar(200) NOT NULL,
         CreatedAt datetime NULL DEFAULT (getdate()),
         FirstName varchar(50) NOT NULL DEFAULT (''),
         LastName varchar(50) NOT NULL DEFAULT (''),
@@ -59,16 +58,16 @@ BEGIN TRY
         UserID int NULL,
         DateOfBirth date NULL,
         Purok varchar(50) NULL,
-        CivilStatus varchar(20) NULL,
-        Citizenship varchar(50) NULL,
-        Occupation varchar(100) NULL,
-        ResidencyStart date NULL,
         MiddleName varchar(50) NULL,
         Sex varchar(10) NULL,
         IsProfileComplete bit NOT NULL DEFAULT (0),
-        CONSTRAINT UQ_Residents_Email UNIQUE (Email),
-        CONSTRAINT FK_Residents_Users FOREIGN KEY (UserID) REFERENCES dbo.Users (UserID)
+
+        CONSTRAINT FK_Residents_Users
+            FOREIGN KEY (UserID)
+            REFERENCES dbo.Users (UserID)
     );
+
+    -- CERTIFICATE REQUESTS TABLE
 
     CREATE TABLE dbo.CertificateRequests
     (
@@ -92,8 +91,14 @@ BEGIN TRY
         OwnershipType nvarchar(100) NULL,
         EducationalAttainment nvarchar(100) NULL,
         EligibilityConfirmed bit NULL,
-        CONSTRAINT FK_CertificateRequests_Residents FOREIGN KEY (ResidentID) REFERENCES dbo.Residents (ResidentID)
+        PreparedAt datetime2 NULL,
+
+        CONSTRAINT FK_CertificateRequests_Residents
+            FOREIGN KEY (ResidentID)
+            REFERENCES dbo.Residents (ResidentID)
     );
+
+    -- CERTIFICATE SUPPORTING DOCUMENTS TABLE
 
     CREATE TABLE dbo.CertificateSupportingDocuments
     (
@@ -102,17 +107,23 @@ BEGIN TRY
         FileName nvarchar(255) NOT NULL,
         FileData varbinary(max) NOT NULL,
         UploadedAt datetime2(7) NOT NULL DEFAULT (sysdatetime()),
-        CONSTRAINT FK_CertificateSupportingDocuments_CertificateRequests FOREIGN KEY (RequestID) REFERENCES dbo.CertificateRequests (RequestID)
+
+        CONSTRAINT FK_CertificateSupportingDocuments_CertificateRequests
+            FOREIGN KEY (RequestID)
+            REFERENCES dbo.CertificateRequests (RequestID)
     );
+
+    -- EQUIPMENT TABLE
 
     CREATE TABLE dbo.Equipment
     (
         EquipmentID int IDENTITY(1, 1) NOT NULL PRIMARY KEY,
         EquipmentName nvarchar(100) NOT NULL,
         TotalQuantity int NOT NULL DEFAULT (0),
-        AvailableQuantity int NOT NULL DEFAULT (0),
-        Description nvarchar(255) NULL
+        AvailableQuantity int NOT NULL DEFAULT (0)
     );
+
+    -- EQUIPMENT RESERVATIONS TABLE
 
     CREATE TABLE dbo.EquipmentReservations
     (
@@ -128,8 +139,13 @@ BEGIN TRY
         ActualReturnDate date NULL,
         EventLocation nvarchar(255) NOT NULL,
         AdditionalRemarks nvarchar(1000) NULL,
-        CONSTRAINT FK_EquipmentReservations_Residents FOREIGN KEY (ResidentID) REFERENCES dbo.Residents (ResidentID)
+
+        CONSTRAINT FK_EquipmentReservations_Residents
+            FOREIGN KEY (ResidentID)
+            REFERENCES dbo.Residents (ResidentID)
     );
+
+    -- EQUIPMENT RESERVATION ITEMS TABLE
 
     CREATE TABLE dbo.EquipmentReservationItems
     (
@@ -137,11 +153,23 @@ BEGIN TRY
         ReservationID int NOT NULL,
         EquipmentID int NOT NULL,
         Quantity int NOT NULL,
-        CONSTRAINT UQ_EquipmentReservationItems_Reservation_Equipment UNIQUE (ReservationID, EquipmentID),
-        CONSTRAINT CK_EquipmentReservationItems_Quantity CHECK (Quantity > 0),
-        CONSTRAINT FK_EquipmentReservationItems_Equipment FOREIGN KEY (EquipmentID) REFERENCES dbo.Equipment (EquipmentID),
-        CONSTRAINT FK_EquipmentReservationItems_EquipmentReservations FOREIGN KEY (ReservationID) REFERENCES dbo.EquipmentReservations (ReservationID)
+
+        CONSTRAINT UQ_EquipmentReservationItems_Reservation_Equipment
+            UNIQUE (ReservationID, EquipmentID),
+
+        CONSTRAINT CK_EquipmentReservationItems_Quantity
+            CHECK (Quantity > 0),
+
+        CONSTRAINT FK_EquipmentReservationItems_Equipment
+            FOREIGN KEY (EquipmentID)
+            REFERENCES dbo.Equipment (EquipmentID),
+
+        CONSTRAINT FK_EquipmentReservationItems_EquipmentReservations
+            FOREIGN KEY (ReservationID)
+            REFERENCES dbo.EquipmentReservations (ReservationID)
     );
+
+    -- COMPLAINTS TABLE
 
     CREATE TABLE dbo.Complaints
     (
@@ -154,8 +182,13 @@ BEGIN TRY
         Status nvarchar(40) NOT NULL DEFAULT (N'Pending'),
         DateSubmitted datetime2(7) NOT NULL DEFAULT (sysdatetime()),
         ReferenceID varchar(30) NULL,
-        CONSTRAINT FK_Complaints_Residents FOREIGN KEY (ResidentID) REFERENCES dbo.Residents (ResidentID)
+
+        CONSTRAINT FK_Complaints_Residents
+            FOREIGN KEY (ResidentID)
+            REFERENCES dbo.Residents (ResidentID)
     );
+
+    -- ALL RESIDENT REQUESTS TABLE
 
     CREATE TABLE dbo.AllResidentRequests
     (
@@ -165,33 +198,43 @@ BEGIN TRY
         Status varchar(30) NOT NULL,
         IsArchived bit NOT NULL DEFAULT (0),
         LastUpdated datetime2(7) NULL,
-        IsAcknowledged bit NOT NULL DEFAULT (1)
+        IsAcknowledged bit NOT NULL DEFAULT (1),
+        RejectionReason nvarchar(500) NULL
     );
-    ALTER TABLE dbo.AllResidentRequests ADD RejectionReason NVARCHAR(500) NULL;
-    ALTER TABLE dbo.CertificateRequests ADD PreparedAt DATETIME2 NULL;
 
-    -- Unique reference numbers
+    -- UNIQUE REFERENCE NUMBERS
 
-    CREATE UNIQUE INDEX UX_CertificateRequests_ReferenceID ON dbo.CertificateRequests (ReferenceID)
+    CREATE UNIQUE INDEX UX_CertificateRequests_ReferenceID
+        ON dbo.CertificateRequests (ReferenceID)
         WHERE ReferenceID IS NOT NULL;
 
-    CREATE UNIQUE INDEX UX_Complaints_ReferenceID ON dbo.Complaints (ReferenceID)
+    CREATE UNIQUE INDEX UX_Complaints_ReferenceID
+        ON dbo.Complaints (ReferenceID)
         WHERE ReferenceID IS NOT NULL;
 
-    CREATE UNIQUE INDEX UX_EquipmentReservations_ReferenceID ON dbo.EquipmentReservations (ReferenceID)
+    CREATE UNIQUE INDEX UX_EquipmentReservations_ReferenceID
+        ON dbo.EquipmentReservations (ReferenceID)
         WHERE ReferenceID IS NOT NULL;
 
-    -- Demo administrator (classroom use only)
-    INSERT INTO dbo.Users (UserID, LoginIdentifier, PasswordHash, Role, IsActive, DeactivatedBy)
-    VALUES (1, N'admin', N'Demo1234', N'admin', 1, NULL);
+    -- DEFAULT DEMO ADMINISTRATOR
+    -- For classroom use only
+
+    INSERT INTO dbo.Users
+    (UserID, LoginIdentifier, PasswordHash, Role, IsActive, DeactivatedBy)
+    VALUES
+    (1, N'admin', N'Demo1234', N'admin', 1, NULL);
 
     COMMIT TRANSACTION;
+
     PRINT 'Database setup completed successfully.';
+
 END TRY
 BEGIN CATCH
+
     IF XACT_STATE() <> 0
         ROLLBACK TRANSACTION;
 
     THROW;
+
 END CATCH;
 GO

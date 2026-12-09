@@ -394,7 +394,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                                 FullName = @FullName,
                                                 Address = @Address,
                                                 ContactNumber = @ContactNumber,
-                                                Email = @Email,
                                                 Sex = @Sex,
                                                 DateOfBirth = @DateOfBirth,
                                                 IsProfileComplete = 1";
@@ -413,7 +412,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             updateCommand.Parameters.AddWithValue("@FullName", fullName);
                             updateCommand.Parameters.AddWithValue("@Address", txtAddress.Text.Trim());
                             updateCommand.Parameters.AddWithValue("@ContactNumber", txtContactNumber.Text.Trim());
-                            updateCommand.Parameters.AddWithValue("@Email", email);
                             updateCommand.Parameters.AddWithValue("@Sex", cmbSex.Text);
                             updateCommand.Parameters.AddWithValue("@DateOfBirth", dtpDateOfBirth.Value.Date);
                             if (profilePictureChanged)
