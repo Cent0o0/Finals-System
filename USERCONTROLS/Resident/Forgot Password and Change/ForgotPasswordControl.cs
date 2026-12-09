@@ -52,7 +52,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 {
                     connection.Open();
 
-                    string query = @" SELECT R.ResidentID  FROM dbo.Residents R INNER JOIN dbo.Users U  ON R.UserID = U.UserID  WHERE U.LoginIdentifier = @EmailAND U.Role = 'resident' AND U.IsActive = 1";
+                    string query = @" SELECT R.ResidentID  FROM dbo.Residents R INNER JOIN dbo.Users U  ON R.UserID = U.UserID  WHERE U.LoginIdentifier = @Email AND U.Role = 'resident' AND U.IsActive = 1";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
