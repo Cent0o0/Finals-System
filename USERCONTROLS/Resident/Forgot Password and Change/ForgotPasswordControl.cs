@@ -2,79 +2,22 @@ using Barangay_E_Service_System;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System;
+using System.Net.Mail;
+using System.Security.Cryptography;
 using System.Windows.Forms;
 
 namespace Barangay_E_Service_System.USERCONTROLS.Resident
 {
     public partial class ForgotPasswordControl : UserControl
     {
+        int otp;
+        string residentID = "";
+        DateTime otpExpiration;
+        int attempts;
+
         public ForgotPasswordControl()
         {
             InitializeComponent();
-        }
-
-        private void btnContinue_Click(object sender, EventArgs e)
-        {
-            string identifier = txtEmailOrContactNumber.Text.Trim();
-
-            if (string.IsNullOrWhiteSpace(identifier))
-            {
-                MessageBox.Show("Enter your registered email or contact number.");
-                return;
-            }
-
-            try
-            {
-                string residentID = "";
-
-                using (SqlConnection connection = DatabaseConnection.GetConnection())
-                {
-                    connection.Open();
-
-                    string query = @"
-                        SELECT r.ResidentID
-                        FROM dbo.Residents AS r
-                        INNER JOIN dbo.Users AS u
-                            ON u.UserID = r.UserID
-                        WHERE (u.LoginIdentifier = @Identifier
-                            OR r.ContactNumber = @Identifier)
-                        AND u.Role = 'Resident'
-                        AND u.IsActive = 1";
-
-                    using (SqlCommand command = new SqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@Identifier", identifier);
-
-                        using (SqlDataReader reader = command.ExecuteReader())
-                        {
-                            if (!reader.Read())
-                            {
-                                MessageBox.Show("No matching account found.");
-                                return;
-                            }
-
-                            residentID = reader["ResidentID"].ToString();
-
-                            if (reader.Read())
-                            {
-                                MessageBox.Show("Multiple accounts matched. Please use your registered email.");
-                                return;
-                            }
-                        }
-                    }
-                }
-
-                MainForm main = FindForm() as MainForm;
-
-                if (main != null)
-                {
-                    main.ShowResidentChangePasswordControl(residentID);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Unable to find your account: " + ex.Message);
-            }
         }
 
         private void btnBackToLogin_Click(object sender, EventArgs e)
@@ -84,6 +27,131 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             if (main != null)
             {
                 main.ShowResidentLoginControl();
+            }
+        }
+
+        private void btnCode_Click(object sender, EventArgs e)
+        {
+            string email = txtEmail.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                MessageBox.Show("Please enter your email.");
+                return;
+            }
+
+            otp = 0;
+            residentID = "";
+
+            try
+            {
+                string accountID = "";
+
+                // CHECK REGISTERED EMAIL
+                using (SqlConnection connection = DatabaseConnection.GetConnection())
+                {
+                    connection.Open();
+
+                    string query = @" SELECT R.ResidentID  FROM dbo.Residents R INNER JOIN dbo.Users U  ON R.UserID = U.UserID  WHERE U.LoginIdentifier = @EmailAND U.Role = 'resident' AND U.IsActive = 1";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@Email", email);
+
+                        object result = command.ExecuteScalar();
+
+                        if (result == null)
+                        {
+                            MessageBox.Show("Email is not registered or account is inactive.");
+                            return;
+                        }
+
+                        accountID = result.ToString();
+                    }
+                }
+
+                // GENERATE OTP
+                int code = RandomNumberGenerator.GetInt32(100000, 1000000);
+
+                string senderEmail =
+                    Environment.GetEnvironmentVariable("SMTP_EMAIL") ?? "";
+
+                string fromPassword =
+                    Environment.GetEnvironmentVariable("SMTP_PASSWORD") ?? "";
+
+                var fromAddress = new MailAddress(senderEmail);
+                var toAddress = new MailAddress(email);
+
+                const string subject = "OTP Verification";
+                string body = code.ToString();
+
+                // SEND OTP
+                using var smtp = new SmtpClient
+                {
+                    Host = "smtp.gmail.com",
+                    Port = 587,
+                    EnableSsl = true,
+                    DeliveryMethod = SmtpDeliveryMethod.Network,
+                    UseDefaultCredentials = false,
+                    Credentials = new System.Net.NetworkCredential(fromAddress.Address, fromPassword),
+                    Timeout = 20000
+                };
+
+                using (var message = new MailMessage(fromAddress, toAddress)
+                {
+                    Subject = subject,
+                    Body = body
+                })
+                {
+                    smtp.Send(message);
+                }
+
+                otp = code;
+                residentID = accountID;
+                otpExpiration = DateTime.UtcNow.AddMinutes(5);
+                attempts = 0;
+
+                MessageBox.Show(
+                    "OTP sent to your email. Please check your inbox.", "OTP Sent");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show( "Error sending OTP. " + ex.Message,"Error");
+            }
+        }
+
+        // VERIFY OTP
+        private void guna2Button1_Click(object sender, EventArgs e)
+        {
+            if (otp == 0 || DateTime.UtcNow >= otpExpiration)
+            {
+                MessageBox.Show("Please request a new OTP.");
+                return;
+            }
+
+            if (otp.ToString().Equals(guna2TextBox1.Text.Trim()))
+            {
+                otp = 0;
+
+                MainForm main = FindForm() as MainForm;
+
+                if (main != null)
+                {
+                    main.ShowResidentChangePasswordControl(residentID);
+                }
+            }
+            else
+            {
+                attempts++;
+
+                if (attempts >= 5)
+                {
+                    otp = 0;
+                    MessageBox.Show("Too many attempts. Request a new OTP.");
+                    return;
+                }
+
+                MessageBox.Show( "Invalid OTP. Please try again.","Invalid OTP");
             }
         }
     }

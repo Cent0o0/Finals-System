@@ -1,8 +1,4 @@
--- Barangay E-Service Management System
--- Run in SSMS on (localdb)\MSSQLLocalDB using Windows Authentication.
--- Fresh installation only. Existing application objects are not overwritten.
--- The demo password is for classroom use only.
-;
+
 CREATE DATABASE BarangayEServiceDB;
 GO
 

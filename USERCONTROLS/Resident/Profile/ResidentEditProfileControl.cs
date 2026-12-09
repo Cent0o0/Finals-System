@@ -23,6 +23,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private string originalAddress = "";
         private string originalContactNumber = "";
         private string originalEmail = "";
+        private string originalSex = "";
+        private DateTime originalDateOfBirth;
+        private bool originalDateOfBirthChecked;
         private byte[] selectedProfilePicture = null;
         private bool profilePictureChanged = false;
         public ResidentEditProfileControl(string residentID, ResidentDashboardControl dashboardControl)
@@ -140,6 +143,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             originalAddress = txtAddress.Text.Trim();
             originalContactNumber = txtContactNumber.Text.Trim();
             originalEmail = txtEmail.Text.Trim();
+            originalSex = cmbSex.Text;
+            originalDateOfBirth = dtpDateOfBirth.Value.Date;
+            originalDateOfBirthChecked = dtpDateOfBirth.Checked;
         }
 
         private bool HasProfileChanged()
@@ -150,7 +156,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 cmbSuffix.Text.Trim() != originalSuffix ||
                 txtAddress.Text.Trim() != originalAddress ||
                 txtContactNumber.Text.Trim() != originalContactNumber ||
-                txtEmail.Text.Trim() != originalEmail)
+                txtEmail.Text.Trim() != originalEmail ||
+                cmbSex.Text != originalSex ||
+                dtpDateOfBirth.Value.Date != originalDateOfBirth ||
+                dtpDateOfBirth.Checked != originalDateOfBirthChecked)
             {
                 return true;
             }

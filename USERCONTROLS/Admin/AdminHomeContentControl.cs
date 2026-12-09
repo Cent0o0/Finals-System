@@ -44,6 +44,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     connection.Open();
 
                     string query = @"SELECT A.ReferenceID, A.RequestType, A.DateSubmitted, A.Status,
+                        COALESCE(ER.ReturnDate, ER.EventDate) AS ReservationEndDate,
                         CASE WHEN A.Status = 'Borrowed' AND CAST(ER.ReturnDate AS DATE) < CAST(GETDATE() AS DATE)
                             THEN DATEDIFF(DAY, ER.ReturnDate, GETDATE()) ELSE 0 END AS OverdueDays
                     FROM dbo.AllResidentRequests A
@@ -162,6 +163,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 case "Resolve":
                     return Color.FromArgb(46, 125, 50);
                 case "Reject":
+                case "Cancel":
                     return Color.FromArgb(198, 40, 40);
                 case "Ready for Pickup":
                     return Color.FromArgb(0, 121, 107);
@@ -181,7 +183,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             return action == "In Progress" ? Color.FromArgb(18, 52, 86) : Color.White;
         }
 
-        private string[] GetAvailableActions(string referenceID, string status)
+        private string[] GetAvailableActions(string referenceID, string status, DateTime? reservationEndDate)
         {
             if (referenceID.StartsWith("CRT-"))
             {
@@ -200,7 +202,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     return new string[] { "Approve", "Reject" };
 
                 if (status == "Approved")
+                {
+                    if (reservationEndDate.HasValue && reservationEndDate.Value.Date < DateTime.Today)
+                    {
+                        return new string[] { "Cancel" };
+                    }
+
                     return new string[] { "Release" };
+                }
 
                 if (status == "Borrowed")
                     return new string[] { "Return" };
@@ -222,7 +231,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             {
                 string referenceID = Convert.ToString(row.Cells["ReferenceID"].Value) ?? "";
                 string status = Convert.ToString(row.Cells["Status"].Value) ?? "";
-                string[] actions = GetAvailableActions(referenceID, status);
+                DateTime? reservationEndDate = (row.DataBoundItem as DataRowView)?.Row.Field<DateTime?>("ReservationEndDate");
+                string[] actions = GetAvailableActions(referenceID, status, reservationEndDate);
 
                 if (actions.Length == 1)
                 {
@@ -274,7 +284,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 ProcessSelectedAction(dgvRecentActivities.Rows[e.RowIndex]);
             }
         }
-        private void ProcessDashboardAction(string referenceID, string currentStatus, string selectedAction)
+        private void ProcessDashboardAction(string referenceID, string currentStatus,
+            string selectedAction, DateTime? reservationEndDate)
         {
             try
             {
@@ -282,7 +293,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 bool validAction = false;
 
-                foreach (string action in GetAvailableActions(referenceID, currentStatus))
+                foreach (string action in GetAvailableActions(referenceID, currentStatus, reservationEndDate))
                 {
                     if (action == selectedAction)
                     {
@@ -422,6 +433,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             string referenceID = Convert.ToString(row.Cells["ReferenceID"].Value);
             string currentStatus = Convert.ToString(row.Cells["Status"].Value);
             string selectedAction = Convert.ToString(row.Cells["cmbAction"].Value);
+            DateTime? reservationEndDate = (row.DataBoundItem as DataRowView)?.Row.Field<DateTime?>("ReservationEndDate");
 
             if (string.IsNullOrEmpty(referenceID) ||
                 string.IsNullOrEmpty(selectedAction))
@@ -433,7 +445,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
             BeginInvoke(new Action(() =>
             {
-                ProcessDashboardAction(referenceID, currentStatus, selectedAction);
+                ProcessDashboardAction(referenceID, currentStatus, selectedAction, reservationEndDate);
             }));
         }
         private void LoadDashboardStatistics()
@@ -562,6 +574,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             {
                 newStatus = "Borrowed";
             }
+            else if (selectedAction == "Cancel" && currentStatus == "Approved")
+            {
+                newStatus = "Cancelled";
+            }
             else if (selectedAction == "Return" && currentStatus == "Borrowed")
             {
                 newStatus = "Returned";
@@ -642,6 +658,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                         }
 
                         UpdateEquipmentStock(connection, transaction, reservationID, false);
+                    }
+
+                    // CANCEL EXPIRED RESERVATION
+                    else if (selectedAction == "Cancel" && today <= returnDate)
+                    {
+                        throw new Exception("Only expired reservations can be cancelled.");
                     }
 
                     // RETURN

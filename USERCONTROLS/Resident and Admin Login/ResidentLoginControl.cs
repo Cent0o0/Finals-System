@@ -1,5 +1,4 @@
 using Barangay_E_Service_System;
-using System.Text.RegularExpressions;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System;
@@ -94,18 +93,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     if (role != "resident" || residentID == 0)
                     {
                         MessageBox.Show("Invalid account.");
-                        return;
-                    }
-
-                    string pattern = @"^[a-zA-Z0-9]+(\.[a-zA-Z0-9]+)*@gmail\.com$";
-
-                    if (!Regex.IsMatch(identifier, pattern, RegexOptions.IgnoreCase))
-                    {
-                        MessageBox.Show(
-                            "Please enter a valid Gmail address.",
-                            "Invalid Email",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Warning);
                         return;
                     }
 
