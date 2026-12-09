@@ -316,12 +316,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     return;
                 }
 
-                DialogResult confirmation = MessageBox.Show(
-                    "Change the status of " + referenceID +
-                    " to " + newStatus + "?",
-                    "Confirm Action",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
+                DialogResult confirmation = MessageBox.Show("Change the status of " + referenceID +" to " + newStatus + "?",
+                    "Confirm Action",MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                 if (confirmation != DialogResult.Yes)
                 {
@@ -330,11 +326,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 UpdateRequestStatus(referenceID, currentStatus, newStatus);
 
-                MessageBox.Show(
-                    "Request status updated successfully.",
-                    "Request Updated",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                MessageBox.Show("Request status updated successfully.","Request Updated", MessageBoxButtons.OK,MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -373,11 +365,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 return;
             }
 
-            DialogResult confirmation = MessageBox.Show(
-                selectedAction + " reservation " + referenceID + "?",
-                "Confirm Equipment Action",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+            DialogResult confirmation = MessageBox.Show(selectedAction + " reservation " + referenceID + "?","Confirm Equipment Action", MessageBoxButtons.YesNo,MessageBoxIcon.Question);
 
             if (confirmation != DialogResult.Yes)
             {
@@ -391,9 +379,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 using (SqlTransaction transaction = connection.BeginTransaction(IsolationLevel.Serializable))
                 {
                     // Prevent simultaneous inventory changes
-                    string lockQuery = @"
-                SELECT COUNT(*)
-                FROM dbo.Equipment WITH (TABLOCKX, HOLDLOCK)";
+                    string lockQuery = @"SELECT COUNT(*) FROM dbo.Equipment WITH (TABLOCKX, HOLDLOCK)";
 
                     using (SqlCommand command = new SqlCommand(lockQuery, connection, transaction))
                     {
@@ -526,18 +512,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         {
             DataTable equipment = new DataTable();
 
-            string query = @"
-        SELECT I.EquipmentID,
-               I.Quantity,
-               E.EquipmentName,
-               E.TotalQuantity,
-               E.AvailableQuantity
-        FROM dbo.EquipmentReservationItems I
-
-        INNER JOIN dbo.Equipment E
-        ON I.EquipmentID = E.EquipmentID
-
-        WHERE I.ReservationID = @ReservationID";
+            string query = @" SELECT I.EquipmentID,I.Quantity,E.EquipmentName, E.TotalQuantity, E.AvailableQuantity FROM dbo.EquipmentReservationItems I INNER JOIN dbo.Equipment E ON I.EquipmentID = E.EquipmentID WHERE I.ReservationID = @ReservationID";
 
             using (SqlCommand command = new SqlCommand(query, connection, transaction))
             {
@@ -556,12 +531,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
             return equipment;
         }
-        private void CheckEquipmentApproval(
-    SqlConnection connection,
-    SqlTransaction transaction,
-    int reservationID,
-    DateTime borrowingDate,
-    DateTime returnDate)
+        private void CheckEquipmentApproval(SqlConnection connection,SqlTransaction transaction, int reservationID, DateTime borrowingDate, DateTime returnDate)
         {
             if (returnDate < borrowingDate)
             {
@@ -572,20 +542,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
             DataTable existingReservations = new DataTable();
 
-            string query = @"
-        SELECT I.EquipmentID,
-               I.Quantity,
-               R.EventDate,
-               R.ReturnDate,
-               R.Status
-
-        FROM dbo.EquipmentReservationItems I
-
-        INNER JOIN dbo.EquipmentReservations R
-        ON I.ReservationID = R.ReservationID
-
-        WHERE R.Status IN ('Approved', 'Borrowed')
-        AND R.ReservationID != @ReservationID";
+            string query = @"  SELECT I.EquipmentID, I.Quantity, R.EventDate, R.ReturnDate, R.Status FROM dbo.EquipmentReservationItems I INNER JOIN dbo.EquipmentReservations R ON I.ReservationID = R.ReservationID WHERE R.Status IN ('Approved', 'Borrowed')  AND R.ReservationID != @ReservationID";
 
             using (SqlCommand command = new SqlCommand(query, connection, transaction))
             {
@@ -622,11 +579,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                         DateTime existingStart = Convert.ToDateTime(reservation["EventDate"]).Date;
 
-                        DateTime existingEnd =
-                            reservation["ReturnDate"] == DBNull.Value
-                            ? existingStart
-                            : Convert.ToDateTime(
-                                reservation["ReturnDate"]).Date;
+                        DateTime existingEnd = reservation["ReturnDate"] == DBNull.Value ? existingStart : Convert.ToDateTime(reservation["ReturnDate"]).Date;
 
                         string status = reservation["Status"].ToString();
 
@@ -644,9 +597,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                     if (reservedQuantity + requestedQuantity > totalQuantity)
                     {
-                        throw new Exception(
-                            "Insufficient " + equipmentName +
-                            " on " + date.ToString("MMMM d, yyyy") + ".");
+                        throw new Exception( "Insufficient " + equipmentName +" on " + date.ToString("MMMM d, yyyy") + ".");
                     }
 
                     if (date == returnDate.Date)
@@ -658,11 +609,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                 }
             }
         }
-        private void UpdateEquipmentStock(
-    SqlConnection connection,
-    SqlTransaction transaction,
-    int reservationID,
-    bool isReturning)
+        private void UpdateEquipmentStock(SqlConnection connection, SqlTransaction transaction,int reservationID, bool isReturning)
         {
             DataTable equipment = GetReservedEquipment(connection, transaction, reservationID);
 
@@ -705,10 +652,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                     if (command.ExecuteNonQuery() != 1)
                     {
-                        throw new Exception(
-                            "Unable to update inventory for "
-                            + equipmentName
-                            + ". Please check the available quantity.");
+                        throw new Exception("Unable to update inventory for " + equipmentName+ ". Please check the available quantity.");
                     }
                 }
             }
@@ -737,10 +681,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 using (SqlTransaction transaction = connection.BeginTransaction())
                 {
-                    string query = "UPDATE " + tableName + @"
-                        SET Status = @NewStatus
-                        WHERE ReferenceID = @ReferenceID
-                        AND Status = @CurrentStatus";
+                    string query = "UPDATE " + tableName + @" SET Status = @NewStatus  WHERE ReferenceID = @ReferenceID AND Status = @CurrentStatus";
 
                     using (SqlCommand command = new SqlCommand(query, connection, transaction))
                     {
@@ -757,12 +698,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     }
 
                     // UPDATE REQUEST TRACKING
-                    string trackingQuery = @"
-                        UPDATE dbo.AllResidentRequests
-                        SET Status = @NewStatus
-                        WHERE ReferenceID = @ReferenceID
-                        AND Status = @CurrentStatus
-                        AND IsArchived = 0";
+                    string trackingQuery = @"UPDATE dbo.AllResidentRequests  SET Status = @NewStatus WHERE ReferenceID = @ReferenceID AND Status = @CurrentStatus  AND IsArchived = 0";
 
                     using (SqlCommand command = new SqlCommand(trackingQuery, connection, transaction))
                     {
@@ -838,11 +774,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
             string action = archive ? "Archive" : "Restore";
 
-            DialogResult confirmation = MessageBox.Show(
-                action + " request " + referenceID + "?",
-                "Confirm " + action,
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+            DialogResult confirmation = MessageBox.Show(action + " request " + referenceID + "?","Confirm " + action,  MessageBoxButtons.YesNo,MessageBoxIcon.Question);
 
             if (confirmation != DialogResult.Yes)
             {
@@ -889,10 +821,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     }
                 }
 
-                MessageBox.Show(
-                    archive
-                    ? "Request archived successfully."
-                    : "Request restored successfully.");
+                MessageBox.Show( archive  ? "Request archived successfully."  : "Request restored successfully.");
 
                 LoadAllActivities(txtSearchActivities.Text.Trim());
             }
