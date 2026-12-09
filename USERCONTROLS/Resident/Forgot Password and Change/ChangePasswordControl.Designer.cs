@@ -128,6 +128,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtNewPassword.ForeColor = Color.Black;
             txtNewPassword.Location = new Point(50, 184);
             txtNewPassword.Margin = new Padding(3, 5, 3, 5);
+            txtNewPassword.MaxLength = 255;
             txtNewPassword.Name = "txtNewPassword";
             txtNewPassword.PlaceholderText = "Enter a new password";
             txtNewPassword.SelectedText = "";
@@ -156,6 +157,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtConfirmPassword.ForeColor = Color.Black;
             txtConfirmPassword.Location = new Point(50, 269);
             txtConfirmPassword.Margin = new Padding(3, 5, 3, 5);
+            txtConfirmPassword.MaxLength = 255;
             txtConfirmPassword.Name = "txtConfirmPassword";
             txtConfirmPassword.PasswordChar = '●';
             txtConfirmPassword.PlaceholderText = "Re-enter your new password";

@@ -1,3 +1,4 @@
+using Barangay_E_Service_System.FORMS.Resident;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System.Data;
@@ -66,9 +67,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not load resident information: " + ex.Message);
+                MessageBox.Show("Could not load resident information. Please try again.");
             }
         }
 
@@ -164,10 +165,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 btnSubmit.Enabled = false;
-                MessageBox.Show("Unable to load request: " + ex.Message);
+                MessageBox.Show("Unable to load request. Please try again.");
             }
         }
 
@@ -258,27 +259,57 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         btnBrowseDocuments.Enabled = false;
                         btnRemoveDocument.Enabled = false;
 
-                        MessageBox.Show("Request updated successfully.");
+                        RequestSubmissionSummaryForm.ShowSaved(this, editReferenceID, isEdit: true);
 
                         ReturnAfterSuccess();
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to update request: " + ex.Message);
+                MessageBox.Show("Unable to update request. Please try again.");
             }
         }
 
+        private bool isSubmitting;
+
         private void btnSubmit_Click(object sender, EventArgs e)
         {
+            if (isSubmitting || !btnSubmit.Enabled)
+                return;
+
+            isSubmitting = true;
+            try
+            {
+                ReviewAndSaveRequest();
+            }
+            finally
+            {
+                isSubmitting = false;
+            }
+        }
+
+        private bool ValidateRequest()
+        {
+            if (residentID <= 0)
+            {
+                MessageBox.Show("Please sign in again before submitting a request.");
+                return false;
+            }
+
+            if (txtRemarks.Text.Trim().Length > 1000)
+            {
+                MessageBox.Show("Remarks must be 1,000 characters or fewer.");
+                return false;
+            }
+
             // Validate personal information
             if (string.IsNullOrWhiteSpace(txtFullName.Text) ||
                 string.IsNullOrWhiteSpace(txtAddress.Text) ||
                 string.IsNullOrWhiteSpace(txtContactNumber.Text))
             {
                 MessageBox.Show("Your name, address, and contact number are required for this certificate.");
-                return;
+                return false;
             }
 
             // Validate business name
@@ -286,7 +317,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 MessageBox.Show("Please enter your business name.");
                 txtBusinessName.Focus();
-                return;
+                return false;
             }
 
             // Validate business address
@@ -294,7 +325,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 MessageBox.Show("Please enter your business address.");
                 txtBusinessAddress.Focus();
-                return;
+                return false;
             }
 
             // Validate nature of business
@@ -302,14 +333,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 MessageBox.Show("Please select the nature of your business.");
                 cmbBusinessNature.Focus();
-                return;
+                return false;
             }
 
             if (cmbBusinessNature.Text == "Other" && string.IsNullOrWhiteSpace(txtOtherBusinessNature.Text))
             {
                 MessageBox.Show("Please specify the nature of your business.");
                 txtOtherBusinessNature.Focus();
-                return;
+                return false;
             }
 
             // Validate application type
@@ -317,7 +348,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 MessageBox.Show("Please select your application type.");
                 cmbApplicationType.Focus();
-                return;
+                return false;
             }
 
             // Validate ownership type
@@ -325,25 +356,33 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 MessageBox.Show("Please select your ownership type.");
                 cmbOwnershipType.Focus();
-                return;
+                return false;
             }
 
             if (cmbOwnershipType.Text == "Other" && string.IsNullOrWhiteSpace(txtOtherOwnershipType.Text))
             {
                 MessageBox.Show("Please specify your ownership type.");
                 txtOtherOwnershipType.Focus();
-                return;
+                return false;
             }
 
-            // Prepare request values
+            return CertificateDocumentStorage.ValidateDocuments(this, selectedFiles);
+        }
+
+        private void ReviewAndSaveRequest()
+        {
+            if (!ValidateRequest())
+                return;
+
             string certificateType = "Barangay Business Clearance";
+            string remarks = txtRemarks.Text.Trim();
+            // Prepare request values
             string businessName = txtBusinessName.Text.Trim();
             string businessAddress = txtBusinessAddress.Text.Trim();
             string businessNature = cmbBusinessNature.Text;
             string applicationType = cmbApplicationType.Text;
             string ownershipType = cmbOwnershipType.Text;
             string purpose = "Business Clearance";
-            string remarks = txtRemarks.Text.Trim();
             string status = "Pending";
 
             if (businessNature == "Other")
@@ -369,6 +408,23 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
 
             // Check if editing an existing request
+            if (!RequestSubmissionSummaryForm.Review(this, certificateType, editReferenceID,
+                ("Full name", txtFullName.Text.Trim()),
+                ("Address", txtAddress.Text.Trim()),
+                ("Contact number", txtContactNumber.Text.Trim()),
+                ("Business name", businessName),
+                ("Business address", businessAddress),
+                ("Business nature", businessNature),
+                ("Application type", applicationType),
+                ("Ownership type", ownershipType),
+                ("Purpose", purpose),
+                ("Remarks", remarks),
+                ("Supporting documents", RequestSubmissionSummaryForm.FileNames(lstSupportingDocuments))))
+                return;
+
+            if (!ValidateRequest())
+                return;
+
             if (editReferenceID != "")
             {
                 UpdateRequest();
@@ -478,15 +534,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         btnBrowseDocuments.Enabled = false;
                         btnRemoveDocument.Enabled = false;
 
-                        MessageBox.Show("Request submitted successfully!\nReference ID: " + referenceID);
+                        RequestSubmissionSummaryForm.ShowSaved(this, referenceID);
 
                         ReturnAfterSuccess();
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not submit request: " + ex.Message);
+                MessageBox.Show("Could not submit request. Please try again.");
             }
         }
 
@@ -566,51 +622,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
         private void btnBrowseDocuments_Click(object sender, EventArgs e)
         {
-            try
-            {
-                using (OpenFileDialog openFileDialog = new OpenFileDialog())
-                {
-                    openFileDialog.Filter = "Supporting Documents|*.pdf;*.jpg;*.jpeg;*.png";
-
-                    openFileDialog.Multiselect = true;
-
-                    if (openFileDialog.ShowDialog() == DialogResult.OK)
-                    {
-                        foreach (string file in openFileDialog.FileNames)
-                        {
-                            string extension = Path.GetExtension(file).ToLower();
-
-                            if (extension != ".pdf" &&
-                                extension != ".jpg" &&
-                                extension != ".jpeg" &&
-                                extension != ".png")
-                            {
-                                MessageBox.Show("Please select a PDF, JPG, or PNG file.");
-                                continue;
-                            }
-
-                            FileInfo fileInfo = new FileInfo(file);
-
-                            if (fileInfo.Length > 5 * 1024 * 1024)
-                            {
-                                MessageBox.Show("Each file must not exceed 5 MB.");
-                                continue;
-                            }
-
-                            if (!selectedFiles.Contains(file))
-                            {
-                                selectedFiles.Add(file);
-
-                                lstSupportingDocuments.Items.Add(Path.GetFileName(file));
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Could not select documents: " + ex.Message);
-            }
+            CertificateDocumentStorage.SelectDocuments(this, selectedFiles, lstSupportingDocuments);
         }
     }
 }

@@ -76,9 +76,9 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
                 btnToggleAccount.Enabled = true;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to load resident details: " + ex.Message);
+                MessageBox.Show("Unable to load resident details. Please try again.");
             }
         }
 
@@ -259,9 +259,9 @@ namespace Barangay_E_Service_System.FORMS.Admin
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to update account status: " + ex.Message);
+                MessageBox.Show("Unable to update account status. Please try again.");
             }
 
             LoadResidentDetails();

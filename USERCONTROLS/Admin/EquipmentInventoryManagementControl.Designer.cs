@@ -84,6 +84,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             txtSearch.Font = new Font("Arial Rounded MT Bold", 10F);
             txtSearch.ForeColor = Color.FromArgb(18, 52, 86);
             txtSearch.Location = new Point(45, 151);
+            txtSearch.MaxLength = 100;
             txtSearch.Name = "txtSearch";
             txtSearch.PlaceholderForeColor = Color.FromArgb(100, 116, 139);
             txtSearch.PlaceholderText = "Search equipment";

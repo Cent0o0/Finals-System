@@ -16,12 +16,35 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
+            if (!btnLogin.Enabled)
+                return;
+
+            btnLogin.Enabled = false;
+            try
+            {
+                LogIn();
+            }
+            finally
+            {
+                if (!IsDisposed)
+                    btnLogin.Enabled = true;
+            }
+        }
+
+        private void LogIn()
+        {
             string identifier = txtEmail.Text.Trim();
             string password = txtPassword.Text;
 
             if (string.IsNullOrWhiteSpace(identifier) || string.IsNullOrWhiteSpace(password))
             {
                 MessageBox.Show("Enter your email or username and password.");
+                return;
+            }
+
+            if (identifier.Length > InputValidation.AccountTextLimit || password.Length > InputValidation.AccountTextLimit)
+            {
+                MessageBox.Show("The sign-in details are too long.");
                 return;
             }
 
@@ -36,10 +59,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     string loginIdentifier;
                     string role;
                     string fullName = "";
-                    string deactivatedBy;
                     bool isActive;
 
-                    string query = @"SELECT U.UserID, U.LoginIdentifier, U.PasswordHash, U.Role, R.ResidentID, R.FullName, U.IsActive, U.DeactivatedBy
+                    string query = @"SELECT U.UserID, U.LoginIdentifier, U.PasswordHash, U.Role, R.ResidentID, R.FullName, U.IsActive
                         FROM dbo.Users U LEFT JOIN dbo.Residents R ON R.UserID = U.UserID WHERE U.LoginIdentifier = @LoginIdentifier";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
@@ -58,7 +80,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             loginIdentifier = reader["LoginIdentifier"].ToString();
                             role = reader["Role"].ToString();
                             isActive = Convert.ToBoolean(reader["IsActive"]);
-                            deactivatedBy = reader["DeactivatedBy"].ToString();
 
                             if (reader["ResidentID"] != DBNull.Value)
                             {
@@ -96,13 +117,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         return;
                     }
 
-                    // Account reactivation
+                    // Refuse sign-in for inactive accounts
                     if (!isActive)
                     {
-                        if (!ReactivateAccount(connection, userID, deactivatedBy))
-                        {
-                            return;
-                        }
+                        MessageBox.Show("Your account has been deactivated. Please contact the barangay administrator.","Account Inactive", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                        return;
                     }
 
                     // Resident login
@@ -110,66 +130,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     main.ShowResidentDashboardControl();
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to log in. " + ex.Message);
+                MessageBox.Show("Unable to log in. Please try again.");
             }
         }
-
-        // REACTIVATE RESIDENT ACCOUNT
-        private bool ReactivateAccount(SqlConnection connection,
-            int userID, string deactivatedBy)
-        {
-            if (deactivatedBy != "Resident")
-            {
-                MessageBox.Show(
-                    "Your account has been deactivated. Please contact the barangay administrator.",
-                    "Account Inactive",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
-                return false;
-            }
-
-            DialogResult confirmation = MessageBox.Show(
-                "Your account is currently deactivated.\n\nAre you sure you want to reactivate your account?",
-                "Reactivate Account",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question,
-                MessageBoxDefaultButton.Button2);
-
-            if (confirmation != DialogResult.Yes)
-            {
-                return false;
-            }
-
-            string query = @"UPDATE dbo.Users
-                SET IsActive = 1, DeactivatedBy = NULL
-                WHERE UserID = @UserID
-                AND Role = 'resident'
-                AND IsActive = 0
-                AND DeactivatedBy = 'Resident'";
-
-            using (SqlCommand command = new SqlCommand(query, connection))
-            {
-                command.Parameters.AddWithValue("@UserID", userID);
-
-                if (command.ExecuteNonQuery() != 1)
-                {
-                    MessageBox.Show("Unable to reactivate your account. Please try again.");
-                    return false;
-                }
-            }
-
-            MessageBox.Show(
-                "Your account has been successfully reactivated.",
-                "Account Reactivated",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-
-            return true;
-        }
-
         private void btnRegister_Click(object sender, EventArgs e)
         {
             MainForm main = (MainForm)this.FindForm();

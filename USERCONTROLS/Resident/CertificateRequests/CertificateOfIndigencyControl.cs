@@ -1,3 +1,4 @@
+using Barangay_E_Service_System.FORMS.Resident;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System.Data;
@@ -73,9 +74,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not load resident information: " + ex.Message);
+                MessageBox.Show("Could not load resident information. Please try again.");
             }
         }
         private void LoadExistingRequest()
@@ -141,10 +142,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 btnSubmit.Enabled = false;
-                MessageBox.Show("Unable to load request: " + ex.Message);
+                MessageBox.Show("Unable to load request. Please try again.");
             }
         }
         private void UpdateRequest(string employmentStatus, string purpose)
@@ -175,7 +176,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         if (command.ExecuteNonQuery() == 1)
                         {
                             btnSubmit.Enabled = false;
-                            MessageBox.Show("Request updated successfully.");
+                            RequestSubmissionSummaryForm.ShowSaved(this, editReferenceID, isEdit: true);
 
                             ReturnAfterSuccess();
                         }
@@ -186,9 +187,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to update request: " + ex.Message);
+                MessageBox.Show("Unable to update request. Please try again.");
             }
         }
         private void cmbEmploymentStatus_SelectedIndexChanged(object sender, EventArgs e)
@@ -243,23 +244,65 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
         }
 
+        private bool isSubmitting;
+
         private void btnSubmit_Click(object sender, EventArgs e)
         {
+            if (isSubmitting || !btnSubmit.Enabled)
+                return;
+
+            isSubmitting = true;
+            try
+            {
+                ReviewAndSaveRequest();
+            }
+            finally
+            {
+                isSubmitting = false;
+            }
+        }
+
+        private bool ValidateRequest()
+        {
+            if (residentID <= 0)
+            {
+                MessageBox.Show("Please sign in again before submitting a request.");
+                return false;
+            }
+
+            if (txtRemarks.Text.Trim().Length > 1000)
+            {
+                MessageBox.Show("Remarks must be 1,000 characters or fewer.");
+                return false;
+            }
+
             // Validate personal information
             if (string.IsNullOrWhiteSpace(txtFullName.Text) ||
                 string.IsNullOrWhiteSpace(txtAddress.Text) ||
                 string.IsNullOrWhiteSpace(txtContactNumber.Text))
             {
                 MessageBox.Show("Your name, address, and contact number are required for this certificate.");
-                return;
+                return false;
             }
 
             // Validate other employment status
+            if (cmbEmploymentStatus.SelectedIndex < 0)
+            {
+                MessageBox.Show("Please select your employment status.");
+                return false;
+            }
+
+            if (cmbEmploymentStatus.Text == "Other" && txtOtherEmploymentStatus.Text.Trim().Length > 100)
+            {
+                MessageBox.Show("Employment status must be 100 characters or fewer.");
+                return false;
+            }
+
             if (cmbEmploymentStatus.Text == "Other" && string.IsNullOrWhiteSpace(txtOtherEmploymentStatus.Text))
             {
                 MessageBox.Show("Please specify your employment status.");
                 txtOtherEmploymentStatus.Focus();
-                return;
+                return false;
             }
 
             // Validate purpose
@@ -267,16 +310,33 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 MessageBox.Show("Please select your purpose of request.");
                 cmbPurpose.Focus();
-                return;
+                return false;
+            }
+
+            if (cmbPurpose.Text == "Other" && txtOtherPurpose.Text.Trim().Length > 200)
+            {
+                MessageBox.Show("Purpose must be 200 characters or fewer.");
+                txtOtherPurpose.Focus();
+                return false;
             }
 
             if (cmbPurpose.Text == "Other" && string.IsNullOrWhiteSpace(txtOtherPurpose.Text))
             {
                 MessageBox.Show("Please specify your purpose of request.");
                 txtOtherPurpose.Focus();
-                return;
+                return false;
             }
 
+            return true;
+        }
+
+        private void ReviewAndSaveRequest()
+        {
+            if (!ValidateRequest())
+                return;
+
+            string certificateType = "Certificate of Indigency";
+            string remarks = txtRemarks.Text.Trim();
             // Prepare request values
             string employmentStatus = cmbEmploymentStatus.Text;
             string purpose = cmbPurpose.Text;
@@ -292,6 +352,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
 
             // Edit existing request
+            if (!RequestSubmissionSummaryForm.Review(this, certificateType, editReferenceID,
+                ("Full name", txtFullName.Text.Trim()),
+                ("Address", txtAddress.Text.Trim()),
+                ("Contact number", txtContactNumber.Text.Trim()),
+                ("Age", txtAge.Text),
+                ("Employment status", employmentStatus),
+                ("Purpose", purpose),
+                ("Remarks", remarks)))
+                return;
+
+            if (!ValidateRequest())
+                return;
+
             if (editReferenceID != "")
             {
                 UpdateRequest(employmentStatus, purpose);
@@ -299,8 +372,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
 
             // Prepare new request
-            string certificateType = "Certificate of Indigency";
-            string remarks = txtRemarks.Text.Trim();
             string status = "Pending";
 
             try
@@ -392,15 +463,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                         btnSubmit.Enabled = false;
 
-                        MessageBox.Show("Request submitted successfully!\nReference ID: " + referenceID);
+                        RequestSubmissionSummaryForm.ShowSaved(this, referenceID);
 
                         ReturnAfterSuccess();
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not submit request: " + ex.Message);
+                MessageBox.Show("Could not submit request. Please try again.");
             }
         }
     }

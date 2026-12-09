@@ -62,30 +62,29 @@ namespace Barangay_E_Service_System.FORMS.Admin
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 btnSave.Enabled = false;
-                MessageBox.Show("Unable to load equipment: " + ex.Message);
+                MessageBox.Show("Unable to load equipment. Please try again.");
             }
         }
 
-        private void UpdateEquipment()
+        private void UpdateEquipment(string equipmentName, int totalQuantity)
         {
-            string equipmentName = txtEquipmentName.Text.Trim();
-            int totalQuantity = Convert.ToInt32(nudTotalQuantity.Value);
 
             try
             {
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
+                    using SqlTransaction transaction = connection.BeginTransaction();
 
                     string checkQuery = @"SELECT COUNT(*)
-                                          FROM dbo.Equipment
-                                          WHERE EquipmentName = @EquipmentName
+                                          FROM dbo.Equipment WITH (TABLOCKX, HOLDLOCK)
+                                          WHERE LOWER(LTRIM(RTRIM(EquipmentName))) = LOWER(@EquipmentName)
                                           AND EquipmentID != @EquipmentID";
 
-                    using (SqlCommand command = new SqlCommand(checkQuery, connection))
+                    using (SqlCommand command = new SqlCommand(checkQuery, connection, transaction))
                     {
                         command.Parameters.AddWithValue("@EquipmentName", equipmentName);
                         command.Parameters.AddWithValue("@EquipmentID", equipmentID);
@@ -123,7 +122,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
                                          )
                                      )";
 
-                    using (SqlCommand command = new SqlCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection, transaction))
                     {
                         command.Parameters.AddWithValue("@EquipmentName", equipmentName);
                         command.Parameters.AddWithValue("@TotalQuantity", totalQuantity);
@@ -136,6 +135,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
                             return;
                         }
                     }
+                    transaction.Commit();
                 }
 
                 MessageBox.Show("Equipment updated successfully.");
@@ -143,9 +143,9 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 DialogResult = DialogResult.OK;
                 Close();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to update equipment: " + ex.Message);
+                MessageBox.Show("Unable to update equipment. Please try again.");
             }
         }
 
@@ -157,12 +157,43 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
         private void btnSave_Click(object sender, EventArgs e)
         {
+            if (!btnSave.Enabled)
+                return;
+
+            btnSave.Enabled = false;
+            try
+            {
+                SaveEquipment();
+            }
+            finally
+            {
+                if (!IsDisposed)
+                    btnSave.Enabled = true;
+            }
+        }
+
+        private void SaveEquipment()
+        {
             string equipmentName = txtEquipmentName.Text.Trim();
-            int totalQuantity = Convert.ToInt32(nudTotalQuantity.Value);
+            if (!int.TryParse(nudTotalQuantity.Text, System.Globalization.NumberStyles.None,
+                System.Globalization.CultureInfo.InvariantCulture, out int totalQuantity) ||
+                totalQuantity < nudTotalQuantity.Minimum || totalQuantity > nudTotalQuantity.Maximum)
+            {
+                MessageBox.Show("Enter a valid whole equipment quantity.");
+                nudTotalQuantity.Focus();
+                return;
+            }
 
             if (string.IsNullOrWhiteSpace(equipmentName))
             {
                 MessageBox.Show("Please enter the equipment name.");
+                txtEquipmentName.Focus();
+                return;
+            }
+
+            if (equipmentName.Length > 100)
+            {
+                MessageBox.Show("Equipment name must be 100 characters or fewer.");
                 txtEquipmentName.Focus();
                 return;
             }
@@ -175,7 +206,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             if (equipmentID != 0)
             {
-                UpdateEquipment();
+                UpdateEquipment(equipmentName, totalQuantity);
                 return;
             }
 
@@ -184,12 +215,13 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
+                    using SqlTransaction transaction = connection.BeginTransaction();
 
                     string checkQuery = @"SELECT COUNT(*)
-                                          FROM dbo.Equipment
-                                          WHERE EquipmentName = @EquipmentName";
+                                          FROM dbo.Equipment WITH (TABLOCKX, HOLDLOCK)
+                                          WHERE LOWER(LTRIM(RTRIM(EquipmentName))) = LOWER(@EquipmentName)";
 
-                    using (SqlCommand command = new SqlCommand(checkQuery, connection))
+                    using (SqlCommand command = new SqlCommand(checkQuery, connection, transaction))
                     {
                         command.Parameters.AddWithValue("@EquipmentName", equipmentName);
 
@@ -209,7 +241,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
                                     (@EquipmentName, @TotalQuantity,
                                      @AvailableQuantity)";
 
-                    using (SqlCommand command = new SqlCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection, transaction))
                     {
                         command.Parameters.AddWithValue("@EquipmentName", equipmentName);
                         command.Parameters.AddWithValue("@TotalQuantity", totalQuantity);
@@ -217,6 +249,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
                         command.ExecuteNonQuery();
                     }
+                    transaction.Commit();
                 }
 
                 MessageBox.Show("Equipment added successfully.");
@@ -224,9 +257,9 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 DialogResult = DialogResult.OK;
                 Close();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to add equipment: " + ex.Message);
+                MessageBox.Show("Unable to add equipment. Please try again.");
             }
         }
     }

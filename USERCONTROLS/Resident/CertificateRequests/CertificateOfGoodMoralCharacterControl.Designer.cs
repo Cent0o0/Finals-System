@@ -287,6 +287,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtOtherPurpose.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtOtherPurpose.ForeColor = Color.Black;
             txtOtherPurpose.Location = new Point(516, 235);
+            txtOtherPurpose.MaxLength = 200;
             txtOtherPurpose.Name = "txtOtherPurpose";
             txtOtherPurpose.PlaceholderText = "";
             txtOtherPurpose.SelectedText = "";
@@ -358,7 +359,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtRemarks.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtRemarks.ForeColor = Color.Black;
             txtRemarks.Location = new Point(34, 491);
-            txtRemarks.MaxLength = 500;
+            txtRemarks.MaxLength = 1000;
             txtRemarks.Multiline = true;
             txtRemarks.Name = "txtRemarks";
             txtRemarks.PlaceholderText = "";

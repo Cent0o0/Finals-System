@@ -226,9 +226,9 @@ namespace Barangay_E_Service_System.FORMS.Admin
                     LoadSupportingDocuments(true);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to load request details: " + ex.Message);
+                MessageBox.Show("Unable to load request details. Please try again.");
             }
         }
 
@@ -533,9 +533,9 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
                 dgvRequestedEquipment.ClearSelection();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to load equipment: " + ex.Message);
+                MessageBox.Show("Unable to load equipment. Please try again.");
             }
         }
 
@@ -594,7 +594,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 btnOpenDocument.Enabled = false;
                 btnDownloadEvidence.Enabled = false;
@@ -603,7 +603,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
                 lblNoDocuments.Visible = true;
 
-                MessageBox.Show("Unable to load supporting documents: " + ex.Message);
+                MessageBox.Show("Unable to load supporting documents. Please try again.");
             }
         }
 
@@ -714,10 +714,10 @@ namespace Barangay_E_Service_System.FORMS.Admin
                     UseShellExecute = true
                 });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 string action = download ? "download" : "open";
-                MessageBox.Show("Unable to " + action + " document: " + ex.Message);
+                MessageBox.Show("Unable to " + action + " document. Please try again.");
             }
         }
 
@@ -862,9 +862,9 @@ namespace Barangay_E_Service_System.FORMS.Admin
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to generate certificate: " + ex.Message);
+                MessageBox.Show("Unable to generate certificate. Please try again.");
             }
         }
 

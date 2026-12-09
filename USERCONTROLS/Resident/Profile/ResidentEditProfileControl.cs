@@ -6,14 +6,11 @@ using System.Windows.Forms;
 using System.Drawing;
 using System.IO;
 using System.Drawing.Imaging;
-using System.Text.RegularExpressions;
 
 namespace Barangay_E_Service_System.USERCONTROLS.Resident
 {
     public partial class ResidentEditProfileControl : UserControl
     {
-        private const int MaxEmailLength = 50;
-
         private string residentID;
         private ResidentDashboardControl? dashboardControl;
         private bool profileLoaded;
@@ -27,12 +24,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private string originalSex = "";
         private DateTime originalDateOfBirth;
         private bool originalDateOfBirthChecked;
-        private byte[] selectedProfilePicture = null;
+        private byte[]? selectedProfilePicture;
         private bool profilePictureChanged = false;
         public ResidentEditProfileControl(string residentID, ResidentDashboardControl dashboardControl)
         {
             InitializeComponent();
             picProfile.SizeMode = PictureBoxSizeMode.Zoom;
+            dtpDateOfBirth.MaxDate = DateTime.Today;
             this.residentID = residentID;
             this.dashboardControl = dashboardControl;
             LoadProfile();
@@ -74,9 +72,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 txtContactNumber.Text = reader["ContactNumber"].ToString();
                                 txtEmail.Text = reader["Email"].ToString();
                                 cmbSex.SelectedItem = reader["Sex"].ToString();
-                                if (reader["DateOfBirth"] != DBNull.Value)
+                                if (reader["DateOfBirth"] is DateTime birthDate &&
+                                    birthDate >= dtpDateOfBirth.MinDate && birthDate <= dtpDateOfBirth.MaxDate)
                                 {
-                                    dtpDateOfBirth.Value = Convert.ToDateTime(reader["DateOfBirth"]);
+                                    dtpDateOfBirth.Value = birthDate;
                                     dtpDateOfBirth.Checked = true;
                                     dtpDateOfBirth.Enabled = false;
                                     dtpDateOfBirth.TabStop = false;
@@ -86,17 +85,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                 {
                                     dtpDateOfBirth.Checked = false;
                                 }
-                                if (reader["ProfilePicture"] != DBNull.Value)
-                                {
-                                    byte[] imageData = (byte[])reader["ProfilePicture"];
-
-                                    MemoryStream stream = new MemoryStream(imageData);
-                                    picProfile.Image = Image.FromStream(stream);
-                                }
-                                else
-                                {
-                                    picProfile.Image = null;
-                                }
+                                if (reader["ProfilePicture"] is byte[] imageData)
+                                    picProfile.Image = UploadValidation.TryDecodePicture(imageData);
 
                                 if (string.IsNullOrWhiteSpace(txtFirstName.Text) ||
                                     string.IsNullOrWhiteSpace(txtLastName.Text))
@@ -117,9 +107,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not load your profile: " + ex.Message);
+                MessageBox.Show("Could not load your profile. Please try again.");
             }
         }
 
@@ -210,44 +200,23 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return false;
             }
 
-            if (!Regex.IsMatch(txtFirstName.Text.Trim(), @"^[a-zA-Z ]+$"))
+            if (!InputValidation.IsName(txtFirstName.Text.Trim()) || !InputValidation.IsName(txtLastName.Text.Trim()) ||
+                (middleName.Length > 0 && !InputValidation.IsName(middleName)))
             {
-                MessageBox.Show("First name must contain letters only.");
-                txtFirstName.Focus();
+                MessageBox.Show("Names may contain up to 50 characters. Use letters, spaces, apostrophes, or hyphens.");
                 return false;
             }
 
-            if (!Regex.IsMatch(txtLastName.Text.Trim(), @"^[a-zA-Z ]+$"))
-            {
-                MessageBox.Show("Last name must contain letters only.");
-                txtLastName.Focus();
-                return false;
-            }
-
-            if (email.Length > MaxEmailLength)
-            {
-                MessageBox.Show("Email address must be 50 characters or fewer.");
-                txtEmail.Focus();
-                return false;
-            }
-
-            if (!Regex.IsMatch(email, @"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$"))
+            if (!InputValidation.IsEmail(email))
             {
                 MessageBox.Show("Please enter a valid email address.");
                 txtEmail.Focus();
                 return false;
             }
 
-            if (txtFirstName.Text.Trim().Length > 50 ||
-                txtLastName.Text.Trim().Length > 50)
+            if (!InputValidation.IsContactNumber(txtContactNumber.Text.Trim()))
             {
-                MessageBox.Show("First name and last name must be 50 characters or fewer.");
-                return false;
-            }
-
-            if (txtContactNumber.Text.Trim().Length > 20)
-            {
-                MessageBox.Show("Contact number must be 20 characters or fewer.");
+                MessageBox.Show("Contact number must contain 11 digits and start with 09.");
                 txtContactNumber.Focus();
                 return false;
             }
@@ -260,31 +229,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             }
 
 
-            if (middleName.Length > 50 ||
-                (middleName.Length > 0 &&
-                !Regex.IsMatch(middleName, @"^[A-Za-zÑñ]+([ '-][A-Za-zÑñ]+)*$")))
+            if (!InputValidation.IsSuffix(suffix) || (suffix.Length > 0 && cmbSuffix.SelectedIndex < 0))
             {
-                MessageBox.Show("Invalid middle name. Use letters, spaces, apostrophes, or hyphens, up to 50 characters.");
-                txtMiddleName.Focus();
-                return false;
-            }
-
-            if (suffix.Length > 0 &&
-                !Regex.IsMatch(suffix, @"^[a-zA-Z0-9. ]+$"))
-            {
-                MessageBox.Show("Suffix may contain letters, numbers, spaces, and periods only.");
+                MessageBox.Show("Please select a valid suffix or leave it blank.");
                 cmbSuffix.Focus();
                 return false;
             }
 
-            if (suffix.Length > 10)
-            {
-                MessageBox.Show("Suffix must be 10 characters or fewer.");
-                cmbSuffix.Focus();
-                return false;
-            }
-
-            if (cmbSex.SelectedIndex == -1)
+            if (cmbSex.SelectedIndex < 0 || cmbSex.Text.Trim().Length > 10)
             {
                 MessageBox.Show("Please select your sex.");
                 cmbSex.Focus();
@@ -312,6 +264,23 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         }
 
         private void btnSaveChanges_Click(object? sender, EventArgs e)
+        {
+            if (!btnSaveChanges.Enabled)
+                return;
+
+            btnSaveChanges.Enabled = false;
+            try
+            {
+                SaveProfile();
+            }
+            finally
+            {
+                if (!IsDisposed)
+                    btnSaveChanges.Enabled = true;
+            }
+        }
+
+        private void SaveProfile()
         {
             string email = txtEmail.Text.Trim();
             string middleName = txtMiddleName.Text.Trim();
@@ -341,7 +310,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     string fullName;
                     using (SqlTransaction transaction = connection.BeginTransaction())
                     {
-                        const string checkQuery = @"SELECT COUNT(*) FROM dbo.Users WHERE LoginIdentifier = @Email
+                        const string checkQuery = @"SELECT COUNT(*) FROM dbo.Users WITH (TABLOCKX, HOLDLOCK) WHERE LOWER(LoginIdentifier) = LOWER(@Email)
                             AND UserID <> (SELECT UserID FROM dbo.Residents WHERE ResidentID = @ResidentID)";
                         using (SqlCommand checkCommand = new SqlCommand(checkQuery, connection, transaction))
                         {
@@ -453,9 +422,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     dashboardControl.ShowProfileControl();
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not update your profile: " + ex.Message);
+                MessageBox.Show("Could not update your profile. Please try again.");
             }
         }
 
@@ -484,26 +453,41 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnChoosePicture_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-
-            openFileDialog.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp";
-
-            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            using var dialog = new OpenFileDialog
             {
-                selectedProfilePicture = File.ReadAllBytes(openFileDialog.FileName);
+                Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp"
+            };
+            if (dialog.ShowDialog(this) != DialogResult.OK)
+                return;
 
-                Image selectedImage = Image.FromFile(openFileDialog.FileName);
-                picProfile.Image = new Bitmap(selectedImage);
-                selectedImage.Dispose();
+            try
+            {
+                byte[] data = UploadValidation.ReadFile(dialog.FileName, pictureOnly: true);
+                Image? picture = UploadValidation.TryDecodePicture(data);
+                if (picture == null)
+                {
+                    MessageBox.Show("Choose a valid profile picture.");
+                    return;
+                }
 
+                picProfile.Image?.Dispose();
+                picProfile.Image = picture;
+                selectedProfilePicture = data;
                 profilePictureChanged = true;
             }
-
-            openFileDialog.Dispose();
+            catch (IOException)
+            {
+                MessageBox.Show("Choose a readable JPG, PNG, or BMP image of 5 MB or less.");
+            }
+            catch (UnauthorizedAccessException)
+            {
+                MessageBox.Show("The selected picture could not be opened.");
+            }
         }
 
         private void btnRemovePicture_Click(object sender, EventArgs e)
         {
+            picProfile.Image?.Dispose();
             picProfile.Image = null;
             selectedProfilePicture = null;
             profilePictureChanged = true;

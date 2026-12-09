@@ -291,6 +291,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtFirstName.ForeColor = Color.Black;
             txtFirstName.Location = new Point(270, 71);
             txtFirstName.Margin = new Padding(3, 5, 3, 5);
+            txtFirstName.MaxLength = 50;
             txtFirstName.Name = "txtFirstName";
             txtFirstName.PlaceholderText = "";
             txtFirstName.SelectedText = "";
@@ -308,6 +309,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtLastName.ForeColor = Color.Black;
             txtLastName.Location = new Point(651, 71);
             txtLastName.Margin = new Padding(3, 5, 3, 5);
+            txtLastName.MaxLength = 50;
             txtLastName.Name = "txtLastName";
             txtLastName.PlaceholderText = "";
             txtLastName.SelectedText = "";
@@ -357,6 +359,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtContactNumber.ForeColor = Color.Black;
             txtContactNumber.Location = new Point(270, 261);
             txtContactNumber.Margin = new Padding(3, 5, 3, 5);
+            txtContactNumber.MaxLength = 11;
             txtContactNumber.Name = "txtContactNumber";
             txtContactNumber.PlaceholderText = "";
             txtContactNumber.SelectedText = "";
@@ -491,6 +494,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtEmail.ForeColor = Color.Black;
             txtEmail.Location = new Point(651, 344);
             txtEmail.Margin = new Padding(3, 5, 3, 5);
+            txtEmail.MaxLength = 255;
             txtEmail.Name = "txtEmail";
             txtEmail.PlaceholderText = "";
             txtEmail.ReadOnly = true;

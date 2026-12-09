@@ -25,65 +25,101 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnRequestClearance_Click(object sender, EventArgs e)
         {
+            if (!int.TryParse(residentID, out int validResidentID) || validResidentID <= 0)
+            {
+                MessageBox.Show("Please sign in again before submitting a request.");
+                return;
+            }
+
             MainForm mainForm = this.FindForm() as MainForm;
 
             if (mainForm != null)
             {
-                mainForm.ShowResidentDashboardContent(new BarangayClearanceControl(Convert.ToInt32(residentID)));
+                mainForm.ShowResidentDashboardContent(new BarangayClearanceControl(validResidentID));
             }
         }
 
         private void btnRequestResidency_Click(object sender, EventArgs e)
         {
+            if (!int.TryParse(residentID, out int validResidentID) || validResidentID <= 0)
+            {
+                MessageBox.Show("Please sign in again before submitting a request.");
+                return;
+            }
+
             MainForm mainForm = this.FindForm() as MainForm;
 
             if (mainForm != null)
             {
-                mainForm.ShowResidentDashboardContent(new CertificateOfResidencyControl(Convert.ToInt32(residentID)));
+                mainForm.ShowResidentDashboardContent(new CertificateOfResidencyControl(validResidentID));
             }
         }
 
         private void btnRequestIndigency_Click(object sender, EventArgs e)
         {
+            if (!int.TryParse(residentID, out int validResidentID) || validResidentID <= 0)
+            {
+                MessageBox.Show("Please sign in again before submitting a request.");
+                return;
+            }
+
             MainForm mainForm = this.FindForm() as MainForm;
 
             if (mainForm != null)
             {
-                mainForm.ShowResidentDashboardContent(new CertificateOfIndigencyControl(Convert.ToInt32(residentID)));
+                mainForm.ShowResidentDashboardContent(new CertificateOfIndigencyControl(validResidentID));
             }
         }
 
         private void btnRequestGoodMoral_Click(object sender, EventArgs e)
         {
+            if (!int.TryParse(residentID, out int validResidentID) || validResidentID <= 0)
+            {
+                MessageBox.Show("Please sign in again before submitting a request.");
+                return;
+            }
+
             MainForm mainForm = this.FindForm() as MainForm;
 
             if (mainForm != null)
             {
                 mainForm.ShowResidentDashboardContent(
                     new CertificateOfGoodMoralCharacterControl(
-                        Convert.ToInt32(residentID)));
+                        validResidentID));
             }
         }
 
         private void btnRequestBusiness_Click(object sender, EventArgs e)
         {
+            if (!int.TryParse(residentID, out int validResidentID) || validResidentID <= 0)
+            {
+                MessageBox.Show("Please sign in again before submitting a request.");
+                return;
+            }
+
             MainForm mainForm = FindForm() as MainForm;
 
             if (mainForm != null)
             {
-                mainForm.ShowResidentDashboardContent(new CertificateForBusinessControl(Convert.ToInt32(residentID)));
+                mainForm.ShowResidentDashboardContent(new CertificateForBusinessControl(validResidentID));
             }
         }
 
         private void btnRequestFirstTimeJobSeeker_Click(object sender, EventArgs e)
         {
+            if (!int.TryParse(residentID, out int validResidentID) || validResidentID <= 0)
+            {
+                MessageBox.Show("Please sign in again before submitting a request.");
+                return;
+            }
+
             MainForm mainForm = this.FindForm() as MainForm;
 
             if (mainForm != null)
             {
                 mainForm.ShowResidentDashboardContent(
                     new CertificateOfFirstTimeJobSeekerControl(
-                        Convert.ToInt32(residentID)));
+                        validResidentID));
             }
         }
 

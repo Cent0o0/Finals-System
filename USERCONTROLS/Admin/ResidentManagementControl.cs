@@ -63,9 +63,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to load resident records.\n" + ex.Message);
+                MessageBox.Show("Unable to load resident records. Please try again.");
             }
         }
 
@@ -78,7 +78,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
             if (dgvResidents.Columns[e.ColumnIndex].Name == "btnView")
             {
-                int residentID = Convert.ToInt32(dgvResidents.Rows[e.RowIndex].Cells["ResidentID"].Value);
+                if (e.RowIndex >= dgvResidents.Rows.Count ||
+                    dgvResidents.Rows[e.RowIndex].Cells["ResidentID"].Value is not int residentID || residentID <= 0)
+                    return;
 
                 using (AdminResidentDetailsForm form = new AdminResidentDetailsForm(residentID))
                 {

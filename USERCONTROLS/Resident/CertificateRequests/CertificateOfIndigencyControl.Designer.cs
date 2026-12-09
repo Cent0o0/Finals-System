@@ -317,6 +317,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtOtherEmploymentStatus.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtOtherEmploymentStatus.ForeColor = Color.Black;
             txtOtherEmploymentStatus.Location = new Point(516, 235);
+            txtOtherEmploymentStatus.MaxLength = 100;
             txtOtherEmploymentStatus.Name = "txtOtherEmploymentStatus";
             txtOtherEmploymentStatus.PlaceholderText = "";
             txtOtherEmploymentStatus.SelectedText = "";
@@ -352,6 +353,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtOtherPurpose.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtOtherPurpose.ForeColor = Color.Black;
             txtOtherPurpose.Location = new Point(516, 303);
+            txtOtherPurpose.MaxLength = 200;
             txtOtherPurpose.Name = "txtOtherPurpose";
             txtOtherPurpose.PlaceholderText = "";
             txtOtherPurpose.SelectedText = "";
@@ -369,7 +371,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtRemarks.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtRemarks.ForeColor = Color.Black;
             txtRemarks.Location = new Point(34, 381);
-            txtRemarks.MaxLength = 500;
+            txtRemarks.MaxLength = 1000;
             txtRemarks.Multiline = true;
             txtRemarks.Name = "txtRemarks";
             txtRemarks.PlaceholderText = "";

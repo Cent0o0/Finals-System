@@ -3,7 +3,6 @@ using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System;
 using System.Data;
-using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace Barangay_E_Service_System.USERCONTROLS.Resident
@@ -63,23 +62,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return false;
             }
 
-            // Validate names
-            if (!Regex.IsMatch(firstName, @"^[a-zA-Z ]+$"))
+            if (!InputValidation.IsName(firstName) || !InputValidation.IsName(lastName) ||
+                (middleName.Length > 0 && !InputValidation.IsName(middleName)))
             {
-                MessageBox.Show("First name must contain letters only.");
-                txtFirstName.Focus();
-                return false;
-            }
-
-            if (!Regex.IsMatch(lastName, @"^[a-zA-Z ]+$"))
-            {
-                MessageBox.Show("Last name must contain letters only.");
-                txtLastName.Focus();
+                MessageBox.Show("Names may contain up to 50 characters. Use letters, spaces, apostrophes, or hyphens.");
                 return false;
             }
 
             // Validate address
-            if (cmbPurokStreet.SelectedIndex == -1)
+            if (cmbPurokStreet.SelectedIndex < 0 || cmbPurokStreet.Text.Trim().Length > 50)
             {
                 MessageBox.Show("Please select your Purok / Street.");
                 cmbPurokStreet.Focus();
@@ -95,100 +86,39 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return false;
             }
 
-            if (cmbSex.SelectedIndex == -1)
+            if (cmbSex.SelectedIndex < 0 || cmbSex.Text.Trim().Length > 10)
             {
                 MessageBox.Show("Please select your sex.");
                 cmbSex.Focus();
                 return false;
             }
 
-            // Validate middle name
-            if (middleName.Length > 50 ||
-                (middleName.Length > 0 &&
-                !Regex.IsMatch(middleName, @"^[A-Za-zÑñ]+([ '-][A-Za-zÑñ]+)*$")))
+            if (!InputValidation.IsSuffix(suffix) || (suffix.Length > 0 && cmbSuffix.SelectedIndex < 0))
             {
-                MessageBox.Show("Middle name must be 50 characters or fewer. Use letters, spaces, apostrophes, or hyphens.");
-                txtMiddleName.Focus();
-                return false;
-            }
-
-            // Validate suffix
-            if (suffix.Length > 0 &&
-                !Regex.IsMatch(suffix, @"^[a-zA-Z0-9. ]+$"))
-            {
-                MessageBox.Show("Suffix may contain letters, numbers, spaces, and periods only.");
+                MessageBox.Show("Please select a valid suffix or leave it blank.");
                 cmbSuffix.Focus();
                 return false;
             }
 
-            // Validate email
-            if (email.Length > 50)
-            {
-                MessageBox.Show("Email address must be 50 characters or fewer.");
-                txtEmail.Focus();
-                return false;
-            }
-
-            if (!Regex.IsMatch(email, @"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$"))
+            if (!InputValidation.IsEmail(email))
             {
                 MessageBox.Show("Enter a valid email address, such as you@example.com.");
                 txtEmail.Focus();
                 return false;
             }
 
-            // Validate contact number
-            if (contactNumber.Length != 11)
+            if (!InputValidation.IsContactNumber(contactNumber))
             {
-                MessageBox.Show("Contact number must contain exactly 11 digits.");
+                MessageBox.Show("Contact number must contain 11 digits and start with 09.");
                 txtContactNumber.Focus();
                 return false;
             }
 
-            if (!contactNumber.StartsWith("09"))
+            string? passwordError = InputValidation.PasswordError(txtPassword.Text, txtConfirmPassword.Text);
+            if (passwordError != null)
             {
-                MessageBox.Show("Contact number must start with 09.");
-                txtContactNumber.Focus();
-                return false;
-            }
-
-            if (!Regex.IsMatch(contactNumber, @"^[0-9]+$"))
-            {
-                MessageBox.Show("Contact number must contain numbers only.");
-                txtContactNumber.Focus();
-                return false;
-            }
-
-            // Validate password
-            if (txtPassword.Text.Length < 8)
-            {
-                MessageBox.Show("Password must be at least 8 characters.");
+                MessageBox.Show(passwordError);
                 txtPassword.Focus();
-                return false;
-            }
-
-            if (!Regex.IsMatch(txtPassword.Text, @"[^a-zA-Z0-9]"))
-            {
-                MessageBox.Show("Password must contain at least one symbol");
-                txtPassword.Focus();
-                return false;
-            }
-            if (txtPassword.Text != txtConfirmPassword.Text)
-            {
-                MessageBox.Show("Passwords do not match.");
-                return false;
-            }
-
-            // Validate field lengths
-            if (firstName.Length > 50 || lastName.Length > 50)
-            {
-                MessageBox.Show("First name and last name must be 50 characters or fewer.");
-                return false;
-            }
-
-            if (suffix.Length > 10)
-            {
-                MessageBox.Show("Suffix must be 10 characters or fewer.");
-                cmbSuffix.Focus();
                 return false;
             }
 
@@ -196,6 +126,23 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         }
 
         private void btnRegister_Click(object sender, EventArgs e)
+        {
+            if (!btnRegister.Enabled)
+                return;
+
+            btnRegister.Enabled = false;
+            try
+            {
+                RegisterResident();
+            }
+            finally
+            {
+                if (!IsDisposed)
+                    btnRegister.Enabled = true;
+            }
+        }
+
+        private void RegisterResident()
         {
             // Prepare registration values
             string firstName = txtFirstName.Text.Trim();
@@ -251,7 +198,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         }
 
                         // Check duplicate email
-                        string emailQuery = "SELECT COUNT(*) FROM dbo.Users WHERE LoginIdentifier = @Email";
+                        string emailQuery = "SELECT COUNT(*) FROM dbo.Users WHERE LOWER(LoginIdentifier) = LOWER(@Email)";
 
                         using (SqlCommand command = new SqlCommand(emailQuery, connection, transaction))
                         {
@@ -328,9 +275,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 MainForm main = (MainForm)this.FindForm();
                 main.ShowResidentLoginControl();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Registration failed: " + ex.Message);
+                MessageBox.Show("Registration failed. Please try again.");
             }
         }
 

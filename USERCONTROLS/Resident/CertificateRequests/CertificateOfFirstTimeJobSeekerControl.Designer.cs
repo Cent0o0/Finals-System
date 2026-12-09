@@ -548,6 +548,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtOtherEducationalAttainment.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtOtherEducationalAttainment.ForeColor = Color.Black;
             txtOtherEducationalAttainment.Location = new Point(516, 482);
+            txtOtherEducationalAttainment.MaxLength = 100;
             txtOtherEducationalAttainment.Name = "txtOtherEducationalAttainment";
             txtOtherEducationalAttainment.PlaceholderText = "";
             txtOtherEducationalAttainment.SelectedText = "";
@@ -636,7 +637,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtRemarks.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtRemarks.ForeColor = Color.Black;
             txtRemarks.Location = new Point(34, 653);
-            txtRemarks.MaxLength = 500;
+            txtRemarks.MaxLength = 1000;
             txtRemarks.Multiline = true;
             txtRemarks.Name = "txtRemarks";
             txtRemarks.PlaceholderText = "";

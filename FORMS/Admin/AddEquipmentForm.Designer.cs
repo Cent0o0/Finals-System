@@ -73,6 +73,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             txtEquipmentName.Font = new Font("Arial Rounded MT Bold", 10F);
             txtEquipmentName.ForeColor = Color.FromArgb(18, 52, 86);
             txtEquipmentName.Location = new Point(28, 127);
+            txtEquipmentName.MaxLength = 100;
             txtEquipmentName.Name = "txtEquipmentName";
             txtEquipmentName.PlaceholderText = "";
             txtEquipmentName.SelectedText = "";

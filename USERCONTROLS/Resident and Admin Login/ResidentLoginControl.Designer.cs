@@ -73,6 +73,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtPassword.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txtPassword.Location = new Point(111, 299);
             txtPassword.Margin = new Padding(3, 4, 3, 4);
+            txtPassword.MaxLength = 255;
             txtPassword.Name = "txtPassword";
             txtPassword.PlaceholderForeColor = Color.Transparent;
             txtPassword.PlaceholderText = "Enter your password";
@@ -98,6 +99,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtEmail.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txtEmail.Location = new Point(111, 222);
             txtEmail.Margin = new Padding(3, 4, 3, 4);
+            txtEmail.MaxLength = 255;
             txtEmail.Name = "txtEmail";
             txtEmail.PlaceholderForeColor = Color.DimGray;
             txtEmail.PlaceholderText = "juan@gmail.com";

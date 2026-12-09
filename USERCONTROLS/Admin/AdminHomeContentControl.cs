@@ -1,3 +1,4 @@
+using System.IO;
 using System;
 using System.Data;
 using System.Drawing;
@@ -63,9 +64,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to load activities: " + ex.Message);
+                MessageBox.Show("Unable to load activities. Please try again.");
             }
             finally
             {
@@ -310,16 +311,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 string rejectionReason = "";
 
-                if (selectedAction == "Reject")
+                if (selectedAction == "Reject" || selectedAction == "Cancel")
                 {
-                    using (RejectionReasonForm form = new RejectionReasonForm(referenceID))
+                    using (RejectionReasonForm form = selectedAction == "Cancel"
+                        ? RejectionReasonForm.ForCancellation(referenceID)
+                        : new RejectionReasonForm(referenceID))
                     {
                         if (form.ShowDialog(this) != DialogResult.OK)
                         {
                             return;
                         }
 
-                        rejectionReason = form.RejectionReason;
+                        rejectionReason = form.RejectionReason.Trim();
                     }
                 }
 
@@ -379,9 +382,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 MessageBox.Show("Request status updated successfully.");
             }
-            catch (Exception ex)
+            catch (InvalidDataException ex)
             {
-                MessageBox.Show("Unable to update request: " + ex.Message);
+                MessageBox.Show(ex.Message);
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Unable to update the request. Refresh the dashboard and try again.");
             }
             finally
             {
@@ -489,9 +496,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to load dashboard statistics: " + ex.Message, "Admin Dashboard");
+                MessageBox.Show("Unable to load dashboard statistics. Please try again.", "Admin Dashboard");
             }
         }        
         
@@ -510,7 +517,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             }
             else
             {
-                throw new Exception("Invalid request type.");
+                throw new InvalidDataException("Invalid request type.");
             }
 
             using (SqlConnection connection = DatabaseConnection.GetConnection())
@@ -530,7 +537,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                             if (Convert.ToInt32(command.ExecuteScalar()) == 0)
                             {
-                                throw new Exception("Please generate and print or save the certificate first.");
+                                throw new InvalidDataException("Please generate and print or save the certificate first.");
                             }
                         }
                     }
@@ -547,7 +554,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                         if (command.ExecuteNonQuery() != 1)
                         {
-                            throw new Exception("Request status has already changed.");
+                            throw new InvalidDataException("Request status has already changed.");
                         }
                     }
 
@@ -584,7 +591,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             }
             else
             {
-                throw new Exception("Invalid equipment action.");
+                throw new InvalidDataException("Invalid equipment action.");
             }
 
             DataTable? returnItems = null;
@@ -601,7 +608,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     returnItems = form.ReturnItems;
                 }
             }
-            else if (MessageBox.Show(selectedAction + " reservation " + referenceID + "?",
+            else if (selectedAction != "Reject" && selectedAction != "Cancel" &&
+                MessageBox.Show(selectedAction + " reservation " + referenceID + "?",
                 "Confirm Equipment Action", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
             {
                 return;
@@ -637,7 +645,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                         {
                             if (!reader.Read())
                             {
-                                throw new Exception("Reservation status has already changed.");
+                                throw new InvalidDataException("Reservation status has already changed.");
                             }
 
                             reservationID = Convert.ToInt32(reader["ReservationID"]);
@@ -656,7 +664,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     {
                         if (borrowingDate < today)
                         {
-                            throw new Exception("The borrowing date has already passed.");
+                            throw new InvalidDataException("The borrowing date has already passed.");
                         }
 
                         CheckEquipmentApproval(connection, transaction, reservationID, borrowingDate, returnDate);
@@ -667,7 +675,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     {
                         if (today < borrowingDate || today > returnDate)
                         {
-                            throw new Exception("Equipment can only be released " + "within the reserved dates.");
+                            throw new InvalidDataException("Equipment can only be released " + "within the reserved dates.");
                         }
 
                         ReleaseEquipmentStock(connection, transaction, reservationID);
@@ -676,7 +684,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     // CANCEL EXPIRED RESERVATION
                     else if (selectedAction == "Cancel" && today <= returnDate)
                     {
-                        throw new Exception("Only expired reservations can be cancelled.");
+                        throw new InvalidDataException("Only expired reservations can be cancelled.");
                     }
 
                     // RETURN
@@ -710,7 +718,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                         if (command.ExecuteNonQuery() != 1)
                         {
-                            throw new Exception("Unable to update reservation status.");
+                            throw new InvalidDataException("Unable to update reservation status.");
                         }
                     }
 
@@ -778,7 +786,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
             if (equipment.Rows.Count == 0)
             {
-                throw new Exception("No equipment items found.");
+                throw new InvalidDataException("No equipment items found.");
             }
 
             equipment.PrimaryKey = new[] { equipment.Columns["EquipmentID"]! };
@@ -790,7 +798,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         {
             if (returnDate < borrowingDate)
             {
-                throw new Exception("Invalid reservation dates.");
+                throw new InvalidDataException("Invalid reservation dates.");
             }
 
             DataTable requestedItems = GetReservedEquipment(connection, transaction, reservationID);
@@ -832,49 +840,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 string equipmentName = item["EquipmentName"].ToString();
 
-                DateTime date = borrowingDate.Date;
+                int availableQuantity = EquipmentAvailability.GetAvailableQuantity(existingReservations,
+                    equipmentID, usableQuantity, borrowingDate, returnDate, DateTime.Today);
+                if (requestedQuantity <= 0 || requestedQuantity > availableQuantity)
+                    throw new InvalidDataException("Insufficient available stock for " + equipmentName + ".");
 
-                while (date <= returnDate.Date)
-                {
-                    long reservedQuantity = 0;
-
-                    foreach (DataRow reservation in existingReservations.Rows)
-                    {
-                        if (Convert.ToInt32(reservation["EquipmentID"]) != equipmentID)
-                        {
-                            continue;
-                        }
-
-                        DateTime existingStart = Convert.ToDateTime(reservation["EventDate"]).Date;
-
-                        DateTime existingEnd = reservation["ReturnDate"] == DBNull.Value ? existingStart : Convert.ToDateTime(reservation["ReturnDate"]).Date;
-
-                        string status = reservation["Status"].ToString();
-
-                        // OVERDUE BORROWED EQUIPMENT
-                        if (status == "Borrowed" && existingEnd < DateTime.Today)
-                        {
-                            existingEnd = returnDate.Date;
-                        }
-
-                        if (date >= existingStart && date <= existingEnd)
-                        {
-                            reservedQuantity += Convert.ToInt32(reservation["Quantity"]);
-                        }
-                    }
-
-                    if (reservedQuantity + requestedQuantity > usableQuantity)
-                    {
-                        throw new Exception("Insufficient " + equipmentName +  " on " + date.ToString("MMMM d, yyyy") + ".");
-                    }
-
-                    if (date == returnDate.Date)
-                    {
-                        break;
-                    }
-
-                    date = date.AddDays(1);
-                }
             }
         }
 
@@ -977,14 +947,16 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         // UPDATE REQUEST TRACKING
         private void UpdateTrackingStatus( SqlConnection connection, SqlTransaction transaction,string referenceID, string currentStatus, string newStatus,string rejectionReason)
         {
-            if (newStatus == "Rejected" && (string.IsNullOrWhiteSpace(rejectionReason) || rejectionReason.Length > 500))
+            if ((newStatus == "Rejected" || newStatus == "Cancelled") &&
+                (string.IsNullOrWhiteSpace(rejectionReason) || rejectionReason.Length > RejectionReasonForm.MaxReasonLength))
             {
-                throw new Exception("A valid rejection reason is required.");
+                throw new InvalidDataException("Enter a reason of 1 to 500 characters.");
             }
 
             string query = @"UPDATE dbo.AllResidentRequests
                 SET Status = @NewStatus,
-                    RejectionReason = CASE WHEN @NewStatus = 'Rejected' THEN @RejectionReason ELSE NULL END,
+                    RejectionReason = CASE WHEN @NewStatus = 'Rejected' THEN @Reason ELSE NULL END,
+                    CancellationReason = CASE WHEN @NewStatus = 'Cancelled' THEN @Reason ELSE CancellationReason END,
                     LastUpdated = SYSDATETIME(),
                     IsAcknowledged = CASE
                         WHEN @NewStatus IN ('Released', 'Returned', 'Resolved', 'Rejected')
@@ -1007,11 +979,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 command.Parameters.AddWithValue("@NewStatus", newStatus);
 
-                command.Parameters.AddWithValue("@RejectionReason", rejectionReason);
+                command.Parameters.Add("@Reason", SqlDbType.NVarChar, RejectionReasonForm.MaxReasonLength).Value = rejectionReason;
 
                 if (command.ExecuteNonQuery() != 1)
                 {
-                    throw new Exception("Unable to update request tracking.");
+                    throw new InvalidDataException("Unable to update request tracking.");
                 }
             }
         }

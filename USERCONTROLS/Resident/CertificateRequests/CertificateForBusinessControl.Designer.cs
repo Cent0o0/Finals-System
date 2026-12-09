@@ -345,6 +345,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtBusinessName.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtBusinessName.ForeColor = Color.Black;
             txtBusinessName.Location = new Point(34, 229);
+            txtBusinessName.MaxLength = 200;
             txtBusinessName.Name = "txtBusinessName";
             txtBusinessName.PlaceholderText = "";
             txtBusinessName.SelectedText = "";
@@ -361,6 +362,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtBusinessAddress.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtBusinessAddress.ForeColor = Color.Black;
             txtBusinessAddress.Location = new Point(516, 229);
+            txtBusinessAddress.MaxLength = 255;
             txtBusinessAddress.Name = "txtBusinessAddress";
             txtBusinessAddress.PlaceholderText = "";
             txtBusinessAddress.SelectedText = "";
@@ -395,6 +397,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtOtherBusinessNature.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtOtherBusinessNature.ForeColor = Color.Black;
             txtOtherBusinessNature.Location = new Point(516, 283);
+            txtOtherBusinessNature.MaxLength = 100;
             txtOtherBusinessNature.Name = "txtOtherBusinessNature";
             txtOtherBusinessNature.PlaceholderText = "";
             txtOtherBusinessNature.SelectedText = "";
@@ -447,6 +450,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtOtherOwnershipType.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtOtherOwnershipType.ForeColor = Color.Black;
             txtOtherOwnershipType.Location = new Point(516, 391);
+            txtOtherOwnershipType.MaxLength = 100;
             txtOtherOwnershipType.Name = "txtOtherOwnershipType";
             txtOtherOwnershipType.PlaceholderText = "";
             txtOtherOwnershipType.SelectedText = "";
@@ -518,7 +522,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             txtRemarks.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtRemarks.ForeColor = Color.Black;
             txtRemarks.Location = new Point(516, 471);
-            txtRemarks.MaxLength = 500;
+            txtRemarks.MaxLength = 1000;
             txtRemarks.Multiline = true;
             txtRemarks.Name = "txtRemarks";
             txtRemarks.PlaceholderText = "";

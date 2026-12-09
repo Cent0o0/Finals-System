@@ -90,9 +90,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to load activities: " + ex.Message);
+                MessageBox.Show("Unable to load activities. Please try again.");
             }
         }
 
@@ -145,7 +145,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         // VIEW AND ARCHIVE BUTTONS
         private void dgvAllActivities_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+            if (e.RowIndex < 0 || e.RowIndex >= dgvAllActivities.Rows.Count ||
+                e.ColumnIndex < 0 || e.ColumnIndex >= dgvAllActivities.Columns.Count)
             {
                 return;
             }
@@ -226,9 +227,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 LoadAllActivities(txtSearchActivities.Text.Trim());
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to archive request: " + ex.Message);
+                MessageBox.Show("Unable to archive request. Please try again.");
             }
         }
 

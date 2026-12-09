@@ -65,23 +65,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                                     txtDateOfBirthValue.Text = Convert.ToDateTime(reader["DateOfBirth"]).ToLongDateString();
                                 }
 
-                                // LOAD PROFILE PICTURE
-                                if (reader["ProfilePicture"] != DBNull.Value)
-                                {
-                                    byte[] imageData = (byte[])reader["ProfilePicture"];
-
-                                    using (MemoryStream stream = new MemoryStream(imageData))
-                                    {
-                                        using (Image image = Image.FromStream(stream))
-                                        {
-                                            picProfile.Image = new Bitmap(image);
-                                        }
-                                    }
-                                }
-                                else
-                                {
-                                    picProfile.Image = null;
-                                }
+                                picProfile.Image?.Dispose();
+                                picProfile.Image = reader["ProfilePicture"] is byte[] imageData
+                                    ? UploadValidation.TryDecodePicture(imageData)
+                                    : null;
 
                                 if (string.IsNullOrWhiteSpace(txtFirstNameValue.Text) ||
                                     string.IsNullOrWhiteSpace(txtLastNameValue.Text))
@@ -94,9 +81,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not load your profile: " + ex.Message);
+                MessageBox.Show("Could not load your profile. Please try again.");
             }
         }
 

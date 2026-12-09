@@ -1,3 +1,4 @@
+using Barangay_E_Service_System.FORMS.Resident;
 
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
@@ -10,6 +11,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
     public partial class CertificateOfResidencyControl : UserControl
     {
         private int residentID;
+        private DateTime? birthDate;
         private string editReferenceID = "";
 
         public CertificateOfResidencyControl()
@@ -49,9 +51,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         {
                             if (reader.Read())
                             {
-                                if (reader["ResidencyStart"] != DBNull.Value)
+                                if (reader["ResidencyStart"] is DateTime residencyStart)
                                 {
-                                    dtpResidencyStart.Value = Convert.ToDateTime(reader["ResidencyStart"]);
+                                    if (residencyStart < dtpResidencyStart.MinDate || residencyStart > dtpResidencyStart.MaxDate)
+                                    {
+                                        btnSubmit.Enabled = false;
+                                        MessageBox.Show("The saved residency date is invalid. Please contact the barangay office.");
+                                        return;
+                                    }
+                                    dtpResidencyStart.Value = residencyStart;
                                 }
 
                                 string purpose = reader["Purpose"].ToString();
@@ -77,10 +85,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 btnSubmit.Enabled = false;
-                MessageBox.Show("Unable to load request: " + ex.Message);
+                MessageBox.Show("Unable to load request. Please try again.");
             }
         }
 
@@ -116,7 +124,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         {
                             btnSubmit.Enabled = false;
 
-                            MessageBox.Show("Request updated successfully.");
+                            RequestSubmissionSummaryForm.ShowSaved(this, editReferenceID, isEdit: true);
 
                             ReturnAfterSuccess();
                         }
@@ -127,9 +135,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to update request: " + ex.Message);
+                MessageBox.Show("Unable to update request. Please try again.");
             }
         }
 
@@ -149,7 +157,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 {
                     connection.Open();
 
-                    string query = @"SELECT FullName, Address, ContactNumber
+                    string query = @"SELECT FullName, Address, ContactNumber, DateOfBirth
                                      FROM dbo.Residents
                                      WHERE ResidentID = @ResidentID";
 
@@ -161,6 +169,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         {
                             if (reader.Read())
                             {
+                                birthDate = reader["DateOfBirth"] as DateTime?;
                                 txtFullName.Text = reader["FullName"].ToString();
                                 txtAddress.Text = reader["Address"].ToString();
                                 txtContactNumber.Text = reader["ContactNumber"].ToString();
@@ -169,9 +178,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not load resident information: " + ex.Message);
+                MessageBox.Show("Could not load resident information. Please try again.");
             }
         }
 
@@ -197,23 +206,59 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
         }
 
+        private bool isSubmitting;
+
         private void btnSubmit_Click(object sender, EventArgs e)
         {
+            if (isSubmitting || !btnSubmit.Enabled)
+                return;
+
+            isSubmitting = true;
+            try
+            {
+                ReviewAndSaveRequest();
+            }
+            finally
+            {
+                isSubmitting = false;
+            }
+        }
+
+        private bool ValidateRequest()
+        {
+            if (residentID <= 0)
+            {
+                MessageBox.Show("Please sign in again before submitting a request.");
+                return false;
+            }
+
+            if (txtRemarks.Text.Trim().Length > 1000)
+            {
+                MessageBox.Show("Remarks must be 1,000 characters or fewer.");
+                return false;
+            }
+
             // Validate personal information
             if (string.IsNullOrWhiteSpace(txtFullName.Text) ||
                 string.IsNullOrWhiteSpace(txtAddress.Text) ||
                 string.IsNullOrWhiteSpace(txtContactNumber.Text))
             {
                 MessageBox.Show("Your name, address, and contact number are required for this certificate.");
-                return;
+                return false;
             }
 
             // Validate residency date
-            if (dtpResidencyStart.Value.Date > DateTime.Today)
+            if (birthDate == null || birthDate.Value.Date > DateTime.Today)
+            {
+                MessageBox.Show("Please save a valid date of birth in your profile before requesting this certificate.");
+                return false;
+            }
+
+            if (dtpResidencyStart.Value.Date > DateTime.Today || dtpResidencyStart.Value.Date < birthDate.Value.Date)
             {
                 MessageBox.Show("Please enter a valid residency start date.");
                 dtpResidencyStart.Focus();
-                return;
+                return false;
             }
 
             // Validate purpose
@@ -221,20 +266,36 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 MessageBox.Show("Please select your purpose of request.");
                 cmbPurpose.Focus();
-                return;
+                return false;
+            }
+
+            if (cmbPurpose.Text == "Other" && txtOtherPurpose.Text.Trim().Length > 200)
+            {
+                MessageBox.Show("Purpose must be 200 characters or fewer.");
+                txtOtherPurpose.Focus();
+                return false;
             }
 
             if (cmbPurpose.Text == "Other" && string.IsNullOrWhiteSpace(txtOtherPurpose.Text))
             {
                 MessageBox.Show("Please specify your purpose of request.");
                 txtOtherPurpose.Focus();
-                return;
+                return false;
             }
 
+            return true;
+        }
+
+        private void ReviewAndSaveRequest()
+        {
+            if (!ValidateRequest())
+                return;
+
+            string certificateType = "Certificate of Residency";
+            string remarks = txtRemarks.Text.Trim();
             // Prepare request values
             DateTime residencyStart = dtpResidencyStart.Value.Date;
             string purpose = cmbPurpose.Text;
-            string remarks = txtRemarks.Text.Trim();
 
             if (purpose == "Other")
             {
@@ -242,6 +303,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
 
             // Edit existing request
+            if (!RequestSubmissionSummaryForm.Review(this, certificateType, editReferenceID,
+                ("Full name", txtFullName.Text.Trim()),
+                ("Address", txtAddress.Text.Trim()),
+                ("Contact number", txtContactNumber.Text.Trim()),
+                ("Resident since", residencyStart.ToString("MMMM d, yyyy")),
+                ("Purpose", purpose),
+                ("Remarks", remarks)))
+                return;
+
+            if (!ValidateRequest())
+                return;
+
             if (editReferenceID != "")
             {
                 UpdateRequest(residencyStart, purpose, remarks);
@@ -249,7 +322,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
 
             // Prepare new request
-            string certificateType = "Certificate of Residency";
             string status = "Pending";
 
             try
@@ -341,15 +413,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                         btnSubmit.Enabled = false;
 
-                        MessageBox.Show("Request submitted successfully!\nReference ID: " + referenceID);
+                        RequestSubmissionSummaryForm.ShowSaved(this, referenceID);
 
                         ReturnAfterSuccess();
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not submit request: " + ex.Message);
+                MessageBox.Show("Could not submit request. Please try again.");
             }
         }
 

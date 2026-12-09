@@ -316,6 +316,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtEventName.Font = new Font("Arial Rounded MT Bold", 10F);
             txtEventName.ForeColor = Color.Black;
             txtEventName.Location = new Point(34, 289);
+            txtEventName.MaxLength = 150;
             txtEventName.Name = "txtEventName";
             txtEventName.PlaceholderText = "";
             txtEventName.SelectedText = "";
@@ -344,6 +345,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtEventLocation.Font = new Font("Arial Rounded MT Bold", 10F);
             txtEventLocation.ForeColor = Color.Black;
             txtEventLocation.Location = new Point(516, 289);
+            txtEventLocation.MaxLength = 255;
             txtEventLocation.Name = "txtEventLocation";
             txtEventLocation.PlaceholderText = "";
             txtEventLocation.SelectedText = "";
@@ -545,6 +547,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtRemarks.ForeColor = Color.Black;
             txtRemarks.Location = new Point(34, 744);
             txtRemarks.Multiline = true;
+            txtRemarks.MaxLength = 1000;
             txtRemarks.Name = "txtRemarks";
             txtRemarks.PlaceholderText = "";
             txtRemarks.SelectedText = "";

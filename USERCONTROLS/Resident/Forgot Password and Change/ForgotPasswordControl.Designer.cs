@@ -159,6 +159,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtEmailOrContactNumber.ForeColor = Color.Black;
             txtEmailOrContactNumber.Location = new Point(93, 172);
             txtEmailOrContactNumber.Margin = new Padding(3, 5, 3, 5);
+            txtEmailOrContactNumber.MaxLength = 255;
             txtEmailOrContactNumber.Name = "txtEmailOrContactNumber";
             txtEmailOrContactNumber.PlaceholderForeColor = Color.DimGray;
             txtEmailOrContactNumber.PlaceholderText = "Enter registered email";

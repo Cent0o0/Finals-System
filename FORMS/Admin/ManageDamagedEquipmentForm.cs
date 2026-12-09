@@ -5,7 +5,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
 {
     public partial class ManageDamagedEquipmentForm : Form
     {
-        internal int Quantity => (int)nudQuantity.Value;
+        internal int Quantity { get; private set; }
         internal bool IsRepair { get; private set; }
 
         public ManageDamagedEquipmentForm()
@@ -32,10 +32,18 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
         private void ConfirmAction(bool repair)
         {
+            if (!int.TryParse(nudQuantity.Text, System.Globalization.NumberStyles.None,
+                System.Globalization.CultureInfo.InvariantCulture, out int quantity) ||
+                quantity < nudQuantity.Minimum || quantity > nudQuantity.Maximum)
+            {
+                MessageBox.Show(this, "Enter a valid whole number of damaged units.");
+                return;
+            }
+
             string message = repair
-                ? "Mark " + Quantity + " unit(s) of " + lblEquipment.Text +
+                ? "Mark " + quantity + " unit(s) of " + lblEquipment.Text +
                     " as repaired and return them to available stock?"
-                : "Permanently remove " + Quantity + " damaged unit(s) of " + lblEquipment.Text + " from inventory?";
+                : "Permanently remove " + quantity + " damaged unit(s) of " + lblEquipment.Text + " from inventory?";
 
             if (MessageBox.Show(this, message, repair ? "Confirm Repair" : "Confirm Permanent Removal",
                 MessageBoxButtons.YesNo, repair ? MessageBoxIcon.Question : MessageBoxIcon.Warning,
@@ -44,6 +52,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 return;
             }
 
+            Quantity = quantity;
             IsRepair = repair;
             DialogResult = DialogResult.OK;
             Close();

@@ -36,11 +36,20 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         // SEND OTP
         private async void btnCode_Click(object sender, EventArgs e)
         {
+            if (!btnCode.Enabled)
+                return;
+
             string email = txtEmail.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(email))
             {
                 MessageBox.Show("Please enter your email.");
+                return;
+            }
+
+            if (!InputValidation.IsEmail(email))
+            {
+                MessageBox.Show("Enter a valid email address.");
                 return;
             }
 
@@ -58,7 +67,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             appPassword = appPassword.Replace(" ", "");
 
-            if (string.IsNullOrWhiteSpace(senderEmail) ||
+            if (!InputValidation.IsEmail(senderEmail.Trim()) ||
                 string.IsNullOrWhiteSpace(appPassword))
             {
                 MessageBox.Show("Gmail SMTP is not configured.");
@@ -69,6 +78,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             residentID = "";
             verifiedEmail = "";
 
+            string previousButtonText = btnCode.Text;
+            btnCode.Text = "Sending Code...";
             btnCode.Enabled = false;
             btnBackToLogin.Enabled = false;
             guna2Button1.Enabled = false;
@@ -141,7 +152,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         message.Subject = subject;
                         message.Body = body;
 
-                        await smtp.SendMailAsync(message);
+                        using var timeout = new System.Threading.CancellationTokenSource(TimeSpan.FromSeconds(30));
+                        await smtp.SendMailAsync(message, timeout.Token);
                     }
                 }
 
@@ -163,11 +175,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Error sending OTP: " + ex.Message,
+                    "Could not send your code. Please try again later or contact the barangay office.",
                     "OTP Error");
             }
             finally
             {
+                btnCode.Text = previousButtonText;
                 btnCode.Enabled = true;
                 btnBackToLogin.Enabled = true;
                 guna2Button1.Enabled = true;
@@ -203,7 +216,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             string enteredCode = guna2TextBox1.Text.Trim();
 
-            if (enteredCode == otp.ToString())
+            if (!InputValidation.IsOtp(enteredCode))
+            {
+                MessageBox.Show("Enter the six digits from your email.");
+                return;
+            }
+
+            if (enteredCode == otp.ToString(System.Globalization.CultureInfo.InvariantCulture))
             {
                 otp = 0;
 

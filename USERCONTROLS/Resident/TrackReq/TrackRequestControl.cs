@@ -94,9 +94,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to load your requests: " + ex.Message,
+                MessageBox.Show("Unable to load your requests. Please try again.",
                     "Track Request");
             }
         }
@@ -157,7 +157,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
         // VIEW REQUEST DETAILS
         private void dgvTrackRequests_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+            if (e.RowIndex < 0 || e.RowIndex >= dgvTrackRequests.Rows.Count ||
+                e.ColumnIndex < 0 || e.ColumnIndex >= dgvTrackRequests.Columns.Count)
             {
                 return;
             }
@@ -167,7 +168,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
                 return;
             }
 
-            string referenceID = Convert.ToString(dgvTrackRequests.Rows[e.RowIndex].Cells["ReferenceID"].Value);
+            string? referenceID = Convert.ToString(dgvTrackRequests.Rows[e.RowIndex].Cells["ReferenceID"].Value);
 
             if (string.IsNullOrEmpty(referenceID))
             {
@@ -225,9 +226,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
                     form.ShowDialog(this);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to view request: " + ex.Message);
+                MessageBox.Show("Unable to view request. Please try again.");
             }
         }
     }

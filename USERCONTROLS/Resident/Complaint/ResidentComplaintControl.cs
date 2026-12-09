@@ -2,6 +2,7 @@
 using Barangay_E_Service_System.DATA;
 using Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests;
 using Microsoft.Data.SqlClient;
+using Barangay_E_Service_System.FORMS.Resident;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -87,8 +88,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                                 DateTime incidentDate = Convert.ToDateTime(reader["IncidentDate"]);
 
+                                if (incidentDate.Date < dtpIncidentDate.MinDate.Date ||
+                                    incidentDate.Date > dtpIncidentDate.MaxDate.Date)
+                                {
+                                    DisableComplaintEditing();
+                                    MessageBox.Show("The saved incident date is invalid. Please contact the barangay office.");
+                                    return;
+                                }
                                 dtpIncidentDate.Value = incidentDate.Date;
-                                dtpIncidentTime.Value = incidentDate;
+                                dtpIncidentTime.Value = DateTime.Today.Add(incidentDate.TimeOfDay);
                             }
                             else
                             {
@@ -103,11 +111,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     LoadExistingEvidence(connection, complaintID);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 DisableComplaintEditing();
 
-                MessageBox.Show("Unable to load complaint: " + ex.Message);
+                MessageBox.Show("Unable to load complaint. Please try again.");
             }
         }
 
@@ -175,46 +183,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnAttachEvidence_Click(object sender, EventArgs e)
         {
-            using (OpenFileDialog dialog = new OpenFileDialog())
-            {
-                dialog.Title = "Attach Evidence";
-                dialog.Filter = "Evidence Files|*.jpg;*.jpeg;*.png;*.pdf";
-                dialog.Multiselect = true;
-
-                if (dialog.ShowDialog(this) != DialogResult.OK)
-                {
-                    return;
-                }
-
-                List<string> rejectedFiles = new List<string>();
-
-                foreach (string file in dialog.FileNames)
-                {
-                    if (selectedFiles.Contains(file, StringComparer.OrdinalIgnoreCase))
-                    {
-                        continue;
-                    }
-
-                    string fileName = Path.GetFileName(file);
-                    try
-                    {
-                        CertificateDocumentStorage.ReadEvidenceFile(file);
-                        selectedFiles.Add(file);
-                        lstEvidence.Items.Add(fileName);
-                    }
-                    catch (Exception ex)
-                    {
-                        rejectedFiles.Add(fileName + " - " + ex.Message);
-                    }
-                }
-
-                UpdateSubmitButton();
-
-                if (rejectedFiles.Count > 0)
-                {
-                    MessageBox.Show(this, string.Join(Environment.NewLine, rejectedFiles), "Could not attach evidence");
-                }
-            }
+            CertificateDocumentStorage.SelectDocuments(this, selectedFiles, lstEvidence, evidence: true);
+            UpdateSubmitButton();
         }
 
         private void lstEvidence_SelectedIndexChanged(object sender, EventArgs e)
@@ -273,7 +243,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             {
                 command.Parameters.AddWithValue("@ComplaintID", complaintID);
 
-                if (Convert.ToInt32(command.ExecuteScalar()) == 0)
+                int count = (int)command.ExecuteScalar()!;
+                if (selectedFiles.Count > 0 && count > CertificateDocumentStorage.MaxEvidenceFiles)
+                    throw new IOException("A complaint can include up to 10 evidence files.");
+
+                if (count == 0)
                 {
                     throw new InvalidOperationException("Attach at least one supporting evidence file.");
                 }
@@ -369,11 +343,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                 DisableComplaintEditing();
 
-                MessageBox.Show("Complaint updated successfully.");
+                RequestSubmissionSummaryForm.ShowSaved(this, editReferenceID, isEdit: true);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to update complaint: " + ex.Message);
+                MessageBox.Show("Unable to update complaint. Please try again.");
             }
         }
         // COMBINE INCIDENT DATE AND TIME
@@ -425,6 +399,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return false;
             }
 
+            if (GetComplaintCategory().Length > 89 || txtIncidentLocation.Text.Trim().Length > 200 ||
+                txtDescription.Text.Trim().Length > 1000)
+            {
+                MessageBox.Show("Use up to 89 characters for the category, 200 for the location, and 1,000 for the description.");
+                return false;
+            }
+
             if (GetIncidentDateTime() > DateTime.Now)
             {
                 MessageBox.Show("Incident date and time cannot be in the future.");
@@ -451,7 +432,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 return false;
             }
 
-            return true;
+            if (selectedFiles.Count > 0 && lstEvidence.Items.Count > CertificateDocumentStorage.MaxEvidenceFiles)
+            {
+                MessageBox.Show("You can attach up to 10 evidence files.");
+                return false;
+            }
+
+            return CertificateDocumentStorage.ValidateDocuments(this, selectedFiles);
         }
 
         // SUBMIT COMPLAINT
@@ -466,23 +453,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             {
                 return;
             }
-            string message = "Are you sure you want to submit this complaint?";
-
-            if (editReferenceID != "")
-            {
-                message = "Are you sure you want to save these changes?";
-            }
-
-            DialogResult confirmation = MessageBox.Show(
-                message,
-                "Confirm Complaint",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (confirmation != DialogResult.Yes || !ValidateSubmissionRequirements())
-            {
-                return;
-            }
 
             isSubmitting = true;
             UpdateSubmitButton();
@@ -491,6 +461,20 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
             try
             {
+                DateTime incident = GetIncidentDateTime();
+                if (!RequestSubmissionSummaryForm.Review(this, "Complaint", editReferenceID,
+                    ("Category", GetComplaintCategory()),
+                    ("Incident location", txtIncidentLocation.Text),
+                    ("Incident date", incident.ToString("MMMM d, yyyy")),
+                    ("Incident time", incident.ToString("hh:mm tt")),
+                    ("Description", txtDescription.Text),
+                    ("Supporting evidence", RequestSubmissionSummaryForm.FileNames(lstEvidence)),
+                    ("Truthfulness acknowledgment", chkAcknowledgment.Checked ? "Acknowledged" : "Not acknowledged")) ||
+                    !ValidateComplaint())
+                {
+                    return;
+                }
+
                 if (editReferenceID != "")
                 {
                     UpdateComplaint();
@@ -576,18 +560,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     }
                 }
 
-                MessageBox.Show(
-                    "Complaint submitted successfully!\nReference ID: "
-                    + referenceID,
-                    "Complaint Submitted",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                RequestSubmissionSummaryForm.ShowSaved(this, referenceID);
 
                 ClearFields();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to submit complaint: " + ex.Message);
+                MessageBox.Show("Unable to submit complaint. Please try again.");
             }
             finally
             {

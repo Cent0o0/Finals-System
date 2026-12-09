@@ -97,6 +97,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtFirstName.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txtFirstName.Location = new Point(28, 126);
             txtFirstName.Margin = new Padding(3, 5, 3, 5);
+            txtFirstName.MaxLength = 50;
             txtFirstName.Name = "txtFirstName";
             txtFirstName.PlaceholderForeColor = Color.DimGray;
             txtFirstName.PlaceholderText = "Enter your name";
@@ -117,6 +118,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtLastName.ForeColor = Color.Black;
             txtLastName.Location = new Point(371, 126);
             txtLastName.Margin = new Padding(3, 5, 3, 5);
+            txtLastName.MaxLength = 50;
             txtLastName.Name = "txtLastName";
             txtLastName.PlaceholderForeColor = Color.DimGray;
             txtLastName.PlaceholderText = "Enter your surname";
@@ -173,6 +175,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtContactNumber.ForeColor = Color.Black;
             txtContactNumber.Location = new Point(28, 206);
             txtContactNumber.Margin = new Padding(3, 5, 3, 5);
+            txtContactNumber.MaxLength = 11;
             txtContactNumber.Name = "txtContactNumber";
             txtContactNumber.PlaceholderForeColor = Color.DimGray;
             txtContactNumber.PlaceholderText = "09";
@@ -199,6 +202,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtPassword.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txtPassword.Location = new Point(28, 456);
             txtPassword.Margin = new Padding(3, 5, 3, 5);
+            txtPassword.MaxLength = 255;
             txtPassword.Name = "txtPassword";
             txtPassword.PlaceholderForeColor = Color.Transparent;
             txtPassword.PlaceholderText = "";
@@ -225,6 +229,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtConfirmPassword.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txtConfirmPassword.Location = new Point(371, 456);
             txtConfirmPassword.Margin = new Padding(3, 5, 3, 5);
+            txtConfirmPassword.MaxLength = 255;
             txtConfirmPassword.Name = "txtConfirmPassword";
             txtConfirmPassword.PlaceholderForeColor = Color.Transparent;
             txtConfirmPassword.PlaceholderText = "";
@@ -389,6 +394,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtEmail.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
             txtEmail.Location = new Point(28, 290);
             txtEmail.Margin = new Padding(3, 5, 3, 5);
+            txtEmail.MaxLength = 255;
             txtEmail.Name = "txtEmail";
             txtEmail.PlaceholderForeColor = Color.DimGray;
             txtEmail.PlaceholderText = "juan@gmail.com";

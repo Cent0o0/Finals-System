@@ -43,9 +43,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to load equipment: " + ex.Message);
+                MessageBox.Show("Unable to load equipment. Please try again.");
             }
         }
         private void btnAddEquipment_Click(object sender, EventArgs e)
@@ -67,15 +67,20 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         {
             if (equipmentTable.Columns.Contains("EquipmentName"))
             {
-                string search = txtSearch.Text.Trim().Replace("'", "''");
-
-                equipmentTable.DefaultView.RowFilter = "EquipmentName LIKE '%" + search + "%'";
+                string search = txtSearch.Text.Trim();
+                string filterText = string.Concat(search.Select(character => character switch
+                {
+                    '\'' => "''",
+                    '[' or ']' or '%' or '*' => "[" + character + "]",
+                    _ => character.ToString()
+                }));
+                equipmentTable.DefaultView.RowFilter = "EquipmentName LIKE '%" + filterText + "%'";
             }
         }
 
         private void dgvEquipment_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+            if (e.RowIndex < 0 || e.RowIndex >= dgvEquipment.Rows.Count || e.ColumnIndex < 0 || e.ColumnIndex >= dgvEquipment.Columns.Count)
             {
                 return;
             }
@@ -85,7 +90,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
             if (column == "btnEdit")
             {
-                int equipmentID = Convert.ToInt32(row.Cells["colEquipmentID"].Value);
+                if (row.Cells["colEquipmentID"].Value is not int equipmentID || equipmentID <= 0)
+                    return;
 
                 using (AddEquipmentForm form = new AddEquipmentForm(equipmentID))
                 {
@@ -103,15 +109,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
         private void ManageDamagedEquipment(DataGridViewRow row)
         {
-            int damagedQuantity = Convert.ToInt32(row.Cells["colDamagedQuantity"].Value);
+            if (row.Cells["colEquipmentID"].Value is not int equipmentID || equipmentID <= 0)
+                return;
 
-            if (damagedQuantity == 0)
+            if (row.Cells["colDamagedQuantity"].Value is not int damagedQuantity || damagedQuantity <= 0)
             {
                 MessageBox.Show("This equipment has no damaged units.");
                 return;
             }
 
-            int equipmentID = Convert.ToInt32(row.Cells["colEquipmentID"].Value);
             string equipmentName = Convert.ToString(row.Cells["colEquipmentName"].Value) ?? "";
 
             using (ManageDamagedEquipmentForm form = new ManageDamagedEquipmentForm(equipmentName, damagedQuantity))
@@ -132,17 +138,24 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                                 SET DamagedQuantity = DamagedQuantity - @Quantity,
                                     AvailableQuantity = AvailableQuantity + @Quantity
                                 WHERE EquipmentID = @EquipmentID
-                                AND @Quantity > 0 AND DamagedQuantity >= @Quantity"
+                                AND @Quantity > 0 AND DamagedQuantity = @OriginalDamagedQuantity
+                                AND DamagedQuantity >= @Quantity
+                                AND AvailableQuantity >= 0
+                                AND DamagedQuantity <= TotalQuantity - AvailableQuantity"
                             : @"UPDATE dbo.Equipment
                                 SET DamagedQuantity = DamagedQuantity - @Quantity,
                                     TotalQuantity = TotalQuantity - @Quantity
                                 WHERE EquipmentID = @EquipmentID
-                                AND @Quantity > 0 AND DamagedQuantity >= @Quantity";
+                                AND @Quantity > 0 AND DamagedQuantity = @OriginalDamagedQuantity
+                                AND DamagedQuantity >= @Quantity
+                                AND AvailableQuantity >= 0
+                                AND DamagedQuantity <= TotalQuantity - AvailableQuantity";
 
                         using (SqlCommand command = new SqlCommand(query, connection))
                         {
                             command.Parameters.AddWithValue("@EquipmentID", equipmentID);
                             command.Parameters.AddWithValue("@Quantity", form.Quantity);
+                            command.Parameters.AddWithValue("@OriginalDamagedQuantity", damagedQuantity);
 
                             if (command.ExecuteNonQuery() != 1)
                             {
@@ -156,9 +169,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     LoadEquipment();
                     MessageBox.Show(form.IsRepair ? "Equipment marked as repaired." : "Damaged units permanently removed from stock.");
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
-                    MessageBox.Show("Unable to update damaged stock: " + ex.Message);
+                    MessageBox.Show("Unable to update damaged stock. Please try again.");
                 }
             }
         }

@@ -22,7 +22,13 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
             foreach (DataRow item in borrowedItems.Rows)
             {
-                int borrowed = (int)item["Quantity"];
+                if (item["Quantity"] is not int borrowed || borrowed <= 0)
+                {
+                    dgvReturnItems.Rows.Clear();
+                    btnConfirm.Enabled = false;
+                    lblReferenceID.Text = "Invalid borrowed quantity for request " + referenceID + ".";
+                    return;
+                }
                 int index = dgvReturnItems.Rows.Add(item["EquipmentName"], borrowed, 0, borrowed, "");
                 DataGridViewRow row = dgvReturnItems.Rows[index];
                 row.Tag = item;
@@ -34,14 +40,16 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
         private static bool TryGetDamagedQuantity(DataGridViewRow row, out int damaged)
         {
-            int borrowed = (int)row.Cells["colBorrowedQuantity"].Value;
-            return int.TryParse(Convert.ToString(row.Cells["colDamagedQuantity"].Value), out damaged)
+            damaged = 0;
+            return row.Cells["colBorrowedQuantity"].Value is int borrowed &&
+                int.TryParse(Convert.ToString(row.Cells["colDamagedQuantity"].Value)?.Trim(),
+                    System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out damaged)
                 && damaged >= 0 && damaged <= borrowed;
         }
 
         private void dgvReturnItems_CellValueChanged(object? sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex != colDamagedQuantity.Index)
+            if (e.RowIndex < 0 || e.RowIndex >= dgvReturnItems.Rows.Count || e.ColumnIndex != colDamagedQuantity.Index)
             {
                 return;
             }
@@ -60,14 +68,18 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
         private void btnConfirm_Click(object? sender, EventArgs e)
         {
-            if (!dgvReturnItems.EndEdit())
+            if (!btnConfirm.Enabled || dgvReturnItems.Rows.Count == 0 || !dgvReturnItems.EndEdit())
             {
                 return;
             }
 
             foreach (DataGridViewRow row in dgvReturnItems.Rows)
             {
-                DataRow item = (DataRow)row.Tag!;
+                if (row.Tag is not DataRow item)
+                {
+                    MessageBox.Show(this, "A borrowed item could not be loaded. Reopen the return and try again.");
+                    return;
+                }
                 string name = Convert.ToString(item["EquipmentName"]) ?? "";
 
                 if (!TryGetDamagedQuantity(row, out int damaged))
@@ -89,6 +101,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
                 item["DamageRemarks"] = damaged > 0 ? remarks : DBNull.Value;
             }
 
+            btnConfirm.Enabled = false;
             DialogResult = DialogResult.OK;
             Close();
         }

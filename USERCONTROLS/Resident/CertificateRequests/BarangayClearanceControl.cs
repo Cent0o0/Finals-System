@@ -1,3 +1,4 @@
+using Barangay_E_Service_System.FORMS.Resident;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System.Data;
@@ -94,10 +95,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 btnSubmit.Enabled = false;
-                MessageBox.Show("Unable to load request: " + ex.Message);
+                MessageBox.Show("Unable to load request. Please try again.");
             }
         }
 
@@ -137,7 +138,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         {
                             btnSubmit.Enabled = false;
 
-                            MessageBox.Show("Request updated successfully.");
+                            RequestSubmissionSummaryForm.ShowSaved(this, editReferenceID, isEdit: true);
 
                             ReturnAfterSuccess();
                         }
@@ -148,9 +149,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to update request: " + ex.Message);
+                MessageBox.Show("Unable to update request. Please try again.");
             }
         }
 
@@ -199,9 +200,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not load resident information: " + ex.Message);
+                MessageBox.Show("Could not load resident information. Please try again.");
             }
         }
 
@@ -235,57 +236,110 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
         }
 
+        private bool isSubmitting;
+
         private void btnSubmit_Click(object sender, EventArgs e)
         {
+            if (isSubmitting || !btnSubmit.Enabled)
+                return;
+
+            isSubmitting = true;
+            try
+            {
+                ReviewAndSaveRequest();
+            }
+            finally
+            {
+                isSubmitting = false;
+            }
+        }
+
+        private bool ValidateRequest()
+        {
+            if (residentID <= 0)
+            {
+                MessageBox.Show("Please sign in again before submitting a request.");
+                return false;
+            }
+
+            if (txtRemarks.Text.Trim().Length > 1000)
+            {
+                MessageBox.Show("Remarks must be 1,000 characters or fewer.");
+                return false;
+            }
+
             if (string.IsNullOrWhiteSpace(txtFullName.Text) ||
                 string.IsNullOrWhiteSpace(txtAddress.Text) ||
                 string.IsNullOrWhiteSpace(txtContactNumber.Text))
             {
                 MessageBox.Show("Your name, address, and contact number are required for this certificate.");
-                return;
+                return false;
+            }
+
+            if (txtOccupation.Text.Trim().Length > 100 ||
+                (cmbCitizenship.Text == "Other" && txtOtherCitizenship.Text.Trim().Length > 100))
+            {
+                MessageBox.Show("Occupation and citizenship must each be 100 characters or fewer.");
+                return false;
             }
 
             if (cmbCivilStatus.SelectedIndex == -1)
             {
                 MessageBox.Show("Please select your civil status.");
                 cmbCivilStatus.Focus();
-                return;
+                return false;
             }
 
             if (cmbCitizenship.SelectedIndex == -1)
             {
                 MessageBox.Show("Please select your citizenship.");
                 cmbCitizenship.Focus();
-                return;
+                return false;
             }
 
             if (cmbCitizenship.Text == "Other" && string.IsNullOrWhiteSpace(txtOtherCitizenship.Text))
             {
                 MessageBox.Show("Please specify your citizenship.");
                 txtOtherCitizenship.Focus();
-                return;
+                return false;
             }
 
             if (cmbPurpose.SelectedIndex == -1)
             {
                 MessageBox.Show("Please select your purpose of request.");
                 cmbPurpose.Focus();
-                return;
+                return false;
+            }
+
+            if (cmbPurpose.Text == "Other" && txtOtherPurpose.Text.Trim().Length > 200)
+            {
+                MessageBox.Show("Purpose must be 200 characters or fewer.");
+                txtOtherPurpose.Focus();
+                return false;
             }
 
             if (cmbPurpose.Text == "Other" && string.IsNullOrWhiteSpace(txtOtherPurpose.Text))
             {
                 MessageBox.Show("Please specify your purpose of request.");
                 txtOtherPurpose.Focus();
-                return;
+                return false;
             }
 
+            return true;
+        }
+
+        private void ReviewAndSaveRequest()
+        {
+            if (!ValidateRequest())
+                return;
+
+            string certificateType = "Barangay Clearance";
+            string remarks = txtRemarks.Text.Trim();
             // Prepare request values
             string civilStatus = cmbCivilStatus.Text;
             string citizenship = cmbCitizenship.Text;
             string occupation = txtOccupation.Text.Trim();
             string purpose = cmbPurpose.Text;
-            string remarks = txtRemarks.Text.Trim();
 
             if (citizenship == "Other")
             {
@@ -298,6 +352,22 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
 
             // Edit existing request
+            if (!RequestSubmissionSummaryForm.Review(this, certificateType, editReferenceID,
+                ("Full name", txtFullName.Text.Trim()),
+                ("Address", txtAddress.Text.Trim()),
+                ("Contact number", txtContactNumber.Text.Trim()),
+                ("Date of birth", txtDateOfBirth.Text),
+                ("Age", txtAge.Text),
+                ("Civil status", civilStatus),
+                ("Citizenship", citizenship),
+                ("Occupation", occupation),
+                ("Purpose", purpose),
+                ("Remarks", remarks)))
+                return;
+
+            if (!ValidateRequest())
+                return;
+
             if (editReferenceID != "")
             {
                 UpdateRequest(civilStatus, citizenship, occupation, purpose, remarks);
@@ -305,7 +375,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
 
             // Prepare new request
-            string certificateType = "Barangay Clearance";
             string status = "Pending";
 
             try
@@ -393,15 +462,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                         btnSubmit.Enabled = false;
 
-                        MessageBox.Show("Request submitted successfully!\nReference ID: " + referenceID);
+                        RequestSubmissionSummaryForm.ShowSaved(this, referenceID);
 
                         ReturnAfterSuccess();
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not submit request: " + ex.Message);
+                MessageBox.Show("Could not submit request. Please try again.");
             }
         }
 

@@ -1,3 +1,4 @@
+using Barangay_E_Service_System.FORMS.Resident;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System;
@@ -63,9 +64,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not load resident information: " + ex.Message);
+                MessageBox.Show("Could not load resident information. Please try again.");
             }
         }
 
@@ -140,10 +141,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 btnSubmit.Enabled = false;
-                MessageBox.Show("Unable to load request: " + ex.Message);
+                MessageBox.Show("Unable to load request. Please try again.");
             }
         }
 
@@ -164,43 +165,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
         private void btnBrowseDocuments_Click(object sender, EventArgs e)
         {
-            using (OpenFileDialog openFileDialog = new OpenFileDialog())
-            {
-                openFileDialog.Filter = "Supporting Documents|*.pdf;*.jpg;*.jpeg;*.png";
-                openFileDialog.Multiselect = true;
-
-                if (openFileDialog.ShowDialog() == DialogResult.OK)
-                {
-                    foreach (string file in openFileDialog.FileNames)
-                    {
-                        string extension = Path.GetExtension(file).ToLower();
-
-                        if (extension != ".pdf" &&
-                            extension != ".jpg" &&
-                            extension != ".jpeg" &&
-                            extension != ".png")
-                        {
-                            MessageBox.Show("Please select a PDF, JPG, or PNG file.");
-                            continue;
-                        }
-
-                        FileInfo fileInfo = new FileInfo(file);
-
-                        if (fileInfo.Length > 5 * 1024 * 1024)
-                        {
-                            MessageBox.Show("Each file must not exceed 5 MB.");
-                            continue;
-                        }
-
-                        if (!selectedFiles.Contains(file))
-                        {
-                            selectedFiles.Add(file);
-
-                            lstSupportingDocuments.Items.Add(Path.GetFileName(file));
-                        }
-                    }
-                }
-            }
+            CertificateDocumentStorage.SelectDocuments(this, selectedFiles, lstSupportingDocuments);
         }
 
         private void btnRemoveDocument_Click(object sender, EventArgs e)
@@ -226,43 +191,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
         }
 
         // SAVE SUPPORTING DOCUMENTS
-        private void SaveSupportingDocuments(SqlConnection connection,
-            SqlTransaction transaction, int requestID)
+        private void SaveSupportingDocuments(SqlConnection connection, SqlTransaction transaction, int requestID)
         {
-            string query = @"
-                INSERT INTO dbo.CertificateSupportingDocuments
-                (RequestID, FileName, FileData)
-                VALUES (@RequestID, @FileName, @FileData)";
-
-            foreach (string file in selectedFiles)
-            {
-                FileInfo fileInfo = new FileInfo(file);
-
-                if (fileInfo.Length > 5 * 1024 * 1024)
-                {
-                    throw new Exception("Each file must not exceed 5 MB.");
-                }
-
-                string fileName = Path.GetFileName(file);
-                byte[] fileData = File.ReadAllBytes(file);
-
-                if (fileData.Length > 5 * 1024 * 1024)
-                {
-                    throw new Exception("Each file must not exceed 5 MB.");
-                }
-
-                using (SqlCommand command = new SqlCommand(
-                    query, connection, transaction))
-                {
-                    command.Parameters.AddWithValue("@RequestID", requestID);
-                    command.Parameters.AddWithValue("@FileName", fileName);
-
-                    command.Parameters.Add("@FileData",
-                        SqlDbType.VarBinary, -1).Value = fileData;
-
-                    command.ExecuteNonQuery();
-                }
-            }
+            CertificateDocumentStorage.SaveSupportingDocuments(connection, transaction, requestID, selectedFiles);
         }
 
         private void UpdateRequest(string purpose)
@@ -330,27 +261,57 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         btnBrowseDocuments.Enabled = false;
                         btnRemoveDocument.Enabled = false;
 
-                        MessageBox.Show("Request updated successfully.");
+                        RequestSubmissionSummaryForm.ShowSaved(this, editReferenceID, isEdit: true);
 
                         ReturnAfterSuccess();
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to update request: " + ex.Message);
+                MessageBox.Show("Unable to update request. Please try again.");
             }
         }
 
+        private bool isSubmitting;
+
         private void btnSubmit_Click(object sender, EventArgs e)
         {
+            if (isSubmitting || !btnSubmit.Enabled)
+                return;
+
+            isSubmitting = true;
+            try
+            {
+                ReviewAndSaveRequest();
+            }
+            finally
+            {
+                isSubmitting = false;
+            }
+        }
+
+        private bool ValidateRequest()
+        {
+            if (residentID <= 0)
+            {
+                MessageBox.Show("Please sign in again before submitting a request.");
+                return false;
+            }
+
+            if (txtRemarks.Text.Trim().Length > 1000)
+            {
+                MessageBox.Show("Remarks must be 1,000 characters or fewer.");
+                return false;
+            }
+
             // Validate personal information
             if (string.IsNullOrWhiteSpace(txtFullName.Text) ||
                 string.IsNullOrWhiteSpace(txtAddress.Text) ||
                 string.IsNullOrWhiteSpace(txtContactNumber.Text))
             {
                 MessageBox.Show("Your name, address, and contact number are required for this certificate.");
-                return;
+                return false;
             }
 
             // Validate purpose
@@ -358,16 +319,33 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 MessageBox.Show("Please select your purpose of request.");
                 cmbPurpose.Focus();
-                return;
+                return false;
+            }
+
+            if (cmbPurpose.Text == "Other" && txtOtherPurpose.Text.Trim().Length > 200)
+            {
+                MessageBox.Show("Purpose must be 200 characters or fewer.");
+                txtOtherPurpose.Focus();
+                return false;
             }
 
             if (cmbPurpose.Text == "Other" && string.IsNullOrWhiteSpace(txtOtherPurpose.Text))
             {
                 MessageBox.Show("Please specify your purpose of request.");
                 txtOtherPurpose.Focus();
-                return;
+                return false;
             }
 
+            return CertificateDocumentStorage.ValidateDocuments(this, selectedFiles);
+        }
+
+        private void ReviewAndSaveRequest()
+        {
+            if (!ValidateRequest())
+                return;
+
+            string certificateType = "Certificate of Good Moral Character";
+            string remarks = txtRemarks.Text.Trim();
             // Prepare request values
             string purpose = cmbPurpose.Text;
 
@@ -377,6 +355,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
 
             // Edit existing request
+            if (!RequestSubmissionSummaryForm.Review(this, certificateType, editReferenceID,
+                ("Full name", txtFullName.Text.Trim()),
+                ("Address", txtAddress.Text.Trim()),
+                ("Contact number", txtContactNumber.Text.Trim()),
+                ("Purpose", purpose),
+                ("Remarks", remarks),
+                ("Supporting documents", RequestSubmissionSummaryForm.FileNames(lstSupportingDocuments))))
+                return;
+
+            if (!ValidateRequest())
+                return;
+
             if (editReferenceID != "")
             {
                 UpdateRequest(purpose);
@@ -384,8 +374,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
 
             // Prepare new request
-            string certificateType = "Certificate of Good Moral Character";
-            string remarks = txtRemarks.Text.Trim();
             string status = "Pending";
 
             try
@@ -481,15 +469,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         btnBrowseDocuments.Enabled = false;
                         btnRemoveDocument.Enabled = false;
 
-                        MessageBox.Show("Request submitted successfully!\nReference ID: " + referenceID);
+                        RequestSubmissionSummaryForm.ShowSaved(this, referenceID);
 
                         ReturnAfterSuccess();
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not submit request: " + ex.Message);
+                MessageBox.Show("Could not submit request. Please try again.");
             }
         }
 

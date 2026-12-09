@@ -2,7 +2,6 @@ using Barangay_E_Service_System;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System;
-using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace Barangay_E_Service_System.USERCONTROLS.Resident
@@ -18,33 +17,37 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         }
         private void btnSavePassword_Click(object sender, EventArgs e)
         {
+            if (!btnSavePassword.Enabled)
+                return;
+
+            btnSavePassword.Enabled = false;
+            try
+            {
+                SaveNewPassword();
+            }
+            finally
+            {
+                if (!IsDisposed)
+                    btnSavePassword.Enabled = true;
+            }
+        }
+
+        private void SaveNewPassword()
+        {
             string newPassword = txtNewPassword.Text;
             string confirmPassword = txtConfirmPassword.Text;
 
-            if (string.IsNullOrWhiteSpace(newPassword) || string.IsNullOrWhiteSpace(confirmPassword))
+            string? passwordError = InputValidation.PasswordError(newPassword, confirmPassword);
+            if (passwordError != null)
             {
-                MessageBox.Show("Enter and confirm your new password.", "Missing Information");
-                return;
-            }
-
-            if (newPassword.Length < 8)
-            {
-                MessageBox.Show("Password must be at least 8 characters.", "Invalid Password");
+                MessageBox.Show(passwordError, "Invalid Password");
                 txtNewPassword.Focus();
                 return;
             }
 
-            if (!Regex.IsMatch(newPassword, "[^a-zA-Z0-9]"))
+            if (!int.TryParse(residentID, out int accountResidentID) || accountResidentID <= 0)
             {
-                MessageBox.Show("Password must contain at least one symbol.", "Invalid Password");
-                txtNewPassword.Focus();
-                return;
-            }
-
-            if (newPassword != confirmPassword)
-            {
-                MessageBox.Show("Passwords do not match.", "Password Mismatch");
-                txtConfirmPassword.Focus();
+                MessageBox.Show("Please start password recovery again.");
                 return;
             }
 
@@ -67,7 +70,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@PasswordHash", newPassword);
-                        command.Parameters.AddWithValue("@ResidentID", residentID);
+                        command.Parameters.AddWithValue("@ResidentID", accountResidentID);
                         int updatedAccounts = command.ExecuteNonQuery();
 
                         if (updatedAccounts != 1)
@@ -88,9 +91,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                 MainForm main = (MainForm)this.FindForm();
                 main.ShowResidentLoginControl();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not change your password. " + ex.Message, "Password Change");
+                MessageBox.Show("Could not change your password. Please try again.", "Password Change");
             }
         }
 

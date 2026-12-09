@@ -70,9 +70,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     DisplayRecentRequests(requestTable);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not load your dashboard requests: " + ex.Message,"Resident Dashboard");
+                MessageBox.Show("Could not load your dashboard requests. Please try again.","Resident Dashboard");
             }
         }
 
@@ -226,7 +226,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         }
         private void dgvRecentRequests_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+            if (e.RowIndex < 0 || e.RowIndex >= dgvRecentRequests.Rows.Count ||
+                e.ColumnIndex < 0 || e.ColumnIndex >= dgvRecentRequests.Columns.Count)
             {
                 return;
             }
@@ -334,9 +335,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         }
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
-                    MessageBox.Show("Unable to edit request: " + ex.Message);
+                    MessageBox.Show("Unable to edit request. Please try again.");
                 }
             }
             else if (referenceID.StartsWith("RSV-"))
@@ -462,9 +463,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                 LoadResidentRequests(residentID);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to cancel request: " + ex.Message);
+                MessageBox.Show("Unable to cancel request. Please try again.");
             }
         }
         private void ViewRequest(string referenceID)
@@ -515,9 +516,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     form.ShowDialog(this);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to view request: " + ex.Message);
+                MessageBox.Show("Unable to view request. Please try again.");
             }
         }
         private void ShowRequestStatusUpdates()
@@ -606,9 +607,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to load request status updates: " + ex.Message);
+                MessageBox.Show("Unable to load request status updates. Please try again.");
             }
         }
         private void AcknowledgeRequestUpdate(string referenceID, string status, DateTime lastUpdated)

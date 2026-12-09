@@ -108,6 +108,9 @@ BEGIN TRY
         FileData varbinary(max) NOT NULL,
         UploadedAt datetime2(7) NOT NULL DEFAULT (sysdatetime()),
 
+        CONSTRAINT CK_CertificateSupportingDocuments_FileSize
+            CHECK (DATALENGTH(FileData) BETWEEN 1 AND 5242880),
+
         CONSTRAINT FK_CertificateSupportingDocuments_CertificateRequests
             FOREIGN KEY (RequestID)
             REFERENCES dbo.CertificateRequests (RequestID)
@@ -144,6 +147,9 @@ BEGIN TRY
         ActualReturnDate date NULL,
         EventLocation nvarchar(255) NOT NULL,
         AdditionalRemarks nvarchar(1000) NULL,
+
+        CONSTRAINT CK_EquipmentReservations_Dates
+            CHECK (ReturnDate IS NULL OR ReturnDate >= EventDate),
 
         CONSTRAINT FK_EquipmentReservations_Residents
             FOREIGN KEY (ResidentID)
@@ -234,6 +240,9 @@ BEGIN TRY
         CancellationReason nvarchar(500) NULL
     );
 
+    CREATE UNIQUE INDEX UX_Equipment_EquipmentName
+        ON dbo.Equipment (EquipmentName);
+
     -- UNIQUE REFERENCE NUMBERS
 
     CREATE UNIQUE INDEX UX_CertificateRequests_ReferenceID
@@ -247,30 +256,6 @@ BEGIN TRY
     CREATE UNIQUE INDEX UX_EquipmentReservations_ReferenceID
         ON dbo.EquipmentReservations (ReferenceID)
         WHERE ReferenceID IS NOT NULL;
-
-CREATE TABLE dbo.ComplaintEvidence
-(
-    EvidenceID int IDENTITY(1,1) PRIMARY KEY,
-    ComplaintID int NOT NULL,
-    FileName nvarchar(255) NOT NULL,
-    FileData varbinary(max) NOT NULL,
-    UploadedAt datetime2 NOT NULL DEFAULT SYSDATETIME(),
-
-    CONSTRAINT FK_ComplaintEvidence_Complaints
-        FOREIGN KEY (ComplaintID)
-        REFERENCES dbo.Complaints(ComplaintID)
-);
-
-ALTER TABLE dbo.AllResidentRequests
-ADD CancellationReason nvarchar(500) NULL;
-
-ALTER TABLE dbo.Equipment
-ADD DamagedQuantity int NOT NULL DEFAULT (0);
-
-ALTER TABLE dbo.EquipmentReservationItems
-ADD DamagedQuantity int NOT NULL DEFAULT (0),
-    DamageRemarks nvarchar(500) NULL;
-
 
     INSERT INTO dbo.Users
     (UserID, LoginIdentifier, PasswordHash, Role, IsActive, DeactivatedBy)

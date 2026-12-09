@@ -1,3 +1,4 @@
+using Barangay_E_Service_System.FORMS.Resident;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
 using System;
@@ -83,9 +84,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                                     txtOtherCitizenship.Text = citizenship;
                                 }
 
-                                if (reader["ResidencyStart"] != DBNull.Value)
+                                if (reader["ResidencyStart"] is DateTime residencyStart)
                                 {
-                                    dtpResidencyStart.Value = Convert.ToDateTime(reader["ResidencyStart"]);
+                                    if (residencyStart < dtpResidencyStart.MinDate || residencyStart > dtpResidencyStart.MaxDate)
+                                    {
+                                        btnSubmit.Enabled = false;
+                                        MessageBox.Show("The saved residency date is invalid. Please contact the barangay office.");
+                                        return;
+                                    }
+                                    dtpResidencyStart.Value = residencyStart;
                                 }
 
                                 string education = reader["EducationalAttainment"].ToString();
@@ -137,10 +144,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 btnSubmit.Enabled = false;
-                MessageBox.Show("Unable to load request: " + ex.Message);
+                MessageBox.Show("Unable to load request. Please try again.");
             }
         }
 
@@ -183,9 +190,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not load resident information: " + ex.Message);
+                MessageBox.Show("Could not load resident information. Please try again.");
             }
         }
 
@@ -222,43 +229,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
         }
 
         // SAVE SUPPORTING DOCUMENTS
-        private void SaveSupportingDocuments(SqlConnection connection,
-            SqlTransaction transaction, int requestID)
+        private void SaveSupportingDocuments(SqlConnection connection, SqlTransaction transaction, int requestID)
         {
-            string query = @"
-                INSERT INTO dbo.CertificateSupportingDocuments
-                (RequestID, FileName, FileData)
-                VALUES (@RequestID, @FileName, @FileData)";
-
-            foreach (string file in selectedFiles)
-            {
-                FileInfo fileInfo = new FileInfo(file);
-
-                if (fileInfo.Length > 5 * 1024 * 1024)
-                {
-                    throw new Exception("Each file must not exceed 5 MB.");
-                }
-
-                string fileName = Path.GetFileName(file);
-                byte[] fileData = File.ReadAllBytes(file);
-
-                if (fileData.Length > 5 * 1024 * 1024)
-                {
-                    throw new Exception("Each file must not exceed 5 MB.");
-                }
-
-                using (SqlCommand command = new SqlCommand(
-                    query, connection, transaction))
-                {
-                    command.Parameters.AddWithValue("@RequestID", requestID);
-                    command.Parameters.AddWithValue("@FileName", fileName);
-
-                    command.Parameters.Add("@FileData",
-                        SqlDbType.VarBinary, -1).Value = fileData;
-
-                    command.ExecuteNonQuery();
-                }
-            }
+            CertificateDocumentStorage.SaveSupportingDocuments(connection, transaction, requestID, selectedFiles);
         }
 
         private void UpdateRequest(string citizenship, string education)
@@ -276,6 +249,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                                  SET Citizenship = @Citizenship,
                                      ResidencyStart = @ResidencyStart,
                                      EducationalAttainment = @EducationalAttainment,
+                                     EligibilityConfirmed = 1,
                                      AdditionalRemarks = @AdditionalRemarks
                                  WHERE RequestID = @RequestID
                                  AND ReferenceID = @ReferenceID
@@ -330,15 +304,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         btnBrowseDocuments.Enabled = false;
                         btnRemoveDocument.Enabled = false;
 
-                        MessageBox.Show("Request updated successfully.");
+                        RequestSubmissionSummaryForm.ShowSaved(this, editReferenceID, isEdit: true);
 
                         ReturnAfterSuccess();
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to update request: " + ex.Message);
+                MessageBox.Show("Unable to update request. Please try again.");
             }
         }
 
@@ -365,69 +339,55 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
         }
         private void btnBrowseDocuments_Click(object sender, EventArgs e)
         {
-            try
-            {
-                using (OpenFileDialog openFileDialog = new OpenFileDialog())
-                {
-                    openFileDialog.Filter = "Supporting Documents|*.pdf;*.jpg;*.jpeg;*.png";
-
-                    openFileDialog.Multiselect = true;
-
-                    if (openFileDialog.ShowDialog() == DialogResult.OK)
-                    {
-                        foreach (string file in openFileDialog.FileNames)
-                        {
-                            string extension = Path.GetExtension(file).ToLower();
-
-                            if (extension != ".pdf" &&
-                                extension != ".jpg" &&
-                                extension != ".jpeg" &&
-                                extension != ".png")
-                            {
-                                MessageBox.Show("Please select a PDF, JPG, or PNG file.");
-                                continue;
-                            }
-
-                            FileInfo fileInfo = new FileInfo(file);
-
-                            if (fileInfo.Length > 5 * 1024 * 1024)
-                            {
-                                MessageBox.Show("Each file must not exceed 5 MB.");
-                                continue;
-                            }
-
-                            if (!selectedFiles.Contains(file))
-                            {
-                                selectedFiles.Add(file);
-
-                                lstSupportingDocuments.Items.Add(Path.GetFileName(file));
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Could not select documents: " + ex.Message);
-            }
+            CertificateDocumentStorage.SelectDocuments(this, selectedFiles, lstSupportingDocuments);
         }
+
+        private bool isSubmitting;
 
         private void btnSubmit_Click(object sender, EventArgs e)
         {
+            if (isSubmitting || !btnSubmit.Enabled)
+                return;
+
+            isSubmitting = true;
+            try
+            {
+                ReviewAndSaveRequest();
+            }
+            finally
+            {
+                isSubmitting = false;
+            }
+        }
+
+        private bool ValidateRequest(DateTime residencyStart)
+        {
+            if (residentID <= 0)
+            {
+                MessageBox.Show("Please sign in again before submitting a request.");
+                return false;
+            }
+
+            if (txtRemarks.Text.Trim().Length > 1000)
+            {
+                MessageBox.Show("Remarks must be 1,000 characters or fewer.");
+                return false;
+            }
+
             // Validate personal information
             if (string.IsNullOrWhiteSpace(txtFullName.Text) ||
                 string.IsNullOrWhiteSpace(txtAddress.Text) ||
                 string.IsNullOrWhiteSpace(txtContactNumber.Text))
             {
                 MessageBox.Show("Your name, address, and contact number are required for this certificate.");
-                return;
+                return false;
             }
 
             if (birthDate == DateTime.MinValue || birthDate > DateTime.Today)
             {
                 MessageBox.Show("Please select a valid date of birth for this request.");
                 txtDateOfBirth.Focus();
-                return;
+                return false;
             }
 
             // Validate citizenship
@@ -435,31 +395,37 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 MessageBox.Show("Please select your citizenship.");
                 cmbCitizenship.Focus();
-                return;
+                return false;
             }
 
             if (cmbCitizenship.Text != "Filipino")
             {
                 MessageBox.Show("This certificate is available to Filipino citizens.");
                 cmbCitizenship.Focus();
-                return;
+                return false;
             }
 
             // Validate residency date
-            DateTime residencyStart = dtpResidencyStart.Value.Date;
 
             if (residencyStart > DateTime.Today || residencyStart < birthDate.Date)
             {
                 MessageBox.Show("Please enter a valid residency start date.");
                 dtpResidencyStart.Focus();
-                return;
+                return false;
             }
 
             // Check minimum six months of residency
             if (residencyStart.AddMonths(6) > DateTime.Today)
             {
                 MessageBox.Show("You must have resided in this barangay for at least six months.");
-                return;
+                return false;
+            }
+
+            if (cmbEducationalAttainment.SelectedIndex < 0)
+            {
+                MessageBox.Show("Please select your educational attainment.");
+                cmbEducationalAttainment.Focus();
+                return false;
             }
 
             // Validate other educational attainment
@@ -468,14 +434,24 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             {
                 MessageBox.Show("Please specify your educational attainment.");
                 txtOtherEducationalAttainment.Focus();
-                return;
+                return false;
             }
-            // Prepare request values
+
+            return CertificateDocumentStorage.ValidateDocuments(this, selectedFiles);
+        }
+
+        private void ReviewAndSaveRequest()
+        {
+            DateTime residencyStart = dtpResidencyStart.Value.Date;
+            if (!ValidateRequest(residencyStart))
+                return;
+
             string certificateType = "Certificate of First-Time Job Seeker";
+            string remarks = txtRemarks.Text.Trim();
+            // Prepare request values
             string citizenship = cmbCitizenship.Text;
             string education = cmbEducationalAttainment.Text;
             string purpose = "First-Time Employment";
-            string remarks = txtRemarks.Text.Trim();
             string status = "Pending";
 
             if (education == "Other")
@@ -488,6 +464,24 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 MessageBox.Show("Educational attainment must not exceed 100 characters.");
                 return;
             }
+            if (!RequestSubmissionSummaryForm.Review(this, certificateType, editReferenceID,
+                ("Full name", txtFullName.Text.Trim()),
+                ("Address", txtAddress.Text.Trim()),
+                ("Contact number", txtContactNumber.Text.Trim()),
+                ("Date of birth", birthDate.ToString("MMMM d, yyyy")),
+                ("Age", txtAge.Text),
+                ("Citizenship", citizenship),
+                ("Resident since", residencyStart.ToString("MMMM d, yyyy")),
+                ("Educational attainment", education),
+                ("Eligibility declaration", "By confirming, I declare that I am actively seeking employment for the first time and have not already used this benefit."),
+                ("Purpose", purpose),
+                ("Remarks", remarks),
+                ("Supporting documents", RequestSubmissionSummaryForm.FileNames(lstSupportingDocuments))))
+                return;
+
+            if (!ValidateRequest(residencyStart))
+                return;
+
             if (editReferenceID != "")
             {
                 UpdateRequest(citizenship, education);
@@ -516,13 +510,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         string insertQuery = @"INSERT INTO dbo.CertificateRequests
                             (ResidentID, CertificateType, DateRequested, Status,
                             Purpose, AdditionalRemarks, Citizenship,
-                            ResidencyStart, EducationalAttainment)
+                            ResidencyStart, EducationalAttainment, EligibilityConfirmed)
 
                             OUTPUT INSERTED.RequestID
 
                             SELECT ResidentID, @CertificateType, @DateRequested, @Status,
                             @Purpose, @AdditionalRemarks, @Citizenship,
-                            @ResidencyStart, @EducationalAttainment
+                            @ResidencyStart, @EducationalAttainment, 1
                             FROM dbo.Residents
                             WHERE ResidentID = @ResidentID";
 
@@ -592,15 +586,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         btnBrowseDocuments.Enabled = false;
                         btnRemoveDocument.Enabled = false;
 
-                        MessageBox.Show("Request submitted successfully!\nReference ID: " + referenceID);
+                        RequestSubmissionSummaryForm.ShowSaved(this, referenceID);
 
                         ReturnAfterSuccess();
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Could not submit request: " + ex.Message);
+                MessageBox.Show("Could not submit request. Please try again.");
             }
         }
 

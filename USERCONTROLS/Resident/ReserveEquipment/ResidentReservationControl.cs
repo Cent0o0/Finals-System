@@ -5,6 +5,8 @@ using System.Drawing;
 using System.Windows.Forms;
 using Barangay_E_Service_System.DATA;
 using Microsoft.Data.SqlClient;
+using System.Collections.Generic;
+using Barangay_E_Service_System.FORMS.Resident;
 
 namespace Barangay_E_Service_System.USERCONTROLS.Resident
 {
@@ -12,6 +14,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
     {
         private string residentID;
         private string editReferenceID = "";
+        private bool isSubmitting;
         private bool loadingEquipment;
 
         public ResidentReservationControl()
@@ -145,11 +148,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 DisableReservationSubmission();
 
-                MessageBox.Show("Unable to load reservation: " + ex.Message);
+                MessageBox.Show("Unable to load reservation. Please try again.");
             }
         }
 
@@ -198,9 +201,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to load resident information: " + ex.Message);
+                MessageBox.Show("Unable to load resident information. Please try again.");
             }
         }
 
@@ -255,11 +258,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 dgvEquipment.Rows.Clear();
 
-                MessageBox.Show("Unable to load equipment: " + ex.Message);
+                MessageBox.Show("Unable to load equipment. Please try again.");
             }
             finally
             {
@@ -293,57 +296,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private int GetAvailableQuantity(DataTable reservations, int equipmentID, int usableQuantity)
         {
-            DateTime borrowingDate = dtpBorrowingDate.Value.Date;
-            DateTime returnDate = dtpReturnDate.Value.Date;
-
-            int highestReserved = 0;
-
-            for (DateTime date = borrowingDate;
-                 date <= returnDate;
-                 date = date.AddDays(1))
-            {
-                int reservedQuantity = 0;
-
-                foreach (DataRow row in reservations.Rows)
-                {
-                    if (Convert.ToInt32(row["EquipmentID"]) == equipmentID)
-                    {
-                        DateTime startDate = Convert.ToDateTime(row["EventDate"]).Date;
-
-                        DateTime endDate = startDate;
-
-                        if (row["ReturnDate"] != DBNull.Value)
-                        {
-                            endDate = Convert.ToDateTime(row["ReturnDate"]).Date;
-                        }
-
-                        if (row["Status"].ToString() == "Borrowed" && endDate < DateTime.Today)
-                        {
-                            endDate = returnDate;
-                        }
-
-                        if (date >= startDate && date <= endDate)
-                        {
-                            reservedQuantity += Convert.ToInt32(row["Quantity"]);
-                        }
-                    }
-                }
-
-                if (reservedQuantity > highestReserved)
-                {
-                    highestReserved = reservedQuantity;
-                }
-            }
-
-            int availableQuantity = usableQuantity - highestReserved;
-
-            if (availableQuantity < 0)
-            {
-                availableQuantity = 0;
-            }
-
-            return availableQuantity;
+            return EquipmentAvailability.GetAvailableQuantity(reservations, equipmentID, usableQuantity,
+                dtpBorrowingDate.Value.Date, dtpReturnDate.Value.Date, DateTime.Today);
         }
+
         private void ReservationDate_ValueChanged(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(residentID))
@@ -362,7 +318,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private static string? GetRequestedQuantityError(string? input, int availableQuantity, out int requestedQuantity)
         {
             requestedQuantity = 0;
-            if (!string.IsNullOrWhiteSpace(input) && !int.TryParse(input, out requestedQuantity))
+            if (!string.IsNullOrWhiteSpace(input) && !int.TryParse(input.Trim(), System.Globalization.NumberStyles.None,
+                System.Globalization.CultureInfo.InvariantCulture, out requestedQuantity))
             {
                 return "Please enter a whole number.";
             }
@@ -450,6 +407,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private bool ValidateReservation()
         {
+            if (!int.TryParse(residentID, out int validResidentID) || validResidentID <= 0)
+            {
+                MessageBox.Show("Please sign in again before submitting a reservation.");
+                return false;
+            }
+
             if (!ValidateAgreement())
             {
                 return false;
@@ -714,11 +677,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                 DisableReservationSubmission();
 
-                MessageBox.Show("Reservation updated successfully.");
+                RequestSubmissionSummaryForm.ShowSaved(this, editReferenceID, isEdit: true);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to update reservation: " + ex.Message);
+                MessageBox.Show("Unable to update reservation. Please try again.");
             }
         }
         private void dtpBorrowingDate_ValueChanged(object sender, EventArgs e)
@@ -743,22 +706,58 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnSubmit_Click_1(object sender, EventArgs e)
         {
+            if (isSubmitting || !btnSubmit.Enabled)
+            {
+                return;
+            }
+
+            isSubmitting = true;
+            try
+            {
+                ReviewAndSaveReservation();
+            }
+            finally
+            {
+                isSubmitting = false;
+            }
+        }
+
+        private void ReviewAndSaveReservation()
+        {
             if (!chkAgreement.Enabled || !ValidateReservation())
             {
                 return;
             }
 
-            DialogResult confirmation = MessageBox.Show(this,
-                editReferenceID == "" ? "Are you sure you want to submit this reservation?"
-                    : "Are you sure you want to save these changes?",
-                "Confirm Reservation",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+            List<string> requestedEquipment = new List<string>();
+            long totalRequested = 0;
+            foreach (DataGridViewRow row in dgvEquipment.Rows)
+            {
+                int quantity = Convert.ToInt32(row.Cells["colRequestedQuantity"].Value);
+                if (quantity > 0)
+                {
+                    requestedEquipment.Add(Convert.ToString(row.Cells["colEquipmentName"].Value) + " - " + quantity);
+                    totalRequested += quantity;
+                }
+            }
 
-            if (confirmation != DialogResult.Yes || !ValidateAgreement())
+            if (!RequestSubmissionSummaryForm.Review(this, "Equipment Reservation", editReferenceID,
+                ("Full name", txtFullName.Text),
+                ("Address", txtAddress.Text),
+                ("Contact number", txtContactNumber.Text),
+                ("Event name", txtEventName.Text),
+                ("Event location", txtEventLocation.Text),
+                ("Borrowing date", dtpBorrowingDate.Value.ToString("MMMM d, yyyy")),
+                ("Return date", dtpReturnDate.Value.ToString("MMMM d, yyyy")),
+                ("Requested equipment", string.Join(Environment.NewLine, requestedEquipment)),
+                ("Total requested quantity", totalRequested.ToString()),
+                ("Remarks", txtRemarks.Text),
+                ("Borrowing agreement", chkAgreement.Checked ? "Acknowledged" : "Not acknowledged")) ||
+                !ValidateReservation())
             {
                 return;
             }
+
             if (editReferenceID != "")
             {
                 UpdateReservation();
@@ -899,14 +898,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show("Unable to submit reservation: " + ex.Message);
+                MessageBox.Show("Unable to submit reservation. Please try again.");
                 return;
             }
 
             chkAgreement.Checked = false;
-            MessageBox.Show("Reservation submitted successfully!\nReference ID: " + referenceID);
+            RequestSubmissionSummaryForm.ShowSaved(this, referenceID);
 
             txtEventName.Clear();
             txtEventLocation.Clear();
