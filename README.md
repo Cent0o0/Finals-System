@@ -5,5 +5,4 @@
 FINALS SYSTEM REPO
 >>>>>>> origin/main
 
-admin Demo1234
-/s
+ADMIN ACCOUNT - admin Demo1234

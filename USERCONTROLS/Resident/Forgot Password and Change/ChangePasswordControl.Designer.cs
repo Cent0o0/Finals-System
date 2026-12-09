@@ -81,7 +81,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             chkShowPassword.CheckedState.FillColor = Color.FromArgb(94, 148, 255);
             chkShowPassword.Font = new Font("Arial Rounded MT Bold", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             chkShowPassword.ForeColor = Color.FromArgb(18, 52, 86);
-            chkShowPassword.Location = new Point(50, 315);
+            chkShowPassword.Location = new Point(105, 333);
             chkShowPassword.Name = "chkShowPassword";
             chkShowPassword.Size = new Size(111, 16);
             chkShowPassword.TabIndex = 8;
@@ -111,7 +111,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblNewPassword.BackColor = Color.Transparent;
             lblNewPassword.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblNewPassword.Location = new Point(50, 160);
+            lblNewPassword.Location = new Point(105, 168);
             lblNewPassword.Margin = new Padding(3, 4, 3, 4);
             lblNewPassword.Name = "lblNewPassword";
             lblNewPassword.Size = new Size(99, 17);
@@ -126,21 +126,21 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtNewPassword.DefaultText = "";
             txtNewPassword.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtNewPassword.ForeColor = Color.Black;
-            txtNewPassword.Location = new Point(50, 184);
+            txtNewPassword.Location = new Point(105, 192);
             txtNewPassword.Margin = new Padding(3, 5, 3, 5);
             txtNewPassword.MaxLength = 255;
             txtNewPassword.Name = "txtNewPassword";
             txtNewPassword.PlaceholderText = "Enter a new password";
             txtNewPassword.SelectedText = "";
             txtNewPassword.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            txtNewPassword.Size = new Size(450, 38);
+            txtNewPassword.Size = new Size(346, 40);
             txtNewPassword.TabIndex = 3;
             // 
             // lblConfirmPassword
             // 
             lblConfirmPassword.BackColor = Color.Transparent;
             lblConfirmPassword.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblConfirmPassword.Location = new Point(50, 245);
+            lblConfirmPassword.Location = new Point(105, 263);
             lblConfirmPassword.Margin = new Padding(3, 4, 3, 4);
             lblConfirmPassword.Name = "lblConfirmPassword";
             lblConfirmPassword.Size = new Size(122, 17);
@@ -155,7 +155,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtConfirmPassword.DefaultText = "";
             txtConfirmPassword.Font = new Font("Arial Rounded MT Bold", 9.75F);
             txtConfirmPassword.ForeColor = Color.Black;
-            txtConfirmPassword.Location = new Point(50, 269);
+            txtConfirmPassword.Location = new Point(105, 287);
             txtConfirmPassword.Margin = new Padding(3, 5, 3, 5);
             txtConfirmPassword.MaxLength = 255;
             txtConfirmPassword.Name = "txtConfirmPassword";
@@ -163,7 +163,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtConfirmPassword.PlaceholderText = "Re-enter your new password";
             txtConfirmPassword.SelectedText = "";
             txtConfirmPassword.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            txtConfirmPassword.Size = new Size(450, 38);
+            txtConfirmPassword.Size = new Size(346, 40);
             txtConfirmPassword.TabIndex = 5;
             // 
             // btnSavePassword
@@ -173,11 +173,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             btnSavePassword.FillColor = Color.FromArgb(18, 52, 86);
             btnSavePassword.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnSavePassword.ForeColor = Color.White;
-            btnSavePassword.Location = new Point(50, 413);
+            btnSavePassword.Location = new Point(105, 417);
             btnSavePassword.Margin = new Padding(3, 4, 3, 4);
             btnSavePassword.Name = "btnSavePassword";
             btnSavePassword.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            btnSavePassword.Size = new Size(450, 45);
+            btnSavePassword.Size = new Size(346, 46);
             btnSavePassword.TabIndex = 6;
             btnSavePassword.Text = "Change Password";
             btnSavePassword.Click += btnSavePassword_Click;

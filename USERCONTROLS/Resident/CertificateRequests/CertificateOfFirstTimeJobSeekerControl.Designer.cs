@@ -123,10 +123,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // 
             // pnlHeader
             // 
-            pnlHeader.Dock = DockStyle.Top;
             pnlHeader.BackColor = Color.FromArgb(234, 245, 245);
             pnlHeader.Controls.Add(lblRequiredInstruction);
             pnlHeader.Controls.Add(lblTitle);
+            pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Margin = new Padding(3, 4, 3, 4);
             pnlHeader.Name = "pnlHeader";
@@ -140,7 +140,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             lblRequiredInstruction.Font = new Font("Arial Rounded MT Bold", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblRequiredInstruction.Location = new Point(760, 33);
             lblRequiredInstruction.Name = "lblRequiredInstruction";
-            lblRequiredInstruction.Size = new Size(197, 18);
+            lblRequiredInstruction.Size = new Size(222, 17);
             lblRequiredInstruction.TabIndex = 0;
             lblRequiredInstruction.Text = "Fields marked with * are required.";
             // 
@@ -204,10 +204,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // lblPersonalInformation
             // 
             lblPersonalInformation.BackColor = Color.Transparent;
-            lblPersonalInformation.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular);
+            lblPersonalInformation.Font = new Font("Arial Rounded MT Bold", 12F);
             lblPersonalInformation.Location = new Point(34, 20);
             lblPersonalInformation.Name = "lblPersonalInformation";
-            lblPersonalInformation.Size = new Size(162, 21);
+            lblPersonalInformation.Size = new Size(169, 20);
             lblPersonalInformation.TabIndex = 0;
             lblPersonalInformation.Text = "Personal Information";
             // 
@@ -243,9 +243,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             lblAddress.BackColor = Color.Transparent;
             lblAddress.Location = new Point(34, 196);
             lblAddress.Name = "lblAddress";
-            lblAddress.Size = new Size(142, 17);
+            lblAddress.Size = new Size(56, 17);
             lblAddress.TabIndex = 4;
-            lblAddress.Text = "Complete Address / Purok";
+            lblAddress.Text = "Address";
             // 
             // lblContactNumber
             // 
@@ -259,10 +259,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // lblAdditionalInformation
             // 
             lblAdditionalInformation.BackColor = Color.Transparent;
-            lblAdditionalInformation.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular);
+            lblAdditionalInformation.Font = new Font("Arial Rounded MT Bold", 12F);
             lblAdditionalInformation.Location = new Point(34, 281);
             lblAdditionalInformation.Name = "lblAdditionalInformation";
-            lblAdditionalInformation.Size = new Size(171, 21);
+            lblAdditionalInformation.Size = new Size(178, 20);
             lblAdditionalInformation.TabIndex = 6;
             lblAdditionalInformation.Text = "Additional Information";
             // 
@@ -334,10 +334,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // lblSupportingDocuments
             // 
             lblSupportingDocuments.BackColor = Color.Transparent;
-            lblSupportingDocuments.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular);
+            lblSupportingDocuments.Font = new Font("Arial Rounded MT Bold", 12F);
             lblSupportingDocuments.Location = new Point(516, 626);
             lblSupportingDocuments.Name = "lblSupportingDocuments";
-            lblSupportingDocuments.Size = new Size(259, 21);
+            lblSupportingDocuments.Size = new Size(269, 20);
             lblSupportingDocuments.TabIndex = 16;
             lblSupportingDocuments.Text = "Supporting Documents (Optional)";
             // 
@@ -353,10 +353,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // lblRemarks
             // 
             lblRemarks.BackColor = Color.Transparent;
-            lblRemarks.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular);
+            lblRemarks.Font = new Font("Arial Rounded MT Bold", 12F);
             lblRemarks.Location = new Point(34, 626);
             lblRemarks.Name = "lblRemarks";
-            lblRemarks.Size = new Size(230, 21);
+            lblRemarks.Size = new Size(241, 20);
             lblRemarks.TabIndex = 18;
             lblRemarks.Text = "Additional Remarks (Optional)";
             // 
@@ -699,7 +699,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             pnlHeader.PerformLayout();
             pnlContent.ResumeLayout(false);
             pnlContent.PerformLayout();
-            ResumeLayout(true);
+            ResumeLayout(false);
         }
     }
 }
