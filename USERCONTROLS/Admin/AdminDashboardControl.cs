@@ -14,13 +14,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         public AdminDashboardControl()
         {
             InitializeComponent();
+            ConfigureLayout();
             ShowDashboardContent();
-        }
-
-        protected override void OnLoad(EventArgs e)
-        {
-            base.OnLoad(e);
-            pnlSidebar.Height = 761;
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
@@ -95,6 +90,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
         private void guna2HtmlLabel2_Click(object sender, EventArgs e)
         {
+        }
+        private void ConfigureLayout()
+        {
+            ResponsiveLayout.ConfigureSidebar(pnlSidebar, guna2HtmlLabel2, 410);
         }
     }
 }

@@ -22,6 +22,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
         public CertificateOfGoodMoralCharacterControl()
         {
             InitializeComponent();
+            ConfigureLayout();
         }
         public CertificateOfGoodMoralCharacterControl(int residentID) : this()
         {
@@ -501,6 +502,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                     mainForm.ShowResidentDashboardContent(new ResidentCertificateControl(residentID.ToString()));
                 }
             }
+        }
+        private void ConfigureLayout()
+        {
+            ResponsiveLayout.ConfigureCertificate(this, pnlHeader, lblTitle, lblRequiredInstruction, pnlContent, 677);
         }
     }
 }

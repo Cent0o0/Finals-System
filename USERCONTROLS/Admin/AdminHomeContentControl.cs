@@ -16,6 +16,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         public AdminHomeContentControl()
         {
             InitializeComponent();
+            ConfigureLayout();
             dgvRecentActivities.CellFormatting += GridActionColors.FormatViewButton;
             dgvRecentActivities.CellFormatting += dgvRecentActivities_CellFormatting;
             dgvRecentActivities.EditingControlShowing += dgvRecentActivities_EditingControlShowing;
@@ -986,6 +987,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     throw new InvalidDataException("Unable to update request tracking.");
                 }
             }
+        }
+        private void ConfigureLayout()
+        {
+            Panel content = ResponsiveLayout.ScrollContent(this, 810, 577);
+            ResponsiveLayout.AddCardRow(content, guna2CustomGradientPanel1, pnlTotalRequests, pnlPending, pnlApproved);
+            ResponsiveLayout.AddCardRow(content, guna2CustomGradientPanel2, guna2CustomGradientPanel3, guna2CustomGradientPanel4, pnlOverdue);
         }
     }
 }

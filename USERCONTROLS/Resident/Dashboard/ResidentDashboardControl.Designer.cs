@@ -338,7 +338,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // pnlDashboardContent
             // 
-            pnlDashboardContent.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pnlDashboardContent.Dock = DockStyle.Fill;
             pnlDashboardContent.CustomizableEdges = customizableEdges17;
             pnlDashboardContent.Location = new Point(250, 0);
             pnlDashboardContent.Name = "pnlDashboardContent";
@@ -348,10 +348,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // ResidentDashboardControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(pnlSidebar);
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             Controls.Add(pnlDashboardContent);
+            Controls.Add(pnlSidebar);
             Name = "ResidentDashboardControl";
             Size = new Size(1250, 761);
             pnlSidebar.ResumeLayout(false);

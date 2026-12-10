@@ -23,6 +23,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ResidentComplaintControl()
         {
             InitializeComponent();
+            ConfigureLayout();
 
             dtpIncidentDate.MaxDate = DateTime.Today;
             dtpIncidentDate.Value = DateTime.Today;
@@ -590,6 +591,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dtpIncidentDate.MaxDate = DateTime.Today;
             dtpIncidentDate.Value = DateTime.Today;
             dtpIncidentTime.Value = DateTime.Now;
+        }
+        private void ConfigureLayout()
+        {
+            ResponsiveLayout.ScrollContent(pnlContent, 815, 654);
         }
     }
 }

@@ -17,6 +17,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ResidentDashboardControl()
         {
             InitializeComponent();
+            ConfigureLayout();
         }
 
         public ResidentDashboardControl(string residentID, string fullName, string email) : this()
@@ -113,6 +114,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         {
             TrackRequestControl trackRequestControl = new TrackRequestControl(residentID);
             ShowTrackRequestControl(trackRequestControl);
+        }
+        private void ConfigureLayout()
+        {
+            ResponsiveLayout.ConfigureSidebar(pnlSidebar, guna2HtmlLabel2, 580);
         }
     }
 }

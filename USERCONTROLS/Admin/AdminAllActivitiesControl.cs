@@ -15,6 +15,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         public AdminAllActivitiesControl()
         {
             InitializeComponent();
+            ConfigureLayout();
             dgvAllActivities.CellFormatting += GridActionColors.FormatViewButton;
 
             dgvAllActivities.AutoGenerateColumns = false;
@@ -271,6 +272,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             {
                 dashboard.ShowDashboardContent();
             }
+        }
+        private void ConfigureLayout()
+        {
+            Panel content = ResponsiveLayout.ScrollContent(this, 745, 410);
+            ResponsiveLayout.AddActivityFilters(content, btnAll, btnCertificate, btnEquipment, btnComplaint, btnShowArchived);
+            ResponsiveLayout.CenterEmptyState(dgvAllActivities, lblNoActivitiesFound);
         }
     }
 }

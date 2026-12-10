@@ -21,6 +21,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
         public CertificateForBusinessControl()
         {
             InitializeComponent();
+            ConfigureLayout();
         }
 
         public CertificateForBusinessControl(int residentID) : this()
@@ -623,6 +624,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
         private void btnBrowseDocuments_Click(object sender, EventArgs e)
         {
             CertificateDocumentStorage.SelectDocuments(this, selectedFiles, lstSupportingDocuments);
+        }
+        private void ConfigureLayout()
+        {
+            ResponsiveLayout.ConfigureCertificate(this, pnlHeader, lblTitle, lblRequiredInstruction, pnlContent, 687, btnRemoveDocument);
         }
     }
 }

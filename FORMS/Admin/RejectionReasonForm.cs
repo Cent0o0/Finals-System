@@ -3,7 +3,7 @@ using System.Windows.Forms;
 
 namespace Barangay_E_Service_System.FORMS.Admin
 {
-    public partial class RejectionReasonForm : Form
+    public partial class RejectionReasonForm : ResponsiveDialog
     {
         internal const int MaxReasonLength = 500;
 
@@ -14,6 +14,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
         public RejectionReasonForm()
         {
             InitializeComponent();
+            ConfigureLayout();
 
             txtRejectionReason.TextChanged += txtRejectionReason_TextChanged;
             btnConfirmReject.Click += btnConfirmReject_Click;
@@ -67,6 +68,10 @@ namespace Barangay_E_Service_System.FORMS.Admin
             Reason = reason;
             DialogResult = DialogResult.OK;
             Close();
+        }
+        private void ConfigureLayout()
+        {
+            ConfigureDialog(465, 280);
         }
     }
 }

@@ -13,6 +13,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
         public CertificateOfIndigencyControl()
         {
             InitializeComponent();
+            ConfigureLayout();
         }
 
         public CertificateOfIndigencyControl(int residentID) : this()
@@ -474,6 +475,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 MessageBox.Show("Could not submit request. Please try again.");
             }
         }
+        private void ConfigureLayout()
+        {
+            ResponsiveLayout.ConfigureCertificate(this, pnlHeader, lblTitle, lblRequiredInstruction, pnlContent, 677);
+        }
     }
 }
-

@@ -29,6 +29,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ResidentEditProfileControl(string residentID, ResidentDashboardControl dashboardControl)
         {
             InitializeComponent();
+            ConfigureLayout();
             picProfile.SizeMode = PictureBoxSizeMode.Zoom;
             dtpDateOfBirth.MaxDate = DateTime.Today;
             this.residentID = residentID;
@@ -491,6 +492,14 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             picProfile.Image = null;
             selectedProfilePicture = null;
             profilePictureChanged = true;
+        }
+        private void ConfigureLayout()
+        {
+            btnCancel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnSaveChanges.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            int designWidth = pnlContent.Width;
+            Panel content = ResponsiveLayout.ScrollContent(pnlContent, 815, 591);
+            ResponsiveLayout.ResizeFields(content, designWidth, fixedLeft: designWidth / 4);
         }
     }
 }

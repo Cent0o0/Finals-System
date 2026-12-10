@@ -16,6 +16,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ResidentHomeContentControl()
         {
             InitializeComponent();
+            ConfigureLayout();
             dgvRecentRequests.CellFormatting += GridActionColors.FormatViewButton;
 
             dgvRecentRequests.DataBindingComplete += dgvRecentRequests_DataBindingComplete;
@@ -652,6 +653,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     }
                 }));
             }
+        }
+        private void ConfigureLayout()
+        {
+            Panel content = ResponsiveLayout.ScrollContent(this, 715, 475);
+            ResponsiveLayout.AddCardRow(content, pnlTotalRequests, pnlApproved, pnlPending, pnlCompleted);
         }
     }
 }

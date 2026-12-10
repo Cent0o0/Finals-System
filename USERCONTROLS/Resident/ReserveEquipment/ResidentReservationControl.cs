@@ -20,6 +20,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ResidentReservationControl()
         {
             InitializeComponent();
+            ConfigureLayout();
         }
         public ResidentReservationControl(string residentID, string referenceID) : this(residentID)
         {
@@ -912,6 +913,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             txtRemarks.Clear();
 
             LoadEquipment();
+        }
+        private void ConfigureLayout()
+        {
+            int designWidth = pnlForm.Width;
+            Panel content = ResponsiveLayout.ScrollContent(pnlForm, 760, 1003);
+            ResponsiveLayout.ResizeFields(content, designWidth);
         }
     }
 }

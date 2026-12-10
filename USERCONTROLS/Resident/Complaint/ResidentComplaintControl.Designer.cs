@@ -481,8 +481,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // ResidentComplaintControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             Controls.Add(pnlContent);
             Controls.Add(pnlWelcome);
             Margin = new Padding(3, 4, 3, 4);

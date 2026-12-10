@@ -11,6 +11,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         public ResidentManagementControl()
         {
             InitializeComponent();
+            ConfigureLayout();
             dgvResidents.CellFormatting += GridActionColors.FormatViewButton;
             LoadResidents();
         }
@@ -107,6 +108,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             {
                 dashboard.ShowDashboardContent();
             }
+        }
+        private void ConfigureLayout()
+        {
+            ResponsiveLayout.ScrollContent(this, 615, 415);
+            ResponsiveLayout.CenterEmptyState(dgvResidents, lblNoResults);
         }
     }
 }

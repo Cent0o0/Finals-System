@@ -279,8 +279,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // ResidentLoginControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             Controls.Add(guna2CustomGradientPanel2);
             Name = "ResidentLoginControl";
             Size = new Size(1250, 671);

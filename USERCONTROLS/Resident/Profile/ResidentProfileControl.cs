@@ -16,6 +16,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ResidentProfileControl(string residentID, ResidentDashboardControl dashboardControl)
         {
             InitializeComponent();
+            ConfigureLayout();
             picProfile.SizeMode = PictureBoxSizeMode.Zoom;
             this.residentID = residentID;
             this.dashboardControl = dashboardControl;
@@ -112,6 +113,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void ResidentProfileControl_Load(object sender, EventArgs e)
         {
+        }
+        private void ConfigureLayout()
+        {
+            int designWidth = Width;
+            Panel content = ResponsiveLayout.ScrollContent(this, 815, 680);
+            ResponsiveLayout.ResizeFields(content, designWidth, fixedLeft: designWidth / 4);
         }
     }
 }

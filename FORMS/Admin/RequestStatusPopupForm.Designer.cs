@@ -74,7 +74,6 @@ namespace Barangay_E_Service_System.FORMS
             lblMessage.Location = new Point(20, 0);
             lblMessage.Margin = new Padding(0);
             lblMessage.MaximumSize = new Size(372, 0);
-            lblMessage.MinimumSize = new Size(372, 96);
             lblMessage.Name = "lblMessage";
             lblMessage.Size = new Size(372, 96);
             lblMessage.TabIndex = 0;
@@ -134,7 +133,7 @@ namespace Barangay_E_Service_System.FORMS
             Controls.Add(lblStatus);
             Controls.Add(btnAcknowledge);
             Font = new Font("Arial", 10F);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
+            FormBorderStyle = FormBorderStyle.Sizable;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "RequestStatusPopupForm";

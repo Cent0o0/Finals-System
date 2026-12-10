@@ -457,8 +457,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // ResidentCertificateControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             Controls.Add(pnlFirstTimeJobSeeker);
             Controls.Add(pnlBusinessCertificate);
             Controls.Add(pnlGoodMoral);

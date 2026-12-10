@@ -62,7 +62,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             // pnlWelcome
             // 
-            pnlWelcome.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlWelcome.Dock = DockStyle.Top;
             pnlWelcome.BackColor = Color.FromArgb(234, 245, 245);
             pnlWelcome.Controls.Add(btnBackToDashboard);
             pnlWelcome.Controls.Add(lblWelcome);
@@ -184,7 +184,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvResidents.MultiSelect = false;
             dgvResidents.BackgroundColor = Color.Gainsboro;
             dgvResidents.AllowUserToOrderColumns = false;
-            dgvResidents.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvResidents.Name = "dgvResidents";
             dgvResidents.ReadOnly = true;
             dgvResidents.RowHeadersVisible = false;
@@ -198,6 +197,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvResidents.ThemeStyle.HeaderStyle.BackColor = Color.FromArgb(18, 52, 86);
             dgvResidents.ThemeStyle.HeaderStyle.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dgvResidents.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvResidents.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvResidents.ThemeStyle.HeaderStyle.Height = 44;
             dgvResidents.ThemeStyle.ReadOnly = true;
             dgvResidents.ThemeStyle.RowsStyle.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -324,8 +324,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             // ResidentManagementControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             Controls.Add(lblNoResults);
             Controls.Add(dgvResidents);
             Controls.Add(btnRefresh);

@@ -149,8 +149,8 @@ namespace Barangay_E_Service_System.FORMS.Admin
             // 
             // AddEquipmentForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.White;
             CancelButton = btnCancel;
             ClientSize = new Size(464, 341);
@@ -161,7 +161,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             Controls.Add(btnCancel);
             Controls.Add(btnSave);
             Controls.Add(pnlHeader);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
+            FormBorderStyle = FormBorderStyle.Sizable;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "AddEquipmentForm";

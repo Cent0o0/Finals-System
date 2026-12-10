@@ -95,7 +95,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             BackColor = Color.White;
             CancelButton = btnClose;
             Font = new Font("Arial Rounded MT Bold", 9.75F);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
+            FormBorderStyle = FormBorderStyle.Sizable;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "ViewSupportingDocumentsForm";

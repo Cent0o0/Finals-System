@@ -17,6 +17,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
         public CertificateOfResidencyControl()
         {
             InitializeComponent();
+            ConfigureLayout();
         }
         public CertificateOfResidencyControl(int residentID, string referenceID) : this(residentID)
         {
@@ -468,6 +469,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 lblOtherPurpose.Visible = false;
                 txtOtherPurpose.Clear();
             }
+        }
+        private void ConfigureLayout()
+        {
+            ResponsiveLayout.ConfigureCertificate(this, pnlHeader, lblTitle, lblRequiredInstruction, pnlContent, 677);
         }
     }
 }

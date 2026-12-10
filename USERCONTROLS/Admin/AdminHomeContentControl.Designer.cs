@@ -103,7 +103,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvRecentActivities.AllowUserToResizeRows = false;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(240, 245, 250);
             dgvRecentActivities.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dgvRecentActivities.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            dgvRecentActivities.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvRecentActivities.BackgroundColor = Color.Gainsboro;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(18, 52, 86);
@@ -130,7 +130,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvRecentActivities.Margin = new Padding(3, 4, 3, 4);
             dgvRecentActivities.MultiSelect = false;
             dgvRecentActivities.AllowUserToOrderColumns = false;
-            dgvRecentActivities.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvRecentActivities.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
             dgvRecentActivities.Name = "dgvRecentActivities";
             dgvRecentActivities.RowHeadersVisible = false;
@@ -145,6 +144,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvRecentActivities.ThemeStyle.HeaderStyle.BackColor = Color.FromArgb(18, 52, 86);
             dgvRecentActivities.ThemeStyle.HeaderStyle.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dgvRecentActivities.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvRecentActivities.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvRecentActivities.ThemeStyle.HeaderStyle.Height = 35;
             dgvRecentActivities.ThemeStyle.RowsStyle.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dgvRecentActivities.ThemeStyle.RowsStyle.ForeColor = Color.FromArgb(51, 65, 85);
@@ -366,8 +366,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             // pnlWelcome
             // 
-            pnlWelcome.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlWelcome.AutoScroll = true;
+            pnlWelcome.Dock = DockStyle.Top;
             pnlWelcome.AutoScrollMinSize = new Size(0, 900);
             pnlWelcome.BackColor = Color.FromArgb(234, 245, 245);
             pnlWelcome.Controls.Add(lblWelcome);
@@ -658,8 +657,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             //
             // AdminHomeContentControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             Controls.Add(guna2HtmlLabel10);
             Controls.Add(lblServiceOverview);
             Controls.Add(guna2CustomGradientPanel1);
@@ -671,8 +670,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             Controls.Add(guna2CustomGradientPanel4);
             Controls.Add(pnlOverdue);
             Controls.Add(guna2HtmlLabel3);
-            Controls.Add(pnlWelcome);
             Controls.Add(dgvRecentActivities);
+            Controls.Add(pnlWelcome);
             Margin = new Padding(3, 4, 3, 4);
             Name = "AdminHomeContentControl";
             Size = new Size(1000, 761);

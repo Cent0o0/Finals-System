@@ -13,6 +13,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
         public TrackRequestControl()
         {
             InitializeComponent();
+            ConfigureLayout();
             dgvTrackRequests.CellFormatting += GridActionColors.FormatViewButton;
 
             dgvTrackRequests.AutoGenerateColumns = false;
@@ -230,6 +231,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.TrackReq
             {
                 MessageBox.Show("Unable to view request. Please try again.");
             }
+        }
+        private void ConfigureLayout()
+        {
+            ResponsiveLayout.ScrollContent(this, 605, 395);
+            ResponsiveLayout.CenterEmptyState(dgvTrackRequests, lblNoResults);
         }
     }
 }

@@ -7,11 +7,12 @@ using System.Windows.Forms;
 
 namespace Barangay_E_Service_System.FORMS
 {
-    public partial class RequestStatusPopupForm : Form
+    public partial class RequestStatusPopupForm : ResponsiveDialog
     {
         public RequestStatusPopupForm()
         {
             InitializeComponent();
+            ConfigureLayout();
         }
 
         public RequestStatusPopupForm(
@@ -119,6 +120,22 @@ namespace Barangay_E_Service_System.FORMS
             }
 
             base.OnFormClosed(e);
+        }
+        private void ConfigureLayout()
+        {
+            ConfigureDialog(425, 330);
+            pnlMessage.Anchor |= AnchorStyles.Bottom;
+            lblReferenceID.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            lblStatus.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            void WrapMessage()
+            {
+                int width = Math.Max(1, pnlMessage.Width - 2 * lblMessage.Left
+                    - SystemInformation.GetVerticalScrollBarWidthForDpi(DeviceDpi));
+                lblMessage.MinimumSize = new Size(width, 0);
+                lblMessage.MaximumSize = new Size(width, 0);
+            }
+            pnlMessage.ClientSizeChanged += (_, _) => WrapMessage();
+            WrapMessage();
         }
     }
 }

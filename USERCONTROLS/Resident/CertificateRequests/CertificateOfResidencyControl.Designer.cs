@@ -404,8 +404,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // 
             // CertificateOfResidencyControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             pnlContent.AutoScroll = true;
             pnlContent.AutoScrollMargin = new Size(0, 28);
             pnlContent.Dock = DockStyle.Fill;

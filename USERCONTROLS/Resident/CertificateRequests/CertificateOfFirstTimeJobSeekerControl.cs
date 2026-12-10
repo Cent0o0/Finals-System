@@ -23,6 +23,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
         public CertificateOfFirstTimeJobSeekerControl()
         {
             InitializeComponent();
+            ConfigureLayout();
         }
 
         public CertificateOfFirstTimeJobSeekerControl(int residentID) : this()
@@ -679,6 +680,15 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             }
 
             txtLengthOfResidency.Text = years + " year(s), " + months + " month(s)";
+        }
+        private void ConfigureLayout()
+        {
+            ResponsiveLayout.ConfigureCertificate(this, pnlHeader, lblTitle, lblRequiredInstruction, pnlContent, 930);
+        }
+
+        private void lblAddress_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

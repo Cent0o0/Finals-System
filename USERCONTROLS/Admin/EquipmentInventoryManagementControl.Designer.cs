@@ -142,7 +142,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvEquipment.BackgroundColor = Color.Gainsboro;
             dgvEquipment.AllowUserToOrderColumns = false;
             dgvEquipment.AllowUserToResizeColumns = false;
-            dgvEquipment.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvEquipment.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
             dgvEquipment.Name = "dgvEquipment";
             dgvEquipment.ReadOnly = true;
@@ -156,6 +155,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             dgvEquipment.ThemeStyle.HeaderStyle.BackColor = Color.FromArgb(18, 52, 86);
             dgvEquipment.ThemeStyle.HeaderStyle.Font = new Font("Arial Rounded MT Bold", 9F, FontStyle.Regular);
             dgvEquipment.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvEquipment.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvEquipment.ThemeStyle.HeaderStyle.Height = 42;
             dgvEquipment.ThemeStyle.ReadOnly = true;
             dgvEquipment.ThemeStyle.RowsStyle.Font = new Font("Arial Rounded MT Bold", 9F);
@@ -252,8 +252,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             // 
             // EquipmentInventoryManagementControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.FromArgb(246, 248, 250);
             Controls.Add(txtSearch);
             Controls.Add(btnAddEquipment);

@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace Barangay_E_Service_System.FORMS.Admin
 {
-    public partial class EquipmentReturnForm : Form
+    public partial class EquipmentReturnForm : ResponsiveDialog
     {
         internal const int MaxRemarksLength = 500;
 
@@ -13,6 +13,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
         public EquipmentReturnForm()
         {
             InitializeComponent();
+            ConfigureLayout();
         }
 
         internal EquipmentReturnForm(string referenceID, DataTable borrowedItems) : this()
@@ -104,6 +105,10 @@ namespace Barangay_E_Service_System.FORMS.Admin
             btnConfirm.Enabled = false;
             DialogResult = DialogResult.OK;
             Close();
+        }
+        private void ConfigureLayout()
+        {
+            ConfigureDialog(610, 370);
         }
     }
 }

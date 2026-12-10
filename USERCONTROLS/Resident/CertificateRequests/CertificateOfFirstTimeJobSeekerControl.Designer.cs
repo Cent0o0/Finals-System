@@ -243,9 +243,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             lblAddress.BackColor = Color.Transparent;
             lblAddress.Location = new Point(34, 196);
             lblAddress.Name = "lblAddress";
-            lblAddress.Size = new Size(56, 17);
+            lblAddress.Size = new Size(45, 17);
             lblAddress.TabIndex = 4;
             lblAddress.Text = "Address";
+            lblAddress.Click += lblAddress_Click;
             // 
             // lblContactNumber
             // 
@@ -689,8 +690,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
             // 
             // CertificateOfFirstTimeJobSeekerControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             Controls.Add(pnlContent);
             Controls.Add(pnlHeader);
             Name = "CertificateOfFirstTimeJobSeekerControl";

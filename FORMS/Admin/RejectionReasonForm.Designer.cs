@@ -58,7 +58,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             lblInstructions.Text = "Provide a reason for rejecting this request.";
 
             txtRejectionReason.AccessibleName = "Rejection reason";
-            txtRejectionReason.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtRejectionReason.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             txtRejectionReason.BorderColor = Color.FromArgb(148, 163, 184);
             txtRejectionReason.BorderRadius = 5;
             txtRejectionReason.DefaultText = "";
@@ -73,7 +73,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             txtRejectionReason.Size = new Size(448, 99);
             txtRejectionReason.TabIndex = 0;
 
-            lblCharacterCount.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblCharacterCount.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             lblCharacterCount.ForeColor = Color.FromArgb(71, 85, 105);
             lblCharacterCount.Location = new Point(28, 147);
             lblCharacterCount.Name = "lblCharacterCount";
@@ -123,7 +123,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             BackColor = Color.White;
             CancelButton = btnCancel;
             Font = new Font("Arial Rounded MT Bold", 9.75F);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
+            FormBorderStyle = FormBorderStyle.Sizable;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "RejectionReasonForm";

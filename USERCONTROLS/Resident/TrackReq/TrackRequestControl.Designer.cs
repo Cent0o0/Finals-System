@@ -147,7 +147,6 @@
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvTrackRequests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvTrackRequests.ColumnHeadersHeight = 35;
-            dgvTrackRequests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvTrackRequests.Columns.AddRange(new DataGridViewColumn[] { ReferenceID, colRequestType, colDateRequested, colStatus, colCancellationReason, btnView });
             dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = Color.White;
@@ -164,6 +163,7 @@
             dgvTrackRequests.BackgroundColor = Color.Gainsboro;
             dgvTrackRequests.AllowUserToOrderColumns = false;
             dgvTrackRequests.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvTrackRequests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvTrackRequests.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
             dgvTrackRequests.Name = "dgvTrackRequests";
             dgvTrackRequests.ReadOnly = true;
@@ -261,8 +261,8 @@
             // 
             // TrackRequestControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             Controls.Add(lblNoResults);
             Controls.Add(txtSearchRequest);
             Controls.Add(pnlHeader);

@@ -12,6 +12,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         public EquipmentInventoryManagementControl()
         {
             InitializeComponent();
+            ConfigureLayout();
             LoadEquipment();
         }
         private void LoadEquipment()
@@ -52,7 +53,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         {
             using (AddEquipmentForm form = new AddEquipmentForm())
             {
-                if (form.ShowDialog() == DialogResult.OK)
+                if (form.ShowDialog(this) == DialogResult.OK)
                 {
                     LoadEquipment();
                 }
@@ -95,7 +96,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 using (AddEquipmentForm form = new AddEquipmentForm(equipmentID))
                 {
-                    if (form.ShowDialog() == DialogResult.OK)
+                    if (form.ShowDialog(this) == DialogResult.OK)
                     {
                         LoadEquipment();
                     }
@@ -182,6 +183,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             {
                 dashboard.ShowDashboardContent();
             }
+        }
+        private void ConfigureLayout()
+        {
+            ResponsiveLayout.ScrollContent(this, 605, 400);
         }
     }
 }

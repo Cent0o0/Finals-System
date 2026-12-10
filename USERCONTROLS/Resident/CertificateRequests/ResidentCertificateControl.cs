@@ -10,6 +10,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ResidentCertificateControl(string resident)
         {
             InitializeComponent();
+            ConfigureLayout();
             this.residentID = resident;
         }
 
@@ -125,6 +126,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void pnlFirstTimeJobSeeker_Paint(object sender, PaintEventArgs e)
         {
+        }
+        private void ConfigureLayout()
+        {
+            ResponsiveLayout.AddCardGallery(this, pnlWelcome, pnlBarangayClearance, pnlResidency,
+                pnlIndigency, pnlGoodMoral, pnlBusinessCertificate, pnlFirstTimeJobSeeker);
         }
     }
 }

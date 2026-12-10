@@ -5,7 +5,7 @@ using System.Windows.Forms;
 
 namespace Barangay_E_Service_System.FORMS.Admin
 {
-    public partial class AdminResidentDetailsForm : Form
+    public partial class AdminResidentDetailsForm : ResponsiveDialog
     {
         private int residentID;
         private bool isActive;
@@ -13,6 +13,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
         public AdminResidentDetailsForm()
         {
             InitializeComponent();
+            ConfigureLayout();
 
             btnToggleAccount.Click += btnToggleAccount_Click;
         }
@@ -265,6 +266,10 @@ namespace Barangay_E_Service_System.FORMS.Admin
             }
 
             LoadResidentDetails();
+        }
+        private void ConfigureLayout()
+        {
+            ConfigureDialog(620, 335);
         }
     }
 }

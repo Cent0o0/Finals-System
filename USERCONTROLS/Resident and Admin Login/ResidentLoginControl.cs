@@ -11,6 +11,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ResidentLoginControl()
         {
             InitializeComponent();
+            ConfigureLayout();
             txtPassword.PasswordChar = '●';
         }
 
@@ -161,6 +162,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void txtEmail_TextChanged(object sender, EventArgs e)
         {
+        }
+        private void ConfigureLayout()
+        {
+            ResponsiveLayout.CenterCard(this, guna2CustomGradientPanel2, new Size(550, 600));
         }
     }
 }

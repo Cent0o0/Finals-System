@@ -66,6 +66,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             nudQuantity.TabIndex = 0;
             nudQuantity.Value = 1;
 
+            btnCancel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             btnCancel.BorderColor = Color.FromArgb(18, 52, 86);
             btnCancel.BorderRadius = 5;
             btnCancel.BorderThickness = 1;
@@ -78,6 +79,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             btnCancel.TabIndex = 1;
             btnCancel.Text = "Cancel";
 
+            btnRepair.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnRepair.BorderRadius = 5;
             btnRepair.FillColor = Color.FromArgb(18, 52, 86);
             btnRepair.Font = new Font("Arial Rounded MT Bold", 9.75F);
@@ -88,6 +90,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             btnRepair.Text = "Mark Repaired";
             btnRepair.Click += btnRepair_Click;
 
+            btnRemove.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnRemove.BorderRadius = 5;
             btnRemove.FillColor = Color.FromArgb(198, 40, 40);
             btnRemove.Font = new Font("Arial Rounded MT Bold", 9.75F);
@@ -104,7 +107,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             CancelButton = btnCancel;
             ClientSize = new Size(533, 308);
             Font = new Font("Arial Rounded MT Bold", 9.75F);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
+            FormBorderStyle = FormBorderStyle.Sizable;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "ManageDamagedEquipmentForm";

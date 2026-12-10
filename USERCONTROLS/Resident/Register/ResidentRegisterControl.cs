@@ -12,6 +12,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ResidentRegisterControl()
         {
             InitializeComponent();
+            ConfigureLayout();
 
             dtpDateOfBirth.Value = DateTime.Today;
             dtpDateOfBirth.MaxDate = DateTime.Today;
@@ -291,6 +292,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             {
                 txtConfirmPassword.PasswordChar = '●';
             }
+        }
+        private void ConfigureLayout()
+        {
+            ResponsiveLayout.CenterCard(this, guna2CustomGradientPanel1, new Size(700, 700));
         }
     }
 }

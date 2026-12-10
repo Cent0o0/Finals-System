@@ -13,6 +13,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ChangePasswordControl(string residentID)
         {
             InitializeComponent();
+            ConfigureLayout();
             this.residentID = residentID;
         }
         private void btnSavePassword_Click(object sender, EventArgs e)
@@ -117,6 +118,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             {
                 txtConfirmPassword.PasswordChar = '●';
             }
+        }
+        private void ConfigureLayout()
+        {
+            ResponsiveLayout.CenterCard(this, pnlCard, new Size(550, 650));
         }
     }
 }

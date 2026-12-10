@@ -21,6 +21,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ForgotPasswordControl()
         {
             InitializeComponent();
+            ConfigureLayout();
         }
 
         private void btnBackToLogin_Click(object sender, EventArgs e)
@@ -253,6 +254,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     "Invalid OTP. Remaining attempts: " +
                     (5 - attempts));
             }
+        }
+        private void ConfigureLayout()
+        {
+            ResponsiveLayout.CenterCard(this, pnlCard, new Size(550, 600));
         }
     }
 }

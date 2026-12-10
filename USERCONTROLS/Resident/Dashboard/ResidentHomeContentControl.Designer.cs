@@ -94,7 +94,6 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvRecentRequests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvRecentRequests.ColumnHeadersHeight = 35;
-            dgvRecentRequests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvRecentRequests.Columns.AddRange(new DataGridViewColumn[] { ReferenceID, colRequestType, colDateRequested, colStatus, btnEdit, btnCancel, btnView });
             dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = Color.White;
@@ -106,11 +105,13 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
             dgvRecentRequests.DefaultCellStyle = dataGridViewCellStyle4;
             dgvRecentRequests.GridColor = Color.FromArgb(223, 231, 239);
+            dgvRecentRequests.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvRecentRequests.Location = new Point(25, 287);
             dgvRecentRequests.Margin = new Padding(3, 4, 3, 4);
             dgvRecentRequests.MultiSelect = false;
             dgvRecentRequests.AllowUserToOrderColumns = false;
             dgvRecentRequests.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvRecentRequests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvRecentRequests.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
             dgvRecentRequests.Name = "dgvRecentRequests";
             dgvRecentRequests.ReadOnly = true;
@@ -324,7 +325,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // pnlWelcome
             // 
-            pnlWelcome.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlWelcome.Dock = DockStyle.Top;
             pnlWelcome.BackColor = Color.FromArgb(234, 245, 245);
             pnlWelcome.Controls.Add(lblWelcome);
             pnlWelcome.Location = new Point(0, 0);
@@ -435,8 +436,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // ResidentHomeContentControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             Controls.Add(dgvRecentRequests);
             Controls.Add(lblRecentRequests);
             Controls.Add(pnlPending);

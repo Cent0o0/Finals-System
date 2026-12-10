@@ -6,7 +6,7 @@ using Microsoft.Data.SqlClient;
 
 namespace Barangay_E_Service_System.FORMS.Admin
 {
-    public partial class AddEquipmentForm : Form
+    public partial class AddEquipmentForm : ResponsiveDialog
     {
         private int equipmentID = 0;
         private int originalTotalQuantity;
@@ -14,6 +14,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
         public AddEquipmentForm()
         {
             InitializeComponent();
+            ConfigureLayout();
         }
 
         public AddEquipmentForm(int equipmentID) : this()
@@ -261,6 +262,10 @@ namespace Barangay_E_Service_System.FORMS.Admin
             {
                 MessageBox.Show("Unable to add equipment. Please try again.");
             }
+        }
+        private void ConfigureLayout()
+        {
+            ConfigureDialog(430, 330);
         }
     }
 }

@@ -457,6 +457,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             dgvEquipment.ThemeStyle.HeaderStyle.BackColor = Color.FromArgb(18, 52, 86);
             dgvEquipment.ThemeStyle.HeaderStyle.Font = new Font("Arial Rounded MT Bold", 12F);
             dgvEquipment.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvEquipment.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvEquipment.ThemeStyle.HeaderStyle.Height = 34;
             dgvEquipment.ThemeStyle.RowsStyle.Font = new Font("Arial Rounded MT Bold", 10F);
             dgvEquipment.ThemeStyle.RowsStyle.ForeColor = Color.FromArgb(18, 52, 86);
@@ -640,8 +641,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             // ResidentReservationControl
             // 
-            AutoScaleDimensions = new SizeF(8F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.White;
             Controls.Add(pnlForm);
             Controls.Add(pnlWelcome);

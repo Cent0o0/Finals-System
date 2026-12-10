@@ -12,7 +12,21 @@ namespace Barangay_E_Service_System //TEST GITHUB //test2
         public MainForm()
         {
             InitializeComponent();
+            UpdateMinimumSize();
             ShowResidentLoginControl();
+        }
+
+        protected override void OnDpiChanged(DpiChangedEventArgs e)
+        {
+            base.OnDpiChanged(e);
+            UpdateMinimumSize();
+        }
+
+        private void UpdateMinimumSize()
+        {
+            Rectangle workArea = Screen.FromControl(this).WorkingArea;
+            MinimumSize = new Size(Math.Min(LogicalToDeviceUnits(740), workArea.Width),
+                Math.Min(LogicalToDeviceUnits(460), workArea.Height));
         }
         public void ShowResidentLogin()
         {
@@ -47,6 +61,7 @@ namespace Barangay_E_Service_System //TEST GITHUB //test2
 
             residentDashboard.Dock = DockStyle.Fill;
             pnlContent.Controls.Add(residentDashboard);
+            WindowState = FormWindowState.Maximized;
         }
         public void ShowResidentRegisterControl()
         {
@@ -111,6 +126,7 @@ namespace Barangay_E_Service_System //TEST GITHUB //test2
             adminDashboard.Dock = DockStyle.Fill;
 
             pnlContent.Controls.Add(adminDashboard);
+            WindowState = FormWindowState.Maximized;
         }
 
         private void pnlContent_Paint(object sender, PaintEventArgs e)

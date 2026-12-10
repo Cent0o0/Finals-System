@@ -11,13 +11,14 @@ using Guna.UI2.WinForms;
 
 namespace Barangay_E_Service_System.FORMS.Admin
 {
-    public partial class AdminRequestDetailsForm : Form
+    public partial class AdminRequestDetailsForm : ResponsiveDialog
     {
         private string referenceID;
 
         public AdminRequestDetailsForm()
         {
             InitializeComponent();
+            ConfigureLayout();
 
             txtRequestDetails.Visible = false;
 
@@ -808,7 +809,8 @@ namespace Barangay_E_Service_System.FORMS.Admin
                     preview.Document = document;
                     preview.WindowState = FormWindowState.Normal;
                     preview.StartPosition = FormStartPosition.CenterParent;
-                    preview.Size = new Size(900, 700);
+                    preview.Size = LogicalToDeviceUnits(new Size(900, 700));
+                    ResponsiveDialog.FitToOwner(preview, this);
                     preview.MaximizeBox = false;
                     preview.MinimizeBox = false;
 
@@ -1070,6 +1072,10 @@ namespace Barangay_E_Service_System.FORMS.Admin
 
                 e.HasMorePages = false;
             }
+        }
+        private void ConfigureLayout()
+        {
+            ConfigureDialog(816, 375);
         }
     }
 }

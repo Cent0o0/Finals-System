@@ -6,6 +6,7 @@
     <RootNamespace>Barangay_E_Service_System</RootNamespace>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>DpiUnaware</ApplicationHighDpiMode>
     <ApplicationDefaultFont>Arial Rounded MT Bold, 9.5pt</ApplicationDefaultFont>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>

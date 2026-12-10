@@ -814,7 +814,7 @@ namespace Barangay_E_Service_System.FORMS.Admin
             Controls.Add(pnlFooter);
             Controls.Add(pnlHeader);
             Font = new Font("Arial Rounded MT Bold", 9.75F);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
+            FormBorderStyle = FormBorderStyle.Sizable;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "AdminRequestDetailsForm";

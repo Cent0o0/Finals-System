@@ -1,18 +1,19 @@
 namespace Barangay_E_Service_System.FORMS.Resident
 {
-    public class RequestSubmissionSummaryForm : Form
+    public class RequestSubmissionSummaryForm : ResponsiveDialog
     {
         private RequestSubmissionSummaryForm(string title, string summary)
         {
             Color navy = Color.FromArgb(18, 52, 86);
             Text = title;
             StartPosition = FormStartPosition.CenterParent;
-            FormBorderStyle = FormBorderStyle.FixedDialog;
+            FormBorderStyle = FormBorderStyle.Sizable;
             MaximizeBox = false;
             MinimizeBox = false;
             ShowInTaskbar = false;
             Font = new Font("Segoe UI", 10F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(650, 515);
             BackColor = Color.White;
 
@@ -32,6 +33,7 @@ namespace Barangay_E_Service_System.FORMS.Resident
                 Text = summary,
                 Location = new Point(20, 86),
                 Size = new Size(610, 352),
+                Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
                 Multiline = true,
                 ReadOnly = true,
                 ScrollBars = ScrollBars.Vertical,
@@ -44,6 +46,7 @@ namespace Barangay_E_Service_System.FORMS.Resident
                 Text = "Go Back",
                 Location = new Point(306, 455),
                 Size = new Size(132, 38),
+                Anchor = AnchorStyles.Bottom | AnchorStyles.Right,
                 FlatStyle = FlatStyle.Flat,
                 BackColor = Color.White,
                 ForeColor = navy,
@@ -54,6 +57,7 @@ namespace Barangay_E_Service_System.FORMS.Resident
                 Text = "Confirm Submission",
                 Location = new Point(450, 455),
                 Size = new Size(180, 38),
+                Anchor = AnchorStyles.Bottom | AnchorStyles.Right,
                 FlatStyle = FlatStyle.Flat,
                 BackColor = navy,
                 ForeColor = Color.White,
@@ -61,6 +65,7 @@ namespace Barangay_E_Service_System.FORMS.Resident
             };
 
             Controls.AddRange(new Control[] { heading, summaryBox, goBack, confirm });
+            ConfigureDialog(450, 315);
             CancelButton = goBack;
             ActiveControl = goBack;
         }
