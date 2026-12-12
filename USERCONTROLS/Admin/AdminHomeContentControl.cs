@@ -28,6 +28,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
             dgvRecentActivities.CellValueChanged += dgvRecentActivities_CellValueChanged;
 
+            cboRecentStatus.SelectedIndex = 0;
+            cboRecentStatus.SelectedIndexChanged += cboRecentStatus_SelectedIndexChanged;
+
             this.Load += AdminHomeContentControl_Load;
         }
         private void AdminHomeContentControl_Load(object sender, EventArgs e)
@@ -35,6 +38,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             LoadRecentActivities();
             LoadDashboardStatistics();
         }
+        private void cboRecentStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LoadRecentActivities();
+        }
+
         private void LoadRecentActivities()
         {
             isLoadingActivities = true;
@@ -52,11 +60,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     FROM dbo.AllResidentRequests A
                     LEFT JOIN dbo.EquipmentReservations ER ON A.ReferenceID = ER.ReferenceID
                     WHERE A.IsArchived = 0
-                    AND A.Status IN ('Pending', 'Approved', 'Ready for Pickup', 'Borrowed', 'In Progress')
+                    AND (
+                        @StatusFilter IS NULL
+                        OR A.Status = @StatusFilter
+                        OR (@StatusFilter = 'Completed' AND A.Status IN ('Released', 'Returned', 'Resolved'))
+                        OR (@StatusFilter = 'On going' AND A.Status IN ('Approved', 'Ready for Pickup', 'Borrowed', 'In Progress'))
+                    )
                     ORDER BY A.DateSubmitted DESC";
 
                     using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
                     {
+                        adapter.SelectCommand.Parameters.Add("@StatusFilter", SqlDbType.NVarChar, 32).Value =
+                            cboRecentStatus.SelectedIndex <= 0 ? (object)DBNull.Value : cboRecentStatus.SelectedItem;
+
                         DataTable dt = new DataTable();
 
                         adapter.Fill(dt);
@@ -501,8 +517,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             {
                 MessageBox.Show("Unable to load dashboard statistics. Please try again.", "Admin Dashboard");
             }
-        }        
-        
+        }
+
         // UPDATE CERTIFICATE AND COMPLAINT STATUS
         private void UpdateRequestStatus(string referenceID, string currentStatus, string newStatus, string rejectionReason)
         {
@@ -559,7 +575,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                         }
                     }
 
-                    UpdateTrackingStatus( connection, transaction, referenceID,  currentStatus,  newStatus, rejectionReason);
+                    UpdateTrackingStatus(connection, transaction, referenceID, currentStatus, newStatus, rejectionReason);
                     transaction.Commit();
                 }
             }
@@ -723,7 +739,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                         }
                     }
 
-                    UpdateTrackingStatus( connection,  transaction,  referenceID, currentStatus, newStatus,  rejectionReason);
+                    UpdateTrackingStatus(connection, transaction, referenceID, currentStatus, newStatus, rejectionReason);
                     transaction.Commit();
                 }
             }
@@ -795,7 +811,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         }
 
         // CHECK EQUIPMENT AVAILABILITY
-        private void CheckEquipmentApproval( SqlConnection connection,SqlTransaction transaction,int reservationID,DateTime borrowingDate,DateTime returnDate)
+        private void CheckEquipmentApproval(SqlConnection connection, SqlTransaction transaction, int reservationID, DateTime borrowingDate, DateTime returnDate)
         {
             if (returnDate < borrowingDate)
             {
@@ -946,7 +962,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
         }
 
         // UPDATE REQUEST TRACKING
-        private void UpdateTrackingStatus( SqlConnection connection, SqlTransaction transaction,string referenceID, string currentStatus, string newStatus,string rejectionReason)
+        private void UpdateTrackingStatus(SqlConnection connection, SqlTransaction transaction, string referenceID, string currentStatus, string newStatus, string rejectionReason)
         {
             if ((newStatus == "Rejected" || newStatus == "Cancelled") &&
                 (string.IsNullOrWhiteSpace(rejectionReason) || rejectionReason.Length > RejectionReasonForm.MaxReasonLength))

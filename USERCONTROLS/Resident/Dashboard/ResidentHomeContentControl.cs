@@ -16,6 +16,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         public ResidentHomeContentControl()
         {
             InitializeComponent();
+            cboRecentStatus.SelectedIndex = 0;
             ConfigureLayout();
             dgvRecentRequests.CellFormatting += GridActionColors.FormatViewButton;
 
@@ -73,7 +74,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             }
             catch (Exception)
             {
-                MessageBox.Show("Could not load your dashboard requests. Please try again.","Resident Dashboard");
+                MessageBox.Show("Could not load your dashboard requests. Please try again.", "Resident Dashboard");
             }
         }
 
@@ -88,7 +89,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             THEN 1 END) AS OngoingCount,
         COUNT(CASE WHEN Status IN
             ('Released', 'Returned', 'Resolved')
-            THEN 1 END) AS CompletedCount
+            THEN 1 END) AS CompletedCount,
+        COUNT(CASE WHEN Status = 'Rejected' THEN 1 END) AS RejectedCount
         FROM
         (
             SELECT Status FROM dbo.CertificateRequests
@@ -117,6 +119,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         lblPendingCount.Text = reader["PendingCount"].ToString();
                         lblApprovedCount.Text = reader["OngoingCount"].ToString();
                         lblCompletedCount.Text = reader["CompletedCount"].ToString();
+                        lblRejectedCount.Text = reader["RejectedCount"].ToString();
                     }
                 }
             }
@@ -163,7 +166,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         }
 
         // LOAD EQUIPMENT RESERVATIONS
-        private void LoadEquipmentRequests(SqlConnection connection,string residentID, DataTable requestTable)
+        private void LoadEquipmentRequests(SqlConnection connection, string residentID, DataTable requestTable)
         {
             string query = @"SELECT ReferenceID, EventName, DateRequested, Status FROM dbo.EquipmentReservations WHERE ResidentID = @ResidentID ORDER BY DateRequested DESC";
 
@@ -216,15 +219,36 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         }
         private void DisplayRecentRequests(DataTable requestTable)
         {
-            DataView sortedRequests = new DataView(requestTable);
-
-            sortedRequests.RowFilter = "Status IN ('Pending', 'Approved', 'Ready for Pickup', 'Borrowed', 'In Progress')";
-
-            sortedRequests.Sort = "DateRequested DESC";
+            DataView sortedRequests = new DataView(requestTable)
+            {
+                RowFilter = GetRecentStatusFilter(),
+                Sort = "DateRequested DESC"
+            };
 
             dgvRecentRequests.AutoGenerateColumns = false;
-            dgvRecentRequests.DataSource = sortedRequests.ToTable();
+            dgvRecentRequests.DataSource = sortedRequests;
         }
+
+        private void cboRecentStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (dgvRecentRequests.DataSource is DataView sortedRequests)
+            {
+                sortedRequests.RowFilter = GetRecentStatusFilter();
+            }
+        }
+
+        private string GetRecentStatusFilter()
+        {
+            return (cboRecentStatus.SelectedItem as string) switch
+            {
+                "Rejected" => "Status = 'Rejected'",
+                "Pending" => "Status = 'Pending'",
+                "Completed" => "Status IN ('Released', 'Returned', 'Resolved')",
+                "On going" => "Status IN ('Approved', 'Ready for Pickup', 'Borrowed', 'In Progress')",
+                _ => string.Empty
+            };
+        }
+
         private void dgvRecentRequests_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.RowIndex >= dgvRecentRequests.Rows.Count ||
@@ -657,7 +681,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private void ConfigureLayout()
         {
             Panel content = ResponsiveLayout.ScrollContent(this, 715, 475);
-            ResponsiveLayout.AddCardRow(content, pnlTotalRequests, pnlApproved, pnlPending, pnlCompleted);
+            ResponsiveLayout.AddCardRow(content, pnlTotalRequests, pnlApproved, pnlPending, pnlCompleted, pnlRejected);
         }
     }
 }

@@ -8,6 +8,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private System.ComponentModel.IContainer components = null;
         private Guna.UI2.WinForms.Guna2DataGridView dgvRecentRequests;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblRecentRequests;
+        private ComboBox cboRecentStatus;
         private Guna.UI2.WinForms.Guna2CustomGradientPanel pnlPending;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblPendingCount;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblPending;
@@ -20,6 +21,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
         private Guna.UI2.WinForms.Guna2CustomGradientPanel pnlCompleted;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblCompleted;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblCompletedCount;
+        private Guna.UI2.WinForms.Guna2CustomGradientPanel pnlRejected;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblRejected;
+        private Guna.UI2.WinForms.Guna2HtmlLabel lblRejectedCount;
         private Panel pnlWelcome;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblWelcome;
 
@@ -46,6 +50,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             dgvRecentRequests = new Guna.UI2.WinForms.Guna2DataGridView();
             lblRecentRequests = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            cboRecentStatus = new ComboBox();
             pnlPending = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             lblApproved = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblApprovedCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
@@ -58,6 +63,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlCompleted = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             lblCompleted = new Guna.UI2.WinForms.Guna2HtmlLabel();
             lblCompletedCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            pnlRejected = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
+            lblRejected = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            lblRejectedCount = new Guna.UI2.WinForms.Guna2HtmlLabel();
             pnlWelcome = new Panel();
             lblWelcome = new Guna.UI2.WinForms.Guna2HtmlLabel();
             ReferenceID = new DataGridViewTextBoxColumn();
@@ -72,6 +80,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlApproved.SuspendLayout();
             pnlTotalRequests.SuspendLayout();
             pnlCompleted.SuspendLayout();
+            pnlRejected.SuspendLayout();
             pnlWelcome.SuspendLayout();
             SuspendLayout();
             // 
@@ -144,6 +153,20 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblRecentRequests.Size = new Size(161, 26);
             lblRecentRequests.TabIndex = 1;
             lblRecentRequests.Text = "Recent Activities";
+            //
+            // cboRecentStatus
+            //
+            cboRecentStatus.AccessibleName = "Filter recent activities by status";
+            cboRecentStatus.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            cboRecentStatus.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboRecentStatus.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cboRecentStatus.FormattingEnabled = true;
+            cboRecentStatus.Items.AddRange(new object[] { "All statuses", "Rejected", "Pending", "Completed", "On going" });
+            cboRecentStatus.Location = new Point(825, 251);
+            cboRecentStatus.Name = "cboRecentStatus";
+            cboRecentStatus.Size = new Size(150, 24);
+            cboRecentStatus.TabIndex = 14;
+            cboRecentStatus.SelectedIndexChanged += cboRecentStatus_SelectedIndexChanged;
             // 
             // pnlPending
             // 
@@ -157,22 +180,22 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlPending.FillColor2 = Color.Gainsboro;
             pnlPending.FillColor3 = Color.Gainsboro;
             pnlPending.FillColor4 = Color.Gainsboro;
-            pnlPending.Location = new Point(509, 131);
+            pnlPending.Location = new Point(412, 131);
             pnlPending.Margin = new Padding(3, 4, 3, 4);
             pnlPending.Name = "pnlPending";
             pnlPending.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            pnlPending.Size = new Size(224, 104);
+            pnlPending.Size = new Size(176, 104);
             pnlPending.TabIndex = 2;
             // 
             // lblApproved
             // 
             lblApproved.BackColor = Color.Transparent;
             lblApproved.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblApproved.Location = new Point(18, 15);
+            lblApproved.Location = new Point(12, 15);
             lblApproved.Margin = new Padding(3, 4, 3, 4);
             lblApproved.Name = "lblApproved";
             lblApproved.AutoSize = false;
-            lblApproved.Size = new Size(188, 21);
+            lblApproved.Size = new Size(152, 21);
             lblApproved.TabIndex = 7;
             lblApproved.Text = "Ongoing";
             lblApproved.TextAlignment = ContentAlignment.MiddleCenter;
@@ -181,11 +204,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblApprovedCount.BackColor = Color.Transparent;
             lblApprovedCount.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblApprovedCount.Location = new Point(18, 45);
+            lblApprovedCount.Location = new Point(12, 45);
             lblApprovedCount.Margin = new Padding(3, 4, 3, 4);
             lblApprovedCount.Name = "lblApprovedCount";
             lblApprovedCount.AutoSize = false;
-            lblApprovedCount.Size = new Size(188, 34);
+            lblApprovedCount.Size = new Size(152, 34);
             lblApprovedCount.TabIndex = 6;
             lblApprovedCount.Text = "0";
             lblApprovedCount.TextAlignment = ContentAlignment.MiddleCenter;
@@ -194,11 +217,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblPendingCount.BackColor = Color.Transparent;
             lblPendingCount.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblPendingCount.Location = new Point(18, 45);
+            lblPendingCount.Location = new Point(12, 45);
             lblPendingCount.Margin = new Padding(3, 4, 3, 4);
             lblPendingCount.Name = "lblPendingCount";
             lblPendingCount.AutoSize = false;
-            lblPendingCount.Size = new Size(188, 34);
+            lblPendingCount.Size = new Size(152, 34);
             lblPendingCount.TabIndex = 3;
             lblPendingCount.Text = "0";
             lblPendingCount.TextAlignment = ContentAlignment.MiddleCenter;
@@ -207,11 +230,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblPending.BackColor = Color.Transparent;
             lblPending.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblPending.Location = new Point(18, 15);
+            lblPending.Location = new Point(12, 15);
             lblPending.Margin = new Padding(3, 4, 3, 4);
             lblPending.Name = "lblPending";
             lblPending.AutoSize = false;
-            lblPending.Size = new Size(188, 21);
+            lblPending.Size = new Size(152, 21);
             lblPending.TabIndex = 4;
             lblPending.Text = "Pending";
             lblPending.TextAlignment = ContentAlignment.MiddleCenter;
@@ -228,11 +251,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlApproved.FillColor2 = Color.Gainsboro;
             pnlApproved.FillColor3 = Color.Gainsboro;
             pnlApproved.FillColor4 = Color.Gainsboro;
-            pnlApproved.Location = new Point(267, 131);
+            pnlApproved.Location = new Point(219, 131);
             pnlApproved.Margin = new Padding(3, 4, 3, 4);
             pnlApproved.Name = "pnlApproved";
             pnlApproved.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            pnlApproved.Size = new Size(224, 104);
+            pnlApproved.Size = new Size(176, 104);
             pnlApproved.TabIndex = 5;
             // 
             // pnlTotalRequests
@@ -251,18 +274,18 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlTotalRequests.Margin = new Padding(3, 4, 3, 4);
             pnlTotalRequests.Name = "pnlTotalRequests";
             pnlTotalRequests.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            pnlTotalRequests.Size = new Size(224, 104);
+            pnlTotalRequests.Size = new Size(176, 104);
             pnlTotalRequests.TabIndex = 8;
             // 
             // lblTotalCount
             // 
             lblTotalCount.BackColor = Color.Transparent;
             lblTotalCount.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblTotalCount.Location = new Point(18, 45);
+            lblTotalCount.Location = new Point(12, 45);
             lblTotalCount.Margin = new Padding(3, 4, 3, 4);
             lblTotalCount.Name = "lblTotalCount";
             lblTotalCount.AutoSize = false;
-            lblTotalCount.Size = new Size(188, 34);
+            lblTotalCount.Size = new Size(152, 34);
             lblTotalCount.TabIndex = 9;
             lblTotalCount.Text = "0";
             lblTotalCount.TextAlignment = ContentAlignment.MiddleCenter;
@@ -271,11 +294,11 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             // 
             lblTotalRequests.BackColor = Color.Transparent;
             lblTotalRequests.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblTotalRequests.Location = new Point(18, 15);
+            lblTotalRequests.Location = new Point(12, 15);
             lblTotalRequests.Margin = new Padding(3, 4, 3, 4);
             lblTotalRequests.Name = "lblTotalRequests";
             lblTotalRequests.AutoSize = false;
-            lblTotalRequests.Size = new Size(188, 21);
+            lblTotalRequests.Size = new Size(152, 21);
             lblTotalRequests.TabIndex = 10;
             lblTotalRequests.Text = "Total Requests";
             lblTotalRequests.TextAlignment = ContentAlignment.MiddleCenter;
@@ -291,10 +314,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlCompleted.FillColor2 = Color.Gainsboro;
             pnlCompleted.FillColor3 = Color.Gainsboro;
             pnlCompleted.FillColor4 = Color.Gainsboro;
-            pnlCompleted.Location = new Point(751, 131);
+            pnlCompleted.Location = new Point(606, 131);
             pnlCompleted.Margin = new Padding(3, 4, 3, 4);
             pnlCompleted.Name = "pnlCompleted";
-            pnlCompleted.Size = new Size(224, 104);
+            pnlCompleted.Size = new Size(176, 104);
             pnlCompleted.TabIndex = 12;
             //
             // lblCompleted
@@ -302,10 +325,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblCompleted.AutoSize = false;
             lblCompleted.BackColor = Color.Transparent;
             lblCompleted.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblCompleted.Location = new Point(18, 15);
+            lblCompleted.Location = new Point(12, 15);
             lblCompleted.Margin = new Padding(3, 4, 3, 4);
             lblCompleted.Name = "lblCompleted";
-            lblCompleted.Size = new Size(188, 21);
+            lblCompleted.Size = new Size(152, 21);
             lblCompleted.TabIndex = 10;
             lblCompleted.Text = "Completed";
             lblCompleted.TextAlignment = ContentAlignment.MiddleCenter;
@@ -315,13 +338,56 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblCompletedCount.AutoSize = false;
             lblCompletedCount.BackColor = Color.Transparent;
             lblCompletedCount.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblCompletedCount.Location = new Point(18, 45);
+            lblCompletedCount.Location = new Point(12, 45);
             lblCompletedCount.Margin = new Padding(3, 4, 3, 4);
             lblCompletedCount.Name = "lblCompletedCount";
-            lblCompletedCount.Size = new Size(188, 34);
+            lblCompletedCount.Size = new Size(152, 34);
             lblCompletedCount.TabIndex = 9;
             lblCompletedCount.Text = "0";
             lblCompletedCount.TextAlignment = ContentAlignment.MiddleCenter;
+            //
+            // pnlRejected
+            //
+            pnlRejected.BackColor = Color.Transparent;
+            pnlRejected.BorderRadius = 10;
+            pnlRejected.BorderThickness = 1;
+            pnlRejected.Controls.Add(lblRejectedCount);
+            pnlRejected.Controls.Add(lblRejected);
+            pnlRejected.FillColor = Color.Gainsboro;
+            pnlRejected.FillColor2 = Color.Gainsboro;
+            pnlRejected.FillColor3 = Color.Gainsboro;
+            pnlRejected.FillColor4 = Color.Gainsboro;
+            pnlRejected.Location = new Point(799, 131);
+            pnlRejected.Margin = new Padding(3, 4, 3, 4);
+            pnlRejected.Name = "pnlRejected";
+            pnlRejected.Size = new Size(176, 104);
+            pnlRejected.TabIndex = 13;
+            //
+            // lblRejected
+            //
+            lblRejected.AutoSize = false;
+            lblRejected.BackColor = Color.Transparent;
+            lblRejected.Font = new Font("Arial Rounded MT Bold", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblRejected.Location = new Point(12, 15);
+            lblRejected.Margin = new Padding(3, 4, 3, 4);
+            lblRejected.Name = "lblRejected";
+            lblRejected.Size = new Size(152, 21);
+            lblRejected.TabIndex = 10;
+            lblRejected.Text = "Rejected";
+            lblRejected.TextAlignment = ContentAlignment.MiddleCenter;
+            //
+            // lblRejectedCount
+            //
+            lblRejectedCount.AutoSize = false;
+            lblRejectedCount.BackColor = Color.Transparent;
+            lblRejectedCount.Font = new Font("Arial Rounded MT Bold", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblRejectedCount.Location = new Point(12, 45);
+            lblRejectedCount.Margin = new Padding(3, 4, 3, 4);
+            lblRejectedCount.Name = "lblRejectedCount";
+            lblRejectedCount.Size = new Size(152, 34);
+            lblRejectedCount.TabIndex = 9;
+            lblRejectedCount.Text = "0";
+            lblRejectedCount.TextAlignment = ContentAlignment.MiddleCenter;
             // 
             // pnlWelcome
             // 
@@ -440,10 +506,12 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             AutoScaleMode = AutoScaleMode.Dpi;
             Controls.Add(dgvRecentRequests);
             Controls.Add(lblRecentRequests);
+            Controls.Add(cboRecentStatus);
             Controls.Add(pnlPending);
             Controls.Add(pnlApproved);
             Controls.Add(pnlTotalRequests);
             Controls.Add(pnlCompleted);
+            Controls.Add(pnlRejected);
             Controls.Add(pnlWelcome);
             Margin = new Padding(4);
             Name = "ResidentHomeContentControl";
@@ -458,6 +526,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             pnlTotalRequests.PerformLayout();
             pnlCompleted.ResumeLayout(false);
             pnlCompleted.PerformLayout();
+            pnlRejected.ResumeLayout(false);
+            pnlRejected.PerformLayout();
             pnlWelcome.ResumeLayout(false);
             pnlWelcome.PerformLayout();
             ResumeLayout(false);

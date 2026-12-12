@@ -7,6 +7,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
     {
         private System.ComponentModel.IContainer components = null;
         private Guna.UI2.WinForms.Guna2DataGridView dgvRecentActivities;
+        private ComboBox cboRecentStatus;
         private Guna.UI2.WinForms.Guna2CustomGradientPanel pnlPending;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblPendingCount;
         private Guna.UI2.WinForms.Guna2HtmlLabel lblPending;
@@ -48,6 +49,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             dgvRecentActivities = new Guna.UI2.WinForms.Guna2DataGridView();
+            cboRecentStatus = new ComboBox();
             ReferenceID = new DataGridViewTextBoxColumn();
             RequestType = new DataGridViewTextBoxColumn();
             DateSubmitted = new DataGridViewTextBoxColumn();
@@ -445,6 +447,19 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             guna2HtmlLabel3.Size = new Size(161, 26);
             guna2HtmlLabel3.TabIndex = 12;
             guna2HtmlLabel3.Text = "Recent Activities";
+            //
+            // cboRecentStatus
+            //
+            cboRecentStatus.AccessibleName = "Filter recent activities by status";
+            cboRecentStatus.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            cboRecentStatus.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboRecentStatus.Font = new Font("Arial Rounded MT Bold", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cboRecentStatus.FormattingEnabled = true;
+            cboRecentStatus.Items.AddRange(new object[] { "All statuses", "Rejected", "Pending", "Completed", "On going" });
+            cboRecentStatus.Location = new Point(823, 347);
+            cboRecentStatus.Name = "cboRecentStatus";
+            cboRecentStatus.Size = new Size(150, 24);
+            cboRecentStatus.TabIndex = 15;
             // 
             // guna2CustomGradientPanel2
             // 
@@ -670,6 +685,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             Controls.Add(guna2CustomGradientPanel4);
             Controls.Add(pnlOverdue);
             Controls.Add(guna2HtmlLabel3);
+            Controls.Add(cboRecentStatus);
             Controls.Add(dgvRecentActivities);
             Controls.Add(pnlWelcome);
             Margin = new Padding(3, 4, 3, 4);
