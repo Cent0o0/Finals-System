@@ -27,8 +27,26 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             lblResidentName.Text = fullName;
             lblResidentEmail.Text = email;
         }
+        private bool CanNavigate()
+        {
+            try
+            {
+                using var connection = DatabaseConnection.GetConnection();
+                connection.Open();
+                return UserSession.CheckActiveResident(this, connection, Convert.ToInt32(residentID));
+            }
+            catch (Microsoft.Data.SqlClient.SqlException)
+            {
+                MessageBox.Show("Unable to verify your account. Please try again.");
+                return false;
+            }
+        }
+
         private void btnDashboard_Click(object sender, EventArgs e)
         {
+            if (!CanNavigate())
+                return;
+
             pnlDashboardContent.Controls.Clear();
             ResidentHomeContentControl homepage = new ResidentHomeContentControl(residentID);
 
@@ -38,6 +56,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnCertificate_Click(object sender, EventArgs e)
         {
+            if (!CanNavigate())
+                return;
+
             ShowDashboardControl(new ResidentCertificateControl(residentID));
         }
 
@@ -65,6 +86,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnProfile_Click(object sender, EventArgs e)
         {
+            if (!CanNavigate())
+                return;
+
             ShowProfileControl();
         }
 
@@ -82,11 +106,17 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnReservation_Click(object sender, EventArgs e)
         {
+            if (!CanNavigate())
+                return;
+
             ShowDashboardControl(new ResidentReservationControl(residentID));
         }
 
         private void btnComplaints_Click(object sender, EventArgs e)
         {
+            if (!CanNavigate())
+                return;
+
             ShowDashboardControl(new ResidentComplaintControl(residentID));
         }
 
@@ -112,6 +142,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
         private void btnTrackRequest_Click(object sender, EventArgs e)
         {
+            if (!CanNavigate())
+                return;
+
             TrackRequestControl trackRequestControl = new TrackRequestControl(residentID);
             ShowTrackRequestControl(trackRequestControl);
         }

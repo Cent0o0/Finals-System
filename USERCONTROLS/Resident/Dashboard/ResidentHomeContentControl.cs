@@ -445,6 +445,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                     using (SqlTransaction transaction = connection.BeginTransaction())
                     {
+                        if (!UserSession.CheckActiveResident(this, connection, Convert.ToInt32(residentID), transaction))
+                            return;
+
                         using (SqlCommand command = new SqlCommand(query, connection, transaction))
                         {
                             command.Parameters.AddWithValue("@ReferenceID", referenceID);
@@ -624,6 +627,8 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                         if (form.ShowDialog(this) == DialogResult.OK)
                         {
                             AcknowledgeRequestUpdate(referenceID, status, lastUpdated);
+                            if (!UserSession.IsAuthenticated)
+                                break;
                         }
                         else
                         {
@@ -642,6 +647,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             using (SqlConnection connection = DatabaseConnection.GetConnection())
             {
                 connection.Open();
+                using var transaction = connection.BeginTransaction();
+                if (!UserSession.CheckActiveResident(this, connection, Convert.ToInt32(residentID), transaction))
+                    return;
 
                 string query = @"
             UPDATE dbo.AllResidentRequests
@@ -653,7 +661,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
             AND LastUpdated = @LastUpdated
             AND IsAcknowledged = 0";
 
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlCommand command = new SqlCommand(query, connection, transaction))
                 {
                     command.Parameters.AddWithValue("@ReferenceID", referenceID);
 
@@ -662,6 +670,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     command.Parameters.Add("@LastUpdated", SqlDbType.DateTime2).Value = lastUpdated;
 
                     command.ExecuteNonQuery();
+                    transaction.Commit();
                 }
             }
         }

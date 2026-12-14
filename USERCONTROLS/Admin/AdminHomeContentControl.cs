@@ -54,6 +54,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                     connection.Open();
 
                     string query = @"SELECT A.ReferenceID, A.RequestType, A.DateSubmitted, A.Status,
+                        ER.EventDate AS ReservationStartDate,
                         COALESCE(ER.ReturnDate, ER.EventDate) AS ReservationEndDate,
                         CASE WHEN A.Status = 'Borrowed' AND CAST(ER.ReturnDate AS DATE) < CAST(GETDATE() AS DATE)
                             THEN DATEDIFF(DAY, ER.ReturnDate, GETDATE()) ELSE 0 END AS OverdueDays
@@ -201,7 +202,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             return action == "In Progress" ? Color.FromArgb(18, 52, 86) : Color.White;
         }
 
-        private string[] GetAvailableActions(string referenceID, string status, DateTime? reservationEndDate)
+        private string[] GetAvailableActions(string referenceID, string status, DateTime? reservationStartDate, DateTime? reservationEndDate)
         {
             if (referenceID.StartsWith("CRT-"))
             {
@@ -226,7 +227,10 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
                         return new string[] { "Cancel" };
                     }
 
-                    return new string[] { "Release" };
+                    if (reservationStartDate?.Date <= DateTime.Today && reservationEndDate?.Date >= DateTime.Today)
+                        return new string[] { "Release" };
+
+                    return Array.Empty<string>();
                 }
 
                 if (status == "Borrowed")
@@ -249,8 +253,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             {
                 string referenceID = Convert.ToString(row.Cells["ReferenceID"].Value) ?? "";
                 string status = Convert.ToString(row.Cells["Status"].Value) ?? "";
+                DateTime? reservationStartDate = (row.DataBoundItem as DataRowView)?.Row.Field<DateTime?>("ReservationStartDate");
                 DateTime? reservationEndDate = (row.DataBoundItem as DataRowView)?.Row.Field<DateTime?>("ReservationEndDate");
-                string[] actions = GetAvailableActions(referenceID, status, reservationEndDate);
+                string[] actions = GetAvailableActions(referenceID, status, reservationStartDate, reservationEndDate);
 
                 if (actions.Length == 1)
                 {
@@ -303,7 +308,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             }
         }
         private void ProcessDashboardAction(string referenceID, string currentStatus,
-            string selectedAction, DateTime? reservationEndDate)
+            string selectedAction, DateTime? reservationStartDate, DateTime? reservationEndDate)
         {
             try
             {
@@ -311,7 +316,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
                 bool validAction = false;
 
-                foreach (string action in GetAvailableActions(referenceID, currentStatus, reservationEndDate))
+                foreach (string action in GetAvailableActions(referenceID, currentStatus, reservationStartDate, reservationEndDate))
                 {
                     if (action == selectedAction)
                     {
@@ -457,6 +462,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
             string referenceID = Convert.ToString(row.Cells["ReferenceID"].Value);
             string currentStatus = Convert.ToString(row.Cells["Status"].Value);
             string selectedAction = Convert.ToString(row.Cells["cmbAction"].Value);
+            DateTime? reservationStartDate = (row.DataBoundItem as DataRowView)?.Row.Field<DateTime?>("ReservationStartDate");
             DateTime? reservationEndDate = (row.DataBoundItem as DataRowView)?.Row.Field<DateTime?>("ReservationEndDate");
 
             if (string.IsNullOrEmpty(referenceID) ||
@@ -469,7 +475,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Admin
 
             BeginInvoke(new Action(() =>
             {
-                ProcessDashboardAction(referenceID, currentStatus, selectedAction, reservationEndDate);
+                ProcessDashboardAction(referenceID, currentStatus, selectedAction, reservationStartDate, reservationEndDate);
             }));
         }
         private void LoadDashboardStatistics()

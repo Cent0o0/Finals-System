@@ -285,6 +285,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                     using (SqlTransaction transaction = connection.BeginTransaction())
                     {
+                        if (!UserSession.CheckActiveResident(this, connection, Convert.ToInt32(residentID), transaction))
+                            return;
+
                         string query = @"UPDATE dbo.Complaints
                                  SET Category = @Category,
                                      IncidentLocation = @IncidentLocation,
@@ -488,6 +491,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                     using (SqlTransaction transaction = connection.BeginTransaction())
                     {
+                        if (!UserSession.CheckActiveResident(this, connection, Convert.ToInt32(residentID), transaction))
+                            return;
+
                         // GENERATE REFERENCE ID
                         string referenceQuery = @"
                             SELECT NEXT VALUE FOR

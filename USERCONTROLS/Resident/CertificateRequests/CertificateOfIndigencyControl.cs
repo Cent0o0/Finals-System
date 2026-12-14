@@ -156,6 +156,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                 using (SqlConnection connection = DatabaseConnection.GetConnection())
                 {
                     connection.Open();
+                    using var transaction = connection.BeginTransaction();
+                    if (!UserSession.CheckActiveResident(this, connection, residentID, transaction))
+                        return;
 
                     string query = @"UPDATE dbo.CertificateRequests
                              SET EmploymentStatus = @EmploymentStatus,
@@ -166,7 +169,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                              AND CertificateType = 'Certificate of Indigency'
                              AND Status = 'Pending'";
 
-                    using (SqlCommand command = new SqlCommand(query, connection))
+                    using (SqlCommand command = new SqlCommand(query, connection, transaction))
                     {
                         command.Parameters.AddWithValue("@EmploymentStatus", employmentStatus);
                         command.Parameters.AddWithValue("@Purpose", purpose);
@@ -174,7 +177,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
                         command.Parameters.AddWithValue("@ReferenceID", editReferenceID);
                         command.Parameters.AddWithValue("@ResidentID", residentID);
 
-                        if (command.ExecuteNonQuery() == 1)
+                        int updated = command.ExecuteNonQuery();
+                        transaction.Commit();
+                        if (updated == 1)
                         {
                             btnSubmit.Enabled = false;
                             RequestSubmissionSummaryForm.ShowSaved(this, editReferenceID, isEdit: true);
@@ -383,6 +388,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                     using (SqlTransaction transaction = connection.BeginTransaction())
                     {
+                        if (!UserSession.CheckActiveResident(this, connection, residentID, transaction))
+                            return;
+
                         DateTime? dateRequested = CertificateRequestLimit.GetSubmissionTime(
                             connection, transaction, residentID, certificateType);
 

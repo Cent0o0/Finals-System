@@ -65,8 +65,7 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                             ON r.UserID = u.UserID
                         WHERE r.ResidentID = @ResidentID
                         AND u.Role = 'resident'
-                        AND u.IsActive = 1
-                        AND u.PasswordHash NOT LIKE 'pbkdf2-sha256$%'";
+                        AND u.IsActive = 1";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {

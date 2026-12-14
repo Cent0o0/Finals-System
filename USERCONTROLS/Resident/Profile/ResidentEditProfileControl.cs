@@ -311,6 +311,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
                     string fullName;
                     using (SqlTransaction transaction = connection.BeginTransaction())
                     {
+                        if (!UserSession.CheckActiveResident(this, connection, Convert.ToInt32(residentID), transaction))
+                            return;
+
                         const string checkQuery = @"SELECT COUNT(*) FROM dbo.Users WITH (TABLOCKX, HOLDLOCK) WHERE LOWER(LoginIdentifier) = LOWER(@Email)
                             AND UserID <> (SELECT UserID FROM dbo.Residents WHERE ResidentID = @ResidentID)";
                         using (SqlCommand checkCommand = new SqlCommand(checkQuery, connection, transaction))

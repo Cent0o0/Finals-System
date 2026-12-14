@@ -196,6 +196,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                     using (SqlTransaction transaction = connection.BeginTransaction())
                     {
+                        if (!UserSession.CheckActiveResident(this, connection, residentID, transaction))
+                            return;
+
                         // Update business information
                         string query = @"UPDATE dbo.CertificateRequests
                                  SET BusinessName = @BusinessName,
@@ -441,6 +444,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident.CertificateRequests
 
                     using (SqlTransaction transaction = connection.BeginTransaction())
                     {
+                        if (!UserSession.CheckActiveResident(this, connection, residentID, transaction))
+                            return;
+
                         DateTime? dateRequested = CertificateRequestLimit.GetSubmissionTime(
                             connection, transaction, residentID, certificateType);
 

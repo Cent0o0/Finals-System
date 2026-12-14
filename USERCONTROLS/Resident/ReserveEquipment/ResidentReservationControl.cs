@@ -597,6 +597,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                     using (SqlTransaction transaction = connection.BeginTransaction())
                     {
+                        if (!UserSession.CheckActiveResident(this, connection, Convert.ToInt32(residentID), transaction))
+                            return;
+
                         // Check equipment availability
                         if (!CheckAvailability(connection, transaction))
                         {
@@ -775,6 +778,9 @@ namespace Barangay_E_Service_System.USERCONTROLS.Resident
 
                     using (SqlTransaction transaction = connection.BeginTransaction())
                     {
+                        if (!UserSession.CheckActiveResident(this, connection, Convert.ToInt32(residentID), transaction))
+                            return;
+
                         // Check that the resident exists
                         string residentQuery = @"SELECT COUNT(*)
                     FROM dbo.Residents
